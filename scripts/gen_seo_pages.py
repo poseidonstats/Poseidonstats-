@@ -48,6 +48,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _leagues_public import is_public_league
+import public_match_pages as samples
 
 try:
     from zoneinfo import ZoneInfo
@@ -330,6 +331,7 @@ def breadcrumb(items: list[tuple[str, str]]) -> str:
 def tabel_meciuri(meciuri: list[dict]) -> str:
     """Meciurile din fereastră, cu probabilitățile CALIBRATE, în HTML static."""
     randuri = []
+    public = {entry["fixture_id"]: entry for entry in samples.registry(SITE)}
     for m in meciuri:
         dt = datetime.fromisoformat(m["match_date"].replace("Z", "+00:00")).astimezone(TZ)
         # DESCRIERE, nu recomandare. Paginile astea sunt catalog de căutare: fără steluțe,
@@ -347,12 +349,13 @@ def tabel_meciuri(meciuri: list[dict]) -> str:
         necal = "" if m.get("calibrated") else ' <span class="warn-tag" data-i18n="ligi.necal">necalibrată</span>'
         cand = f"{dt.strftime('%d.%m')} <span class=\"muted\">{dt.strftime('%H:%M')}</span>"
         meci = f"<strong>{e(m['home_team'])}</strong> – <strong>{e(m['away_team'])}</strong>{necal}"
+        meci += samples.fixture_link(public, m.get("fixture_id"), "ro")
         if blocat(m):
             randuri.append(f"""        <tr class="rand-blocat">
           <td>{cand}</td>
           <td>{meci}</td>
           <td colspan="4" class="blocat-note" data-i18n="ligi.blocat">probabilitățile acestui meci sunt pentru abonați</td>
-          <td><a href="../index.html#abonament" class="blocat-link" data-i18n="ligi.abon">abonamente</a></td>
+          <td><a href="../index.html?lang=ro#abonament-basic" class="blocat-link">Basic</a></td>
         </tr>""")
         else:
             randuri.append(f"""        <tr class="rand-liber">
@@ -928,6 +931,10 @@ def main() -> int:
     pagini.extend((f"{BASE}/predictii/arhiva/{zi}.html", "weekly", "0.5") for zi in zile_arhiva)
     pagini.append((f"{BASE}/predictii/arhiva/index.html", "daily", "0.6"))
 
+    public = samples.registry(SITE)
+    samples.add_verified_results(SITE, public)
+    pagini.extend((f"{BASE}/{samples.sample_path(r['fixture_id'], lang)}", "monthly", "0.7")
+                  for r in public for lang in r["languages"])
     scrie_sitemap(pagini)
     print(f"[gen_seo_pages] OK — {len(LEAGUES)} pagini de ligă, {len(zile_arhiva)} zile de "
           f"arhivă, sitemap cu {len(pagini)} URL-uri")

@@ -1093,7 +1093,26 @@
     return sampleRequests.get(day);
   }
 
-  async function mountPublicSample(target, source, lang, predictions, history, trigger = null) {
+  function publicArticleLink(url) {
+    const link = text("a",tt("matchlist.readFreePro","Citește analiza Pro gratuită"),"edition-open");
+    link.dataset.sampleArticle = "";
+    link.href = url;
+    return link;
+  }
+
+  function updateFallbackArticle(fallback, lang, url) {
+    const variant = Array.from(fallback.querySelectorAll("[data-lang]")).find(el => el.dataset.lang === lang);
+    const detail = variant?.querySelector("details.dossier-context");
+    if (!detail) return;
+    const existing = variant.querySelector("[data-sample-article]");
+    if (url) {
+      if (existing) existing.href = url;
+      else detail.before(publicArticleLink(url));
+    } else existing?.remove();
+    detail.hidden = Boolean(url);
+  }
+
+  async function mountPublicSample(target, source, lang, predictions, history, trigger = null, articleURL = null) {
     if (predictions) publicPredictions = predictions;
     sampleRenders.get(target)?.controller.abort();
     // The full, generated disclosure remains usable when the public API is unavailable.
@@ -1101,6 +1120,8 @@
     target.querySelector('.edition-preview')?.remove();
     if (fallback) fallback.hidden = false;
     const fixture = Number(source?.dataset.sampleFixture), day = source?.dataset.sampleDay;
+    if (fallback) updateFallbackArticle(fallback,lang,
+      Number(fallback.dataset.sampleFixture) === fixture && fallback.dataset.sampleDay === day ? articleURL : null);
     if (!Number.isSafeInteger(fixture) || fixture < 1 || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return;
     const controller = new AbortController();
     const state = { controller, publicSample:true, fixture, day, lang };
@@ -1182,7 +1203,7 @@
       } else {
         full.append(text("p",copy.missing,"edition-unavailable"));
       }
-      if (card) card.append(show,full);
+      if (card) card.append(articleURL ? publicArticleLink(articleURL) : show,full);
       if (fallback?.querySelector('details[open]') || fallback?.contains(document.activeElement)) return;
       if (trigger) target.replaceChildren(full);
       else target.append(card);

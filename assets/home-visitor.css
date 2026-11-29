@@ -90,3 +90,10 @@ html.visitor-no-sample .home-modern a:is([href="#exemplu-pro"],[href="#public-pr
   .visitor-compact .home-modern > header .brand-name { font-size: 16px; }
   .visitor-compact .visitor-logo { width: 26px; height: 26px; }
 }
+
+.visitor-team-search { display: grid; gap: 4px; color: #c5d5de; font-size: .9rem; margin-top: 12px; }
+.visitor-team-search input { font: inherit; color: #f3f6f8; background: #0e2030; border: 1px solid #476170; border-radius: 8px; padding: 9px 12px; min-height: 44px; width: 100%; }
+.visitor-team-search input:focus-visible { outline: 2px solid #ecc974; outline-offset: 2px; }
+.visitor-home details[data-visitor-started] { margin: 8px 0; background: none; border: 0; padding: 0; }
+.visitor-home [data-visitor-started] summary { cursor: pointer; color: #b5c6d0; padding: 10px 0; }
+.visitor-comparison { scroll-margin-top: 1rem; }

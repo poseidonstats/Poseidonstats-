@@ -168,6 +168,7 @@ def calendar_england(matches: list[dict], as_of: datetime | None) -> list[dict]:
 
 def match_table_en(matches: list[dict], *, premier_league: bool = False) -> str:
     rows = []
+    public = {entry["fixture_id"]: entry for entry in G.samples.registry(G.SITE)}
     tz = UK_TIME if premier_league else TZ
     time_label = "Times are UK local time (GMT or BST)." if premier_league else "Times are Romania time (CET+1)."
     membership_href = MEMBERSHIP_EN if premier_league else MEMBERSHIP_DEFAULT
@@ -185,12 +186,13 @@ def match_table_en(matches: list[dict], *, premier_league: bool = False) -> str:
         if premier_league:
             when = f'<time datetime="{dt.astimezone(UTC).isoformat()}">{dt.strftime("%d %b")} <span class="muted">{dt:%H:%M}</span></time>'
         fixture = f"<strong>{e(m['home_team'])}</strong> – <strong>{e(m['away_team'])}</strong>{uncal}"
+        fixture += G.samples.fixture_link(public, m.get("fixture_id"), "en")
         if blocat(m):
             rows.append(f"""        <tr class="rand-blocat">
           <td>{when}</td>
           <td>{fixture}</td>
           <td colspan="4" class="blocat-note">🔒 this match's probabilities are for members</td>
-          <td><a href="{membership_href}" class="blocat-link">membership</a></td>
+          <td><a href="../../index.html?lang=en#abonament-basic" class="blocat-link">Basic</a></td>
         </tr>""")
         else:
             rows.append(f"""        <tr class="rand-liber">

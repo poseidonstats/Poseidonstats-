@@ -20,8 +20,12 @@ bash "$SITE/scripts/upload_featured_pro.sh" "$day" >> "$LOG" 2>&1 || exit 1
 $PY "$SITE/scripts/gen_pro_sample.py" --date "$day" >> "$LOG" 2>&1 || { echo "[$(ts)] [WARN] gen_pro_sample a eșuat — cardul NU s-a actualizat" >> "$LOG"; ~/odds_decoder/scripts/tg_trimite.sh "⚠️ Exemplul Pro: gen_pro_sample a eșuat, verifică exemplul public și catalogul zilei. Vezi logs/publish.log" >/dev/null 2>&1; exit 1; }
 $PY "$SITE/scripts/gate_html.py" "$SITE/meciuri.html" --vs HEAD >> "$LOG" 2>&1 || { echo "[$(ts)] [GATE HTML] pro_sample BLOCAT — meciuri.html stricat, nu împing" >> "$LOG"; ~/odds_decoder/scripts/tg_trimite.sh "❌ Exemplul Pro: meciuri.html a picat gate-ul HTML, nu s-a publicat. Vezi logs/publish.log" >/dev/null 2>&1; exit 1; }
 message="Actualizează exemplul Pro: $day"
-if ! git diff --quiet HEAD -- meciuri.html; then
-    git commit -q --only -m "$message" -- meciuri.html || exit 1
+# Only the verified sample and its public discovery links belong in the late retry.
+release_paths=$("$PY" "$SITE/scripts/public_match_pages.py" --release-paths "$day") || exit 1
+paths=()
+while IFS= read -r file; do paths+=("$file"); done <<< "$release_paths"
+if [ -n "$(git status --porcelain -- "${paths[@]}")" ]; then
+    git add -- "${paths[@]}" && git commit -q --only -m "$message" -- "${paths[@]}" || exit 1
 elif [ "$(git log -1 --format=%s)" != "$message" ] || [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
     echo "[$(ts)] [pro_sample] meciuri.html neschimbat" >> "$LOG"
     exit 0

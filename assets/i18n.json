@@ -1,5 +1,7 @@
 {
   "ro": {
+    "conversion.basic.summary": "Probabilități și dosare statistice pentru meciurile disponibile.",
+    "conversion.pro.summary": "Tot ce include Basic, plus analize scrise pentru meciuri selectate.",
     "comparison.title": "Basic și Pro pe același meci",
     "comparison.basic": "Ce vezi în Basic",
     "comparison.pro": "Ce afli în plus cu Pro",
@@ -10,6 +12,7 @@
     "comparison.timing": "Analiză publicată la 07:34 · Start la 21:30 (ora Bucureștiului)",
     "visitor.home.previousEdition": "Ultima ediție publicată. Lista se actualizează după publicarea noilor predicții.",
     "visitor.home.lockedTitle": "Meciuri cu abonament",
+    "visitor.home.started": "Meciuri cu ora de start depășită",
     "visitor.home.unlockBasic": "Deblochează predicția · Basic, 5 USD/lună pe Patreon",
     "visitor.home.lockedMore": "Arată încă {n} meciuri",
     "visitor.home.lockedLess": "Restrânge lista",
@@ -762,6 +765,7 @@
     "matchlist.overShort": "Peste 2,5",
     "matchlist.halfShort": "Gol la pauză",
     "matchlist.free": "Gratuit",
+    "matchlist.readFreePro": "Citește analiza Pro gratuită",
     "matchlist.basicPro": "Basic / Pro",
     "matchlist.confirmed": "Confirmată",
     "matchlist.missed": "Ratată",
@@ -966,6 +970,8 @@
     "redesign.edition.resultError": "Rezultatul nu a putut fi încărcat"
   },
   "en": {
+    "conversion.basic.summary": "Match probabilities and statistical reports for available fixtures.",
+    "conversion.pro.summary": "Everything in Basic, plus written analysis of selected matches.",
     "comparison.title": "Basic and Pro on the same match",
     "comparison.basic": "What you see in Basic",
     "comparison.pro": "What Pro adds",
@@ -976,6 +982,7 @@
     "comparison.timing": "Analysis published at 07:34 · Kick-off at 21:30 (Bucharest time)",
     "visitor.home.previousEdition": "Latest published edition. The list updates when the new predictions are published.",
     "visitor.home.lockedTitle": "Subscriber matches",
+    "visitor.home.started": "Past kick-off times",
     "visitor.home.unlockBasic": "Unlock prediction · Basic, US$5/month on Patreon",
     "visitor.home.lockedMore": "Show {n} more",
     "visitor.home.lockedLess": "Show fewer matches",
@@ -1729,6 +1736,7 @@
     "matchlist.overShort": "Over 2.5",
     "matchlist.halfShort": "1st-half goal",
     "matchlist.free": "Free",
+    "matchlist.readFreePro": "Read the free Pro analysis",
     "matchlist.basicPro": "Basic / Pro",
     "matchlist.confirmed": "Confirmed",
     "matchlist.missed": "Missed",
@@ -1933,6 +1941,8 @@
     "redesign.edition.resultError": "Could not load the result"
   },
   "es": {
+    "conversion.basic.summary": "Probabilidades e informes estadísticos de los partidos disponibles.",
+    "conversion.pro.summary": "Todo lo de Basic, más análisis escritos de partidos seleccionados.",
     "comparison.title": "Basic y Pro en un mismo partido",
     "comparison.basic": "Qué ves en Basic",
     "comparison.pro": "Qué añade Pro",
@@ -1943,6 +1953,7 @@
     "comparison.timing": "Análisis publicado a las 07:34 · Inicio a las 21:30 (hora de Bucarest)",
     "visitor.home.previousEdition": "Última edición publicada. La lista se actualizará cuando se publiquen las nuevas predicciones.",
     "visitor.home.lockedTitle": "Partidos con suscripción",
+    "visitor.home.started": "Partidos cuya hora de inicio ya pasó",
     "visitor.home.unlockBasic": "Desbloquea el pronóstico · Basic, 5 USD al mes en Patreon",
     "visitor.home.lockedMore": "Ver {n} más",
     "visitor.home.lockedLess": "Mostrar menos",
@@ -2695,6 +2706,7 @@
     "matchlist.overShort": "Más de 2,5",
     "matchlist.halfShort": "Gol 1.ª parte",
     "matchlist.free": "Gratis",
+    "matchlist.readFreePro": "Leer el análisis Pro gratuito",
     "matchlist.basicPro": "Basic / Pro",
     "matchlist.confirmed": "Confirmada",
     "matchlist.missed": "Fallida",
@@ -2899,6 +2911,8 @@
     "redesign.edition.resultError": "No se pudo cargar el resultado"
   },
   "it": {
+    "conversion.basic.summary": "Probabilità e schede statistiche delle partite disponibili.",
+    "conversion.pro.summary": "Tutto Basic, più analisi scritte delle partite selezionate.",
     "comparison.title": "Basic e Pro sulla stessa partita",
     "comparison.basic": "Cosa vedi con Basic",
     "comparison.pro": "Cosa aggiunge Pro",
@@ -2909,6 +2923,7 @@
     "comparison.timing": "Analisi pubblicata alle 07:34 · Calcio d’inizio alle 21:30 (ora di Bucarest)",
     "visitor.home.previousEdition": "Ultima edizione pubblicata. L’elenco si aggiorna quando vengono pubblicati i nuovi pronostici.",
     "visitor.home.lockedTitle": "Partite in abbonamento",
+    "visitor.home.started": "Partite con orario di inizio già trascorso",
     "visitor.home.unlockBasic": "Sblocca il pronostico · Basic, 5 USD al mese su Patreon",
     "visitor.home.lockedMore": "Mostra le altre partite ({n})",
     "visitor.home.lockedLess": "Riduci elenco",
@@ -3661,6 +3676,7 @@
     "matchlist.overShort": "Over 2,5",
     "matchlist.halfShort": "Gol 1º tempo",
     "matchlist.free": "Gratis",
+    "matchlist.readFreePro": "Leggi l’analisi Pro gratuita",
     "matchlist.basicPro": "Basic / Pro",
     "matchlist.confirmed": "Confermata",
     "matchlist.missed": "Non riuscita",
@@ -3865,6 +3881,8 @@
     "redesign.edition.resultError": "Impossibile caricare il risultato"
   },
   "fr": {
+    "conversion.basic.summary": "Probabilités et dossiers statistiques pour les matchs disponibles.",
+    "conversion.pro.summary": "Tout Basic, avec des analyses écrites de matchs sélectionnés.",
     "comparison.title": "Basic et Pro sur le même match",
     "comparison.basic": "Ce que montre Basic",
     "comparison.pro": "Ce qu’ajoute Pro",
@@ -3875,6 +3893,7 @@
     "comparison.timing": "Analyse publiée à 07 h 34 · Coup d’envoi à 21 h 30 (heure de Bucarest)",
     "visitor.home.previousEdition": "Dernière édition publiée. La liste sera actualisée à la publication des nouveaux pronostics.",
     "visitor.home.lockedTitle": "Matchs sur abonnement",
+    "visitor.home.started": "Matchs dont l’heure de coup d’envoi est passée",
     "visitor.home.unlockBasic": "Débloquer le pronostic · Basic, 5 USD par mois sur Patreon",
     "visitor.home.lockedMore": "Afficher les autres matchs ({n})",
     "visitor.home.lockedLess": "Réduire la liste",
@@ -4627,6 +4646,7 @@
     "matchlist.overShort": "Plus de 2,5",
     "matchlist.halfShort": "But en 1re MT",
     "matchlist.free": "Gratuit",
+    "matchlist.readFreePro": "Lire l’analyse Pro gratuite",
     "matchlist.basicPro": "Basic / Pro",
     "matchlist.confirmed": "Confirmée",
     "matchlist.missed": "Manquée",
@@ -4831,6 +4851,8 @@
     "redesign.edition.resultError": "Impossible de charger le résultat"
   },
   "id": {
+    "conversion.basic.summary": "Probabilitas dan laporan statistik untuk laga yang tersedia.",
+    "conversion.pro.summary": "Semua fitur Basic, ditambah analisis tertulis untuk laga pilihan.",
     "comparison.title": "Basic dan Pro untuk pertandingan yang sama",
     "comparison.basic": "Yang ditampilkan di Basic",
     "comparison.pro": "Yang ditambahkan Pro",
@@ -4841,6 +4863,7 @@
     "comparison.timing": "Analisis terbit pukul 07.34 · Laga dimulai pukul 21.30 (waktu Bukares)",
     "visitor.home.previousEdition": "Edisi terakhir yang terbit. Daftar akan diperbarui saat prediksi baru diterbitkan.",
     "visitor.home.lockedTitle": "Pertandingan pelanggan",
+    "visitor.home.started": "Laga yang sudah melewati waktu mulai",
     "visitor.home.unlockBasic": "Buka prediksi · Basic, 5 USD per bulan di Patreon",
     "visitor.home.lockedMore": "Tampilkan pertandingan lainnya ({n})",
     "visitor.home.lockedLess": "Ringkas daftar",
@@ -5593,6 +5616,7 @@
     "matchlist.overShort": "Lebih dari 2,5",
     "matchlist.halfShort": "Gol babak 1",
     "matchlist.free": "Gratis",
+    "matchlist.readFreePro": "Baca analisis Pro gratis",
     "matchlist.basicPro": "Basic / Pro",
     "matchlist.confirmed": "Terkonfirmasi",
     "matchlist.missed": "Meleset",

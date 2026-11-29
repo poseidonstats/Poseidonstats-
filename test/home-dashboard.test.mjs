@@ -104,18 +104,20 @@ test('recent chart falls back only to verified free fixtures and uses a separate
   assert.deepEqual(dashboard.cumulativeVerifiedFreeMatches(null),[]);
 });
 
-test('service worker keeps the previous dictionary and requires the recent journal translations for the new release', async () => {
+test('service worker accepts the previous dictionary and requires the new catalog and membership translations', async () => {
   const context = createContext({ URL, self:{ registration:{ scope:'https://poseidonstats.com/' }, addEventListener() {} } });
   runInContext(readFileSync(new URL('../sw.js',import.meta.url), 'utf8'),context);
   const acceptsDictionary = runInContext('(response, previous) => matchesRelease(I18N_PATH, response, previous ? PREVIOUS_RELEASE : RELEASE)',context);
   const old = structuredClone(i18n);
   for (const language of Object.keys(old)) {
-    delete old[language]['istoric.recent'];
-    delete old[language]['istoric.recentPeriod'];
+    delete old[language]['matchlist.readFreePro'];
+    delete old[language]['conversion.pro.summary'];
   }
   assert.equal(await acceptsDictionary(Response.json(i18n),false),true);
   assert.equal(await acceptsDictionary(Response.json(old),false),false);
   assert.equal(await acceptsDictionary(Response.json(old),true),true);
+  delete old.en['istoric.recent'];
+  assert.equal(await acceptsDictionary(Response.json(old),true),false);
 });
 
 test('five forecast slots take precedence over earlier stats-only matches, which stay searchable', () => {
@@ -533,6 +535,20 @@ test('match demonstration precedes the plans, with public evidence linked in the
   for (const id of ['abonament','abonament-detalii','exemplu-pro','dashboard']) assert.equal((html.match(new RegExp(`\\bid="${id}"`,'g'))||[]).length,1,id);
 });
 
+test('both paid plans precede Free and their direct links reach the matching checkout card', () => {
+  const html = readFileSync(new URL('../meciuri.html', import.meta.url), 'utf8');
+  const section = html.slice(html.indexOf('id="abonament"'), html.indexOf('<section class="simplify-activation"'));
+  const cards = [...section.matchAll(/<article class="conversion-plan conversion-plan-(basic|pro|free)"([^>]*)>([\s\S]*?)<\/article>/g)];
+  assert.deepEqual(cards.map(card => card[1]), ['basic', 'pro', 'free']);
+  for (const [, tier, attributes, body] of cards.slice(0, 2)) {
+    assert(attributes.includes('id="abonament-' + tier + '"'));
+    assert.equal(html.split('id="abonament-' + tier + '"').length, 2);
+    assert(body.includes('data-conversion-tier="' + tier + '"'));
+    assert(body.indexOf('data-conversion="plan-outbound"') < body.indexOf('<details'));
+  }
+  assert(cards[2][3].includes('href="#dashboard"'));
+});
+
 test('conversion labels are complete in six languages and legacy dictionary values stay unchanged', () => {
   const original=JSON.parse(execFileSync('git',['show','HEAD:assets/i18n.json'],{encoding:'utf8',cwd:new URL('..',import.meta.url)}));
   const keys=Object.keys(i18n.ro).filter(key=>key.startsWith('conversion.')).sort();
@@ -737,4 +753,38 @@ test('grouped first-half rows show the verified HT score separately and keep the
   result.match_date='2026-11-22T14:00:00Z';
   assert.match(render(),/data-outcome="unavailable"/);
   assert.doesNotMatch(render(),/Half time \d|Final score/);
+});
+
+test('a team search finds the dated public Pro sample and keeps paid probabilities private', () => {
+  const day = '2026-11-29';
+  const sample = {fixture_id:1557480,home_team:'Everton',away_team:'Liverpool',country:'England',
+    league:'Premier League',day,match_date:day+'T12:00:00Z',languages:['ro','en']};
+  const locked = {...sample,locked:true,prob_home:0.99,top_score_h:4,top_score_a:1};
+  const free = {fixture_id:111,home_team:'Other',away_team:'Everton Youth',league:'Cup',country:'England',
+    match_date:day+'T18:00:00Z',free:true,prob_home:0.55};
+  const base = {matches:[free]};
+  const result = dashboard.searchableCatalog(base,[locked,free],[sample],day,'en');
+  assert.equal(result.matches.length,2);
+  const [lockedRow] = dashboard.selectRows(result,day,'',Infinity,'liverpool').rows;
+  assert.deepEqual(lockedRow.probabilities,[null,null,null]);
+  assert.equal(lockedRow.estimatedScore,undefined);
+  assert.equal(dashboard.selectRows(result,day,'',Infinity,'everton').rows.length,2);
+  const ctx = {samplePages:result.samplePages, searchCatalog:true, market:'1x2', favorites:new Set(),
+    watched:[],now:new Date(day+'T09:00:00Z')};
+  const rendered = dashboard.renderGroupedRows([lockedRow],tr,'en-GB',ctx);
+  assert.match(rendered,/analize\/meci\/1557480\/en\.html/);
+  assert.match(rendered,/Read the free Pro analysis/);
+  assert.match(rendered,/#abonament-basic/);
+  assert.doesNotMatch(rendered,/99%|4–1|data-dossier-fixture=/);
+  assert.doesNotMatch(dashboard.renderGroupedRows([lockedRow],tr,'en-GB',{...ctx,hasMemberAccess:true}),/#abonament-basic/);
+});
+
+test('archived free sample remains searchable after leaving the forecast feed and respects day and language', () => {
+  const sample = {fixture_id:26,day:'2026-11-29',match_date:'2026-11-29T14:00:00Z',
+    home_team:'Test Home',away_team:'Test Away',languages:['ro','en']};
+  const get = (day,lang) => dashboard.searchableCatalog(null,[],[sample],day,lang);
+  assert.equal(get(sample.day,'ro').samplePages.get('26'),'analize/meci/26/ro.html');
+  assert.equal(get(sample.day,'ro').matches[0].locked,true);
+  assert.deepEqual(get('2026-11-28','ro').matches,[]);
+  assert.deepEqual(get(sample.day,'fr').matches,[]);
 });

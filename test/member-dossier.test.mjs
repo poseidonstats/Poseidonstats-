@@ -142,3 +142,33 @@ test('Pro search stats opens the authenticated fixture route and rejects fixture
   assert.equal(title.textContent, 'Borussia Monchengladbach – Borussia Dortmund');
   assert.equal(nativeDialog.open, true);
 });
+
+test('the generated preview links its own public article and restores the original disclosure if unavailable', async () => {
+  let link = null;
+  const detail = {hidden:false, before(node) { link = node; }};
+  const variant = {dataset:{lang:'en'}, querySelector(s) {return s === 'details.dossier-context' ? detail : link;}};
+  const marker = {dataset:{sampleFixture:'31',sampleDay:'2026-11-29'}};
+  const fallback = {dataset:{...marker.dataset},querySelectorAll:()=>[variant]};
+  const target = {querySelector:s => s === '[data-dashboard-pro-fallback]' ? fallback : null};
+  const document = {documentElement:{lang:'en'},readyState:'loading',addEventListener() {},
+    createElement:tag => ({tag,dataset:{},remove(){link = null;}})};
+  const window = {};
+  runInNewContext(source('member-dossier.js'), {window,document,AbortController,tt:()=> 'Read the free Pro analysis'});
+  const mount = url => window.PoseidonDossier.mountPublicSample(target,marker,'en',null,null,null,url);
+  const url = 'analize/meci/31/en.html';
+  await mount(url);
+  assert.equal(link.tag,'a');
+  assert.equal(link.href,url);
+  assert.equal(link.textContent,'Read the free Pro analysis');
+  assert.equal(detail.hidden,true);
+  await mount(null);
+  assert.equal(link,null);
+  assert.equal(detail.hidden,false);
+  fallback.dataset.sampleFixture = '30';
+  await mount(url);
+  assert.equal(link,null);
+  fallback.dataset.sampleFixture = '31';
+  fallback.dataset.sampleDay = '2026-11-28';
+  await mount(url);
+  assert.equal(link,null);
+});

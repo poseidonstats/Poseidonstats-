@@ -31,6 +31,7 @@
     'visitor.home.previousEdition':'Latest published edition. The list updates when the new predictions are published.',
     'visitor.home.empty':'No free predictions have been published for today yet.',
     'visitor.home.lockedTitle':'Subscriber matches',
+    'visitor.home.started':'Past kick-off times',
     'visitor.home.unlockBasic':'Unlock prediction · Basic, US$5/month on Patreon',
     'visitor.home.lockedLess':'Show fewer matches',
     'visitor.home.lockedMore':'Show {n} more',
@@ -223,6 +224,18 @@
     return dailyFixtures(data,today,row => row.locked === true && row.free !== true);
   }
 
+  function splitLockedMatches(rows, query, now) {
+    const fold = value => value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
+    const term = fold(query);
+    const upcoming = [], started = [];
+    for (const row of rows) {
+      if (term && !fold(row.home_team + ' ' + row.away_team).includes(term)) continue;
+      if (Date.parse(row.match_date) > now) upcoming.push(row);
+      else started.push(row);
+    }
+    return {upcoming, started};
+  }
+
   function validatedExportTime(data) {
     const stamp = data?.generated_at;
     if (typeof stamp !== 'string' || !/(Z|[+-]\d{2}:\d{2})$/i.test(stamp)) return NaN;
@@ -245,12 +258,19 @@
     return match;
   }
 
-  if (!view) return {compactRoute, selectFreeMatches, selectLockedMatches, selectSample};
+  if (!view) return {compactRoute, selectFreeMatches, selectLockedMatches, splitLockedMatches, selectSample};
   const doc = view.document, html = doc.documentElement;
   html.classList.add('visitor-no-sample');
   html.classList.toggle('visitor-compact',compactRoute(view.location));
   let predictions, history, readyDay = '', liveDay = '', revision = 0;
   let predictionRequest, sampleInFlightDay = '', currentSample = null, sampleLanguage = '';
+  let alignComparison = view.location.hash === '#comparatie-basic-pro';
+  function alignComparisonLink() {
+    if (!alignComparison) return;
+    view.requestAnimationFrame(() => {
+      if (alignComparison) doc.getElementById('comparatie-basic-pro')?.scrollIntoView({block:'start',behavior:'instant'});
+    });
+  }
   const tr = (key, vars = {}, fallbackText = key) => {
     const translated = view.t?.(key);
     const fallback = html.lang === 'en' ? englishText(key) : null;
@@ -326,6 +346,9 @@
   }
 
   let remainingLocked = [];
+  let startedLocked = [];
+  let nextLockedKickoff = Infinity;
+  let linkedSample = null;
   const basicMatchKey = 'poseidon.basic.match';
 
   function rememberBasicMatch(event) {
@@ -365,6 +388,16 @@
     name.className = 'visitor-fixture';
     const teams = `${row.home_team} – ${row.away_team}`;
     name.append(text('small',row.league || ''),text('strong',teams));
+    if (linkedSample?.fixture_id === row.fixture_id && linkedSample.day === day(row.match_date)) {
+      const label = tr('matchlist.readFreePro',{},'Citește analiza Pro gratuită');
+      const link = text('a',label,'visitor-unlock');
+      link.href = 'analize/meci/' + row.fixture_id + '/' + html.lang + '.html';
+      link.dataset.conversion = 'sample';
+      link.dataset.conversionSource = 'locked-match';
+      name.append(link);
+      li.append(time,name);
+      return li;
+    }
     if (offerBasic) {
       const label = tr('visitor.home.unlockBasic',{},'Deblochează predicția · Basic, 5 USD/lună pe Patreon');
       const link = text('a',label,'visitor-unlock');
@@ -403,16 +436,37 @@
     if (!section) return;
     const rows = selectLockedMatches(data,edition);
     section.hidden = !rows.length;
+    const search = section.querySelector('[data-visitor-team-search]');
+    const groups = splitLockedMatches(rows,search.value || '',earlierDate ? -Infinity : Date.now());
+    const {upcoming, started} = groups;
+    nextLockedKickoff = earlierDate || !upcoming.length ? Infinity : Date.parse(upcoming[0].match_date);
+    section.querySelector('[data-visitor-search-empty]').hidden = !!(upcoming.length || started.length);
     const first = doc.querySelector('[data-visitor-locked-first]');
-    first.replaceChildren(...lockedRows(rows.slice(0,3),edition));
+    first.replaceChildren(...lockedRows(upcoming.slice(0,3),edition));
     const count = new Intl.NumberFormat(locale()).format(rows.length);
     section.querySelector('[data-visitor-locked-count]').textContent = earlierDate ? `${count} · ${earlierDate}` : count;
-    remainingLocked = rows.slice(3);
+    remainingLocked = upcoming.slice(3);
     const more = doc.querySelector('[data-visitor-locked-more]');
     more.hidden = !remainingLocked.length;
     if (more.dataset.day !== edition || more.hidden) more.open = false;
     more.dataset.day = edition;
     doc.querySelector('[data-visitor-locked-rest]').replaceChildren();
+    startedLocked = started.reverse();
+    const past = section.querySelector('[data-visitor-started]');
+    past.hidden = !startedLocked.length;
+    if (past.dataset.day !== edition || past.hidden) past.open = false;
+    const term = (search.value || '').trim();
+    if (term && !upcoming.length && started.length && past.dataset.search !== term) {
+      past.open = true;
+      past.dataset.search = term;
+    } else if (past.dataset.search && (!term || upcoming.length || !started.length)) {
+      past.open = false;
+      delete past.dataset.search;
+    }
+    past.dataset.day = edition;
+    section.querySelector('[data-visitor-started-count]').textContent = '(' + new Intl.NumberFormat(locale()).format(startedLocked.length) + ')';
+    const pastList = section.querySelector('[data-visitor-started-list]');
+    pastList.replaceChildren(...(past.open ? lockedRows(startedLocked,edition) : []));
     updateLockedDisclosure();
   }
 
@@ -469,6 +523,7 @@
       }
       return li;
     }));
+    alignComparisonLink();
   }
 
   function loadPublicPredictions(refresh = false) {
@@ -516,11 +571,34 @@
     }
   }
 
+  async function publishedSample(today,lang) {
+    const response = await view.fetch('data/public-pro-samples.json',{credentials:'omit',cache:'no-cache',
+      signal:AbortSignal.timeout(5000)});
+    if (!response.ok) return null;
+    const manifest = await response.json();
+    return manifest.samples?.find(row => row.day === today && day(row.match_date) === today &&
+      Number.isSafeInteger(row.fixture_id) && row.fixture_id > 0 && row.languages?.includes(lang) &&
+      row.home_team && row.away_team && row.league) ?? null;
+  }
+
   async function renderSample() {
     const card = doc.querySelector('[data-visitor-sample]'), dossier = view.PoseidonDossier;
     if (!card || !dossier) return;
     const today = siteDay.format(Date.now()), run = ++revision, lang = html.lang;
     const active = () => run === revision && lang === html.lang && siteDay.format(Date.now()) === today;
+    const article = card.querySelector('[data-visitor-sample-link]');
+    const action = card.querySelector('[data-visitor-sample-action]');
+    const pick = card.querySelector('[data-visitor-sample-pick]');
+    const entry = publishedSample(today,lang).catch(() => null);
+    function showLink(row) {
+      if (row) article.href = 'analize/meci/' + row.fixture_id + '/' + lang + '.html';
+      article.hidden = !row;
+      action.hidden = !!row;
+      if (linkedSample?.fixture_id !== row?.fixture_id || linkedSample?.day !== row?.day) {
+        linkedSample = row;
+        if (predictions) renderMatches();
+      }
+    }
     sampleInFlightDay = today;
     const keepCard = currentSample && day(currentSample.match_date) === today && sampleLanguage === lang;
     if (!keepCard) {
@@ -531,7 +609,6 @@
       const available = selectSample(await dossier.samplePayload(today),today);
       if (!active()) return;
       if (!available) throw new Error('Public analysis is unavailable');
-      const action = card.querySelector('[data-visitor-sample-action]');
       const selection = await dossier.mountPublicSample(card.querySelector('[data-visitor-sample-reader]'),
         {dataset:{sampleFixture:available.fixture_id,sampleDay:today}}, lang, day(predictions?.generated_at) === today ? predictions : null, history, action);
       if (!active()) return;
@@ -539,24 +616,42 @@
       card.querySelector('[data-visitor-sample-title]').textContent = `${available.home} – ${available.away}`;
       const date = formatDate(Date.parse(available.match_date),{day:'numeric',month:'short',year:'numeric'});
       card.querySelector('[data-visitor-sample-meta]').textContent = `${available.league} · ${date} · ${clock(available.match_date)}`;
-      card.querySelector('[data-visitor-sample-pick]').textContent = selection.market;
+      pick.textContent = selection.market;
+      pick.hidden = false;
+      showLink(null);
       currentSample = available;
       sampleLanguage = lang;
       hideLegacySample(false);
       card.hidden = false;
+      const row = await entry;
+      if (active() && row?.fixture_id === available.fixture_id) showLink(row);
     } catch (_) {
+      const row = await entry;
       if (!active()) return;
-      card.hidden = true;
-      currentSample = null;
-      hideLegacySample(true);
+      if (row) {
+        card.querySelector('[data-visitor-sample-title]').textContent = row.home_team + ' – ' + row.away_team;
+        const date = formatDate(Date.parse(row.match_date),{day:'numeric',month:'short',year:'numeric'});
+        card.querySelector('[data-visitor-sample-meta]').textContent = row.league + ' · ' + date + ' · ' + clock(row.match_date);
+        pick.hidden = true;
+        showLink(row);
+        card.hidden = false;
+        currentSample = row;
+        sampleLanguage = lang;
+        hideLegacySample(false);
+      } else {
+        card.hidden = true;
+        currentSample = null;
+        hideLegacySample(true);
+      }
     } finally {
       if (run === revision) sampleInFlightDay = '';
+      alignComparisonLink();
     }
   }
 
   function syncDay(refresh = false) {
     const today = siteDay.format(Date.now());
-    if (liveDay !== today) {
+    if (liveDay !== today || Date.now() >= nextLockedKickoff) {
       liveDay = today;
       renderMatches();
     }
@@ -595,8 +690,21 @@
       return;
     }
     doc.querySelector('[data-visitor-locked-more]')?.addEventListener('toggle',updateLockedDisclosure);
+    doc.querySelector('[data-visitor-team-search]')?.addEventListener('input', renderMatches);
+    doc.querySelector('[data-visitor-started]')?.addEventListener('toggle',event => {
+      const past = event.currentTarget;
+      const list = past.querySelector('[data-visitor-started-list]');
+      if (past.open && !list.childElementCount) list.replaceChildren(...lockedRows(startedLocked,past.dataset.day));
+    });
     doc.addEventListener('click',rememberBasicMatch);
     doc.addEventListener('auxclick',rememberBasicMatch);
+    for (const event of ['pointerdown','wheel','keydown']) {
+      view.addEventListener(event,() => {alignComparison = false;},{passive:true});
+    }
+    view.addEventListener('hashchange',() => {
+      alignComparison = view.location.hash === '#comparatie-basic-pro';
+      alignComparisonLink();
+    });
     const memberBar = doc.getElementById('members-bar');
     if (memberBar) new MutationObserver(syncView).observe(memberBar,{attributes:true,attributeFilter:['data-account-state']});
     for (const event of ['storage','pageshow']) view.addEventListener(event,syncView);

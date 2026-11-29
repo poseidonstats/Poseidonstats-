@@ -77,7 +77,8 @@ def test_pagina_engleza_pastreaza_limba_la_abonament(tmp_path):
     meci_blocat = {**M, "locked": True}
     html = E.pagina_liga_en(*ENGLAND, meciuri=[meci_blocat], cal=None, zile=[], archive_dir=tmp_path)
     assert '<script src="../../assets/i18n-lite.js?release=20261123-markets-follow" data-sus="../../"></script>' in html
-    assert html.count('href="../../index.html?lang=en#abonament"') == 4
+    assert html.count('href="../../index.html?lang=en#abonament"') == 3
+    assert 'href="../../index.html?lang=en#abonament-basic" class="blocat-link">Basic</a>' in html
     assert 'href="../../index.html#abonament"' not in html
 
 

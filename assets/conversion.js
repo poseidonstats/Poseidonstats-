@@ -13,7 +13,7 @@
     basic: 'https://www.patreon.com/checkout/PoseidonPredictions?rid=28975826',
     pro: 'https://www.patreon.com/checkout/PoseidonPredictions?rid=28975836'
   });
-  const SOURCES = ['hero', 'header', 'planstrip', 'legacy', 'dashboard', 'locked-match'];
+  const SOURCES = ['hero', 'header', 'planstrip', 'legacy', 'dashboard', 'locked-match', 'sample'];
   const ACTIONS = ['plan-intent', 'plan-outbound', 'login', 'predictions', 'sample', 'track-record', 'methodology', 'analyses', 'market-select', 'watch-toggle', 'dossier-open'];
   const VIEWS = ['pricing', 'planstrip', 'sample', 'dashboard'];
   const CAMPAIGNS = {

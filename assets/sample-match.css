@@ -1,0 +1,35 @@
+:root{color-scheme:dark;--bg:#091724;--ink:#eff4f8;--muted:#a9bdcb;--line:#304353;--gold:#fac95a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+header{border-bottom:1px solid var(--line)}
+.top,main{max-width:48rem;margin:auto;padding-inline:clamp(1rem,4vw,2rem)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.2rem}
+.brand{font-weight:750;color:var(--ink);text-decoration:none;letter-spacing:.045em}
+.brand b{color:var(--gold)}
+.brand img{vertical-align:middle;margin-right:.35rem;border-radius:7px}
+.top details{position:relative}
+.top summary{cursor:pointer;color:var(--ink);padding:4px 9px}
+.top nav{position:absolute;right:0;background:#182b3b;border:1px solid var(--line);z-index:1;min-width:9rem;padding:6px}
+.top nav a{display:block;padding:4px 8px}
+.top nav [aria-current]{color:#fff}
+main{padding-bottom:3rem}
+.match{padding:clamp(1.65rem,4vw,3rem) 0 1.2rem}
+.eyebrow,.pick h2{font-weight:700;color:var(--gold);font-size:.88rem}
+.match h1{font-size:clamp(2rem,5.6vw,3.45rem);letter-spacing:-.05em;line-height:1.08;margin:.45rem 0}
+.league,.published,.footnote,.period,footer p{color:var(--muted)}
+.league{margin:.75rem 0 0}
+.pick{background:#112737;border:1px solid #385362;border-left:3px solid var(--gold);border-radius:12px;padding:1rem 1.35rem}
+.pick h2{margin:0}
+.pick p{margin:.55rem 0 0}
+.verdict{font-size:1.11rem;font-weight:600}
+.published,.footnote,.period,footer p{font-size:.85rem}
+.published{margin:.55rem 0 1.5rem}
+article section{border-top:1px solid var(--line);padding:1.1rem 0}
+article section h2{font-size:1.26rem;margin:0}
+article section p{margin:.4rem 0 0}
+a{color:var(--gold)}
+footer{padding:1.4rem 0 0;border-top:1px solid var(--line)}
+.cta{display:inline-block;color:#09202f;background:var(--gold);font-weight:750;text-decoration:none;border-radius:8px;padding:.65rem 1.15rem}
+footer p,.footnote{margin:.5rem 0}
+.result{margin-bottom:1.25rem}
+a:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:4px}

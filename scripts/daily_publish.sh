@@ -176,7 +176,7 @@ cd ~/poseidon-site
 # 19 nov 2026 — badge-ul Google Play se activează în aceeași publicare cu meciuri.html.
 "$PY" scripts/google_play_badge.py meciuri.html >> "$LOG" 2>&1 || \
     echo "[$(ts)] [WARN] Google Play badge refresh failed (publish continuă)" >> "$LOG"
-if [ -z "$(git status --porcelain data/ meciuri.html sitemap.xml predictii/)" ]; then
+if [ -z "$(git status --porcelain data/ meciuri.html sitemap.xml predictii/ analize/meci/)" ]; then
     echo "[$(ts)] No changes to publish." >> "$LOG"
     exit 0
 fi

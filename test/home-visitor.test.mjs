@@ -5,7 +5,7 @@ import test from 'node:test';
 import {runInNewContext} from 'node:vm';
 
 const require = createRequire(import.meta.url);
-const {compactRoute, selectFreeMatches, selectLockedMatches, selectSample} = require('../assets/home-visitor.js');
+const {compactRoute, selectFreeMatches, selectLockedMatches, splitLockedMatches, selectSample} = require('../assets/home-visitor.js');
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const source = readFileSync(new URL('../assets/home-visitor.js', import.meta.url), 'utf8');
 
@@ -137,6 +137,15 @@ test('a guest can choose the Basic checkout on each locked fixture, including th
   assert.equal((await fixtureLinks('2026-11-24T10:00:00Z')).length,0,'yesterday’s edition is not sold as a current prediction');
 });
 
+test('upcoming subscriber fixtures take priority, including on a search without accents', () => {
+  const fixture = (id,time,away) => ({fixture_id:id,match_date:'2026-11-29T'+time+'Z',home_team:'Köln',away_team:away});
+  const before=fixture(1,'06:00:00','Old'), now=fixture(2,'12:00:00','Just started'), later=fixture(3,'13:00:00','Future');
+  const today = Date.parse('2026-11-29T12:00:00Z');
+  assert.deepEqual(splitLockedMatches([before,now,later],'  koln ',today),{upcoming:[later],started:[before,now]});
+  assert.deepEqual(splitLockedMatches([before,now,later],'future',today),{upcoming:[later],started:[]});
+  assert.deepEqual(splitLockedMatches([before,now,later],'absent',today),{upcoming:[],started:[]});
+});
+
 test('login returns to the selected member prediction once, only for a current paid fixture', async () => {
   const key = 'poseidon.basic.match', today = '2026-11-28';
   const landing = readFileSync(new URL('../membru.html',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
@@ -207,7 +216,7 @@ test('the homepage keeps the daily Pro sample, archived plan comparison and subs
   assert(!html.includes('visitor-expanded'));
   const catalog = readFileSync(new URL('../meciuri.html',import.meta.url),'utf8');
   for (const [tier,id,price] of [['basic',28975826,5],['pro',28975836,20]]) {
-    const plan = catalog.match(new RegExp('<article class="conversion-plan conversion-plan-'+tier+'">[\\s\\S]*?</article>'))?.[0];
+    const plan = catalog.match(new RegExp('<article class="conversion-plan conversion-plan-'+tier+'"[^>]*>[\\s\\S]*?</article>'))?.[0];
     assert(plan?.includes('$'+price));
     assert(plan.includes('rid='+id) && plan.includes('data-conversion-tier="'+tier+'"'));
   }

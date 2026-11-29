@@ -89,6 +89,35 @@
       }))
     };
   }
+  function publishedSampleURL(sample, day, language) {
+    if (!sample || sample.day !== day || dayOf(sample.match_date) !== day
+        || !/^\d+$/.test(String(sample.fixture_id)) || !Array.isArray(sample.languages)
+        || !sample.languages.includes(language)) return null;
+    return `analize/meci/${sample.fixture_id}/${encodeURIComponent(language)}.html`;
+  }
+  // Only published samples have permanent pages. Keep ordinary paid fixtures identity-only.
+  function searchableCatalog(data, publicMatches, registry, day, language) {
+    const matches = new Map((data?.matches || []).filter(m => dayOf(m.match_date) === day)
+      .map(m => [String(m.fixture_id), m]));
+    const samplePages = new Map();
+    function addIdentity(m) {
+      const id = String(m.fixture_id);
+      if (!matches.has(id)) {
+        const {fixture_id, match_date, home_team, away_team, league, country} = m;
+        matches.set(id, {fixture_id, match_date, home_team, away_team, league, country, locked:true});
+      }
+    }
+    for (const m of publicMatches || []) {
+      if (m.locked === true && dayOf(m.match_date) === day) addIdentity(m);
+    }
+    for (const m of registry || []) {
+      const url = publishedSampleURL(m,day,language);
+      if (!url) continue;
+      addIdentity(m);
+      samplePages.set(String(m.fixture_id),url);
+    }
+    return {matches:[...matches.values()], samplePages};
+  }
   function extractMetrics(audit, history) {
     if (!audit || !Array.isArray(audit.piete) || !count(audit.n_rezolvate)) throw new Error('Missing public audit');
     if (!history || !Array.isArray(history.cumulated_markets)) throw new Error('Missing public history');
@@ -300,10 +329,14 @@
       const access = row.free || (context.freeDay && dayOf(row.match_date) === context.freeDay && dossier)
         ? 'matchlist.free' : 'matchlist.basicPro';
       const name = dossier || `<strong class="match-team-label">${title}</strong>`;
+      const samplePage = context.samplePages?.get(String(row.fixture_id));
+      const sampleLink = samplePage
+        ? `<a class="dashboard-text-link" href="${escapeHTML(samplePage)}" data-conversion="sample" data-conversion-source="dashboard">${language('matchlist.readFreePro')} →</a>` : '';
+      const lockedSearch = row.locked && context.searchCatalog;
       const canShow = !row.locked && !row.dossierOnly;
       const hasMarket = canShow && (market === '1x2' ? row.probabilities.some(p => p !== null)
         : row.marketProbabilities?.[market] != null);
-      const choices = !hasMarket ? `<span class="match-missing">${language(row.dossierOnly ? 'dashboard.table.statsOnly' : 'dashboard.market.noEstimate')}</span>`
+      const choices = !hasMarket ? `<span class="match-missing">${language(lockedSearch ? 'match.locked' : row.dossierOnly ? 'dashboard.table.statsOnly' : 'dashboard.market.noEstimate')}</span>`
         : market === '1x2' ? ['marketHome','marketDraw','marketAway'].map((label,i) => pick('matchlist.' + label,row.probabilities[i])).join('')
           : pick(market === 'btts' ? 'matchlist.bttsYes' : 'dashboard.market.' + market,row.marketProbabilities[market]);
       const {ft,ht,outcome} = groupedOutcome(row,market,context);
@@ -322,8 +355,11 @@
         ? score('matchlist.estimated',row.estimatedScore,' match-score-estimated') : '');
       const favorite = `<button type="button" class="match-favorite" data-match-favorite="${escapeHTML(favoriteKey(row))}" aria-label="${escapeHTML(tr('matchlist.favorite',{match:fullName}))}" aria-pressed="${saved}"><span aria-hidden="true">${saved ? '★' : '☆'}</span></button>`;
       const restricted = access !== 'matchlist.free' && !row.free;
-      return `<tr class="dashboard-match-row" role="row" data-match-row="${fixture}"><td class="match-time" role="cell"><time datetime="${escapeHTML(row.match_date)}">${time.format(new Date(row.match_date))}</time></td><td class="match-teams" role="cell">${name}${
-        dossier ? '' : `<small class="match-dossier-unavailable">${language(context.past && row.free ? 'matchlist.archiveDossierUnavailable' : 'matchlist.dossierUnavailable')}</small>`}</td><td class="match-selection" role="cell"><div class="match-picks${market === '1x2' && hasMarket ? ' match-picks-1x2' : ''}">${choices}</div>${result}</td><td class="match-scores" role="cell">${scores ? `<div>${scores}</div>` : ''}${disclosure}</td><td class="match-access" role="cell"><span class="match-access-label">${restricted ? '<span aria-hidden="true">🔒</span> ' : ''}${language(access)}</span></td><td class="match-favorite-cell" role="cell">${favorite}</td></tr>`;
+      const accessHTML = lockedSearch && !context.hasMemberAccess
+        ? `<a class="dashboard-text-link" href="#abonament-basic" data-conversion="plan-intent" data-conversion-tier="basic" data-conversion-source="dashboard">${language('plans.basic.btn')}</a>`
+        : `<span class="match-access-label">${restricted ? '<span aria-hidden="true">🔒</span> ' : ''}${language(access)}</span>`;
+      return `<tr class="dashboard-match-row" role="row" data-match-row="${fixture}"><td class="match-time" role="cell"><time datetime="${escapeHTML(row.match_date)}">${time.format(new Date(row.match_date))}</time></td><td class="match-teams" role="cell">${name}${sampleLink ? `<div>${sampleLink}</div>` : ''}${
+        dossier || lockedSearch || sampleLink ? '' : `<small class="match-dossier-unavailable">${language(context.past && row.free ? 'matchlist.archiveDossierUnavailable' : 'matchlist.dossierUnavailable')}</small>`}</td><td class="match-selection" role="cell"><div class="match-picks${market === '1x2' && hasMarket ? ' match-picks-1x2' : ''}">${choices}</div>${result}</td><td class="match-scores" role="cell">${scores ? `<div>${scores}</div>` : ''}${disclosure}</td><td class="match-access" role="cell">${accessHTML}</td><td class="match-favorite-cell" role="cell">${favorite}</td></tr>`;
     }).join('');
   }
 
@@ -701,6 +737,12 @@
     });
     const required = Promise.allSettled([publicPredictions, publicHistory, hasMetrics ? localJSON('data/audit.json') : null]);
     const supplemental = localJSON('data/dashboard-market-history.json').catch(() => null);
+    let sampleRegistry = [];
+    async function refreshSamples() {
+      const index = await localJSON('data/public-pro-samples.json').catch(() => null);
+      if (Array.isArray(index?.samples)) sampleRegistry = index.samples;
+    }
+    const sampleRequest = grouped ? refreshSamples() : Promise.resolve();
     [predictions, history, audit] = (await required).map(result => result.status === 'fulfilled' ? result.value : null);
     function renderMetrics() {
       if (!hasMetrics) return;
@@ -838,10 +880,13 @@
         const query = search ? search.value : '';
         const member = !!memberForDay(dateSelect?.value);
         if (member && dateSelect?.value) dossiers.loadCatalog(dateSelect.value);
-        const data = dashboardPredictions();
+        const searchCatalog = grouped && (Boolean(normalizeSearch(query)) || onlyFavorites);
+        const base = dashboardPredictions();
+        const data = searchCatalog ? searchableCatalog(base, member ? [] : predictions?.matches, sampleRegistry,
+          dateSelect.value, doc.documentElement.lang) : base;
         const competition = competitions.find(option => option.value === selectedLeague);
         const freeDay = doc.defaultView?.PoseidonMembers?.webFreeDay?.();
-        const limit = member && (grouped || (freeDay && dateSelect?.value === freeDay)) ? Infinity : 5;
+        const limit = searchCatalog || (member && (grouped || freeDay && dateSelect?.value === freeDay)) ? Infinity : 5;
         const selection = selectRows(data,dateSelect ? dateSelect.value : '',competition?.league,limit,query,member,competition?.country);
         const rows = grouped && onlyFavorites ? selection.rows.filter(row => favorites.has(favoriteKey(row))) : selection.rows;
         const publicDossiers = member ? null : dossiers?.publicFixtureIds?.(predictions);
@@ -854,7 +899,7 @@
         const past = dateSelect?.value < relativeDays().today;
         const empty = past && marketHistoryPending ? 'loading' : normalizeSearch(query) ? 'simplify.search.empty'
           : grouped && onlyFavorites ? 'matchlist.noFavorites' : past ? 'dashboard.market.noArchive' : 'dashboard.table.empty';
-        const context = {market,past,watched,feed:marketHistory,history,marketHistoryPending,openHistory};
+        const context = {market,past,watched,feed:marketHistory,history,marketHistoryPending,openHistory,searchCatalog,hasMemberAccess:member,samplePages:data?.samplePages};
         if (grouped) {
           for (const note of doc.querySelectorAll('[data-match-free-context]')) note.hidden = member;
           visibleGroups = groupMatchRows(rows);
@@ -924,8 +969,11 @@
         sampleCountry.textContent = countries.label(sampleCountry.getAttribute('data-sample-country'), lang);
       }
       const source = doc.querySelector('#exemplu-pro-source [data-sample-fixture]');
+      const sample = source && sampleRegistry.find(entry => entry?.day === source.dataset.sampleDay
+        && String(entry.fixture_id) === source.dataset.sampleFixture);
+      const articleURL = publishedSampleURL(sample,source?.dataset.sampleDay,lang);
       doc.querySelectorAll('[data-dashboard-pro-summary]').forEach(element => {
-        dossiers?.mountPublicSample?.(element,source,lang,predictions,history);
+        dossiers?.mountPublicSample?.(element,source,lang,predictions,history,null,articleURL);
       });
 
       if (doc.defaultView && doc.defaultView.PoseidonProReport) doc.defaultView.PoseidonProReport.scan();
@@ -1077,7 +1125,8 @@
             const latest = await visitor.loadPublicPredictions(true);
             if (latest && latest !== predictions) {
               predictions = latest;
-              renderDates(); renderLeagues(); renderTable();
+              await refreshSamples();
+              renderDates(); renderLeagues(); renderTable(); renderAnalyses();
             }
           }
           // Read private rows only via the existing authorization and response-order checks.
@@ -1100,6 +1149,7 @@
     if (dossiers) view.addEventListener('poseidon:member-predictions', () => {renderDates();renderLeagues();renderTable();});
     if (dossiers) view.addEventListener('poseidon:dossier-catalog', () => {renderLeagues();renderTable();});
     render();
+    if (grouped) void sampleRequest.then(() => {renderTable(); renderAnalyses();});
     void supplemental.then(data => {
       marketHistoryPending = false;
       marketHistory = data;
@@ -1117,5 +1167,5 @@
     try { await view?.PoseidonHomeLayoutReady; } catch (_) { /* Still open reachable page sections. */ }
     finishNavigation();
   }
-  return {escapeHTML,dayOf,availableDays,chooseDay,isPublic,normalizeSearch,leagueChoices,competitionChoices,selectRows,publicArchive,archiveStat,renderMarketResult,groupedOutcome,groupMatchRows,renderGroupedRows,extractMetrics,cumulativeResolved,cumulativeVerifiedFreeMatches,renderRows,renderChart,openTargetDetails,revealMatch,chooseAnalysisLanguage,analysisLanguageNotice,decorateLanguageSelector,watchLanguageSelector,decorateMemberLogin,watchMemberLogin,ensureProofNotice,analysisAction,membershipTier,observeMembership,mount};
+  return {escapeHTML,dayOf,availableDays,chooseDay,isPublic,normalizeSearch,leagueChoices,competitionChoices,selectRows,searchableCatalog,publicArchive,archiveStat,renderMarketResult,groupedOutcome,groupMatchRows,renderGroupedRows,extractMetrics,cumulativeResolved,cumulativeVerifiedFreeMatches,renderRows,renderChart,openTargetDetails,revealMatch,chooseAnalysisLanguage,analysisLanguageNotice,decorateLanguageSelector,watchLanguageSelector,decorateMemberLogin,watchMemberLogin,ensureProofNotice,analysisAction,membershipTier,observeMembership,mount};
 });

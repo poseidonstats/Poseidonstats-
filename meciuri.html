@@ -14,15 +14,15 @@
 <link rel="canonical" href="https://poseidonstats.com/meciuri.html">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/style.css?v=20261119-native-pro-anchor">
-<link rel="stylesheet" href="assets/home-modern.css?release=20261128-comparatie-planuri">
-<link rel="stylesheet" href="assets/member-dossier.css?release=20261128-comparatie-planuri">
-<link rel="stylesheet" href="assets/home-visitor.css?release=20261128-comparatie-planuri">
-<script src="assets/home-visitor.js?release=20261128-comparatie-planuri"></script>
+<link rel="stylesheet" href="assets/home-modern.css?release=20261129-traseu-meci">
+<link rel="stylesheet" href="assets/member-dossier.css?release=20261129-traseu-meci">
+<link rel="stylesheet" href="assets/home-visitor.css?release=20261129-traseu-meci">
+<script src="assets/home-visitor.js?release=20261129-traseu-meci"></script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1e3a8a">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
-<script src="assets/conversion.js?release=20261128-comparatie-planuri"></script>
+<script src="assets/conversion.js?release=20261129-traseu-meci"></script>
 <script data-goatcounter="https://poseidonstats.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true,"no_events":true}' async src="//gc.zgo.at/count.js"></script>
 <script type="application/ld+json">
 {
@@ -379,48 +379,57 @@ Statistici informative. Modelul poate greși. Verifică sursa. 18+.
         <h2 id="conversion-plans-title"><span class="conversion-visitor-title" data-i18n="nav.abonamente">Abonamente</span><span class="conversion-member-title" data-i18n="conversion.plans.membertitle">Mai mult context cu Pro</span></h2>
         <a href="#abonament-detalii" data-i18n="conversion.details" data-conversion="plan-intent" data-conversion-source="planstrip">Compară toate beneficiile</a>
       </div>
-      <p data-i18n="approved.plans.scope">Prețurile afișate sunt pentru site. Abonamentele din aplicații se cumpără separat.</p>
+      <p data-i18n="conversion.note">Prețuri în USD · Plată prin Patreon · anulezi oricând.</p>
       <div class="conversion-plan-grid">
+        <article class="conversion-plan conversion-plan-basic" id="abonament-basic" tabindex="-1">
+          <div class="conversion-plan-head"><h3>Basic</h3><div class="conversion-price">$5 <span data-i18n="plans.per">/ lună</span></div></div>
+          <p data-i18n="conversion.basic.summary">Probabilități și dosare statistice pentru meciurile disponibile.</p>
+          <a href="https://www.patreon.com/checkout/PoseidonPredictions?rid=28975826" target="_blank" rel="noopener" class="conversion-plan-cta plan-btn-basic" data-i18n="conversion.basic.cta" data-conversion="plan-outbound" data-conversion-tier="basic" data-conversion-source="planstrip">Alege Basic</a>
+          <details class="conversion-plan-features">
+            <summary data-i18n="dashboard.track.all">Vezi detalii</summary>
+            <ul>
+              <li data-i18n="approved.plan.basic.1">Toate predicțiile disponibile</li>
+              <li data-i18n="approved.plan.basic.2">Dosare statistice cu eșantioane</li>
+              <li data-i18n="approved.plan.basic.3">Comparații acasă și deplasare</li>
+              <li data-i18n="approved.plan.basic.4">Goluri, reprize și cornere, unde există date</li>
+              <li data-i18n="approved.plan.basic.5">Simulator cu datele de membru</li>
+            </ul>
+          </details>
+        </article>
+        <article class="conversion-plan conversion-plan-pro" id="abonament-pro" tabindex="-1">
+          <div class="conversion-plan-head"><h3>Pro</h3><div class="conversion-price">$20 <span data-i18n="plans.per">/ lună</span></div></div>
+          <p data-i18n="conversion.pro.summary">Tot ce include Basic, plus analize scrise pentru meciuri selectate.</p>
+          <a href="https://www.patreon.com/checkout/PoseidonPredictions?rid=28975836" target="_blank" rel="noopener" class="conversion-plan-cta plan-btn-pro" data-i18n="conversion.pro.cta" data-conversion="plan-outbound" data-conversion-tier="pro" data-conversion-source="planstrip">Alege Pro</a>
+          <details class="conversion-plan-features">
+            <summary data-i18n="dashboard.track.all">Vezi detalii</summary>
+            <ul>
+              <li data-i18n="approved.plan.pro.1">Tot ce include Basic</li>
+              <li data-i18n="approved.plan.pro.2">Analize editoriale pentru meciuri selectate</li>
+              <li data-i18n="approved.plan.pro.3">Pronostic editorial și probabilitatea modelului</li>
+              <li data-i18n="approved.plan.pro.4">Frecvența pieței în ligă</li>
+              <li data-i18n="approved.plan.pro.5">Istoricul selecțiilor Pro</li>
+              <li data-i18n="approved.plan.pro.6">Verdict editorial și verificarea rezultatului</li>
+            </ul>
+          </details>
+        </article>
         <article class="conversion-plan conversion-plan-free">
           <div class="conversion-plan-head"><h3 data-i18n="conversion.free.name">Gratuit</h3><div class="conversion-price">$0</div></div>
           <p data-i18n="conversion.free.body">5 predicții complete pe zi și tot track record-ul. Fără cont.</p>
-          <ul>
-            <li data-i18n="approved.plan.free.1">5 predicții complete pe zi</li>
-            <li data-i18n="approved.plan.free.2">Dosarele gratuite eligibile</li>
-            <li data-i18n="approved.plan.free.3">Acces la rezultatele publice</li>
-          </ul>
           <a href="#dashboard" class="conversion-plan-cta" data-i18n="conversion.free.cta" data-conversion="predictions" data-conversion-source="planstrip">Vezi gratuit</a>
-        </article>
-        <article class="conversion-plan conversion-plan-basic">
-          <div class="conversion-plan-head"><h3>Basic</h3><div class="conversion-price">$5 <span data-i18n="plans.per">/ lună</span></div></div>
-          <p data-i18n="conversion.basic.body">Toate predicțiile și simulatorul. Pentru cine vrea cifrele.</p>
-          <ul>
-            <li data-i18n="approved.plan.basic.1">Toate predicțiile disponibile</li>
-            <li data-i18n="approved.plan.basic.2">Dosare statistice cu eșantioane</li>
-            <li data-i18n="approved.plan.basic.3">Comparații acasă și deplasare</li>
-            <li data-i18n="approved.plan.basic.4">Goluri, reprize și cornere, unde există date</li>
-            <li data-i18n="approved.plan.basic.5">Simulator cu datele de membru</li>
-          </ul>
-          <a href="https://www.patreon.com/checkout/PoseidonPredictions?rid=28975826" target="_blank" rel="noopener" class="conversion-plan-cta plan-btn-basic" data-i18n="conversion.basic.cta" data-conversion="plan-outbound" data-conversion-tier="basic" data-conversion-source="planstrip">Alege Basic</a>
-        </article>
-        <article class="conversion-plan conversion-plan-pro">
-          <div class="conversion-plan-head"><h3>Pro</h3><div class="conversion-price">$20 <span data-i18n="plans.per">/ lună</span></div></div>
-          <p data-i18n="conversion.pro.body">Tot Basic + analize scrise: formă, absențe, context și capcane.</p>
-          <ul>
-            <li data-i18n="approved.plan.pro.1">Tot ce include Basic</li>
-            <li data-i18n="approved.plan.pro.2">Analize editoriale pentru meciuri selectate</li>
-            <li data-i18n="approved.plan.pro.3">Pronostic editorial și probabilitatea modelului</li>
-            <li data-i18n="approved.plan.pro.4">Frecvența pieței în ligă</li>
-            <li data-i18n="approved.plan.pro.5">Istoricul selecțiilor Pro</li>
-            <li data-i18n="approved.plan.pro.6">Verdict editorial și verificarea rezultatului</li>
-          </ul>
-          <a href="https://www.patreon.com/checkout/PoseidonPredictions?rid=28975836" target="_blank" rel="noopener" class="conversion-plan-cta plan-btn-pro" data-i18n="conversion.pro.cta" data-conversion="plan-outbound" data-conversion-tier="pro" data-conversion-source="planstrip">Alege Pro</a>
+          <details class="conversion-plan-features">
+            <summary data-i18n="dashboard.track.all">Vezi detalii</summary>
+            <ul>
+              <li data-i18n="approved.plan.free.1">5 predicții complete pe zi</li>
+              <li data-i18n="approved.plan.free.2">Dosarele gratuite eligibile</li>
+              <li data-i18n="approved.plan.free.3">Acces la rezultatele publice</li>
+            </ul>
+          </details>
         </article>
       </div>
       <div class="conversion-proof-row">
         <a href="#exemplu-pro" class="conversion-visitor-proof" data-dashboard-analysis data-i18n="conversion.sample" data-conversion="sample" data-conversion-source="planstrip">Citește o analiză completă</a>
         <a href="analize/index.html" class="conversion-member-proof" data-i18n="conversion.sample.member" data-conversion="analyses" data-conversion-source="planstrip">Vezi analizele verificate</a>
-        <p data-i18n="conversion.note">Prețuri în USD · Plată prin Patreon · anulezi oricând.</p>
+        <p data-i18n="approved.plans.scope">Prețurile afișate sunt pentru site. Abonamentele din aplicații se cumpără separat.</p>
       </div>
       <p class="conversion-paypal" data-i18n="conversion.paypal">Cardul refuzat de bancă? Pe pagina Patreon poți plăti și cu PayPal.</p>
     </section>
@@ -1316,12 +1325,12 @@ Statistici informative. Modelul poate greși. Verifică sursa. 18+.
   <div class="dossier-body" data-dossier-body></div>
 </dialog>
 <script>window.PoseidonVisitor?.bootstrapLanguage()</script>
-<script src="assets/members.js?release=20261128-comparatie-planuri"></script>
-<script src="assets/member-dossier.js?release=20261128-comparatie-planuri"></script>
-<script src="assets/country-label.js?release=20261128-comparatie-planuri"></script>
-<script src="assets/home-watchlist.js?release=20261128-comparatie-planuri"></script>
-<script src="assets/home-dashboard.js?release=20261128-comparatie-planuri"></script>
-<script src="assets/app.js?release=20261128-comparatie-planuri"></script>
+<script src="assets/members.js?release=20261129-traseu-meci"></script>
+<script src="assets/member-dossier.js?release=20261129-traseu-meci"></script>
+<script src="assets/country-label.js?release=20261129-traseu-meci"></script>
+<script src="assets/home-watchlist.js?release=20261129-traseu-meci"></script>
+<script src="assets/home-dashboard.js?release=20261129-traseu-meci"></script>
+<script src="assets/app.js?release=20261129-traseu-meci"></script>
 <script src="assets/citire.js?v=20261024-onestitate3"></script>
 </body>
 </html>

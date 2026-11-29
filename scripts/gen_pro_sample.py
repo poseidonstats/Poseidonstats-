@@ -21,6 +21,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from editorial_copy import editorial_text, public_analysis_text
+import public_match_pages as public_pages
 import provenienta_pro as PP  # noqa: E402
 
 SITE = Path(__file__).resolve().parent.parent
@@ -955,6 +956,9 @@ def main() -> None:
         return
     html = INDEX.read_text(encoding="utf-8")
     if sample is not None:
+        if sample.get("_public_site_delivery"):
+            entry = public_pages.write_sample(INDEX.parent, azi, sample)
+            public_pages.refresh_published_links(INDEX.parent, entry)
         html = injecteaza(html, card, linie, preview=preview)
     elif fid_card is None:
         html = injecteaza(html, "", preview="")
