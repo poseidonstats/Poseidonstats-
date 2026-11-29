@@ -1,101 +1,23 @@
 {
- "generated_at": "2026-11-27T05:50:00+02:00",
+ "generated_at": "2026-11-28T05:50:05+02:00",
  "zile": [
-  "2026-11-27"
+  "2026-11-28"
  ],
  "meciuri": {
-  "1603087": {
+  "1603085": {
    "echipe": [
-    "Al Kholood",
-    "Al Khaleej Saihat"
+    "Al-Hazm",
+    "Al-Nassr"
    ],
    "familia": [
-    "1-1",
-    "1-2"
-   ],
-   "directia": "2",
-   "p1x2": [
-    36,
-    23,
-    41
-   ],
-   "goluri": {
-    "interval": [
-     2,
-     4
-    ],
-    "cel_mai_probabil": 3,
-    "p_interval": 61
-   },
-   "deschide": {
-    "echipa": null,
-    "p": 45
-   },
-   "p00_pauza": 17,
-   "n": [
-    20,
-    20
-   ],
-   "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-11-27T12:15:00Z",
-   "zi_ro": "2026-11-27",
-   "liga": "Pro League",
-   "tara": "Saudi-Arabia",
-   "lam": 3.19
-  },
-  "1603088": {
-   "echipe": [
-    "Al-Qadisiyah FC",
-    "Al-Fayha"
-   ],
-   "familia": [
-    "2-1",
+    "1-2",
     "1-1"
    ],
-   "directia": "1",
-   "p1x2": [
-    60,
-    21,
-    19
-   ],
-   "goluri": {
-    "interval": [
-     2,
-     4
-    ],
-    "cel_mai_probabil": 3,
-    "p_interval": 61
-   },
-   "deschide": {
-    "echipa": "gazda",
-    "p": 66
-   },
-   "p00_pauza": 21,
-   "n": [
-    20,
-    20
-   ],
-   "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-11-27T14:20:00Z",
-   "zi_ro": "2026-11-27",
-   "liga": "Pro League",
-   "tara": "Saudi-Arabia",
-   "lam": 3.14
-  },
-  "1576245": {
-   "echipe": [
-    "FC Heidenheim",
-    "FC Nurnberg"
-   ],
-   "familia": [
-    "1-1",
-    "1-2"
-   ],
    "directia": "2",
    "p1x2": [
-    38,
     23,
-    40
+    21,
+    55
    ],
    "goluri": {
     "interval": [
@@ -107,7 +29,7 @@
    },
    "deschide": {
     "echipa": null,
-    "p": 45
+    "p": 46
    },
    "p00_pauza": 18,
    "n": [
@@ -115,16 +37,16 @@
     20
    ],
    "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-11-27T17:30:00Z",
-   "zi_ro": "2026-11-27",
-   "liga": "2. Bundesliga",
-   "tara": "Germany",
-   "lam": 3.34
+   "ko_utc": "2026-11-28T12:15:00Z",
+   "zi_ro": "2026-11-28",
+   "liga": "Pro League",
+   "tara": "Saudi-Arabia",
+   "lam": 3.31
   },
-  "1575237": {
+  "1575234": {
    "echipe": [
-    "Werder Bremen",
-    "Borussia Monchengladbach"
+    "FSV Mainz 05",
+    "Union Berlin"
    ],
    "familia": [
     "2-1",
@@ -132,9 +54,48 @@
    ],
    "directia": "1",
    "p1x2": [
-    61,
+    59,
+    21,
+    20
+   ],
+   "goluri": {
+    "interval": [
+     2,
+     4
+    ],
+    "cel_mai_probabil": 3,
+    "p_interval": 61
+   },
+   "deschide": {
+    "echipa": null,
+    "p": 56
+   },
+   "p00_pauza": 23,
+   "n": [
     20,
-    19
+    20
+   ],
+   "versiune": "formule_psg 24 oct 2026",
+   "ko_utc": "2026-11-28T14:30:00Z",
+   "zi_ro": "2026-11-28",
+   "liga": "Bundesliga",
+   "tara": "Germany",
+   "lam": 3.2
+  },
+  "1575235": {
+   "echipe": [
+    "Hamburger SV",
+    "Bayern Munich"
+   ],
+   "familia": [
+    "1-2",
+    "1-1"
+   ],
+   "directia": "2",
+   "p1x2": [
+    22,
+    20,
+    57
    ],
    "goluri": {
     "interval": [
@@ -146,19 +107,97 @@
    },
    "deschide": {
     "echipa": null,
-    "p": 53
+    "p": 42
    },
-   "p00_pauza": 28,
+   "p00_pauza": 26,
    "n": [
     20,
     20
    ],
    "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-11-27T19:30:00Z",
-   "zi_ro": "2026-11-27",
+   "ko_utc": "2026-11-28T14:30:00Z",
+   "zi_ro": "2026-11-28",
    "liga": "Bundesliga",
    "tara": "Germany",
-   "lam": 3.47
+   "lam": 3.48
+  },
+  "1555431": {
+   "echipe": [
+    "Grasshoppers",
+    "FC Basel 1893"
+   ],
+   "familia": [
+    "1-1",
+    "1-2"
+   ],
+   "directia": "2",
+   "p1x2": [
+    35,
+    23,
+    42
+   ],
+   "goluri": {
+    "interval": [
+     2,
+     4
+    ],
+    "cel_mai_probabil": 3,
+    "p_interval": 60
+   },
+   "deschide": {
+    "echipa": null,
+    "p": 53
+   },
+   "p00_pauza": 19,
+   "n": [
+    20,
+    20
+   ],
+   "versiune": "formule_psg 24 oct 2026",
+   "ko_utc": "2026-11-28T17:00:00Z",
+   "zi_ro": "2026-11-28",
+   "liga": "Super League",
+   "tara": "Switzerland",
+   "lam": 3.42
+  },
+  "1649499": {
+   "echipe": [
+    "Charlotte",
+    "Chicago Fire"
+   ],
+   "familia": [
+    "1-1",
+    "2-1"
+   ],
+   "directia": "1",
+   "p1x2": [
+    50,
+    22,
+    28
+   ],
+   "goluri": {
+    "interval": [
+     2,
+     4
+    ],
+    "cel_mai_probabil": 3,
+    "p_interval": 60
+   },
+   "deschide": {
+    "echipa": null,
+    "p": 48
+   },
+   "p00_pauza": 26,
+   "n": [
+    20,
+    20
+   ],
+   "versiune": "formule_psg 24 oct 2026",
+   "ko_utc": "2026-11-28T17:30:00Z",
+   "zi_ro": "2026-11-28",
+   "liga": "Major League Soccer",
+   "tara": "USA",
+   "lam": 3.35
   }
  },
  "test": {

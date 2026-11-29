@@ -1,9 +1,147 @@
 {
- "generated_at": "2026-11-28T03:25:36+00:00",
+ "generated_at": "2026-11-29T03:25:26+00:00",
  "days": [
   {
-   "date": "2026-11-28",
+   "date": "2026-11-29",
    "status": "in_progress",
+   "matches": [
+    {
+     "fixture_id": 1649504,
+     "time": "05:30",
+     "country": "USA",
+     "league": "Major League Soccer",
+     "home": "Portland Timbers",
+     "away": "FC Dallas",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "Over 1.5",
+       "prob": 84,
+       "outcome": "PENDING"
+      },
+      {
+       "market": "Over 2.5",
+       "prob": 65,
+       "outcome": "PENDING"
+      }
+     ],
+     "ft_h": null,
+     "ft_a": null,
+     "ht_h": null,
+     "ht_a": null
+    },
+    {
+     "fixture_id": 1576248,
+     "time": "14:30",
+     "country": "Germany",
+     "league": "2. Bundesliga",
+     "home": "FC Magdeburg",
+     "away": "Energie Cottbus",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "Over 1.5",
+       "prob": 86,
+       "outcome": "PENDING"
+      },
+      {
+       "market": "Over 2.5",
+       "prob": 68,
+       "outcome": "PENDING"
+      }
+     ],
+     "ft_h": null,
+     "ft_a": null,
+     "ht_h": null,
+     "ht_a": null
+    },
+    {
+     "fixture_id": 1555432,
+     "time": "15:00",
+     "country": "Switzerland",
+     "league": "Super League",
+     "home": "FC Luzern",
+     "away": "FC Lugano",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "Over 1.5",
+       "prob": 86,
+       "outcome": "PENDING"
+      },
+      {
+       "market": "Over 2.5",
+       "prob": 68,
+       "outcome": "PENDING"
+      }
+     ],
+     "ft_h": null,
+     "ft_a": null,
+     "ht_h": null,
+     "ht_a": null
+    },
+    {
+     "fixture_id": 1575233,
+     "time": "16:30",
+     "country": "Germany",
+     "league": "Bundesliga",
+     "home": "SC Freiburg",
+     "away": "RB Leipzig",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "Over 1.5",
+       "prob": 87,
+       "outcome": "PENDING"
+      },
+      {
+       "market": "Over 2.5",
+       "prob": 70,
+       "outcome": "PENDING"
+      }
+     ],
+     "ft_h": null,
+     "ft_a": null,
+     "ht_h": null,
+     "ht_a": null
+    },
+    {
+     "fixture_id": 1561976,
+     "time": "18:00",
+     "country": "Austria",
+     "league": "Bundesliga",
+     "home": "Red Bull Salzburg",
+     "away": "Lask Linz",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "Over 1.5",
+       "prob": 84,
+       "outcome": "PENDING"
+      }
+     ],
+     "ft_h": null,
+     "ft_a": null,
+     "ht_h": null,
+     "ht_a": null
+    }
+   ],
+   "totals": {
+    "picks": 9,
+    "wins": 0,
+    "losses": 0,
+    "pending": 9,
+    "locked_pending": 1070
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "status": "resolved",
    "matches": [
     {
      "fixture_id": 1603085,
@@ -18,23 +156,29 @@
       {
        "market": "Over 1.5",
        "prob": 86,
-       "outcome": "PENDING"
+       "outcome": "LOSS"
       },
       {
        "market": "X2",
        "prob": 83,
-       "outcome": "PENDING"
+       "outcome": "WIN"
       },
       {
        "market": "Over 2.5",
        "prob": 67,
-       "outcome": "PENDING"
+       "outcome": "LOSS"
       }
      ],
-     "ft_h": null,
-     "ft_a": null,
-     "ht_h": null,
-     "ht_a": null
+     "ft_h": 0,
+     "ft_a": 1,
+     "ht_h": 0,
+     "ht_a": 1,
+     "publication": {
+      "commit": "c95a0f0cacc8788ee9f4da8a4fc0020c546e23da",
+      "generated_at": "2026-11-28T03:25:36+00:00",
+      "edition_time": "2026-11-28T05:26:57+02:00",
+      "match_date": "2026-11-28T12:15:00Z"
+     }
     },
     {
      "fixture_id": 1575234,
@@ -49,28 +193,34 @@
       {
        "market": "Over 1.5",
        "prob": 87,
-       "outcome": "PENDING"
+       "outcome": "WIN"
       },
       {
        "market": "1X",
        "prob": 84,
-       "outcome": "PENDING"
+       "outcome": "WIN"
       },
       {
        "market": "Over 2.5",
        "prob": 70,
-       "outcome": "PENDING"
+       "outcome": "WIN"
       },
       {
        "market": "1 (Home)",
        "prob": 67,
-       "outcome": "PENDING"
+       "outcome": "WIN"
       }
      ],
-     "ft_h": null,
-     "ft_a": null,
-     "ht_h": null,
-     "ht_a": null
+     "ft_h": 2,
+     "ft_a": 1,
+     "ht_h": 0,
+     "ht_a": 1,
+     "publication": {
+      "commit": "c95a0f0cacc8788ee9f4da8a4fc0020c546e23da",
+      "generated_at": "2026-11-28T03:25:36+00:00",
+      "edition_time": "2026-11-28T05:26:57+02:00",
+      "match_date": "2026-11-28T14:30:00Z"
+     }
     },
     {
      "fixture_id": 1575235,
@@ -85,23 +235,29 @@
       {
        "market": "Over 1.5",
        "prob": 87,
-       "outcome": "PENDING"
+       "outcome": "LOSS"
       },
       {
        "market": "X2",
        "prob": 84,
-       "outcome": "PENDING"
+       "outcome": "WIN"
       },
       {
        "market": "Over 2.5",
        "prob": 70,
-       "outcome": "PENDING"
+       "outcome": "LOSS"
       }
      ],
-     "ft_h": null,
-     "ft_a": null,
-     "ht_h": null,
-     "ht_a": null
+     "ft_h": 0,
+     "ft_a": 0,
+     "ht_h": 0,
+     "ht_a": 0,
+     "publication": {
+      "commit": "c95a0f0cacc8788ee9f4da8a4fc0020c546e23da",
+      "generated_at": "2026-11-28T03:25:36+00:00",
+      "edition_time": "2026-11-28T05:26:57+02:00",
+      "match_date": "2026-11-28T14:30:00Z"
+     }
     },
     {
      "fixture_id": 1555431,
@@ -116,18 +272,24 @@
       {
        "market": "Over 1.5",
        "prob": 87,
-       "outcome": "PENDING"
+       "outcome": "WIN"
       },
       {
        "market": "Over 2.5",
        "prob": 69,
-       "outcome": "PENDING"
+       "outcome": "WIN"
       }
      ],
-     "ft_h": null,
-     "ft_a": null,
-     "ht_h": null,
-     "ht_a": null
+     "ft_h": 2,
+     "ft_a": 1,
+     "ht_h": 0,
+     "ht_a": 0,
+     "publication": {
+      "commit": "c95a0f0cacc8788ee9f4da8a4fc0020c546e23da",
+      "generated_at": "2026-11-28T03:25:36+00:00",
+      "edition_time": "2026-11-28T05:26:57+02:00",
+      "match_date": "2026-11-28T17:00:00Z"
+     }
     },
     {
      "fixture_id": 1649499,
@@ -142,26 +304,32 @@
       {
        "market": "Over 1.5",
        "prob": 86,
-       "outcome": "PENDING"
+       "outcome": "WIN"
       },
       {
        "market": "Over 2.5",
        "prob": 67,
-       "outcome": "PENDING"
+       "outcome": "WIN"
       }
      ],
-     "ft_h": null,
-     "ft_a": null,
-     "ht_h": null,
-     "ht_a": null
+     "ft_h": 2,
+     "ft_a": 1,
+     "ht_h": 1,
+     "ht_a": 0,
+     "publication": {
+      "commit": "c95a0f0cacc8788ee9f4da8a4fc0020c546e23da",
+      "generated_at": "2026-11-28T03:25:36+00:00",
+      "edition_time": "2026-11-28T05:26:57+02:00",
+      "match_date": "2026-11-28T17:30:00Z"
+     }
     }
    ],
    "totals": {
     "picks": 14,
-    "wins": 0,
-    "losses": 0,
-    "pending": 14,
-    "locked_pending": 1489
+    "wins": 10,
+    "losses": 4,
+    "pending": 0,
+    "locked_pending": 0
    }
   },
   {
@@ -1449,9 +1617,9 @@
   }
  ],
  "integritate": {
-  "total": 65589,
+  "total": 66633,
   "pastrate": 39365,
-  "nerezolvate": 16741,
+  "nerezolvate": 17785,
   "inghetate_dupa_start": 344,
   "reprogramate_peste_prag": 3,
   "recalibrare_indisponibila": 8765,
@@ -1462,6 +1630,6 @@
  "recent_journal": {
   "schema": 1,
   "from": "2026-11-19",
-  "to": "2026-11-27"
+  "to": "2026-11-28"
  }
 }
