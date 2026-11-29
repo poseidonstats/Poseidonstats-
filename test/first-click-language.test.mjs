@@ -50,6 +50,15 @@ function pageBeforeDictionary(search, catalogPage = false) {
   return {visitor:window.PoseidonVisitor,catalog,offer,external,nav,loading,title,html,basic,pro,searchField,matchFilter,hero,heroAction,resultsLink,window};
 }
 
+test('the homepage provides crawlable links to both league indexes and the analysis archive above the fixture list', () => {
+  const navigation = markup.slice(0,markup.indexOf('data-visitor-matches'));
+  const destinations = Array.from(navigation.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g),
+    match => new URL(match[1],'https://poseidonstats.com/').pathname);
+  for (const path of ['/predictii/index.html','/en/predictions/index.html','/analize/index.html']) {
+    assert(destinations.includes(path),path);
+  }
+});
+
 test('the first catalog and offer links work in explicit English without the dictionary', () => {
   const page = pageBeforeDictionary('?lang=en');
   const boot = markup.indexOf('window.PoseidonVisitor?.bootstrapLanguage()');

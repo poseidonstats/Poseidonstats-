@@ -26,6 +26,7 @@
     "comparison.timing": "Analysis published at 07:34 · Kick-off at 21:30 (Bucharest time)",
     'page.title.home':'POSEIDON — Football predictions today, pre-match probabilities and a verifiable track record',
     'visitor.home.freeTitle':'Free matches',
+    'visitor.home.verifiedAnalyses':'Verified analyses',
     'visitor.home.free':'{n} free matches',
     'visitor.home.freeOne':'One free match',
     'visitor.home.previousEdition':'Latest published edition. The list updates when the new predictions are published.',

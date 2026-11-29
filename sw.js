@@ -1,10 +1,27 @@
 /* Public responses only. Keep the homepage and its versioned assets together. */
-const CACHE = "poseidon-v133";
-const RELEASE = "20261129-traseu-meci";
-const PREVIOUS_CACHE = "poseidon-v132";
-const PREVIOUS_RELEASE = "20261128-comparatie-planuri";
+const CACHE = "poseidon-v134";
+const RELEASE = "20261129-ligi-arhiva";
+const PREVIOUS_CACHE = "poseidon-v133";
+const PREVIOUS_RELEASE = "20261129-traseu-meci";
 // Update with RELEASE when these static files change. The daily dictionary is validated separately.
 const RELEASE_ASSET_SHA256 = {
+  "assets/app.js": "a4750c3d035c6135204bd9de3b7c36548e05fc6f454e90429c2819754f6ac36a",
+  "assets/home-dashboard.js": "ab376d7b2baae7d55bdca83d78b7d01c2071de959796a3773667db8ac9682d27",
+  "assets/i18n-lite.js": "c5bd8e691a9640a986df7d8186b376480452ec5cc7870eed374bce3ff9c4be76",
+  "assets/member-dossier.css": "b7627b9e0d2794b9047261b61ebdbac182dd697ef4a1330c06cdf278d7a7ef94",
+  "assets/member-dossier.js": "6778dd2961ec924fbefe28847862e521f007842aa68ba269b0c0f89783d8cf6b",
+  "assets/pro-report.js": "59f49fe21a062c564eaa3ca0b7dea418fe88f3758e8cfa6b6e97e2e5941c9b0b",
+  "assets/pro-context.js": "85883d7956fd08c68addc2966880103308b678f902c92eb4a3c68d719c3c987c",
+  "assets/home-modern.css": "fc58f3b44897a83a439238ee97ba452eef60727406024b93b08ba4e1f74566ae",
+  "assets/members.js": "a25510651b61bda03af790d9f38aaa6e95027343ac57335437c305737eb029ed",
+  "assets/home-watchlist.js": "ab2473d038e3c2ac0f2d465dd35afd7ed616d38926a270c81ea9190465be35db",
+  "assets/pro-report.css": "0354032afbda4e020f84c16c62960f6bf0d42256578e32b9843b76c3721b7939",
+  "assets/conversion.js": "bf127b1ee3eb30cefb30655db091821955cd35c4bf4e473779976d4941f40a21",
+  "assets/country-label.js": "8d2bc3956ddfab93f81fb7341b677a12ecb8525bdb603e05ca93b4401c8d34bd",
+  "assets/home-visitor.css": "608d9997e0ac5914597d358f09b0fbe888efd8d12f18d4c4003fdca0179ad040",
+  "assets/home-visitor.js": "8afc736fc586ad208628cc9e65a51532371ed0f770863aaf4b4a23d877548f32",
+};
+const PREVIOUS_ASSET_SHA256 = {
   "assets/app.js": "13961bb6f185846e3b8fa8a542aadbbf3084a855ce54b08f45f0e637ba090bd3",
   "assets/home-dashboard.js": "ab376d7b2baae7d55bdca83d78b7d01c2071de959796a3773667db8ac9682d27",
   "assets/i18n-lite.js": "c5bd8e691a9640a986df7d8186b376480452ec5cc7870eed374bce3ff9c4be76",
@@ -20,23 +37,6 @@ const RELEASE_ASSET_SHA256 = {
   "assets/country-label.js": "8d2bc3956ddfab93f81fb7341b677a12ecb8525bdb603e05ca93b4401c8d34bd",
   "assets/home-visitor.css": "d5f878868273ddc5fb0fa5c9193b1fca472fe643ef5439c3bab7d4a41359c69e",
   "assets/home-visitor.js": "98c414eb56371e0ab308671aef74ead8548eaef3a375dbcc6b6a25dc8f902cc4",
-};
-const PREVIOUS_ASSET_SHA256 = {
-  "assets/app.js": "9e4993415f853d99572abda7d2ff91d8b1f9a5f7d1ac84388598b64a1634f79f",
-  "assets/home-dashboard.js": "d9aac92a7f8e4345e079cac069582294a5854b16007cd0746cdc84468cabf9dc",
-  "assets/i18n-lite.js": "c5bd8e691a9640a986df7d8186b376480452ec5cc7870eed374bce3ff9c4be76",
-  "assets/member-dossier.css": "0e4a89b6aba2e0ec1aca1f60d4c10fc7b52d6a26467899c733a4e9718fb646e2",
-  "assets/member-dossier.js": "aacbff031cf599cdef22848b7a83c802cbcfc93f8b637799405a651d9696b884",
-  "assets/pro-report.js": "59f49fe21a062c564eaa3ca0b7dea418fe88f3758e8cfa6b6e97e2e5941c9b0b",
-  "assets/pro-context.js": "85883d7956fd08c68addc2966880103308b678f902c92eb4a3c68d719c3c987c",
-  "assets/home-modern.css": "7d895e32f3dc529a75dcbe83a2075c31a92472159876811c73fa3b6c300b28eb",
-  "assets/members.js": "a25510651b61bda03af790d9f38aaa6e95027343ac57335437c305737eb029ed",
-  "assets/home-watchlist.js": "ab2473d038e3c2ac0f2d465dd35afd7ed616d38926a270c81ea9190465be35db",
-  "assets/pro-report.css": "0354032afbda4e020f84c16c62960f6bf0d42256578e32b9843b76c3721b7939",
-  "assets/conversion.js": "6dfc42e1547eea76ef67f1912fb307b8c5e456cc3a977648b879244bed50c334",
-  "assets/country-label.js": "8d2bc3956ddfab93f81fb7341b677a12ecb8525bdb603e05ca93b4401c8d34bd",
-  "assets/home-visitor.css": "22c6ba052a1062a0514bf0d4902c910d469dc6b9ab949920af3ca726f9d56fe4",
-  "assets/home-visitor.js": "dd066bc2db229712b831ba03f4d070975025307885189eff60d6885f07b2f3e0",
 };
 const HOME_PATHS = ["", "index.html", "meciuri.html"];
 const HOME_ASSETS = [
@@ -149,9 +149,9 @@ async function matchesRelease(path, response, version = RELEASE) {
         && dictionary?.[lang]?.["webfree.ended"] && dictionary?.[lang]?.["dashboard.market.btts"]
         && dictionary?.[lang]?.["dashboard.watch.title"] && dictionary?.[lang]?.["dashboard.analysis.preview.read"]
         && dictionary?.[lang]?.["matchlist.back"] && dictionary?.[lang]?.["matchlist.halfUnavailable"]
-        && (version === PREVIOUS_RELEASE || (dictionary?.[lang]?.["matchlist.readFreePro"]
-          && dictionary?.[lang]?.["visitor.home.started"] && dictionary?.[lang]?.["conversion.basic.summary"]
-          && dictionary?.[lang]?.["conversion.pro.summary"]))
+        && dictionary?.[lang]?.["matchlist.readFreePro"] && dictionary?.[lang]?.["visitor.home.started"]
+        && dictionary?.[lang]?.["conversion.basic.summary"] && dictionary?.[lang]?.["conversion.pro.summary"]
+        && (version === PREVIOUS_RELEASE || dictionary?.[lang]?.["visitor.home.verifiedAnalyses"])
         && (["title", "basic", "pro", "basicText", "proText", "result", "archive", "timing"]
           .every(key => Boolean(dictionary?.[lang]?.[`comparison.${key}`])) && dictionary?.[lang]?.["istoric.recent"] && dictionary?.[lang]?.["istoric.recentPeriod"]
           && ["freeTitle", "freeNote", "freeTotal"]

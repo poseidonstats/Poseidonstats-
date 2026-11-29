@@ -104,19 +104,18 @@ test('recent chart falls back only to verified free fixtures and uses a separate
   assert.deepEqual(dashboard.cumulativeVerifiedFreeMatches(null),[]);
 });
 
-test('service worker accepts the previous dictionary and requires the new catalog and membership translations', async () => {
+test('service worker accepts the previous dictionary and requires the verified analyses label for this release', async () => {
   const context = createContext({ URL, self:{ registration:{ scope:'https://poseidonstats.com/' }, addEventListener() {} } });
   runInContext(readFileSync(new URL('../sw.js',import.meta.url), 'utf8'),context);
   const acceptsDictionary = runInContext('(response, previous) => matchesRelease(I18N_PATH, response, previous ? PREVIOUS_RELEASE : RELEASE)',context);
   const old = structuredClone(i18n);
   for (const language of Object.keys(old)) {
-    delete old[language]['matchlist.readFreePro'];
-    delete old[language]['conversion.pro.summary'];
+    delete old[language]['visitor.home.verifiedAnalyses'];
   }
   assert.equal(await acceptsDictionary(Response.json(i18n),false),true);
   assert.equal(await acceptsDictionary(Response.json(old),false),false);
   assert.equal(await acceptsDictionary(Response.json(old),true),true);
-  delete old.en['istoric.recent'];
+  delete old.en['conversion.pro.summary'];
   assert.equal(await acceptsDictionary(Response.json(old),true),false);
 });
 
