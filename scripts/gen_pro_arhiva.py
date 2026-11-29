@@ -33,6 +33,8 @@ import provenienta_pro as PP  # noqa: E402
 from gen_pro_sample import _data_ro, _inline, parseaza, piata_din_linie  # noqa: E402  (aceeași parsare ca exemplul de pe prima pagină)
 from gen_pro_sample import (  # noqa: E402
     ALTERNATIVE,
+    TOTAL_MARKET,
+    _site_delivery,
     NO_SELECTION,
     contextual_picks,
     contextual_pro,
@@ -1030,6 +1032,59 @@ def html_zi(z: dict, rez: dict, prev: str | None, nxt: str | None) -> str:
     )
 
 
+def latest_verified_selection(days: list[dict], scores: dict) -> dict | None:
+    """Latest kickoff with an archived, graded primary pick and an exact site receipt.
+
+    Sorting never looks at the outcome. Ambiguous duplicate fixtures are skipped
+    because their public anchor cannot uniquely identify the report being graded.
+    """
+    fixtures = [
+        (day["zi"], item)
+        for day in days
+        for item in day["items"]
+    ]
+    counts = Counter(item["match"]["fixture_id"] for _, item in fixtures)
+    candidates = []
+    for day, item in fixtures:
+        match = item["match"]
+        fid = match["fixture_id"]
+        kickoff = PP.stamp(match.get("match_date"))
+        if (not kickoff or not scores.get(fid) or counts[fid] != 1
+                or item.get("_archive_excluded")):
+            continue
+        candidates.append((kickoff, fid, day, item))
+
+    for kickoff, fid, day, item in sorted(candidates, key=lambda row: row[:2], reverse=True):
+        published = _site_delivery(item, item.get("_deliveries", {}))
+        if not published:
+            continue
+        score = scores[fid]
+        primary = [p for p in verifica(item, score)["picks"] if p["tip"] == "Principal"]
+        if len(primary) != 1 or type(primary[0].get("ok")) is not bool:
+            continue
+        pick = primary[0]
+        match = item["match"]
+        if pick.get("key"):
+            labels = {lang: pro_market_label(pick["key"], lang, match) for lang in TOTAL_MARKET}
+        else:
+            labels = {"ro": pick["piata"]}
+            for lang in TOTAL_MARKET:
+                if lang == "ro":
+                    continue
+                translated = parseaza(item.get(f"analysis_{lang}") or "")["picks"]
+                label = next((piata_din_linie(line) for line in translated if line.startswith("🎯")), "")
+                if label:
+                    labels[lang] = label
+        return {
+            "archive_day": day, "fixture_id": fid,
+            "home": match["home"], "away": match["away"], "league": match.get("league") or "",
+            "kickoff": kickoff.isoformat(timespec="milliseconds"),
+            "published": PP.stamp(published).isoformat(timespec="milliseconds"),
+            "selection": labels, "score": [score["gh"], score["ga"]], "hit": pick["ok"],
+        }
+    return None
+
+
 # ----------------------------------------------------------------- CLI
 def main() -> None:
     ap = argparse.ArgumentParser(
@@ -1077,6 +1132,7 @@ def main() -> None:
     (OUT / "index.html").write_text(
         html_index(zile, tot, pe_zi, zile[-1]["zi"]), encoding="utf-8"
     )
+    PP.atomic_json(SITE / "data" / "home-last-result.json", latest_verified_selection(zile, rez))
     print(f"[gen_pro_arhiva] scris {len(zile)} pagini + index în {OUT}")
 
 

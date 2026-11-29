@@ -964,6 +964,8 @@ def main() -> None:
         html = injecteaza(html, "", preview="")
     html = injecteaza_lista(html, html_lista_pro(rows, fid_card, stat_30_zile(azi)))
     INDEX.write_text(html, encoding="utf-8")
+    from home_prematch import write as write_home_prematch
+    write_home_prematch(azi, INDEX.parent, ARHIVA)
     update = f"card {zi_card}" if sample is not None else "lista Pro"
     print(f"[gen_pro_sample] scris {INDEX} ({update})")
 

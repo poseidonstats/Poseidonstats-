@@ -164,7 +164,8 @@ test('catalogue market filters use translated labels and HTML entries use the se
   const release=worker.match(/^const RELEASE = "([^"]+)";/m)?.[1];
   assert.ok(release, 'service worker declares a release');
   const home=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-  for (const asset of ['app.js','members.js','home-visitor.js','home-visitor.css','member-dossier.js','member-dossier.css','conversion.js']) {
+  for (const asset of ['app.js','members.js','home-visitor.js','home-visitor.css','member-dossier.js','member-dossier.css','conversion.js',
+    'home-prematch.css','home-prematch.js','home-ticket-search.js','home-last-result.js']) {
     assert(home.includes(`assets/${asset}?release=${release}`), `clean homepage loads ${asset} for the current release`);
   }
   for (const asset of ['country-label.js','app.js','member-dossier.js','member-dossier.css','home-dashboard.js','home-watchlist.js','home-modern.css','home-visitor.css','home-visitor.js','conversion.js']) {
@@ -175,7 +176,8 @@ test('catalogue market filters use translated labels and HTML entries use the se
     assert(app.includes(`assets/${asset}?release=${release}`));
   }
   const releaseHashes=worker.match(/const RELEASE_ASSET_SHA256 = \{([\s\S]*?)\n\};/)?.[1] ?? '';
-  for (const asset of ['country-label.js','app.js','member-dossier.js','member-dossier.css','home-dashboard.js','home-watchlist.js','home-modern.css','home-visitor.css','home-visitor.js','conversion.js','pro-report.js','pro-report.css','pro-context.js','members.js','home-watchlist.js','conversion.js']) {
+  for (const asset of ['country-label.js','app.js','member-dossier.js','member-dossier.css','home-dashboard.js','home-watchlist.js','home-modern.css','home-visitor.css','home-visitor.js','conversion.js','pro-report.js','pro-report.css','pro-context.js','members.js','home-watchlist.js','conversion.js',
+    'home-prematch.css','home-prematch.js','home-ticket-search.js','home-last-result.js']) {
     const bytes=readFileSync(new URL(`../assets/${asset}`,import.meta.url));
     const digest=createHash('sha256').update(bytes).digest('hex');
     assert(releaseHashes.includes(`"assets/${asset}": "${digest}"`), `Update the service worker release for ${asset}`);

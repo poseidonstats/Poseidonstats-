@@ -16,6 +16,7 @@
   const locales = {ro:'ro-RO',en:'en-GB',es:'es-ES',it:'it-IT',fr:'fr-FR',id:'id-ID'};
   // Keep the English home, match-list controls and offer usable while the full dictionary loads.
   const earlyEnglish = {
+    "prematch.title": "Before kick-off",
     "comparison.title": "Basic and Pro on the same match",
     "comparison.basic": "What you see in Basic",
     "comparison.pro": "What Pro adds",
@@ -363,12 +364,21 @@
   // Called after the catalog's access check and first render; only the login callback sets this tab's return target.
   function resumeBasicMatch(memberPredictions) {
     if (view.location.hash !== '#meci-ales') return;
+    const url = new URLSearchParams(view.location.search);
+    const explicit = url.has('fixture') || url.has('zi');
     let selection;
     try {
-      const raw = view.sessionStorage.getItem(basicMatchKey);
-      view.sessionStorage.removeItem(basicMatchKey);
-      view.history.replaceState(view.history.state,'',view.location.pathname + view.location.search);
-      selection = JSON.parse(raw);
+      if (explicit) {
+        selection = {edition:url.get('zi'),fixture:Number(url.get('fixture'))};
+      } else {
+        const raw = view.sessionStorage.getItem(basicMatchKey);
+        view.sessionStorage.removeItem(basicMatchKey);
+        selection = JSON.parse(raw);
+      }
+      url.delete('fixture');
+      url.delete('zi');
+      const query = url.toString();
+      view.history.replaceState(view.history.state,'',view.location.pathname + (query ? '?' + query : ''));
     } catch (_) { return; }
     if (!selection || selection.edition !== siteDay.format(Date.now()) ||
         !Number.isSafeInteger(selection.fixture) || selection.fixture < 1) return;
@@ -376,7 +386,13 @@
       match.locked !== true && day(match.match_date) === selection.edition);
     if (!row) return;
     view.PoseidonDashboard.revealMatch(doc,row);
-    const heading = doc.querySelector(`#matches .match-report[data-fid="${row.fixture_id}"] .match-header`);
+    const card = `#matches .match-report[data-fid="${row.fixture_id}"]`;
+    const dossier = explicit && doc.querySelector(`${card} button[data-dossier-fixture="${row.fixture_id}"]`);
+    if (dossier) {
+      dossier.click();
+      return;
+    }
+    const heading = doc.querySelector(`${card} .match-header`);
     heading?.focus({preventScroll:true});
     heading?.scrollIntoView({block:'center'});
   }
@@ -429,7 +445,7 @@
     const toggle = doc.querySelector('[data-visitor-locked-toggle]');
     toggle.textContent = more.open ? tr('visitor.home.lockedLess') : tr('visitor.home.lockedMore',{n:remainingLocked.length});
     if (more.open && rest.childElementCount === 0) rest.replaceChildren(...lockedRows(remainingLocked,more.dataset.day));
-    view.PoseidonConversion?.observeLockedOffers?.(doc.querySelector('[data-visitor-locked]'), more.dataset.day);
+    view.PoseidonConversion?.observeLockedOffers?.(doc.querySelector('[data-compact-home]'), more.dataset.day);
   }
 
   function renderLocked(data,edition,earlierDate) {
@@ -477,6 +493,7 @@
     const today = siteDay.format(Date.now());
     const edition = day(predictions?.generated_at);
     const previous = Boolean(edition && edition < today);
+    view.PoseidonTicketSearch?.update(edition === today ? predictions : null,today,readyDay === today,linkedSample);
     const date = formatDate(edition ? Date.parse(predictions.generated_at) : Date.now(),
       {weekday:'long', day:'numeric', month:'long', year:'numeric'});
     const dateEl = doc.querySelector('[data-visitor-today]');

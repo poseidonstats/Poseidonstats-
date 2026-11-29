@@ -1,10 +1,31 @@
 /* Public responses only. Keep the homepage and its versioned assets together. */
-const CACHE = "poseidon-v134";
-const RELEASE = "20261129-ligi-arhiva";
-const PREVIOUS_CACHE = "poseidon-v133";
-const PREVIOUS_RELEASE = "20261129-traseu-meci";
+const CACHE = "poseidon-v135";
+const RELEASE = "20261129-inainte-start";
+const PREVIOUS_CACHE = "poseidon-v134";
+const PREVIOUS_RELEASE = "20261129-ligi-arhiva";
 // Update with RELEASE when these static files change. The daily dictionary is validated separately.
 const RELEASE_ASSET_SHA256 = {
+  "assets/app.js": "9e5f3d8f59e97ecc58bcfcc803a03a4f512a6ee4be8b8eb4a4b332f72ba5e4a3",
+  "assets/home-dashboard.js": "ab376d7b2baae7d55bdca83d78b7d01c2071de959796a3773667db8ac9682d27",
+  "assets/i18n-lite.js": "c5bd8e691a9640a986df7d8186b376480452ec5cc7870eed374bce3ff9c4be76",
+  "assets/member-dossier.css": "b7627b9e0d2794b9047261b61ebdbac182dd697ef4a1330c06cdf278d7a7ef94",
+  "assets/member-dossier.js": "6778dd2961ec924fbefe28847862e521f007842aa68ba269b0c0f89783d8cf6b",
+  "assets/pro-report.js": "59f49fe21a062c564eaa3ca0b7dea418fe88f3758e8cfa6b6e97e2e5941c9b0b",
+  "assets/pro-context.js": "85883d7956fd08c68addc2966880103308b678f902c92eb4a3c68d719c3c987c",
+  "assets/home-modern.css": "fc58f3b44897a83a439238ee97ba452eef60727406024b93b08ba4e1f74566ae",
+  "assets/members.js": "a25510651b61bda03af790d9f38aaa6e95027343ac57335437c305737eb029ed",
+  "assets/home-watchlist.js": "ab2473d038e3c2ac0f2d465dd35afd7ed616d38926a270c81ea9190465be35db",
+  "assets/pro-report.css": "0354032afbda4e020f84c16c62960f6bf0d42256578e32b9843b76c3721b7939",
+  "assets/conversion.js": "bf127b1ee3eb30cefb30655db091821955cd35c4bf4e473779976d4941f40a21",
+  "assets/country-label.js": "8d2bc3956ddfab93f81fb7341b677a12ecb8525bdb603e05ca93b4401c8d34bd",
+  "assets/home-visitor.css": "608d9997e0ac5914597d358f09b0fbe888efd8d12f18d4c4003fdca0179ad040",
+  "assets/home-visitor.js": "e6b9f78cb7aba9bbe9e642a25f0e2fc0354961421981b3196148d5572a6fb79e",
+  "assets/home-prematch.css": "03519bd1c630e3144ff8b7923259568250ee5d549a507e3129782ee9c62f550b",
+  "assets/home-prematch.js": "463709ac817683543915fc3a36c1feef039982151a5405538b9b2c47b6d369ad",
+  "assets/home-ticket-search.js": "015d69cf6164703d86961e693edb1f08920a9201bdd5339f3f001361ab359408",
+  "assets/home-last-result.js": "5b305adaee6d0505a375eac3118207a0aa4d9a65217d92a50cf79c5d9fd42ff0",
+};
+const PREVIOUS_ASSET_SHA256 = {
   "assets/app.js": "a4750c3d035c6135204bd9de3b7c36548e05fc6f454e90429c2819754f6ac36a",
   "assets/home-dashboard.js": "ab376d7b2baae7d55bdca83d78b7d01c2071de959796a3773667db8ac9682d27",
   "assets/i18n-lite.js": "c5bd8e691a9640a986df7d8186b376480452ec5cc7870eed374bce3ff9c4be76",
@@ -21,23 +42,6 @@ const RELEASE_ASSET_SHA256 = {
   "assets/home-visitor.css": "608d9997e0ac5914597d358f09b0fbe888efd8d12f18d4c4003fdca0179ad040",
   "assets/home-visitor.js": "8afc736fc586ad208628cc9e65a51532371ed0f770863aaf4b4a23d877548f32",
 };
-const PREVIOUS_ASSET_SHA256 = {
-  "assets/app.js": "13961bb6f185846e3b8fa8a542aadbbf3084a855ce54b08f45f0e637ba090bd3",
-  "assets/home-dashboard.js": "ab376d7b2baae7d55bdca83d78b7d01c2071de959796a3773667db8ac9682d27",
-  "assets/i18n-lite.js": "c5bd8e691a9640a986df7d8186b376480452ec5cc7870eed374bce3ff9c4be76",
-  "assets/member-dossier.css": "b7627b9e0d2794b9047261b61ebdbac182dd697ef4a1330c06cdf278d7a7ef94",
-  "assets/member-dossier.js": "6778dd2961ec924fbefe28847862e521f007842aa68ba269b0c0f89783d8cf6b",
-  "assets/pro-report.js": "59f49fe21a062c564eaa3ca0b7dea418fe88f3758e8cfa6b6e97e2e5941c9b0b",
-  "assets/pro-context.js": "85883d7956fd08c68addc2966880103308b678f902c92eb4a3c68d719c3c987c",
-  "assets/home-modern.css": "fc58f3b44897a83a439238ee97ba452eef60727406024b93b08ba4e1f74566ae",
-  "assets/members.js": "a25510651b61bda03af790d9f38aaa6e95027343ac57335437c305737eb029ed",
-  "assets/home-watchlist.js": "ab2473d038e3c2ac0f2d465dd35afd7ed616d38926a270c81ea9190465be35db",
-  "assets/pro-report.css": "0354032afbda4e020f84c16c62960f6bf0d42256578e32b9843b76c3721b7939",
-  "assets/conversion.js": "bf127b1ee3eb30cefb30655db091821955cd35c4bf4e473779976d4941f40a21",
-  "assets/country-label.js": "8d2bc3956ddfab93f81fb7341b677a12ecb8525bdb603e05ca93b4401c8d34bd",
-  "assets/home-visitor.css": "d5f878868273ddc5fb0fa5c9193b1fca472fe643ef5439c3bab7d4a41359c69e",
-  "assets/home-visitor.js": "98c414eb56371e0ab308671aef74ead8548eaef3a375dbcc6b6a25dc8f902cc4",
-};
 const HOME_PATHS = ["", "index.html", "meciuri.html"];
 const HOME_ASSETS = [
   "assets/country-label.js",
@@ -51,6 +55,12 @@ const HOME_ASSETS = [
   "assets/conversion.js",
   "assets/member-dossier.css",
   "assets/member-dossier.js",
+];
+const PREMATCH_ASSETS = [
+  "assets/home-prematch.css",
+  "assets/home-prematch.js",
+  "assets/home-ticket-search.js",
+  "assets/home-last-result.js",
 ];
 const I18N_PATH = "assets/i18n.json";
 const RELEASE_PATHS = new Set([...Object.keys(RELEASE_ASSET_SHA256), I18N_PATH]);
@@ -67,6 +77,7 @@ const SHELL = [
   "./assets/home-modern.css",
   "./assets/app-store-badge.svg",
   "./assets/stadium-night.png",
+  "./assets/prematch-stadium.webp",
   "./assets/pages-modern.css",
   "./assets/pro-report.css",
   "./assets/pro-report.js",
@@ -138,7 +149,8 @@ async function matchesRelease(path, response, version = RELEASE) {
   if (!cacheable(response)) return false;
   if (HOME_PATHS.includes(path)) {
     const html = await response.clone().text();
-    return HOME_ASSETS.every(asset => html.includes(`${asset}?release=${RELEASE}"`));
+    const assets = path === "meciuri.html" ? HOME_ASSETS : [...HOME_ASSETS, ...PREMATCH_ASSETS];
+    return assets.every(asset => html.includes(`${asset}?release=${RELEASE}"`));
   }
   if (path === I18N_PATH) {
     const dictionary = await response.clone().json().catch(() => null);
@@ -151,7 +163,8 @@ async function matchesRelease(path, response, version = RELEASE) {
         && dictionary?.[lang]?.["matchlist.back"] && dictionary?.[lang]?.["matchlist.halfUnavailable"]
         && dictionary?.[lang]?.["matchlist.readFreePro"] && dictionary?.[lang]?.["visitor.home.started"]
         && dictionary?.[lang]?.["conversion.basic.summary"] && dictionary?.[lang]?.["conversion.pro.summary"]
-        && (version === PREVIOUS_RELEASE || dictionary?.[lang]?.["visitor.home.verifiedAnalyses"])
+        && dictionary?.[lang]?.["visitor.home.verifiedAnalyses"]
+        && (version === PREVIOUS_RELEASE || dictionary?.[lang]?.["prematch.title"])
         && (["title", "basic", "pro", "basicText", "proText", "result", "archive", "timing"]
           .every(key => Boolean(dictionary?.[lang]?.[`comparison.${key}`])) && dictionary?.[lang]?.["istoric.recent"] && dictionary?.[lang]?.["istoric.recentPeriod"]
           && ["freeTitle", "freeNote", "freeTotal"]

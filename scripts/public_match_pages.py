@@ -262,6 +262,8 @@ def refresh_published_links(site, entry):
 
 def release_paths(site, day):
     paths = ["meciuri.html"]
+    if (site / "data/home-prematch.json").is_file():
+        paths.append("data/home-prematch.json")
     for entry in registry(site):
         if entry["day"] == day:
             paths += [REGISTRY, "sitemap.xml", f"analize/meci/{entry['fixture_id']}"]
