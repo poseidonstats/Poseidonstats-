@@ -1,0 +1,29 @@
+.pro-membership-promo {
+  border-inline-start: 3px solid #ecc974;
+  padding: 8px 12px;
+}
+.pro-membership-promo-home:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  margin-block: 0 18px;
+  background: #102333;
+}
+.pro-membership-promo-card p { margin: 0 0 5px; }
+.pro-membership-promo-card small { display: block; color: #b8cbd9; }
+.pro-membership-promo-card code { color: #ecc974; white-space: nowrap; }
+
+@media (max-width: 520px) {
+  .home-modern .conversion-plan-grid:has(.pro-membership-promo-card:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pro-membership-promo-home [data-promo-locale] { display: none; }
+html[lang="ro"] .pro-membership-promo-home [data-promo-locale="ro"],
+html[lang="en"] .pro-membership-promo-home [data-promo-locale="en"],
+html[lang="es"] .pro-membership-promo-home [data-promo-locale="es"],
+html[lang="it"] .pro-membership-promo-home [data-promo-locale="it"],
+html[lang="fr"] .pro-membership-promo-home [data-promo-locale="fr"],
+html[lang="id"] .pro-membership-promo-home [data-promo-locale="id"] { display: inline; }
