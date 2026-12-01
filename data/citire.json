@@ -1,23 +1,23 @@
 {
- "generated_at": "2026-11-29T05:50:01+02:00",
+ "generated_at": "2026-11-30T05:50:05+02:00",
  "zile": [
-  "2026-11-29"
+  "2026-11-30"
  ],
  "meciuri": {
-  "1576248": {
+  "1584481": {
    "echipe": [
-    "FC Magdeburg",
-    "Energie Cottbus"
+    "Göztepe",
+    "Trabzonspor"
    ],
    "familia": [
-    "2-1",
-    "1-1"
+    "1-1",
+    "1-2"
    ],
-   "directia": "1",
+   "directia": "2",
    "p1x2": [
-    56,
-    21,
-    23
+    32,
+    24,
+    44
    ],
    "goluri": {
     "interval": [
@@ -25,11 +25,11 @@
      4
     ],
     "cel_mai_probabil": 3,
-    "p_interval": 59
+    "p_interval": 62
    },
    "deschide": {
     "echipa": null,
-    "p": 51
+    "p": 54
    },
    "p00_pauza": 20,
    "n": [
@@ -37,26 +37,26 @@
     20
    ],
    "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-11-29T12:30:00Z",
-   "zi_ro": "2026-11-29",
-   "liga": "2. Bundesliga",
-   "tara": "Germany",
-   "lam": 3.47
+   "ko_utc": "2026-11-30T16:00:00Z",
+   "zi_ro": "2026-11-30",
+   "liga": "Süper Lig",
+   "tara": "Turkey",
+   "lam": 3.0
   },
-  "1555432": {
+  "1584476": {
    "echipe": [
-    "FC Luzern",
-    "FC Lugano"
+    "Beşiktaş",
+    "Galatasaray"
    ],
    "familia": [
-    "1-2",
-    "1-1"
+    "1-1",
+    "2-1"
    ],
-   "directia": "2",
+   "directia": "1",
    "p1x2": [
-    32,
-    21,
-    47
+    55,
+    22,
+    24
    ],
    "goluri": {
     "interval": [
@@ -64,101 +64,62 @@
      4
     ],
     "cel_mai_probabil": 3,
-    "p_interval": 57
+    "p_interval": 61
    },
    "deschide": {
     "echipa": null,
-    "p": 44
+    "p": 51
    },
-   "p00_pauza": 22,
+   "p00_pauza": 26,
    "n": [
     20,
     20
    ],
    "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-11-29T13:00:00Z",
-   "zi_ro": "2026-11-29",
-   "liga": "Super League",
-   "tara": "Switzerland",
-   "lam": 3.75
+   "ko_utc": "2026-11-30T18:00:00Z",
+   "zi_ro": "2026-11-30",
+   "liga": "Süper Lig",
+   "tara": "Turkey",
+   "lam": 3.25
   },
-  "1575233": {
+  "1575547": {
    "echipe": [
-    "SC Freiburg",
-    "RB Leipzig"
+    "Benfica",
+    "Famalicao"
    ],
    "familia": [
-    "2-1",
+    "1-0",
     "1-1"
    ],
    "directia": "1",
    "p1x2": [
-    51,
-    21,
-    28
+    59,
+    22,
+    19
    ],
    "goluri": {
     "interval": [
-     2,
-     4
+     1,
+     3
     ],
-    "cel_mai_probabil": 3,
-    "p_interval": 58
+    "cel_mai_probabil": 2,
+    "p_interval": 61
    },
    "deschide": {
     "echipa": null,
-    "p": 61
+    "p": 59
    },
-   "p00_pauza": 23,
+   "p00_pauza": 31,
    "n": [
     20,
     20
    ],
    "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-11-29T14:30:00Z",
-   "zi_ro": "2026-11-29",
-   "liga": "Bundesliga",
-   "tara": "Germany",
-   "lam": 3.58
-  },
-  "1561976": {
-   "echipe": [
-    "Red Bull Salzburg",
-    "Lask Linz"
-   ],
-   "familia": [
-    "2-1",
-    "1-1"
-   ],
-   "directia": "1",
-   "p1x2": [
-    49,
-    21,
-    29
-   ],
-   "goluri": {
-    "interval": [
-     2,
-     4
-    ],
-    "cel_mai_probabil": 3,
-    "p_interval": 58
-   },
-   "deschide": {
-    "echipa": null,
-    "p": 56
-   },
-   "p00_pauza": 23,
-   "n": [
-    20,
-    20
-   ],
-   "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-11-29T16:00:00Z",
-   "zi_ro": "2026-11-29",
-   "liga": "Bundesliga",
-   "tara": "Austria",
-   "lam": 3.59
+   "ko_utc": "2026-11-30T20:15:00Z",
+   "zi_ro": "2026-11-30",
+   "liga": "Primeira Liga",
+   "tara": "Portugal",
+   "lam": 2.92
   }
  },
  "test": {
