@@ -20,7 +20,8 @@
 <link rel="stylesheet" href="assets/home-prematch.css?release=20261129-inainte-start">
 <script src="assets/home-visitor.js?release=20261129-inainte-start"></script>
 <link rel="stylesheet" href="assets/pro-membership-promo.css">
-<script src="assets/pro-membership-promo.js" defer></script>
+<link rel="stylesheet" href="assets/app-offer.css?v=20261201">
+<script src="assets/pro-membership-promo.js?v=20261201-app-offer" defer></script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1e3a8a">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -144,6 +145,95 @@
     <h1 data-i18n="prematch.title">Înainte de start</h1>
     <p><time data-visitor-today></time> · <span data-i18n="dashboard.table.timezone">Ora Bucureștiului</span></p>
   </div>
+  <section class="app-offer" id="oferta-aplicatii" aria-labelledby="app-offer-title"
+      data-pro-membership-promo hidden data-offer-until="2026-12-29T00:00:00+02:00">
+    <div class="offer-content">
+      <div class="offer-lead">
+        <p class="offer-platform">
+          <span lang="ro">Pro pe iPhone și Android</span>
+          <span lang="en">Pro for iPhone and Android</span>
+          <span lang="es">Pro para iPhone y Android</span>
+          <span lang="it">Pro per iPhone e Android</span>
+          <span lang="fr">Pro sur iPhone et Android</span>
+          <span lang="id">Pro untuk iPhone dan Android</span>
+        </p>
+        <h2 id="app-offer-title">
+          <span lang="ro">Prima lună la preț redus</span>
+          <span lang="en">Your first month at a lower price</span>
+          <span lang="es">Tu primer mes a precio reducido</span>
+          <span lang="it">Il primo mese a prezzo ridotto</span>
+          <span lang="fr">Votre premier mois à prix réduit</span>
+          <span lang="id">Harga khusus untuk bulan pertama</span>
+        </h2>
+        <p class="offer-reach">
+          <span lang="ro">Pentru abonații noi eligibili, în toate țările în care oferim Pro.</span>
+          <span lang="en">For eligible new subscribers in every country where we offer Pro.</span>
+          <span lang="es">Para nuevos suscriptores que cumplan los requisitos, en todos los países donde ofrecemos Pro.</span>
+          <span lang="it">Per i nuovi abbonati idonei in tutti i Paesi in cui offriamo Pro.</span>
+          <span lang="fr">Pour les nouveaux abonnés éligibles dans tous les pays où nous proposons Pro.</span>
+          <span lang="id">Untuk pelanggan baru yang memenuhi syarat di semua negara tempat Pro tersedia.</span>
+        </p>
+        <p class="offer-amount">
+          <strong>
+            <span lang="ro">2,99 USD</span>
+            <span lang="en">US$2.99</span>
+            <span lang="es">2,99 USD</span>
+            <span lang="it">2,99 USD</span>
+            <span lang="fr">2,99 USD</span>
+            <span lang="id">US$2,99</span>
+          </strong>
+          <span>
+            <span lang="ro">în SUA</span>
+            <span lang="en">for the first month in the US store</span>
+            <span lang="es">el primer mes en la tienda de EE. UU.</span>
+            <span lang="it">per il primo mese nello store USA</span>
+            <span lang="fr">le premier mois dans la boutique américaine</span>
+            <span lang="id">untuk bulan pertama di toko AS</span>
+          </span>
+        </p>
+        <p class="offer-renew">
+          <span lang="ro">Din luna a doua, 19,99 USD/lună.</span>
+          <span lang="en">Then US$19.99/month.</span>
+          <span lang="es">Después, 19,99 USD al mes.</span>
+          <span lang="it">Poi 19,99 USD al mese.</span>
+          <span lang="fr">Puis 19,99 USD par mois.</span>
+          <span lang="id">Kemudian US$19,99 per bulan.</span>
+        </p>
+      </div>
+      <div class="offer-shops">
+        <h3>
+          <span lang="ro">Prețurile din România</span>
+          <span lang="en">Get the app</span>
+          <span lang="es">Descarga la aplicación</span>
+          <span lang="it">Scarica l’app</span>
+          <span lang="fr">Téléchargez l’application</span>
+          <span lang="id">Unduh aplikasi</span>
+        </h3>
+        <div class="offer-shop">
+          <a href="https://apps.apple.com/app/poseidon-stats/id6824537161" class="app-store-badge">
+            <img src="assets/app-store/ro.svg" alt="Descarcă din App Store · iPhone" data-i18n-attr="alt:app.download,src:app.store.badge">
+          </a>
+          <p class="offer-ro" lang="ro"><b>14,99 lei</b> prima lună<span class="renew-ro">Apoi 99,99 lei/lună.</span></p>
+          <p class="offer-other">iPhone</p>
+        </div>
+        <div class="offer-shop">
+          <a href="https://play.google.com/store/apps/details?id=com.poseidonstats.app" class="google-play-badge">
+            <img src="assets/google-play/ro.svg" alt="Descarcă de pe Google Play · Android" data-i18n-attr="alt:app.google.download,src:app.google.badge">
+          </a>
+          <p class="offer-ro" lang="ro"><b>17,99 lei</b> prima lună<span class="renew-ro">Apoi 114,99 lei/lună.</span></p>
+          <p class="offer-other">Android</p>
+        </div>
+      </div>
+    </div>
+    <p class="offer-terms">
+      <span lang="ro">Poți activa oferta până pe 28 decembrie. Magazinul îți arată prețul local înainte de plată.</span>
+      <span lang="en">Activate by December 28. Your store shows the local price before you pay.</span>
+      <span lang="es">Activa la oferta hasta el 28 de diciembre. Tu tienda muestra el precio local antes del pago.</span>
+      <span lang="it">Attiva l’offerta entro il 28 dicembre. Lo store mostra il prezzo locale prima del pagamento.</span>
+      <span lang="fr">Activez l’offre au plus tard le 28 décembre. Votre boutique affiche le prix local avant le paiement.</span>
+      <span lang="id">Aktifkan paling lambat 28 Desember. Toko aplikasi menampilkan harga lokal sebelum pembayaran.</span>
+    </p>
+  </section>
   <div class="pro-membership-promo pro-membership-promo-home" data-pro-membership-promo hidden>
     <strong>
       <span data-promo-locale="ro">Pro pe Patreon · 3 USD în prima lună</span>

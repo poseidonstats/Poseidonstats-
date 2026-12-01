@@ -106,7 +106,7 @@ test('a throwing counter cannot start an infinite retry loop or block navigation
   assert.doesNotThrow(()=>funnel.mount());env.runTimers();assert(attempts<=21);assert.equal(env.timers.size,0);
 });
 
-for (const [filename, pairCount] of [['index.html',1], ['meciuri.html',2]]) {
+for (const [filename, pairCount] of [['index.html',2], ['meciuri.html',2]]) {
   test(`each store link on ${filename} emits one private event and preserves navigation`, () => {
     const env=environment('?email=person@example.test');
     const funnel=tracker(env);

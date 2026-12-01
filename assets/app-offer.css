@@ -1,0 +1,185 @@
+.app-offer span[lang] { display: none; }
+html:lang(ro) .app-offer span[lang="ro"],
+html:lang(en) .app-offer span[lang="en"],
+html:lang(es) .app-offer span[lang="es"],
+html:lang(it) .app-offer span[lang="it"],
+html:lang(fr) .app-offer span[lang="fr"],
+html:lang(id) .app-offer span[lang="id"] { display: inline; }
+
+.visitor-home .app-offer {
+  margin: 0 0 16px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #495650;
+  border-radius: 14px;
+  background: #102333;
+  color: #f3f6f8;
+}
+
+.app-offer[hidden],
+html:lang(ro) .app-offer .offer-other,
+html:not(:lang(ro)) .app-offer .offer-ro {
+  display: none;
+}
+
+.app-offer .offer-content {
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+}
+
+.app-offer .offer-lead {
+  padding: 24px 26px;
+  border-inline-start: 3px solid #ecc974;
+  background: linear-gradient(112deg, #18363b, #122a33 80%);
+}
+
+.app-offer .offer-platform {
+  margin: 0 0 6px;
+  color: #ecc974;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.visitor-home .app-offer h2 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(25px, 3vw, 34px);
+  letter-spacing: -.04em;
+  line-height: 1.08;
+}
+
+.app-offer .offer-reach {
+  max-width: 45ch;
+  margin: 0;
+  color: #d4e0e5;
+  font-size: 15px;
+}
+
+.app-offer .offer-amount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 15px 0 0;
+  color: #d4e0e5;
+  font-size: 14px;
+}
+
+.app-offer .offer-amount strong {
+  color: #f1ce7c;
+  font-size: clamp(27px, 3.8vw, 40px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.045em;
+  line-height: 1.12;
+}
+
+.app-offer .offer-renew {
+  margin: 3px 0 0;
+  color: #c4d2da;
+  font-size: 14px;
+}
+
+.app-offer .offer-shops {
+  align-self: center;
+  min-width: 0;
+  padding: 20px 24px;
+}
+
+.visitor-home .app-offer h3 {
+  margin: 0 0 10px;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.app-offer .offer-shop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px 15px;
+}
+
+.app-offer .offer-shop + .offer-shop {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #334956;
+}
+
+.app-offer .offer-shop p {
+  margin: 0;
+  color: white;
+  font-size: 14px;
+}
+
+.app-offer .offer-shop p b {
+  font-weight: 750;
+}
+
+.app-offer .offer-shop .renew-ro {
+  display: block;
+  margin-top: 2px;
+  color: #b9c9d2;
+  font-size: 13px;
+}
+
+.app-offer .offer-shop a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+}
+
+.app-offer .offer-shop img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 37px;
+}
+
+.app-offer .offer-terms {
+  margin: 0;
+  padding: 9px 24px;
+  border-top: 1px solid #344952;
+  background: #0f202c;
+  color: #c5d4db;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+@media (max-width: 730px) {
+  .app-offer .offer-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-offer .offer-lead {
+    padding: 16px 16px 15px;
+  }
+
+  .app-offer .offer-shops {
+    padding: 12px 16px;
+  }
+
+  .app-offer .offer-amount {
+    margin-top: 10px;
+  }
+
+  .app-offer .offer-terms {
+    padding: 9px 16px;
+  }
+
+  .app-offer .offer-shop + .offer-shop {
+    margin-top: 5px;
+    padding-top: 7px;
+  }
+}
+
+@media (max-width: 355px) {
+  .app-offer .offer-shop {
+    gap: 7px;
+  }
+
+  .app-offer .offer-shop img {
+    height: 31px;
+  }
+}

@@ -3,9 +3,9 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
 
-function simulatePromo(now) {
+function simulatePromo(now, deadlines = [undefined, undefined]) {
   const script = readFileSync(new URL("../assets/pro-membership-promo.js", import.meta.url), "utf8");
-  const blocks = [{ hidden: true }, { hidden: true }];
+  const blocks = deadlines.map(offerUntil => ({ hidden: true, dataset: { offerUntil } }));
   const timers = new Map();
   const handlers = new Map();
   let nextTimer = 0;
@@ -29,6 +29,45 @@ function simulatePromo(now) {
 }
 
 const expires = Date.parse("2026-12-07T12:34:00+02:00");
+const appDeadline = "2026-12-29T00:00:00+02:00";
+
+test("the mobile and Patreon campaigns each end at their own deadline", () => {
+  const appExpires = Date.parse(appDeadline);
+  const promo = simulatePromo(expires - 1000, [undefined, appDeadline]);
+  function verify(now, hidden, expectedDelay) {
+    promo.advance(now);
+    promo.handlers.get("pageshow")();
+    assert.deepEqual(promo.blocks.map(block => block.hidden), hidden);
+    assert.deepEqual([...promo.timers.values()].map(timer => timer.delay), expectedDelay);
+  }
+  verify(expires - 1000, [false, false], [1000]);
+  promo.advance(expires);
+  [...promo.timers.values()][0].handler();
+  assert.deepEqual(promo.blocks.map(block => block.hidden), [true, false]);
+  verify(appExpires - 1, [true, false], [1]);
+  promo.advance(appExpires);
+  [...promo.timers.values()][0].handler();
+  assert.deepEqual(promo.blocks.map(block => block.hidden), [true, true]);
+  assert.equal(promo.timers.size, 0);
+  verify(appExpires + 1, [true, true], []);
+});
+
+test("a long mobile offer waits in safe timer intervals and fails closed on an invalid deadline", () => {
+  const day = 86_400_000;
+  const appExpires = Date.parse(appDeadline);
+  const start = appExpires - 30 * day;
+  const promo = simulatePromo(start, [appDeadline, "invalid"]);
+  const [timer] = promo.timers.values();
+  assert.equal(timer.delay, 2_147_483_647);
+  assert.deepEqual(promo.blocks.map(block => block.hidden), [false, true]);
+  promo.advance(start + timer.delay);
+  timer.handler();
+  assert.equal([...promo.timers.values()][0].delay, appExpires - (start + timer.delay));
+  promo.advance(appExpires);
+  promo.handlers.get("visibilitychange")();
+  assert.ok(promo.blocks.every(block => block.hidden));
+  assert.equal(promo.timers.size, 0);
+});
 
 test("Pro promotion hides at the exact Patreon expiration in pages left open", () => {
   const promo = simulatePromo(expires - 1000);
@@ -61,7 +100,7 @@ test("both promotions start hidden, link to the existing Pro checkout and provid
   const dictionary = JSON.parse(readFileSync(new URL("../assets/i18n.json", import.meta.url), "utf8"));
   for (const html of [home, catalogue]) {
     assert.match(html, /data-pro-membership-promo hidden/);
-    assert.match(html, /src="assets\/pro-membership-promo\.js"/);
+    assert.match(html, /src="assets\/pro-membership-promo\.js(?:\?v=[\w-]+)?"/);
   }
   assert.match(home, /href="meciuri\.html#abonament-pro" data-visitor-language/);
   const pro = catalogue.match(/<article class="conversion-plan conversion-plan-pro"[\s\S]*?<\/article>/)[0];
