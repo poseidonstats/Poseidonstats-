@@ -1,23 +1,38 @@
 {
- "generated_at": "2026-12-01T04:15:08+00:00",
+ "generated_at": "2026-12-02T03:25:33+00:00",
  "days": [
   {
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "status": "in_progress",
    "matches": [
     {
-     "fixture_id": 1596516,
-     "time": "21:45",
-     "country": "England",
-     "league": "Non League Premier - Northern",
-     "home": "Warrington Town",
-     "away": "Bury",
+     "fixture_id": 1591088,
+     "time": "13:00",
+     "country": "Turkey",
+     "league": "3. Lig - Group 3",
+     "home": "İçel İdmanyurdu Spor",
+     "away": "Karaman Belediyespor",
      "calibrated_lg": true,
      "snapshot": "dayof",
      "picks": [
       {
+       "market": "1X",
+       "prob": 91,
+       "outcome": "PENDING"
+      },
+      {
        "market": "Over 1.5",
-       "prob": 81,
+       "prob": 86,
+       "outcome": "PENDING"
+      },
+      {
+       "market": "1 (Home)",
+       "prob": 77,
+       "outcome": "PENDING"
+      },
+      {
+       "market": "Over 2.5",
+       "prob": 67,
        "outcome": "PENDING"
       }
      ],
@@ -27,18 +42,23 @@
      "ht_a": null
     },
     {
-     "fixture_id": 1555560,
+     "fixture_id": 1582511,
      "time": "20:00",
-     "country": "Israel",
-     "league": "Ligat Ha'al",
-     "home": "Ironi Kiryat Shmona",
-     "away": "Maccabi Tel Aviv",
+     "country": "Germany",
+     "league": "Oberliga - Baden-Württemberg",
+     "home": "FC Nottingen",
+     "away": "FC 08 Villingen",
      "calibrated_lg": true,
      "snapshot": "dayof",
      "picks": [
       {
        "market": "Over 1.5",
-       "prob": 82,
+       "prob": 87,
+       "outcome": "PENDING"
+      },
+      {
+       "market": "Over 2.5",
+       "prob": 70,
        "outcome": "PENDING"
       }
      ],
@@ -48,12 +68,12 @@
      "ht_a": null
     },
     {
-     "fixture_id": 1596115,
-     "time": "21:45",
+     "fixture_id": 1557490,
+     "time": "21:30",
      "country": "England",
-     "league": "Non League Premier - Isthmian",
-     "home": "Leatherhead",
-     "away": "Eastbourne Borough",
+     "league": "Premier League",
+     "home": "Chelsea",
+     "away": "Crystal Palace",
      "calibrated_lg": true,
      "snapshot": "dayof",
      "picks": [
@@ -74,6 +94,94 @@
      "ht_a": null
     },
     {
+     "fixture_id": 1557495,
+     "time": "22:15",
+     "country": "England",
+     "league": "Premier League",
+     "home": "Newcastle",
+     "away": "Manchester United",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "Over 1.5",
+       "prob": 83,
+       "outcome": "PENDING"
+      }
+     ],
+     "ft_h": null,
+     "ft_a": null,
+     "ht_h": null,
+     "ht_a": null
+    }
+   ],
+   "totals": {
+    "picks": 9,
+    "wins": 0,
+    "losses": 0,
+    "pending": 9,
+    "locked_pending": 330
+   }
+  },
+  {
+   "date": "2026-12-01",
+   "status": "resolved",
+   "matches": [
+    {
+     "fixture_id": 1596516,
+     "time": "21:45",
+     "country": "England",
+     "league": "Non League Premier - Northern",
+     "home": "Warrington Town",
+     "away": "Bury",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "Over 1.5",
+       "prob": 81,
+       "outcome": "WIN"
+      }
+     ],
+     "ft_h": 2,
+     "ft_a": 3,
+     "ht_h": 1,
+     "ht_a": 1,
+     "publication": {
+      "commit": "14860bc6cf3262cd0cc994724de1129bcb56d7b1",
+      "generated_at": "2026-12-01T03:25:19+00:00",
+      "edition_time": "2026-12-01T05:26:32+02:00",
+      "match_date": "2026-12-01T19:45:00Z"
+     }
+    },
+    {
+     "fixture_id": 1555560,
+     "time": "20:00",
+     "country": "Israel",
+     "league": "Ligat Ha'al",
+     "home": "Ironi Kiryat Shmona",
+     "away": "Maccabi Tel Aviv",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "Over 1.5",
+       "prob": 82,
+       "outcome": "WIN"
+      }
+     ],
+     "ft_h": 1,
+     "ft_a": 3,
+     "ht_h": 1,
+     "ht_a": 1,
+     "publication": {
+      "commit": "14860bc6cf3262cd0cc994724de1129bcb56d7b1",
+      "generated_at": "2026-12-01T03:25:19+00:00",
+      "edition_time": "2026-12-01T05:26:32+02:00",
+      "match_date": "2026-12-01T18:00:00Z"
+     }
+    },
+    {
      "fixture_id": 1557491,
      "time": "22:00",
      "country": "England",
@@ -86,21 +194,27 @@
       {
        "market": "Over 1.5",
        "prob": 82,
-       "outcome": "PENDING"
+       "outcome": "WIN"
       }
      ],
-     "ft_h": null,
-     "ft_a": null,
-     "ht_h": null,
-     "ht_a": null
+     "ft_h": 2,
+     "ft_a": 0,
+     "ht_h": 1,
+     "ht_a": 0,
+     "publication": {
+      "commit": "14860bc6cf3262cd0cc994724de1129bcb56d7b1",
+      "generated_at": "2026-12-01T03:25:19+00:00",
+      "edition_time": "2026-12-01T05:26:32+02:00",
+      "match_date": "2026-12-01T20:00:00Z"
+     }
     }
    ],
    "totals": {
-    "picks": 5,
-    "wins": 0,
+    "picks": 3,
+    "wins": 3,
     "losses": 0,
-    "pending": 5,
-    "locked_pending": 254
+    "pending": 0,
+    "locked_pending": 0
    }
   },
   {
@@ -1287,184 +1401,6 @@
     "pending": 0,
     "locked_pending": 0
    }
-  },
-  {
-   "date": "2026-11-21",
-   "status": "resolved",
-   "matches": [
-    {
-     "fixture_id": 1563268,
-     "time": "14:30",
-     "country": "England",
-     "league": "Championship",
-     "home": "Norwich",
-     "away": "Cardiff",
-     "calibrated_lg": true,
-     "snapshot": "dayof",
-     "picks": [
-      {
-       "market": "Over 1.5",
-       "prob": 85,
-       "outcome": "WIN"
-      },
-      {
-       "market": "Over 2.5",
-       "prob": 66,
-       "outcome": "WIN"
-      }
-     ],
-     "ft_h": 2,
-     "ft_a": 1,
-     "ht_h": 0,
-     "ht_a": 0,
-     "publication": {
-      "commit": "a74eebd8471ea8a7eb53ba0a48b95fa89fe2258d",
-      "generated_at": "2026-11-21T03:26:04+00:00",
-      "edition_time": "2026-11-21T05:27:17+02:00",
-      "match_date": "2026-11-21T12:30:00Z"
-     }
-    },
-    {
-     "fixture_id": 1584469,
-     "time": "15:00",
-     "country": "Turkey",
-     "league": "Süper Lig",
-     "home": "Galatasaray",
-     "away": "Samsunspor",
-     "calibrated_lg": true,
-     "snapshot": "dayof",
-     "picks": [
-      {
-       "market": "Over 1.5",
-       "prob": 85,
-       "outcome": "WIN"
-      },
-      {
-       "market": "1X",
-       "prob": 83,
-       "outcome": "WIN"
-      },
-      {
-       "market": "Over 2.5",
-       "prob": 67,
-       "outcome": "WIN"
-      }
-     ],
-     "ft_h": 2,
-     "ft_a": 1,
-     "ht_h": 1,
-     "ht_a": 0,
-     "publication": {
-      "commit": "a74eebd8471ea8a7eb53ba0a48b95fa89fe2258d",
-      "generated_at": "2026-11-21T03:26:04+00:00",
-      "edition_time": "2026-11-21T05:27:17+02:00",
-      "match_date": "2026-11-21T13:00:00Z"
-     }
-    },
-    {
-     "fixture_id": 1575225,
-     "time": "16:30",
-     "country": "Germany",
-     "league": "Bundesliga",
-     "home": "Union Berlin",
-     "away": "RB Leipzig",
-     "calibrated_lg": true,
-     "snapshot": "dayof",
-     "picks": [
-      {
-       "market": "Over 1.5",
-       "prob": 87,
-       "outcome": "WIN"
-      },
-      {
-       "market": "Over 2.5",
-       "prob": 69,
-       "outcome": "WIN"
-      }
-     ],
-     "ft_h": 1,
-     "ft_a": 5,
-     "ht_h": 1,
-     "ht_a": 1,
-     "publication": {
-      "commit": "a74eebd8471ea8a7eb53ba0a48b95fa89fe2258d",
-      "generated_at": "2026-11-21T03:26:04+00:00",
-      "edition_time": "2026-11-21T05:27:17+02:00",
-      "match_date": "2026-11-21T14:30:00Z"
-     }
-    },
-    {
-     "fixture_id": 1575229,
-     "time": "16:30",
-     "country": "Germany",
-     "league": "Bundesliga",
-     "home": "SV Elversberg",
-     "away": "SC Freiburg",
-     "calibrated_lg": true,
-     "snapshot": "dayof",
-     "picks": [
-      {
-       "market": "Over 1.5",
-       "prob": 86,
-       "outcome": "LOSS"
-      },
-      {
-       "market": "Over 2.5",
-       "prob": 67,
-       "outcome": "LOSS"
-      }
-     ],
-     "ft_h": 0,
-     "ft_a": 1,
-     "ht_h": 0,
-     "ht_a": 0,
-     "publication": {
-      "commit": "a74eebd8471ea8a7eb53ba0a48b95fa89fe2258d",
-      "generated_at": "2026-11-21T03:26:04+00:00",
-      "edition_time": "2026-11-21T05:27:17+02:00",
-      "match_date": "2026-11-21T14:30:00Z"
-     }
-    },
-    {
-     "fixture_id": 1649494,
-     "time": "23:00",
-     "country": "USA",
-     "league": "Major League Soccer",
-     "home": "FC Dallas",
-     "away": "Portland Timbers",
-     "calibrated_lg": true,
-     "snapshot": "dayof",
-     "picks": [
-      {
-       "market": "Over 1.5",
-       "prob": 85,
-       "outcome": "WIN"
-      },
-      {
-       "market": "Over 2.5",
-       "prob": 66,
-       "outcome": "WIN"
-      }
-     ],
-     "ft_h": 3,
-     "ft_a": 0,
-     "ht_h": 0,
-     "ht_a": 0,
-     "publication": {
-      "commit": "a74eebd8471ea8a7eb53ba0a48b95fa89fe2258d",
-      "generated_at": "2026-11-21T03:26:04+00:00",
-      "edition_time": "2026-11-21T05:27:17+02:00",
-      "match_date": "2026-11-21T21:00:00Z"
-     }
-    }
-   ],
-   "totals": {
-    "picks": 11,
-    "wins": 9,
-    "losses": 2,
-    "pending": 0,
-    "locked_pending": 0
-   }
   }
  ],
  "cumulated_markets": [
@@ -1554,9 +1490,9 @@
   }
  ],
  "integritate": {
-  "total": 67533,
+  "total": 67738,
   "pastrate": 39365,
-  "nerezolvate": 18685,
+  "nerezolvate": 18890,
   "inghetate_dupa_start": 344,
   "reprogramate_peste_prag": 3,
   "recalibrare_indisponibila": 8765,
@@ -1566,7 +1502,7 @@
  "note": "Cohortă calibrată eligibilă N=34291. Probabilitatea este reconstruită din snapshot-ul brut înghețat și versiunea Platt arhivată disponibilă la acel moment; cazurile cu disponibilitate necunoscută sunt excluse. Aceasta nu certifică blobul efectiv servit sau toate intrările istorice. Regulile de selecție sunt cele din scorecard; FT folosește ținta90 verificată; HT are eligibilitate și N separate. Baza este frecvența evenimentului în cohorta evaluată, iar lift = hit − bază.",
  "recent_journal": {
   "schema": 1,
-  "from": "2026-11-21",
-  "to": "2026-11-30"
+  "from": "2026-11-22",
+  "to": "2026-12-01"
  }
 }
