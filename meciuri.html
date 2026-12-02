@@ -5,26 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://poseidonstats.goatcounter.com https://poseidon-members.poseidonstats.workers.dev; font-src 'self'; base-uri 'self'; form-action 'none';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title data-page-title="page.title.home">POSEIDON — Predicții fotbal azi, probabilități publicate înainte de meci, track record verificabil</title>
-<meta name="description" content="Probabilități publicate și înghețate înainte de meci, track record verificabil zi de zi, audit statistic și dataset public de descărcat. 5 predicții complete gratuit zilnic.">
-<meta property="og:title" content="POSEIDON — Predicții fotbal azi, probabilități publicate înainte de meci, track record verificabil">
-<meta property="og:description" content="Ce șanse reale are meciul de azi? Cifre, nu păreri. 5 predicții complete gratuit zilnic, track record public integral, fără reclame.">
+<title data-page-title="page.title.catalog">POSEIDON — Catalogul meciurilor și probabilitățile zilei</title>
+<meta name="description" content="Caută o echipă, alege data și compară probabilitățile pe meci. Vezi meciurile gratuite și ce include fiecare abonament Poseidon." data-i18n-attr="content:catalog.description">
+<meta property="og:title" content="POSEIDON — Catalogul meciurilor și probabilitățile zilei" data-i18n-attr="content:page.title.catalog">
+<meta property="og:description" content="Caută o echipă, alege data și compară probabilitățile pe meci. Vezi meciurile gratuite și ce include fiecare abonament Poseidon." data-i18n-attr="content:catalog.description">
 <meta property="og:image" content="https://poseidonstats.com/assets/icon-512.png">
 <meta property="og:url" content="https://poseidonstats.com/meciuri.html">
 <link rel="canonical" href="https://poseidonstats.com/meciuri.html">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/style.css?v=20261119-native-pro-anchor">
-<link rel="stylesheet" href="assets/home-modern.css?release=20261129-inainte-start">
-<link rel="stylesheet" href="assets/member-dossier.css?release=20261129-inainte-start">
-<link rel="stylesheet" href="assets/home-visitor.css?release=20261129-inainte-start">
-<script src="assets/home-visitor.js?release=20261129-inainte-start"></script>
-<link rel="stylesheet" href="assets/pro-membership-promo.css">
-<script src="assets/pro-membership-promo.js" defer></script>
+<link rel="stylesheet" href="assets/home-modern.css?release=20261202-remedieri-site">
+<link rel="stylesheet" href="assets/member-dossier.css?release=20261202-remedieri-site">
+<link rel="stylesheet" href="assets/home-visitor.css?release=20261202-remedieri-site">
+<script src="assets/home-visitor.js?release=20261202-remedieri-site"></script>
+<link rel="stylesheet" href="assets/pro-membership-promo.css?release=20261202-remedieri-site">
+<script src="assets/pro-membership-promo.js?release=20261202-remedieri-site" defer></script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1e3a8a">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
-<script src="assets/conversion.js?release=20261129-inainte-start"></script>
+<script src="assets/conversion.js?release=20261202-remedieri-site"></script>
 <script data-goatcounter="https://poseidonstats.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true,"no_events":true}' async src="//gc.zgo.at/count.js"></script>
 <script type="application/ld+json">
 {
@@ -58,81 +58,13 @@
         "ro",
         "en",
         "es",
-        "it"
+        "it",
+        "fr",
+        "id"
       ],
       "publisher": {
         "@id": "https://poseidonstats.com/#organization"
       }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://poseidonstats.com/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Ce primesc gratuit și ce e cu plată?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Gratuit, fără cont: 5 predicții complete în fiecare zi, istoricul zi cu zi și track record-ul integral, inclusiv predicțiile ratate. Cu abonament: restul predicțiilor zilei, livrate pe Discord, plus analiza scrisă per meci la tier-ul Pro. Până pe 29 august 2026 publicam toate predicțiile gratuit; am schimbat modelul ca proiectul să se poată susține, iar Termenii spun negru pe alb ce e gratuit și ce nu."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "De unde vin probabilitățile?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Dintr-un model Poisson cu corecție Dixon-Coles și ratings Bayesian, rulat pe 200.000 de simulări Monte Carlo per meci. Cifra afișată e cea calibrată empiric: dacă modelul brut spune 85% pentru un interval, dar în istoric acolo s-a întâmplat 67%, afișăm 67%, nu 85%."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Vindeți ponturi sau bilete?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Nu. POSEIDON e un site informativ-statistic. Nu combinăm meciuri, nu recomandăm mize, nu avem niciun link către case de pariuri și nu promitem profit. Modelul greșește regulat, iar meciurile ratate rămân publicate."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Cum știu că nu ajustați predicțiile după meci?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Pentru că sunt înghețate înainte. Predicția zilei se generează la 05:30 și se publică înainte de meciuri; jurnalul păstrează apoi fiecare predicție lângă rezultatul real, WIN sau LOSS. Poți verifica rând cu rând în istoric și în track record. Poți descărca jurnalul complet (Date deschise, pe track record) și reface cifrele singur."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Ce primesc, concret, dacă plătesc?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "La ⭐ Basic ($5/lună): alerta zilnică pe Discord, cu selecția calibrată a zilei. La 💎 Pro ($20/lună): tot ce e la Basic, plus analiza scrisă per meci — clasament, formă, H2H, absențe, reconciliate cu cifrele modelului și cu capcanele marcate."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Cum intru pe Discord după ce plătesc?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Alegi tier-ul pe Patreon, apoi conectezi contul de Discord din Patreon (Settings → Apps → Connect Discord). Rolul se acordă automat și îți deschide canalele tier-ului. Detaliat, în cei 4 pași de mai sus."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Pot anula oricând?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Da, direct din contul tău Patreon. Accesul rămâne activ până la finalul perioadei deja plătite, apoi rolul de Discord se retrage automat. Nu stocăm date de card — plata e procesată integral de Patreon."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Pe ce ligi funcționează cel mai bine?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Pe ligile unde calibrarea per-ligă e validată — marcate ✓ calibrat pe site și listate în track record. Pe restul, probabilitățile rămân calibrate global, dar marcăm explicit ⚠️ ligă necalibrată. Tabelul complet, cu bias per ligă, e public."
-          }
-        }
-      ]
     }
   ]
 }
@@ -200,7 +132,7 @@ Statistici informative. Modelul poate greși. Verifică sursa. 18+.
         <a href="#exemplu-pro" class="conversion-visitor-proof" data-i18n="redesign.hero.pro" aria-label="Vezi exemplul Pro" data-i18n-attr="aria-label:redesign.hero.pro" data-conversion="sample" data-conversion-source="hero">Vezi exemplul Pro</a>
       </div>
       <div class="app-store-download">
-        <a href="https://apps.apple.com/ro/app/poseidon-stats/id6824537161" class="app-store-badge">
+        <a href="https://apps.apple.com/app/poseidon-stats/id6824537161" class="app-store-badge">
           <img src="assets/app-store/ro.svg" width="156" height="52" alt="Descarcă din App Store · iPhone" data-i18n-attr="alt:app.download,src:app.store.badge">
         </a>
         <!-- GOOGLE_PLAY_HERO_START -->
@@ -235,9 +167,9 @@ Statistici informative. Modelul poate greși. Verifică sursa. 18+.
         </div>
         <div class="dashboard-market-buttons" role="group" aria-label="Piață" data-i18n-attr="aria-label:dashboard.market.label">
           <button type="button" data-home-market="1x2" data-conversion="market-select" aria-pressed="true">1X2</button>
-          <button type="button" data-home-market="btts" data-conversion="market-select" aria-pressed="false" data-i18n="matchlist.bttsShort" data-i18n-attr="aria-label:dashboard.market.btts">GG</button>
-          <button type="button" data-home-market="over_2_5" data-conversion="market-select" aria-pressed="false" data-i18n="matchlist.overShort" data-i18n-attr="aria-label:dashboard.market.over_2_5">Peste 2,5</button>
-          <button type="button" data-home-market="ht_over_0_5" data-conversion="market-select" aria-pressed="false" data-i18n="matchlist.halfShort" data-i18n-attr="aria-label:dashboard.market.ht_over_0_5">Gol la pauză</button>
+          <button type="button" data-home-market="btts" data-conversion="market-select" aria-pressed="false" data-i18n="matchlist.bttsShort" data-i18n-attr="title:dashboard.market.btts">GG</button>
+          <button type="button" data-home-market="over_2_5" data-conversion="market-select" aria-pressed="false" data-i18n="matchlist.overShort" data-i18n-attr="title:dashboard.market.over_2_5">Peste 2,5</button>
+          <button type="button" data-home-market="ht_over_0_5" data-conversion="market-select" aria-pressed="false" data-i18n="matchlist.halfShort" data-i18n-attr="title:dashboard.market.ht_over_0_5">Gol la pauză</button>
           <button type="button" data-match-favorites aria-pressed="false"><span data-i18n="matchlist.favorites">Favorite</span> <span data-match-favorite-count></span></button>
         </div>
       </div>
@@ -399,10 +331,13 @@ Statistici informative. Modelul poate greși. Verifică sursa. 18+.
           </details>
         </article>
         <article class="conversion-plan conversion-plan-pro" id="abonament-pro" tabindex="-1">
-          <div class="conversion-plan-head"><h3>Pro</h3><div class="conversion-price">$20 <span data-i18n="plans.per">/ lună</span></div></div>
+          <div class="conversion-plan-head"><h3>Pro</h3><div class="conversion-price patreon-price-heading">
+            <div data-pro-membership-promo hidden>3 USD <span data-i18n="proPromo.firstMonth">prima lună</span></div>
+            <div class="patreon-standard-price">20 USD <span data-i18n="plans.per">/ lună</span></div>
+          </div></div>
           <p data-i18n="conversion.pro.summary">Tot ce include Basic, plus analize scrise pentru meciuri selectate.</p>
           <div class="pro-membership-promo pro-membership-promo-card" data-pro-membership-promo hidden>
-            <p><strong data-i18n="proPromo.price">3 USD în prima lună, apoi 20 USD/lună, înainte de taxe.</strong></p>
+            <p><strong data-i18n="proPromo.renewal">Apoi 20 USD/lună, înainte de taxe.</strong></p>
             <p><span data-i18n="proPromo.code">Pentru abonații noi eligibili. Folosește codul la plată pe Patreon.</span> <code>PROFIRST85</code></p>
             <small data-i18n="proPromo.end">Până pe 7 decembrie 2026, ora 12:34 în România.</small>
           </div>
@@ -546,7 +481,7 @@ Statistici informative. Modelul poate greși. Verifică sursa. 18+.
     <div class="oferta-scurta" id="oferta-sus">
       <div class="oferta-rand"><span data-i18n="oferta.gratuit">🆓 <strong>Gratuit, fără cont:</strong> 5 predicții complete pe zi și tot track record-ul</span></div>
       <div class="oferta-rand"><span data-i18n="oferta.basic">⭐ <strong>Basic, 5 $/lună:</strong> toate meciurile zilei, simulatorul, biletele</span><a href="#abonament" class="oferta-btn oferta-btn-basic" data-i18n="oferta.basic.btn">Deblochează</a></div>
-      <div class="oferta-rand"><span data-i18n="oferta.pro">💎 <strong>Pro, 20 $/lună:</strong> plus analizele scrise ale zilei, verificate a doua zi cu scorul real</span><a href="#abonament" class="oferta-btn oferta-btn-pro" data-i18n="oferta.pro.btn">Alege Pro</a></div>
+      <div class="oferta-rand"><span data-i18n="oferta.pro">Analize Pro pentru meciurile selectate</span><a href="#abonament" class="oferta-btn oferta-btn-pro" data-i18n="oferta.pro.btn">Alege Pro</a></div>
       <div class="oferta-linkuri"><a href="#exemplu-pro" class="oferta-link-exemplu" data-i18n="oferta.exemplu">Vezi exemplul de analiză ↓</a> · <a href="#dovada" data-i18n="oferta.dovada">Vezi ce s-a adeverit ↓</a></div>
     </div>
     <div class="trust-line">
@@ -743,15 +678,16 @@ Statistici informative. Modelul poate greși. Verifică sursa. 18+.
     <!-- PRO_TODAY_LIST_END -->
     </details>
     <details class="home-pro-detail">
-      <summary data-i18n="plans.get.h">Ce primești pentru 20 $ pe lună</summary>
+      <summary data-i18n="plans.get.h">Ce include analiza Pro</summary>
     <div class="plans-pro-detail">
-      <h3 data-i18n="plans.get.h">Ce primești pentru 20 $ pe lună</h3>
-      <p data-i18n="plans.get.p">Nu plătești pentru o probabilitate diferită de cea publică. Plătești pentru <strong>cercetarea din spatele ei</strong>. În fiecare zi luăm meciurile unde cifra merită investigată și verificăm contextul care poate confirma sau contrazice modelul. Îți spunem explicit: <strong>modelul spune X, contextul spune Y, de aceea urmărim o piață și le ignorăm pe celelalte.</strong> Pentru fiecare meci primești:</p>
+      <h3 data-i18n="plans.get.h">Ce include analiza Pro</h3>
+      <p data-i18n="plans.get.p">Nu plătești pentru o probabilitate diferită de cea publică. Plătești pentru <strong>cercetarea din spatele ei</strong>. În fiecare zi luăm meciurile unde cifra merită investigată și verificăm contextul care poate confirma sau contrazice modelul. Îți spunem explicit: <strong>modelul spune X, contextul spune Y, de aceea urmărim o piață și le ignorăm pe celelalte.</strong> Pentru fiecare meci selectat primești:</p>
       <div data-i18n="plans.get.list"><ul><li>ce spune modelul și cât de puternică e probabilitatea, cu banda ei istorică</li><li>forma recentă cu scoruri, clasamentul, absențele relevante, H2H când spune ceva</li><li>unde contextul <strong>susține</strong> modelul și unde <strong>îl contrazice</strong></li><li>capcanele pe care modelul numeric nu le vede</li><li>selecțiile analizei, cu probabilitatea publicată pentru fiecare</li></ul></div>
       <p data-i18n="plans.get.after"><strong>A doua zi nu rescriem analiza.</strong> Punem scorul real lângă ce am spus înainte de meci și arătăm unde modelul și contextul au avut dreptate, unde au greșit și unde rezultatul a fost zgomot. <a href="analize/index.html">Toate analizele de până ieri, verificate</a>. Nu promitem profit, nu vindem „ponturi sigure”. Dacă vrei doar probabilitățile, Basic e suficient. Dacă vrei să înțelegi de ce o probabilitate merită sau nu atenție, Pro e pentru tine.</p>
       <h3 data-i18n="plans.day.h">O zi în Pro</h3>
       <div data-i18n="plans.day.list"><ol><li><strong>05:30</strong> — predicțiile zilei sunt generate și înghețate.</li><li><strong>07:30</strong> — apar analizele scrise pentru meciurile alese, pe site (cu contul Patreon) și pe Discord.</li><li><strong>În analiză</strong> — model + context + contradicții + capcane + pick-uri cu probabilitate.</li><li><strong>A doua zi</strong> — scorul final și verificarea analizei, public.</li></ol></div>
-      <p class="plans-steps pro-cta-inline"><a href="https://www.patreon.com/checkout/PoseidonPredictions?rid=28975836" target="_blank" rel="noopener" class="plan-btn plan-btn-pro" data-i18n="plans.pro.btn" data-conversion="plan-outbound" data-conversion-tier="pro" data-conversion-source="legacy">Alege Pro — $20/lună</a> <a href="https://www.patreon.com/checkout/PoseidonPredictions?rid=28975826" target="_blank" rel="noopener" class="plan-btn plan-btn-basic" data-i18n="plans.basic.btn" data-conversion="plan-outbound" data-conversion-tier="basic" data-conversion-source="legacy">Alege Basic — $5/lună</a></p>
+      <p class="plans-steps"><poseidon-patreon-price>20 USD/lună pe site · plată prin Patreon</poseidon-patreon-price></p>
+      <p class="plans-steps pro-cta-inline"><a href="https://www.patreon.com/checkout/PoseidonPredictions?rid=28975836" target="_blank" rel="noopener" class="plan-btn plan-btn-pro" data-i18n="plans.pro.btn" data-conversion="plan-outbound" data-conversion-tier="pro" data-conversion-source="legacy">Alege Pro</a> <a href="https://www.patreon.com/checkout/PoseidonPredictions?rid=28975826" target="_blank" rel="noopener" class="plan-btn plan-btn-basic" data-i18n="plans.basic.btn" data-conversion="plan-outbound" data-conversion-tier="basic" data-conversion-source="legacy">Alege Basic — $5/lună</a></p>
     </div>
     </details>
     <p class="pro-disclaimer" data-i18n="pro.disclaimer">Exemplu real, pe date înghețate. Statistic · informativ · nu sfat de pariere · 18+</p>
@@ -789,7 +725,7 @@ Statistici informative. Modelul poate greși. Verifică sursa. 18+.
 
     <h2 data-i18n="index.h2">Predicții pentru următoarele 7 zile</h2>
     <details class="home-guide">
-      <summary data-i18n="faq.q2">De unde vin probabilitățile?</summary>
+      <summary itemprop="name" data-i18n="faq.q2">De unde vin probabilitățile?</summary>
     <div class="howto" data-i18n="index.howto"><h3>⚽ Cum folosești POSEIDON (în 30 de secunde)</h3><p><strong>1. Alege meciul și piața</strong> Folosește filtrele de sus pentru zi, piață și ligă ca să restrângi lista.</p><p><strong>2. Compară probabilitățile</strong> Citește estimările pentru piețele care te interesează. O probabilitate mai mare nu garantează rezultatul.</p><p><strong>3. Verifică datele și contextul</strong> Consultă detaliile meciului și marcajele de calibrare. Ține cont de informațiile lipsă înainte de a interpreta estimarea.</p><p class="howto-foot">Probabilități calibrate pe meciuri reale — informativ, nu garanție. 18+</p></div>
     <p data-i18n="index.intro">Model Poisson + Dixon-Coles + ratings Bayesian, cu calibrare Platt pe piață. Predicțiile brute sunt înghețate la generare; proveniența evaluării calibrate se verifică separat.</p>
     <div class="card-info" data-i18n="index.cardinfo.body">Probabilitățile folosesc calibrare empirică. Calibrarea și separarea temporală se verifică separat de acuratețea modelului. Istoricul calibrat este reconstruit numai unde există o versiune disponibilă înainte de predicție; nu echivalează cu o copie a paginii publicate. Vezi <a href="track-record.html">track record</a> și proveniența datasetului. Marcajul „ligă necalibrată” indică lipsa validării separate pe ligă.</div>
@@ -842,26 +778,34 @@ Statistici informative. Modelul poate greși. Verifică sursa. 18+.
   <!-- LEAGUES_LINKS_END -->
       <section class="simplify-archive"><h2 data-i18n="nav.analize">Analize</h2><div id="dashboard-analyses"></div></section>
 <section class="plans" id="abonament-detalii" data-conversion-view="pricing">
-    <h2 data-i18n="plans.h2">Pro: analiza scrisă a fiecărui meci — cifra, contextul verificat și capcanele</h2>
-    <p class="plans-lead" data-i18n="plans.lead"><strong>Pro, 20 $ pe lună</strong>: în fiecare dimineață, analizele scrise ale zilei — clasament, formă, H2H, absențe verificate, reconcilierea model–realitate și piețele alese, cu capcanele marcate. Mai sus ai analiza de azi, completă, publicată înainte de meci; verificarea ei apare mâine în arhivă. Dacă vrei doar cifrele, toate meciurile zilei (~2.000 pe săptămână) sunt la <strong>Basic, 5 $ pe lună</strong>. 5 predicții complete pe zi și track record-ul rămân gratuite.</p>
+    <h2 data-i18n="plans.h2">Analize Pro pentru meciurile selectate</h2>
+    <p class="plans-lead" data-i18n="plans.lead"><strong>Pro</strong>: în fiecare dimineață, analizele scrise ale zilei — clasament, formă, H2H, absențe verificate, reconcilierea model–realitate și piețele alese, cu capcanele marcate. Mai sus ai analiza de azi, completă, publicată înainte de meci; verificarea ei apare mâine în arhivă. Dacă vrei doar cifrele, toate meciurile zilei (~2.000 pe săptămână) sunt la <strong>Basic, 5 $ pe lună</strong>. 5 predicții complete pe zi și track record-ul rămân gratuite.</p>
     <p class="plans-free" data-i18n="plans.free">🆓 <strong>Gratuit, fără cont:</strong> 5 predicții complete în fiecare zi, istoricul zi cu zi și track record-ul integral — inclusiv meciurile pe care le-am ratat. Fără reclame.</p>
 
-    <p class="plans-proof" data-i18n="plans.proof"><strong>Verifică înainte să plătești.</strong> Predicțiile sunt generate la 05:30 și înghețate înainte de meci; rezultatul rămâne în istoric și când predicția greșește. Nu plătești pentru o promisiune de profit, plătești pentru acces la datele complete. <a href="track-record.html">Vezi track record-ul</a>.</a>.</p>
+    <p class="plans-proof" data-i18n="plans.proof"><strong>Verifică înainte să plătești.</strong> Predicțiile sunt generate la 05:30 și înghețate înainte de meci; rezultatul rămâne în istoric și când predicția greșește. Nu plătești pentru o promisiune de profit, plătești pentru acces la datele complete. <a href="track-record.html">Vezi track record-ul</a>.</p>
 
     <div class="plan-grid">
       <div class="plan plan-featured">
         <span class="plan-tag" data-i18n="plans.pro.tag">ANALIZA COMPLETĂ</span>
         <div class="plan-name" data-i18n="plans.pro.name">💎 Pro</div>
-        <div class="plan-price">$20 <span data-i18n="plans.per">/ lună</span></div>
+        <div class="plan-price patreon-price-heading">
+            <div data-pro-membership-promo hidden>3 USD <span data-i18n="proPromo.firstMonth">prima lună</span></div>
+            <div class="patreon-standard-price">20 USD <span data-i18n="plans.per">/ lună</span></div>
+          </div>
+        <div class="pro-membership-promo pro-membership-promo-card" data-pro-membership-promo hidden>
+            <p><strong data-i18n="proPromo.renewal">Apoi 20 USD/lună, înainte de taxe.</strong></p>
+            <p><span data-i18n="proPromo.code">Pentru abonații noi eligibili. Folosește codul la plată pe Patreon.</span> <code>PROFIRST85</code></p>
+            <small data-i18n="proPromo.end">Până pe 7 decembrie 2026, ora 12:34 în România.</small>
+          </div>
         <div class="plan-trial" data-i18n="plans.pro.trial">Acces imediat după plată, pe site și pe Discord. Anulezi oricând din contul Patreon.</div>
-        <p class="plan-for" data-i18n="plans.pro.for">Pentru cine vrea să știe <strong>de ce</strong>, nu doar cât. Analizele zilei, pe site și pe Discord, verificate a doua zi cu scorul real. <a href="#exemplu-pro">Vezi analiza de azi</a>.</a>.</p>
+        <p class="plan-for" data-i18n="plans.pro.for">Pentru cine vrea să știe <strong>de ce</strong>, nu doar cât. Analizele zilei, pe site și pe Discord, verificate a doua zi cu scorul real. <a href="#exemplu-pro">Vezi analiza de azi</a>.</p>
         <ul>
           <li data-i18n="plans.pro.f1">Tot ce e la Basic, inclusiv accesul complet pe site</li>
           <li data-i18n="plans.pro.f2">Analizele scrise ale zilei, <strong>pe site</strong> (secțiunea Pro, cu contul Patreon) și pe Discord, în <strong>#analize-pro</strong></li>
           <li data-i18n="plans.pro.f3">Context real verificat: clasament, formă, H2H, absențe</li>
           <li data-i18n="plans.pro.f4">Reconcilierea model–realitate, cu capcanele marcate explicit</li>
         </ul>
-        <a href="https://www.patreon.com/checkout/PoseidonPredictions?rid=28975836" target="_blank" rel="noopener" class="plan-btn plan-btn-pro" data-i18n="plans.pro.btn" data-conversion="plan-outbound" data-conversion-tier="pro" data-conversion-source="legacy">Alege Pro — $20/lună</a>
+        <a href="https://www.patreon.com/checkout/PoseidonPredictions?rid=28975836" target="_blank" rel="noopener" class="plan-btn plan-btn-pro" data-i18n="plans.pro.btn" data-conversion="plan-outbound" data-conversion-tier="pro" data-conversion-source="legacy">Alege Pro</a>
       </div>
 
       <div class="plan">
@@ -895,39 +839,39 @@ Statistici informative. Modelul poate greși. Verifică sursa. 18+.
       <div class="dashboard-benefit"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="17" r="11"/><circle cx="15" cy="17" r="6"/><path d="m15 17 12-12M21 5h6v6"/></svg><span><strong data-i18n="support.noads">Zero reclame</strong><small data-i18n="support.noads.desc">Zero link-uri către case de pariuri. Strict informativ.</small></span></div>
       <a href="metodologie.html" class="gold-button" data-i18n="nav.metodologie">Metodologie</a>
     </div>
-  </section><section class="faq" id="intrebari" tabindex="-1">
+  </section><section class="faq" id="intrebari" tabindex="-1" itemscope itemtype="https://schema.org/FAQPage">
     <h2 data-i18n="faq.h2">Întrebări frecvente</h2>
-    <details class="faq-item">
-      <summary data-i18n="faq.q1">Ce primesc gratuit și ce e cu plată?</summary>
-      <div class="faq-answer" data-i18n="faq.a1">Gratuit, fără cont: <strong>5 predicții complete în fiecare zi</strong>, istoricul zi cu zi și track record-ul integral, inclusiv predicțiile ratate. Cu Basic (5 $/lună): tot site-ul — toate predicțiile zilei cu cifrele complete, simulatorul și biletele — plus selecția pe Discord. Cu Pro (20 $/lună): în plus, analizele scrise per meci. Până pe 29 august 2026 publicam toate predicțiile gratuit; am schimbat modelul ca proiectul să se poată susține, iar Termenii spun negru pe alb ce e gratuit și ce nu.</div>
+    <details class="faq-item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+      <summary itemprop="name" data-i18n="faq.q1">Ce primesc gratuit și ce e cu plată?</summary>
+      <div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><span itemprop="text" data-i18n="faq.a1">Poți citi gratuit cinci predicții complete pe zi și istoricul rezultatelor, inclusiv predicțiile ratate. Basic deblochează toate meciurile zilei. Pro adaugă analize scrise pentru meciurile selectate.</span></div>
     </details>
-    <details class="faq-item">
-      <summary data-i18n="faq.q2">De unde vin probabilitățile?</summary>
-      <div class="faq-answer" data-i18n="faq.a2">Dintr-un model Poisson cu corecție Dixon-Coles și ratings Bayesian, rulat pe 200.000 de simulări Monte Carlo per meci. Cifra afișată e cea <strong>calibrată empiric</strong>: dacă modelul brut spune 85% pentru un interval, dar în istoric acolo s-a întâmplat 67%, afișăm 67%, nu 85%.</div>
+    <details class="faq-item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+      <summary itemprop="name" data-i18n="faq.q2">De unde vin probabilitățile?</summary>
+      <div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><span itemprop="text" data-i18n="faq.a2">Dintr-un model Poisson cu corecție Dixon-Coles și ratings Bayesian, rulat pe 200.000 de simulări Monte Carlo per meci. Cifra afișată e cea <strong>calibrată empiric</strong>: dacă modelul brut spune 85% pentru un interval, dar în istoric acolo s-a întâmplat 67%, afișăm 67%, nu 85%.</span></div>
     </details>
-    <details class="faq-item">
-      <summary data-i18n="faq.q3">Vindeți ponturi sau bilete?</summary>
-      <div class="faq-answer" data-i18n="faq.a3">Nu. POSEIDON e un site informativ-statistic. Nu combinăm meciuri, nu recomandăm mize, nu avem niciun link către case de pariuri și nu promitem profit. Modelul greșește regulat, iar meciurile ratate rămân publicate.</div>
+    <details class="faq-item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+      <summary itemprop="name" data-i18n="faq.q3">Vindeți ponturi sau bilete?</summary>
+      <div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><span itemprop="text" data-i18n="faq.a3">Nu. POSEIDON e un site informativ-statistic. Nu combinăm meciuri, nu recomandăm mize, nu avem niciun link către case de pariuri și nu promitem profit. Modelul greșește regulat, iar meciurile ratate rămân publicate.</span></div>
     </details>
-    <details class="faq-item">
-      <summary data-i18n="faq.q4">Cum știu că nu ajustați predicțiile după meci?</summary>
-      <div class="faq-answer" data-i18n="faq.a4">Pentru că sunt înghețate înainte. Predicția zilei se generează la 05:30 și se publică înainte de meciuri; jurnalul păstrează apoi fiecare predicție lângă rezultatul real, WIN sau LOSS. Poți verifica rând cu rând în istoric și în track record.</div>
+    <details class="faq-item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+      <summary itemprop="name" data-i18n="faq.q4">Cum știu că nu ajustați predicțiile după meci?</summary>
+      <div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><span itemprop="text" data-i18n="faq.a4">Pentru că sunt înghețate înainte. Predicția zilei se generează la 05:30 și se publică înainte de meciuri; jurnalul păstrează apoi fiecare predicție lângă rezultatul real, WIN sau LOSS. Poți verifica rând cu rând în istoric și în track record.</span></div>
     </details>
-    <details class="faq-item">
-      <summary data-i18n="faq.q5">Ce primesc, concret, dacă plătesc?</summary>
-      <div class="faq-answer" data-i18n="faq.a5">La ⭐ Basic ($5/lună): acces complet pe site cu contul Patreon — toate meciurile zilei cu cifrele complete, simulatorul, biletele — și selecția calibrată a zilei pe Discord. La 💎 Pro ($20/lună): tot ce e la Basic, plus analizele scrise per meci, pe site și pe Discord — clasament, formă, H2H, absențe, reconciliate cu cifrele modelului și cu capcanele marcate.</div>
+    <details class="faq-item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+      <summary itemprop="name" data-i18n="faq.q5">Ce primesc, concret, dacă plătesc?</summary>
+      <div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><span itemprop="text" data-i18n="faq.a5">Cu Basic ai toate probabilitățile zilei, simulatorul și biletele. Pe site intri cu Patreon și poți conecta Discord pentru alerte. Pro adaugă analize scrise pentru meciurile selectate, cu forma echipelor, absențe și riscuri.</span></div>
     </details>
-    <details class="faq-item">
-      <summary data-i18n="faq.q6">Cum intru pe Discord după ce plătesc?</summary>
-      <div class="faq-answer" data-i18n="faq.a6">Alegi tier-ul pe Patreon, apoi conectezi contul de Discord din Patreon (Settings → Apps → Connect Discord). Rolul se acordă automat și îți deschide canalele tier-ului. Detaliat, în cei 4 pași de mai sus.</div>
+    <details class="faq-item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+      <summary itemprop="name" data-i18n="faq.q6">Cum intru pe Discord după ce plătesc?</summary>
+      <div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><span itemprop="text" data-i18n="faq.a6">Alegi tier-ul pe Patreon, apoi conectezi contul de Discord din Patreon (Settings → Apps → Connect Discord). Rolul se acordă automat și îți deschide canalele tier-ului. Detaliat, în cei 4 pași de mai sus.</span></div>
     </details>
-    <details class="faq-item">
-      <summary data-i18n="faq.q7">Pot anula oricând?</summary>
-      <div class="faq-answer" data-i18n="faq.a7">Da, direct din contul tău Patreon. Accesul rămâne activ până la finalul perioadei deja plătite, apoi rolul de Discord se retrage automat. Nu stocăm date de card — plata e procesată integral de Patreon.</div>
+    <details class="faq-item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+      <summary itemprop="name" data-i18n="faq.q7">Pot anula oricând?</summary>
+      <div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><span itemprop="text" data-i18n="faq.a7">Da. Anulezi abonamentul acolo unde l-ai cumpărat. Pe site, din contul Patreon. Pe iPhone, din Abonamente în contul Apple. Pe Android, din Abonamente în Google Play. Accesul continuă până la sfârșitul perioadei plătite.</span></div>
     </details>
-    <details class="faq-item">
-      <summary data-i18n="faq.q8">Pe ce ligi funcționează cel mai bine?</summary>
-      <div class="faq-answer" data-i18n="faq.a8">Pe ligile unde calibrarea per-ligă e validată — marcate <span class="ok-tag">✓ calibrat</span> pe site și listate în track record. Pe restul, probabilitățile rămân calibrate global, dar marcăm explicit <span class="warn-tag">⚠️ ligă necalibrată</span>. Tabelul complet, cu bias per ligă, e public.</div>
+    <details class="faq-item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+      <summary itemprop="name" data-i18n="faq.q8">Pe ce ligi funcționează cel mai bine?</summary>
+      <div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><span itemprop="text" data-i18n="faq.a8">Pe ligile unde calibrarea per-ligă e validată — marcate <span class="ok-tag">✓ calibrat</span> pe site și listate în track record. Pe restul, probabilitățile rămân calibrate global, dar marcăm explicit <span class="warn-tag">⚠️ ligă necalibrată</span>. Tabelul complet, cu bias per ligă, e public.</span></div>
     </details>
   </section><section class="support-cta">
     <div class="support-icon">🔱</div>
@@ -957,7 +901,7 @@ Statistici informative. Modelul poate greși. Verifică sursa. 18+.
       </div>
     </div>
 
-    <a href="#abonament" class="support-btn" data-i18n="support.btn">💎 Alege Pro, 20 $ pe lună · ⭐ Basic, 5 $ pe lună</a>
+    <a href="#abonament" class="support-btn" data-i18n="support.btn">Compară Basic și Pro</a>
     <p class="support-note" data-i18n="support.note">Abonament lunar, anulezi oricând. Procesat de Patreon. Cele 5 predicții pe zi și track record-ul rămân gratuite.</p>
     <p class="support-contact">
       <span data-i18n="support.contact">📧 Întrebări, colaborări, feedback:</span> <a href="mailto:contact@poseidonstats.com">contact@poseidonstats.com</a>
@@ -1006,7 +950,7 @@ Statistici informative. Modelul poate greși. Verifică sursa. 18+.
       · <a href="metodologie.html" data-i18n="nav.metodologie">Metodologie</a>
     </section>
     <p class="footer-app-downloads">
-      <a href="https://apps.apple.com/ro/app/poseidon-stats/id6824537161" class="app-store-badge">
+      <a href="https://apps.apple.com/app/poseidon-stats/id6824537161" class="app-store-badge">
         <img src="assets/app-store/ro.svg" width="120" height="40" alt="Descarcă din App Store · iPhone" data-i18n-attr="alt:app.download,src:app.store.badge">
       </a>
       <!-- GOOGLE_PLAY_FOOTER_START -->
@@ -1026,12 +970,12 @@ Statistici informative. Modelul poate greși. Verifică sursa. 18+.
   <div class="dossier-body" data-dossier-body></div>
 </dialog>
 <script>window.PoseidonVisitor?.bootstrapLanguage()</script>
-<script src="assets/members.js?release=20261129-inainte-start"></script>
-<script src="assets/member-dossier.js?release=20261129-inainte-start"></script>
-<script src="assets/country-label.js?release=20261129-inainte-start"></script>
-<script src="assets/home-watchlist.js?release=20261129-inainte-start"></script>
-<script src="assets/home-dashboard.js?release=20261129-inainte-start"></script>
-<script src="assets/app.js?release=20261129-inainte-start"></script>
-<script src="assets/citire.js?v=20261024-onestitate3"></script>
+<script src="assets/members.js?release=20261202-remedieri-site"></script>
+<script src="assets/member-dossier.js?release=20261202-remedieri-site"></script>
+<script src="assets/country-label.js?release=20261202-remedieri-site"></script>
+<script src="assets/home-watchlist.js?release=20261202-remedieri-site"></script>
+<script src="assets/home-dashboard.js?release=20261202-remedieri-site"></script>
+<script src="assets/app.js?release=20261202-remedieri-site"></script>
+<script src="assets/citire.js?release=20261202-remedieri-site"></script>
 </body>
 </html>

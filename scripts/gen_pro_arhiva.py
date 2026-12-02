@@ -42,6 +42,7 @@ from gen_pro_sample import (  # noqa: E402
     pro_market_for_settlement,
     pro_market_label,
 )
+from archive_pages import package_day, protect_history, write_changed
 from archive_copy import NO_PICKS_LOCALIZED, display_pick, lesson_copy, role_badge  # noqa: E402
 
 SITE = Path(__file__).resolve().parent.parent
@@ -611,8 +612,8 @@ def shell(
 <footer>
   <div class="container">
     <p data-i18n="footer.title"><strong>POSEIDON</strong> — model statistic propriu, ratings Bayesian și calibrare Platt pe piață.</p>
-    <p><strong>Informativ.</strong> NU sfat de pariere. NU garanție. Folosește responsabil. <strong>18+</strong>.</p>
-    <p class="muted">Contact: <a href="mailto:contact@poseidonstats.com">contact@poseidonstats.com</a> · <a href="{sus}terms.html">Termeni</a></p>
+    <p data-i18n="footer.disclaimer"><strong>Informativ.</strong> NU sfat de pariere. NU garanție. Folosește responsabil. <strong>18+</strong>.</p>
+    <p class="muted"><span data-i18n="footer.contact">Contact:</span> <a href="mailto:contact@poseidonstats.com">contact@poseidonstats.com</a> · <a href="{sus}terms.html" data-i18n="footer.terms">Termeni</a></p>
   </div>
 </footer>
 </body>
@@ -767,7 +768,7 @@ def html_analiza(item: dict, v: dict, generat: str, lang: str = "ro") -> str:
         ver = f"""
       <div class="pro-verificare">
         <h4 data-i18n="arhiva.verif.h" data-i18n-vars='{{"scor":"{rez["gh"]}-{rez["ga"]}{f" ({rez['hth']}-{rez['hta']})" if rez.get("hth") is not None else ""}"}}'>Verificarea de a doua zi · {rez["gh"]}-{rez["ga"]}{f" (pauză {rez['hth']}-{rez['hta']})" if rez.get("hth") is not None else ""}</h4>
-        <div class="table-wrap"><table class="audit-table"><thead><tr><th data-i18n="arhiva.th.pick">Tip de selecție</th><th data-i18n="arhiva.th.piata">Piața</th><th data-i18n="arhiva.th.anuntat">Anunțat</th><th data-i18n="arhiva.th.rezultat">Rezultat</th></tr></thead><tbody>{"".join(rand) or NO_PICKS_LOCALIZED}</tbody></table></div>
+        <div class="table-wrap" tabindex="0"><table class="audit-table"><thead><tr><th data-i18n="arhiva.th.pick">Tip de selecție</th><th data-i18n="arhiva.th.piata">Piața</th><th data-i18n="arhiva.th.anuntat">Anunțat</th><th data-i18n="arhiva.th.rezultat">Rezultat</th></tr></thead><tbody>{"".join(rand) or NO_PICKS_LOCALIZED}</tbody></table></div>
         <p>{" ".join(extra)}</p>
         <p class="pro-lectie"><strong data-i18n="arhiva.lectia">Lecția:</strong> {lectie}</p>
       </div>"""
@@ -923,6 +924,7 @@ def html_index(zile: list[dict], tot: dict, pe_zi: list[dict], azi: str) -> str:
     <p data-i18n="arhiva.intro.descriptiv" data-i18n-vars='{intro_vars}'>Aici sunt <strong>toate analizele Pro de până ieri</strong>, {n_tot} de la <span data-date="{zile[0]["zi"]}">{_data_ro(zile[0]["zi"])}</span>, reproduse din fișierele originale, plus <strong>verificarea de a doua zi</strong> făcută automat din scorul final. Inclusiv cele care au greșit. Analizele de azi sunt pentru membrii Pro, pe <a href="../index.html#abonament">site și Discord</a>.</p>
   </section>
 
+  <script src="../assets/pro-membership-promo.js?v=20261202-patreon" defer></script>
   <section class="plans-pro-detail">
     <h2 data-i18n="plans.get.h">Ce primești pentru 20 $ pe lună</h2>
     <p data-i18n="plans.get.p">Nu cumperi o probabilitate diferită de cea publică: modelul și calibrarea sunt aceleași pentru toată lumea. Cumperi munca din jurul cifrei. În fiecare dimineață alegem meciurile la care contextul merită citit și, pentru fiecare, primești:</p>
@@ -942,14 +944,14 @@ def html_index(zile: list[dict], tot: dict, pe_zi: list[dict], azi: str) -> str:
       <li><strong>În analiză</strong> — model + context + contradicții + capcane + pick-uri cu probabilitate.</li>
       <li><strong>A doua zi</strong> — scorul final și verificarea analizei, aici, public.</li>
     </ol></div>
-    <p class="plans-steps"><a class="plan-btn plan-btn-pro" href="../index.html#abonament" data-i18n="plans.pro.btn">Alege Pro — $20/lună</a> <span class="muted" data-i18n="unlock.alt">Vrei doar cifrele? Basic, 5 $/lună.</span></p>
+    <p class="plans-steps"><a class="plan-btn plan-btn-pro" href="../index.html#abonament" data-i18n="conversion.pro.cta">Alege Pro</a> <poseidon-patreon-price>20 USD/lună pe Patreon</poseidon-patreon-price> <span class="muted" data-i18n="unlock.alt">Vrei doar cifrele? Basic, 5 $/lună.</span></p>
   </section>
 
   <section class="audit">
     <h2 data-i18n="arhiva.bilant.h" data-i18n-vars='{date_vars}'>Bilanțul selecțiilor, până la <span data-date="{azi}">{_data_ro(azi)}</span></h2>
     <p data-i18n="arhiva.bilant.prospectiv">Bilanț prospectiv: numai analize cu intrări și versiune identificate prin hash, start original UTC și livrare observată înainte de start. Prima analiză eligibilă per meci, apoi primul pick per rol; alegerea nu folosește rezultatul. Fiecare rol este calculat separat. N numără pick-urile evaluabile la 90 de minute, nu toate analizele din arhivă. „Anunțat” este media probabilităților; Wilson jos este limita inferioară 95 %, fără garanția independenței perfecte dintre meciuri.</p>
     <p class="muted" data-i18n="arhiva.bilant.cohorta" data-i18n-vars='{{"total":"{n_tot}","elig":"{n_eligible}","excl":"{n_excluded}"}}'>Arhivă descriptivă: {n_tot} analize. Eligibile prospectiv: {n_eligible}; excluse sau duplicate: {n_excluded}. Analizele vechi fără dovada originală de publicare rămân lizibile, în afara acestui bilanț.</p>
-    <div class="table-wrap"><table class="audit-table"><thead><tr><th data-i18n="arhiva.th.pick">Tip de selecție</th><th>N</th><th data-i18n="arhiva.th.iesit">A ieșit</th><th data-i18n="arhiva.th.wlo">Wilson jos</th><th data-i18n="arhiva.th.anuntat">Anunțat</th><th data-i18n="arhiva.th.dif">Diferența</th></tr></thead><tbody>{rows}</tbody></table></div>
+    <div class="table-wrap" tabindex="0"><table class="audit-table"><thead><tr><th data-i18n="arhiva.th.pick">Tip de selecție</th><th>N</th><th data-i18n="arhiva.th.iesit">A ieșit</th><th data-i18n="arhiva.th.wlo">Wilson jos</th><th data-i18n="arhiva.th.anuntat">Anunțat</th><th data-i18n="arhiva.th.dif">Diferența</th></tr></thead><tbody>{rows}</tbody></table></div>
     <p class="muted" data-i18n="arhiva.bilant.note">Bilanțul evaluează separat fiecare tip de selecție. Rata de reușită nu măsoară profitul.</p>
   </section>
 
@@ -1119,19 +1121,19 @@ def main() -> None:
     if a.dry_run:
         return
     OUT.mkdir(exist_ok=True)
+    protect_history(OUT, zile)
+    registry = json.loads((SITE / "data/public-pro-samples.json").read_text())["samples"]
     for i, z in enumerate(zile):
-        (OUT / f"{z['zi']}.html").write_text(
+        package_day(OUT, z["zi"],
             html_zi(
                 z,
                 rez,
                 zile[i - 1]["zi"] if i else None,
                 zile[i + 1]["zi"] if i + 1 < len(zile) else None,
             ),
-            encoding="utf-8",
+            registry,
         )
-    (OUT / "index.html").write_text(
-        html_index(zile, tot, pe_zi, zile[-1]["zi"]), encoding="utf-8"
-    )
+    write_changed(OUT / "index.html", html_index(zile, tot, pe_zi, zile[-1]["zi"]))
     PP.atomic_json(SITE / "data" / "home-last-result.json", latest_verified_selection(zile, rez))
     print(f"[gen_pro_arhiva] scris {len(zile)} pagini + index în {OUT}")
 

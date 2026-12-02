@@ -221,3 +221,33 @@ test('language changes update an opted-in page title and route the league link w
   assert.equal(title.textContent, 'POSEIDON — Titlu românesc');
   assert.equal(link.getAttribute('href'), '../predictii/index.html#competition');
 });
+
+test('simulator keeps available picks, entered odds and the membership language within one edition', async () => {
+  const ids = ['sim-matches', 'sim-gen-result', 'sim-result', 'sim-odds'];
+  const nodes = new Map(ids.map(id => [id, node(id)]));
+  const context = runtime({getElementById: id => nodes.get(id)},
+    slice('const SIM_MARKETS = {', '\nasync function renderIndex'),
+    slice('function pctClass(p) {', '/* ============== Cifre vii'),
+    slice('function esc(s) {', '/* ============== TRACK RECORD'));
+  const day = '2026-12-02T12:00:00Z';
+  const matches = [1,2].map(n => ({fixture_id: n, home_team: 'H'+n, away_team:'A'+n,
+    free:true, match_date:day, prob_home:.6, prob_away:.35}));
+  const pred = {data:{generated_at:day, matches}, sursa:'public'};
+  Object.assign(context, {i18nGata: async () => {}, showPredictionSource: () => {},
+    loadPredictions: async () => pred, countryLabel: () => '', matchWhen: () => '', nUnits: String});
+  await context.renderSimulator();
+  vm.runInContext("SIM.sel.set('1',{market:'home',prob:.6,meci:'H1 – A1'}); SIM.sel.set('2',{market:'away',prob:.35,meci:'H2 – A2'});", context);
+  nodes.get('sim-odds').value = '2,50';
+  context.LANG = 'fr';
+  await context.renderSimulator();
+  assert.equal((nodes.get('sim-matches').innerHTML.match(/aria-pressed="true"/g) || []).length, 2);
+  assert.match(nodes.get('sim-gen-result').innerHTML,/meciuri\.html\?lang=fr#abonament/);
+  assert(nodes.get('sim-result').innerHTML.includes('sim-compare'));
+  assert.equal(nodes.get('sim-odds').value,'2,50');
+  matches[0].prob_home = null;
+  await context.renderSimulator();
+  assert.equal(vm.runInContext('SIM.sel.size', context), 1);
+  pred.data.generated_at = '2026-12-03T08:00:00Z';
+  await context.renderSimulator();
+  assert.equal(vm.runInContext('SIM.sel.size', context), 0);
+});

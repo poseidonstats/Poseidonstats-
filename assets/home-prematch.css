@@ -16,6 +16,11 @@
 .prematch-panel:empty { display: none; }
 .visitor-home .prematch-panel h2 { color: #eff4f4; font-size: 24px; line-height: 1.14; letter-spacing: -.04em; }
 #prematch-feature { min-width: 0; border-radius: 15px; overflow: hidden; background: #f8f5eb; border: 1px solid #435052; color: #132d31; overflow-wrap: anywhere; }
+/* Reserve space for the first match as its data arrives, including after the offers expire. */
+#prematch-feature:has(.pm-loading) { min-height: 28rem; }
+@media (max-width: 660px) {
+  #prematch-feature:has(.pm-loading) { min-height: 31rem; }
+}
 #prematch-feature .pm-banner { padding: 22px 26px; color: #fff; background: linear-gradient(90deg,#020c14dc,#04101957), linear-gradient(0deg,#041018a6,transparent 82%), #132d31 url(prematch-stadium.webp) center 60% / cover; }
 .pm-banner .pm-league, .pm-kicker { font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: .1em; }
 .pm-banner .pm-kickoff { display: inline-block; border: 1px solid #a4b3aa77; background: #0b1e23d9; border-radius: 6px; padding: 4px 8px; font-size: 13px; font-weight: 650; }

@@ -1,6 +1,25 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 
 export const languages=['ro','en','es','it','fr','id'];
+// Read each published page and language in match order for source-conservation tests.
+export function readArchive(url) {
+ const html=readFileSync(url,'utf8');
+ const meta=html.match(/data-archive-day="([^"]+)" data-pages="(\d+)"/);
+ if(!meta)return html;
+ const groups=[];
+ for(let page=1;page<=Number(meta[2]);page++){
+  const variants=languages.map(lang=>{
+   const chunk=JSON.parse(readFileSync(new URL(`pagini/${meta[1]}/${lang}-${page}.json`,url),'utf8'));
+   return [...chunk.matchAll(/<div class="pro-archive-match"([^>]*) data-lang-grup>(<div data-lang="[a-z]+">[\s\S]*?<\/article><\/div>)<\/div>/g)];
+  });
+  for(let i=0;i<variants[0].length;i++){
+   const translated=[...new Set(variants.map(variant=>variant[i][2]))];
+   groups.push('<div class="pro-archive-match"'+variants[0][i][1]+' data-lang-grup>'+translated.join('')+'</div>');
+  }
+ }
+ return groups.join('');
+}
 export const plain=html=>html.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&#39;|&#x27;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
 export const marketProbability=item=>Number(item.match(/[—–]\s*(?:<strong>)?(\d+(?:[.,]\d+)?)%/)[1].replace(',','.'));
 export const numbers=text=>(text.match(/\d+(?:[.,]\d+)?/g)||[]).map(n=>Number(n.replace(',','.')));

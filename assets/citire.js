@@ -64,18 +64,24 @@
     })();
     return request;
   }
+  function stamp(value) {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value)) return NaN;
+    const [year,month,day,hour,minute,second] = value.match(/\d+/g).slice(0,6).map(Number);
+    return month >= 1 && month <= 12 && day >= 1 && day <= new Date(Date.UTC(year,month,0)).getUTCDate() && hour <= 23 && minute <= 59 && second <= 59 ? Date.parse(value) : NaN;
+  }
+  const editionDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bucharest" });
+  function fresh(generated) {
+    const now = Date.now();
+    return Number.isFinite(generated) && generated <= now && now - generated <= 86400000
+      && editionDate.format(generated) === editionDate.format(now);
+  }
   function renderFor(identity) {
     if (!identity || identity.locked !== false || !["string", "number"].includes(typeof identity.fixture_id) || !/^[1-9]\d*$/.test(String(identity.fixture_id)) || !Number.isSafeInteger(Number(identity.fixture_id))
         || !DATE || typeof DATE.meciuri !== "object" || !DATE.meciuri || Array.isArray(DATE.meciuri) || !Object.hasOwn(DATE.meciuri, String(identity.fixture_id))) return "";
     const c = DATE.meciuri[String(identity.fixture_id)];
-    const stamp = value => {
-      if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value)) return NaN;
-      const [year,month,day,hour,minute,second] = value.match(/\d+/g).slice(0,6).map(Number);
-      return month >= 1 && month <= 12 && day >= 1 && day <= new Date(Date.UTC(year,month,0)).getUTCDate() && hour <= 23 && minute <= 59 && second <= 59 ? Date.parse(value) : NaN;
-    };
-    const generated = stamp(DATE.generated_at), kickoff = c && stamp(c.ko_utc), now = Date.now();
+    const generated = stamp(DATE.generated_at), kickoff = c && stamp(c.ko_utc);
     if (!valid(c) || !Array.isArray(c.echipe) || c.echipe.length !== 2 || c.echipe[0] !== identity.home_team || c.echipe[1] !== identity.away_team
-        || c.ko_utc !== identity.match_date || !Number.isFinite(kickoff) || generated >= kickoff || !Number.isFinite(generated) || generated > now || now - generated > 86400000
+        || c.ko_utc !== identity.match_date || !Number.isFinite(kickoff) || generated >= kickoff || !fresh(generated)
         || typeof c.versiune !== "string" || !c.versiune.startsWith("formule_psg ")) return "";
     return html(c, DATE.test);
   }
@@ -84,12 +90,13 @@
     return content ? `<tr class="dashboard-reading-row" data-reading-for="${esc(identity.fixture_id)}" data-reading-language="${esc(loc())}"><td colspan="6">${content}</td></tr>` : "";
   }
   function aplica(root) {
-    if (!DATE || !DATE.meciuri) return 0;
+    const generated = stamp(DATE?.generated_at);
+    if (!DATE?.meciuri || !fresh(generated)) return 0;
     let n = 0;
     (root || document).querySelectorAll(SELECTOR).forEach(card => {
       if ((card.classList && card.classList.contains("match-locked")) || card.querySelector(".citire")) return;
       const c = DATE.meciuri[card.getAttribute("data-fid")];
-      if (!valid(c)) return;
+      if (!valid(c) || (c.ko_utc && !(generated < stamp(c.ko_utc)))) return;
       const antet = card.querySelector(".match-header");
       (antet || card).insertAdjacentHTML(antet ? "afterend" : "afterbegin", html(c, DATE.test));
       n++;

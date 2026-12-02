@@ -100,7 +100,7 @@ def add_verified_results(site, records):
                             pending.append((path, page, entry["fixture_id"], lang))
         if not pending:
             continue
-        anchors = set(re.findall(r'\bid="m(\d+)"', archive.read_text(encoding="utf-8")))
+        anchors = set(re.findall(r'(?:\bid="m|<option value="m)(\d+)"', archive.read_text(encoding="utf-8")))
         for path, page, fid, lang in pending:
             if str(fid) in anchors:
                 write_if_changed(path, page.replace(ARCHIVE_SLOT, archive_link(day, fid, lang)).encode())
@@ -190,14 +190,15 @@ def render_page(record, lang, text, published, result="", cutoff=None):
 <meta property="og:type" content="article"><meta property="og:locale" content="{LOCALES[lang]}"><meta property="article:published_time" content="{escape(published)}"><meta property="og:url" content="{canonical}"><meta property="og:title" content="{escape(title)} · {labels[0]}">
 <meta property="og:description" content="{escape(description)}"><meta property="og:image" content="{BASE}/analize/meci/{fid}/social.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{escape(title)} · {escape(record['league'])}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../../assets/icon-192.png"><link rel="stylesheet" href="../../../assets/sample-match.css">
-<script data-goatcounter="https://poseidonstats.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="../../../assets/pro-membership-promo.js?v=20261202-patreon" defer></script>
+<script data-goatcounter="https://poseidonstats.goatcounter.com/count" data-goatcounter-settings='{{"no_onload":true,"no_events":true}}' async src="https://gc.zgo.at/count.js"></script>
 <script defer src="../../../assets/conversion.js"></script></head><body>
 <header><div class="top"><a class="brand" href="../../../index.html?lang={lang}"><img src="../../../assets/icon-192.png" width="32" height="32" alt=""> POSEIDON<b>STATS</b></a><details><summary>{LANG_NAMES[lang]}</summary><nav>{choices}</nav></details></div></header>
 <main><article><div class="match"><div class="eyebrow">{labels[0]}</div><h1>{escape(title)}</h1><p class="league">{escape(record['league'])} · <time datetime="{escape(record['match_date'])}">{kickoff_label}</time></p></div>
 <div class="pick"><h2>{labels[1]}</h2><p class="verdict">{para(sections['verdict'])}</p>{''.join(picks)}</div>
 <p class="published">{labels[5]} <time datetime="{escape(published)}">{public_time:%d.%m.%Y · %H:%M %Z}</time></p>
 {''.join(body)}{result or ARCHIVE_SLOT}
-</article><footer><a class="cta" data-conversion="plan-intent" data-conversion-source="sample" data-conversion-tier="pro" href="../../../meciuri.html?lang={lang}#abonament-pro">{labels[7]} →</a><p>{labels[8]}</p></footer>
+</article><footer><a class="cta" data-conversion="plan-intent" data-conversion-source="sample" data-conversion-tier="pro" href="../../../meciuri.html?lang={lang}#abonament-pro">{labels[7]} →</a><p><poseidon-patreon-price>{labels[8]}</poseidon-patreon-price></p></footer>
 <p class="footnote">{labels[9]}</p></main></body></html>"""
 
 

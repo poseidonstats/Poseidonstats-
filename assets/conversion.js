@@ -13,7 +13,7 @@
     basic: 'https://www.patreon.com/checkout/PoseidonPredictions?rid=28975826',
     pro: 'https://www.patreon.com/checkout/PoseidonPredictions?rid=28975836'
   });
-  const SOURCES = ['hero', 'header', 'planstrip', 'legacy', 'dashboard', 'locked-match', 'sample'];
+  const SOURCES = ['promo', 'hero', 'header', 'planstrip', 'legacy', 'dashboard', 'locked-match', 'sample'];
   const ACTIONS = ['plan-intent', 'plan-outbound', 'login', 'predictions', 'sample', 'track-record', 'methodology', 'analyses', 'market-select', 'watch-toggle', 'dossier-open'];
   const VIEWS = ['pricing', 'planstrip', 'sample', 'dashboard'];
   const CAMPAIGNS = {
@@ -55,7 +55,9 @@
   function create(root) {
     const doc = root.document, queue = [], seen = new Set();
     const query = campaignQuery(root.location && root.location.search);
-    const page = ['/meciuri', '/meciuri.html'].includes(root.location?.pathname) ? '/meciuri.html' : '/';
+    const pathname = root.location?.pathname;
+    const page = /^\/analize\/meci\/\d+\/(?:ro|en|es|fr|it|id)\.html$/.test(pathname)
+      ? pathname : (['/meciuri', '/meciuri.html'].includes(pathname) ? '/meciuri.html' : '/');
     const referrer = referralOrigin(doc.referrer);
     const goat = root.goatcounter = root.goatcounter || {};
     // Must run before async count.js. Its automatic calls would otherwise include raw location.search.
@@ -206,7 +208,10 @@
         const store = downloadStore(element.getAttribute('href'));
         if (store) {
           // Count each navigation even when the same visitor clicks twice in a session.
-          if (!ev.defaultPrevented) event('funnel/app-outbound/' + store, true);
+          if (!ev.defaultPrevented) {
+            const placement = element.closest('#oferta-aplicatii') ? '/offer' : '';
+            event('funnel/app-outbound/' + store + placement, true);
+          }
           return;
         }
         decoratePlan(element);

@@ -64,6 +64,13 @@ test('canonical cards keep their match-header attachment without any new kickoff
   assert.equal(C.aplica(root),0,'locked cards never receive a reading');
 });
 
+test('catalogue omits a previous Bucharest edition even when it is less than 24 hours old',async()=>{
+  const data={generated_at:'2026-10-24T20:50:00Z',meciuri:{'123':citire},test:testNr};
+  const C=incarca('ro',data,Date.parse('2026-10-24T21:05:00Z'));
+  await C.incarca();
+  assert.equal(C.aplica({querySelectorAll(){throw Error('expired readings reached a match');}}),0);
+});
+
 test('reading numeric schema rejects hostile interpolation and keeps source separate in six locales',()=>{
   for(const lang of ['ro','en','es','it','fr','id']) {
     const C=incarca(lang),html=C.html({...citire,lam:3.04},testNr);

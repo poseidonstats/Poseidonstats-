@@ -1,23 +1,23 @@
 {
- "generated_at": "2026-12-01T05:50:00+02:00",
+ "generated_at": "2026-12-02T05:50:05+02:00",
  "zile": [
-  "2026-12-01"
+  "2026-12-02"
  ],
  "meciuri": {
-  "1555560": {
+  "1591088": {
    "echipe": [
-    "Ironi Kiryat Shmona",
-    "Maccabi Tel Aviv"
+    "İçel İdmanyurdu Spor",
+    "Karaman Belediyespor"
    ],
    "familia": [
-    "1-2",
-    "0-2"
+    "2-1",
+    "1-1"
    ],
-   "directia": "2",
+   "directia": "1",
    "p1x2": [
-    15,
-    18,
-    67
+    61,
+    21,
+    19
    ],
    "goluri": {
     "interval": [
@@ -25,28 +25,106 @@
      4
     ],
     "cel_mai_probabil": 3,
-    "p_interval": 60
+    "p_interval": 61
    },
    "deschide": {
-    "echipa": "oaspetele",
-    "p": 67
+    "echipa": null,
+    "p": 45
    },
-   "p00_pauza": 27,
+   "p00_pauza": 33,
    "n": [
     20,
     20
    ],
    "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-12-01T18:00:00Z",
-   "zi_ro": "2026-12-01",
-   "liga": "Ligat Ha'al",
-   "tara": "Israel",
-   "lam": 3.4
+   "ko_utc": "2026-12-02T11:00:00Z",
+   "zi_ro": "2026-12-02",
+   "liga": "3. Lig - Group 3",
+   "tara": "Turkey",
+   "lam": 3.07
   },
-  "1557491": {
+  "1560051": {
    "echipe": [
-    "Coventry",
-    "Ipswich"
+    "Slovan Liberec",
+    "Baník Ostrava"
+   ],
+   "familia": [
+    "1-0",
+    "1-1"
+   ],
+   "directia": "1",
+   "p1x2": [
+    52,
+    25,
+    23
+   ],
+   "goluri": {
+    "interval": [
+     1,
+     3
+    ],
+    "cel_mai_probabil": 2,
+    "p_interval": 66
+   },
+   "deschide": {
+    "echipa": null,
+    "p": 60
+   },
+   "p00_pauza": 32,
+   "n": [
+    20,
+    20
+   ],
+   "versiune": "formule_psg 24 oct 2026",
+   "ko_utc": "2026-12-02T17:00:00Z",
+   "zi_ro": "2026-12-02",
+   "liga": "Czech Liga",
+   "tara": "Czech-Republic",
+   "lam": 2.64
+  },
+  "1557490": {
+   "echipe": [
+    "Chelsea",
+    "Crystal Palace"
+   ],
+   "familia": [
+    "2-1",
+    "1-1"
+   ],
+   "directia": "1",
+   "p1x2": [
+    54,
+    21,
+    25
+   ],
+   "goluri": {
+    "interval": [
+     2,
+     4
+    ],
+    "cel_mai_probabil": 3,
+    "p_interval": 59
+   },
+   "deschide": {
+    "echipa": null,
+    "p": 62
+   },
+   "p00_pauza": 25,
+   "n": [
+    20,
+    20
+   ],
+   "versiune": "formule_psg 24 oct 2026",
+   "ko_utc": "2026-12-02T19:30:00Z",
+   "zi_ro": "2026-12-02",
+   "liga": "Premier League",
+   "tara": "England",
+   "lam": 3.54
+  },
+  "1557495": {
+   "echipe": [
+    "Newcastle",
+    "Manchester United"
    ],
    "familia": [
     "1-1",
@@ -54,9 +132,9 @@
    ],
    "directia": "1",
    "p1x2": [
-    46,
+    48,
     23,
-    31
+    28
    ],
    "goluri": {
     "interval": [
@@ -64,23 +142,23 @@
      4
     ],
     "cel_mai_probabil": 3,
-    "p_interval": 60
+    "p_interval": 61
    },
    "deschide": {
     "echipa": null,
-    "p": 54
+    "p": 59
    },
-   "p00_pauza": 24,
+   "p00_pauza": 33,
    "n": [
     20,
     20
    ],
    "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-12-01T20:00:00Z",
-   "zi_ro": "2026-12-01",
+   "ko_utc": "2026-12-02T20:15:00Z",
+   "zi_ro": "2026-12-02",
    "liga": "Premier League",
    "tara": "England",
-   "lam": 3.32
+   "lam": 3.07
   }
  },
  "test": {
@@ -93,7 +171,7 @@
    "hit": 20.5,
    "fix": 19.4,
    "estimator": "proxy: λ doar din profilurile pe 20 de meciuri pe teren (backtest), nu formula completă din producție",
-   "sursa": "/Users/andreeastratulat/odds_decoder/data/rapoarte/backtest_propuneri_psg_2026-10-23.md",
+   "sursa": "backtest_propuneri_psg_2026-10-23.md",
    "nota": "scorul exact e unul din cele două scoruri ale familiei; „fix” = „1-1 sau 1-0” la toate meciurile"
   },
   "directia": {
@@ -102,7 +180,7 @@
    "n": 75996,
    "hit": 48.1,
    "estimator": "proxy: λ doar din profilurile pe 20 de meciuri pe teren (backtest), nu formula completă din producție",
-   "sursa": "/Users/andreeastratulat/odds_decoder/data/rapoarte/backtest_propuneri_psg_2026-10-23.md",
+   "sursa": "backtest_propuneri_psg_2026-10-23.md",
    "nota": "argmax 1 / X / 2 pe grila Poisson; baza naturală e „mereu victoria gazdei”, nu 50 %: nu e măsurată în acest raport"
   },
   "interval": {
@@ -112,7 +190,7 @@
    "hit": 60.8,
    "fix": 58.5,
    "estimator": "proxy: λ doar din profilurile pe 20 de meciuri pe teren (backtest), nu formula completă din producție",
-   "sursa": "/Users/andreeastratulat/odds_decoder/data/rapoarte/analiza_psg_backtest_2026-10-20.md",
+   "sursa": "analiza_psg_backtest_2026-10-20.md",
    "train": {
     "set": "TRAIN",
     "n": 100866,
@@ -137,7 +215,7 @@
     "n": 10582
    },
    "estimator": "proxy: λ doar din profilurile pe 20 de meciuri pe teren (backtest), nu formula completă din producție",
-   "sursa": "/Users/andreeastratulat/odds_decoder/data/rapoarte/backtest_propuneri_psg_2026-10-23.md",
+   "sursa": "backtest_propuneri_psg_2026-10-23.md",
    "nota": "primul gol până la pauză (meciuri cu gol și minute); echipa spusă doar de la 65 %"
   },
   "p00_pauza": {
@@ -149,9 +227,16 @@
    "medie_reala": 27.7,
    "baza_bss": "rata de 0-0 la pauză din TRAIN (29,1 %)",
    "estimator": "proxy: λ doar din profilurile pe 20 de meciuri pe teren (backtest), nu formula completă din producție",
-   "sursa": "/Users/andreeastratulat/odds_decoder/data/rapoarte/analiza_psg_backtest_2026-10-20.md",
+   "sursa": "analiza_psg_backtest_2026-10-20.md",
    "nota": "e^(−λ_R1), Brier skill față de rata din train"
   }
  },
- "nota": "Citire din echipe (forțe ajustate, profilurile pe 20 de meciuri pe teren, xG; sezonul soccerstats doar la cine deschide), nu din preț. Numerele de test sunt pe o variantă simplificată a formulei (λ doar din profiluri), split temporal, fiecare cu N-ul ei; formula completă are deocamdată doar un diagnostic descriptiv pe un eșantion de 3.189 meciuri din test (backtest_formula_psg_2026-10-23.md), nu o validare finală. Fiecare citire intră în bilanțul de a doua zi, cu rezultatele din API-Football."
+ "nota": "Citire din echipe (forțe ajustate, profilurile pe 20 de meciuri pe teren, xG; sezonul soccerstats doar la cine deschide), nu din preț. Numerele de test sunt pe o variantă simplificată a formulei (λ doar din profiluri), split temporal, fiecare cu N-ul ei; formula completă are deocamdată doar un diagnostic descriptiv pe un eșantion de 3.189 meciuri din test (backtest_formula_psg_2026-10-23.md), nu o validare finală. Fiecare citire intră în bilanțul de a doua zi, cu rezultatele confirmate.",
+ "free_fixture_ids": [
+  "1557490",
+  "1557495",
+  "1560051",
+  "1582511",
+  "1591088"
+ ]
 }

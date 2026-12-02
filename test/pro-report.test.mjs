@@ -1,7 +1,9 @@
+import {readArchive} from './helpers/pro-sample.mjs';
 import test from 'node:test';
 import {proSample as sampleSlots} from './fixtures/pro-sample.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
+import {readFile} from 'node:fs/promises';
 import report from '../assets/pro-report.js';
 
 test('tagged archive role persists for selection recognition and stays out of presentation', () => {
@@ -18,7 +20,7 @@ test('tagged archive role persists for selection recognition and stays out of pr
 });
 import protectedContext from '../assets/pro-context.js';
 import {proSample,plain,marketProbability} from './helpers/pro-sample.mjs';
-const source=readFileSync(new URL('../analize/2026-11-16.html',import.meta.url),'utf8');
+const source=readArchive(new URL('../analize/2026-11-16.html',import.meta.url));
 const bodies=[...source.matchAll(/<div class="pro-visible">([\s\S]*?)\n      <\/div>\n    <\/article>/g)].map(m=>m[1]);
 
 test('dossier shows verified counts and similar estimates for the exact official market and match', t=>{
@@ -113,7 +115,7 @@ test('legitimate archived samples with two and three markets satisfy the same co
   ['analize/2026-11-16.html',['Sorrento','SS Monopoli'],[82,66]],
   ['analize/2026-11-17.html',['Burgess Hill Town','Brentwood Town'],[87,70,64]]
  ]){
-  const sample=proSample(readFileSync(new URL('../'+file,import.meta.url),'utf8'));
+  const sample=proSample(readArchive(new URL('../'+file,import.meta.url)));
   assert.deepEqual([sample.home,sample.away],teams);
   for(const variant of sample.variants)assert.deepEqual(variant.markets.map(marketProbability),probabilities);
   assertSampleConserved(sample);
@@ -181,13 +183,20 @@ test('historical mixed Markdown/strong prefixes preserve market, probability and
   assert.equal(report.cleanReview('<tr><td>'+label+'</td><td>X2</td><td>66%</td><td>LOSS</td></tr>'),'<tr><td>X2</td><td>66%</td><td>LOSS</td></tr>');
  }
 });
-test('all existing recognized archive bodies keep evaluated rows and remove observed leading tiers',t=>{
+test('all existing recognized archive bodies keep evaluated rows and remove observed leading tiers',async t=>{
  const dir=new URL('../analize/',import.meta.url);let bodiesCount=0,markets=0,files=0;
  const tier=/^(?:\s|[🔒🎯💎]|\*|-)*(?:Base|Main pick|Main|Bold pick|Bold|Curajos|Arriesgado|Atrevido|Coraggioso|Bază|Principal|Principale|Audaz|Audace|Audacieux|Utama|Berani|Dasar|Siguranță|Safe pick|Safe|Safety|Seguridad|Sicurezza|Sécurité|Aman|Keamanan|Banker|Core|Foundation)\s*:/iu;
- for(const name of readdirSync(dir).filter(x=>/^\d.*\.html$/.test(x))){files++;const html=readFileSync(new URL(name,dir),'utf8');for(const m of html.matchAll(/<div class="pro-visible">([\s\S]*?)\n      <\/div>\n    <\/article>/g)){
+ for(const name of readdirSync(dir).filter(x=>/^\d.*\.html$/.test(x))){
+  files++;
+  const chunks=new URL('pagini/'+name.slice(0,-5)+'/',dir);
+  const names=readdirSync(chunks).filter(file=>file.endsWith('.json'));
+  for(let offset=0;offset<names.length;offset+=12){
+   const parts=await Promise.all(names.slice(offset,offset+12).map(async file=>JSON.parse(await readFile(new URL(file,chunks),'utf8'))));
+   const html=parts.join('');
+   for(const m of html.matchAll(/<div class="pro-visible">([\s\S]*?)\n      <\/div>\n    <\/article>/g)){
   const r=report.sections(m[1]);if(!r.thesis.length)continue;bodiesCount++;assert.equal(r.original,m[1]);for(const market of r.markets){markets++;assert(!tier.test(market.replace(/<[^>]+>/g,'')),name+' '+market.slice(0,120));}
   for(const old of r.review){const clean=report.cleanReview(old);assert.equal((old.match(/<tr\b/g)||[]).length,(clean.match(/<tr\b/g)||[]).length);for(const p of old.match(/\d+(?:[.,]\d+)?\s*%/g)||[])assert(clean.includes(p));}
- }}
+ }}}
  assert(bodiesCount>7000);t.diagnostic(`${files} files; ${bodiesCount} recognized report bodies; ${markets} market entries checked`);
 });
 

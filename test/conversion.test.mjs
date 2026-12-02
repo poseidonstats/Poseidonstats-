@@ -348,3 +348,29 @@ test('sample insertion targets relocated legacy pricing and retains old-page fal
     assert.equal(queries[0],'#abonament-detalii .plan-grid');assert.equal(removed.length,1);assert.equal(inserted[0][0],'beforebegin');
   }
 });
+
+test('public match pages keep their own safe path and suppress the automatic counter', () => {
+  const path = '/analize/meci/1570555/ro.html';
+  const env = environment('?email=person@example.test');
+  env.root.location.pathname = path;
+  const funnel = tracker(env);
+  env.ready();
+  funnel.mount();
+  assert.deepEqual(env.calls.map(call => call.p), [path]);
+  assert.equal(env.calls[0].q, '');
+  const sample = readFileSync(new URL('..' + path, import.meta.url), 'utf8');
+  assert.match(sample, /data-goatcounter-settings='\{"no_onload":true,"no_events":true\}'/);
+});
+
+test('the Patreon offer and promotional store links identify their placement just once', () => {
+  const env = environment();
+  const funnel = tracker(env);
+  env.ready();
+  funnel.mount();
+  const banner = link({href:'meciuri.html#abonament-pro','data-conversion':'plan-intent','data-conversion-source':'promo','data-conversion-tier':'pro'});
+  const badge = link({href:'https://play.google.com/store/apps/details?id=com.poseidonstats.app'},[],{'#oferta-aplicatii':{}});
+  for (const target of [banner,badge]) env.listeners.click[0]({type:'click',target});
+  assert.deepEqual(env.calls.slice(1).map(call => call.p), ['funnel/plan-intent/promo/pro','funnel/app-outbound/google-play/offer']);
+  const home=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  assert.match(home, /<a[^>]*data-conversion-source="promo"[^>]*>/);
+});

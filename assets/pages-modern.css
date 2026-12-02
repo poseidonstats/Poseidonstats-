@@ -3,7 +3,7 @@
 .secondary-modern main > section { min-width: 0; margin: 0 0 24px; padding: 24px; border: 1px solid var(--dash-line); border-radius: 9px; background: var(--dash-panel); }
 .secondary-modern main > .intro { padding: 28px; border-left: 3px solid var(--dash-gold); background: linear-gradient(120deg, #0a2131, #061725); color: var(--dash-text); }
 body.secondary-modern.home-modern.is-member .intro { display: block; }
-.secondary-modern .intro h2 { margin-bottom: 12px; font-size: 30px; line-height: 1.25; }
+.secondary-modern .intro :is(h1, h2) { margin-bottom: 12px; font-size: 30px; line-height: 1.25; }
 .secondary-modern main :is(h3, h4) { color: #eaf1f6; line-height: 1.45; }
 .secondary-modern main h3 { font-size: 21px; margin-bottom: 12px; }
 .secondary-modern main h4 { font-size: 17px; margin-bottom: 9px; }
@@ -72,7 +72,7 @@ body.secondary-modern.home-modern.is-member .intro { display: block; }
   .secondary-modern main.container { padding-top: 20px; }
   .secondary-modern main > section { padding: 18px 15px; margin-bottom: 18px; }
   .secondary-modern main > .intro { padding: 21px 18px; }
-  .secondary-modern .intro h2 { font-size: 25px; }
+  .secondary-modern .intro :is(h1, h2) { font-size: 25px; }
   .secondary-modern main h3 { font-size: 20px; }
   .secondary-modern main h4 { font-size: 17px; }
   .secondary-modern main :is(p, li) { font-size: 14px; }
@@ -87,7 +87,7 @@ body.secondary-modern.home-modern.is-member .intro { display: block; }
   .secondary-modern .support-btn-compact { width: 100%; text-align: center; font-size: 13px; }
 }
 /* Methodology retains the original formulas and reading order. */
-.method-modern main > section > h2 { margin-bottom: 22px; font-size: 30px; line-height: 1.3; }
+.method-modern main > section > :is(h1, h2) { margin-bottom: 22px; font-size: 30px; line-height: 1.3; }
 .method-modern main > section > h3 { margin-top: 27px; padding-top: 20px; border-top: 1px solid #1c3d52; }
 .method-modern main pre { white-space: pre; overflow-wrap: normal; line-height: 1.8; }
 /* Generated analysis pages receive these classes from the existing translation bootstrap. */
@@ -117,7 +117,7 @@ body.secondary-modern.home-modern.is-member .intro { display: block; }
 .analysis-modern .pro-zile a { font-weight: 600; }
 .analysis-modern .plans-pro-detail { background: #091e2d; border-color: #2a485d; }
 @media (max-width: 600px) {
-  .method-modern main > section > h2, .analysis-modern main h1 { font-size: 25px; }
+  .method-modern main > section > :is(h1, h2), .analysis-modern main h1 { font-size: 25px; }
   .analysis-modern .pro-card-head { padding: 15px; font-size: 14px; }
   .analysis-modern .pro-visible { padding: 17px 15px; font-size: 14px; }
   .analysis-modern .pro-verificare { padding: 14px 12px; }
@@ -202,6 +202,8 @@ body:not(.home-modern) .rand-liber td { border-color: #315b49; }
 body:not(.home-modern) .blocat-link { color: #e3c56e; }
 body:not(.home-modern) .plans-free { background: #12372c; border-color: #315b49; color: #a3deba; }
 body:not(.home-modern) :is(.num-win, .piata-max) { color: #83deb0; }
+body:not(.home-modern) .piata-max, .secondary-modern .piata-max { background: #193e34; color: #b7efd1; }
+body :is(.table-wrap, .calibration-card, #cumulat-stats, pre)[tabindex="0"]:focus-visible { outline: 2px solid #e6bd62; outline-offset: 2px; }
 body:not(.home-modern) .num-loss { color: #f4a0a5; }
 body:not(.home-modern) .pick-row { background: #12372c; border-color: #3c7459; color: #a0e6bd; }
 body:not(.home-modern) .pick-row.pick-loss { background: #3c2530; border-color: #a55b6b; color: #f1afb4; }
@@ -235,5 +237,5 @@ body:not(.home-modern) .arhiva-list li { padding-block: 7px; }
 .secondary-modern .rand-liber td { border-color: #315b49; }
 .secondary-modern .rand-blocat td { color: #9fb5c6; }
 .secondary-modern .rand-blocat td:nth-child(2) strong { color: #c7d8e4; }
-.secondary-modern .piata-max { color: #83deb0; }
+
 .secondary-modern .blocat-link { color: #e3c56e; }

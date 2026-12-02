@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
 """Conținut static zilnic pentru SEO — rulat de daily_publish.sh la fiecare publish.
 
-Face trei lucruri:
+Actualizează două secțiuni:
   1. Rescrie secțiunea dintre markerii DAILY_STATIC din meciuri.html cu numărul
      meciurilor zilei și accesul la filtre. Vizitatorul alege piața; nu generăm
      un pariu principal sau un clasament după probabilitate.
   2. Rescrie secțiunea dintre markerii PROOF_STATIC din meciuri.html cu tabelul
      „ce s-a adeverit" din data/history.json (cumulated_markets) — dovada de
      conversie de pe homepage, statică pentru crawler și niciodată inventată.
-  3. Actualizează <lastmod> în sitemap.xml pentru paginile cu changefreq daily
-     (era înghețat la 2026-06-11 — semnal de site mort pentru crawler).
 
 26 oct 2026: rezumatul zilei nu mai selectează automat piețe. Tabelul istoric
 și cifrele lui rămân neschimbate.
@@ -43,7 +41,6 @@ HIST = SITE / "data" / "history.json"
 AUDIT = SITE / "data" / "audit.json"
 I18N = SITE / "assets" / "i18n.json"
 INDEX = SITE / "meciuri.html"
-SITEMAP = SITE / "sitemap.xml"
 
 START = "<!-- DAILY_STATIC_START -->"
 END = "<!-- DAILY_STATIC_END -->"
@@ -328,26 +325,9 @@ def update_index() -> None:
     INDEX.write_text(new)
 
 
-def update_sitemap() -> None:
-    today = bucharest_today().date().isoformat()
-    xml = SITEMAP.read_text()
-
-    # lastmod la zi DOAR pentru URL-urile cu changefreq daily
-    def bump(m: re.Match) -> str:
-        block = m.group(0)
-        if "<changefreq>daily</changefreq>" in block:
-            block = re.sub(
-                r"<lastmod>[^<]*</lastmod>", f"<lastmod>{today}</lastmod>", block
-            )
-        return block
-
-    SITEMAP.write_text(re.sub(r"<url>.*?</url>", bump, xml, flags=re.S))
-
-
 if __name__ == "__main__":
     update_index()
     update_proof()
-    update_sitemap()
     print(
-        f"[gen_static_daily] OK — meciuri.html + sitemap.xml la {bucharest_today().date().isoformat()}"
+        f"[gen_static_daily] OK — meciuri.html la {bucharest_today().date().isoformat()}"
     )

@@ -15,7 +15,7 @@ test('the hero shows both store badges under its actions without a separate Engl
   const hero = homepage.slice(homepage.indexOf('<section class="dashboard-opening">'), homepage.indexOf('id="dashboard"'));
   const downloads = hero.match(/class="dashboard-hero-actions">[\s\S]*?<\/div>\s*<div class="app-store-download">([\s\S]*?)<\/div>/)?.[1];
   assert.ok(downloads, 'store badges directly follow the hero actions');
-  assert.match(downloads, /href="https:\/\/apps\.apple\.com\/ro\/app\/poseidon-stats\/id6824537161"/);
+  assert.match(downloads, /href="https:\/\/apps\.apple\.com\/app\/poseidon-stats\/id6824537161"/);
   assert.match(downloads, /href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.poseidonstats\.app"/);
   assert.doesNotMatch(hero, /dashboard-language-entry|href="\/en\/predictions\/index\.html"/);
 });
@@ -186,7 +186,7 @@ test('catalogue market filters use translated labels and HTML entries use the se
   // The per-metric TEST-N honesty contract superseded reading-frozen1. Check the current asset and cache key together.
   const readingSource=readFileSync(new URL('../assets/citire.js',import.meta.url),'utf8');
   assert(readingSource.includes('nN(t.familia)') && readingSource.includes('nN(t.interval)') && readingSource.includes('nN(t.directia)'));
-  assert(html.includes('assets/citire.js?v=20261024-onestitate3'));
+  assert(html.includes(`assets/citire.js?release=${release}`));
   assert(!html.includes('assets/citire.js?v=20261024-reading-frozen1'));
 });
 

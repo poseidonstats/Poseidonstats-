@@ -61,6 +61,6 @@ test('actual Track record renderer interpolates low-sample label and title in al
     assert(html.includes(`>${dictionary[language]['tr.bt.lowsample']}</span>`),`${language}: translated low-sample label`);
     assert(!html.includes('${tt('),'no unevaluated template syntax is visible');
     assert(html.includes(`<td>${calibration.markets[0].buckets[0].n} <span`),'source N is preserved');
-    assert(html.includes('style="opacity:.45"'),'existing low-sample visibility treatment is retained');
+    assert(!/<tr[^>]*opacity\s*:/.test(html),'low-sample rows preserve full text contrast');
   }
 });

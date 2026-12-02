@@ -676,7 +676,7 @@ def html_audit(a: dict) -> str:
         "pantă sub 1 = prea încrezător la extreme, intercept peste 0 = subestimează evenimentul). Cifrele reconstruiesc retrospectiv probabilitățile din snapshot-ul brut "
         'și numai versiunile Platt arhivate disponibile înaintea acelui snapshot. Rândurile fără această dovadă sunt excluse. Reconstrucția nu dovedește conținutul exact servit sau întregul input istoric. Coloana „BSS brut" = același snapshot fără calibrare. '
         "Comparația cu prețul de închidere este descriptivă; o diferență mică de log loss nu demonstrează un avantaj predictiv general — vezi ultimul tabel.</p>",
-        '  <div class="table-wrap"><table class="audit-table"><thead><tr><th data-i18n="audit.th.piata">Piață</th><th>N</th><th data-i18n="audit.th.rata">Rata reală</th><th>Brier</th><th>BSS</th><th data-i18n="audit.th.bssbrut">BSS brut</th><th>log loss</th><th>ECE</th><th data-i18n="audit.th.panta">pantă</th><th data-i18n="audit.th.intercept">intercept</th></tr></thead><tbody>',
+        '  <div class="table-wrap" tabindex="0"><table class="audit-table"><thead><tr><th data-i18n="audit.th.piata">Piață</th><th>N</th><th data-i18n="audit.th.rata">Rata reală</th><th>Brier</th><th>BSS</th><th data-i18n="audit.th.bssbrut">BSS brut</th><th>log loss</th><th>ECE</th><th data-i18n="audit.th.panta">pantă</th><th data-i18n="audit.th.intercept">intercept</th></tr></thead><tbody>',
     ]
     for p in a["piete"]:
         L.append(
@@ -692,7 +692,7 @@ def html_audit(a: dict) -> str:
             continue
         summary_vars = _vars({"nume": _nume(p), "n": str(p["n"])})
         L.append(
-            f'  <details><summary data-i18n="audit.sum" data-i18n-vars=\'{summary_vars}\'>{_nume(p)} — {p["n"]} predicții</summary><div class="fiab-wrap">{svg_fiabilitate(p["intervale"])}</div><div class="table-wrap"><table class="audit-table"><thead><tr><th data-i18n="audit.th.interval">interval</th><th>N</th><th data-i18n="audit.th.spus">modelul spunea</th><th data-i18n="audit.th.iesit">s-a întâmplat</th><th data-i18n="audit.th.wlo">Wilson 95 % jos</th><th data-i18n="audit.th.dif">diferență</th></tr></thead><tbody>'
+            f'  <details><summary data-i18n="audit.sum" data-i18n-vars=\'{summary_vars}\'>{_nume(p)} — {p["n"]} predicții</summary><div class="fiab-wrap">{svg_fiabilitate(p["intervale"])}</div><div class="table-wrap" tabindex="0"><table class="audit-table"><thead><tr><th data-i18n="audit.th.interval">interval</th><th>N</th><th data-i18n="audit.th.spus">modelul spunea</th><th data-i18n="audit.th.iesit">s-a întâmplat</th><th data-i18n="audit.th.wlo">Wilson 95 % jos</th><th data-i18n="audit.th.dif">diferență</th></tr></thead><tbody>'
         )
         for b in p["intervale"]:
             L.append(
@@ -719,7 +719,7 @@ def html_audit(a: dict) -> str:
             "Dacă adăugarea modelului nu scade log loss-ul pieței, modelul nu știe nimic în plus față de cotă.</p>"
         )
         L.append(
-            '  <div class="table-wrap"><table class="audit-table"><thead><tr><th data-i18n="audit.th.piata">Piață</th><th>N</th><th data-i18n="audit.th.bss_model">BSS model</th><th data-i18n="audit.th.bss_piata">BSS piață</th><th data-i18n="audit.th.ll_model">log loss model</th><th data-i18n="audit.th.ll_piata">log loss piață</th><th data-i18n="audit.th.ece_model">ECE model</th><th data-i18n="audit.th.ece_piata">ECE piață</th>'
+            '  <div class="table-wrap" tabindex="0"><table class="audit-table"><thead><tr><th data-i18n="audit.th.piata">Piață</th><th>N</th><th data-i18n="audit.th.bss_model">BSS model</th><th data-i18n="audit.th.bss_piata">BSS piață</th><th data-i18n="audit.th.ll_model">log loss model</th><th data-i18n="audit.th.ll_piata">log loss piață</th><th data-i18n="audit.th.ece_model">ECE model</th><th data-i18n="audit.th.ece_piata">ECE piață</th>'
             '<th data-i18n="audit.th.test_n">test: N</th><th data-i18n="audit.th.ll_piata">log loss piață</th><th data-i18n="audit.th.piata_model">piață + model</th><th data-i18n="audit.th.coef">coeficient model</th></tr></thead><tbody>'
         )
         for v in vs.values():
@@ -749,7 +749,7 @@ def html_audit(a: dict) -> str:
             '  <h4 data-i18n="audit.h4.piata">Modelul față de piață — pe meciurile la care avem cota casei la ora predicției</h4>'
         )
         L.append(
-            '  <div class="table-wrap"><table class="audit-table"><thead><tr><th data-i18n="audit.th.piata">Piață</th><th>N</th><th data-i18n="audit.th.bss_model">BSS model</th><th data-i18n="audit.th.bss_piata">BSS piață</th><th data-i18n="audit.th.brier_model">Brier model</th><th data-i18n="audit.th.brier_piata">Brier piață</th><th data-i18n="audit.th.ece_model">ECE model</th><th data-i18n="audit.th.ece_piata">ECE piață</th></tr></thead><tbody>'
+            '  <div class="table-wrap" tabindex="0"><table class="audit-table"><thead><tr><th data-i18n="audit.th.piata">Piață</th><th>N</th><th data-i18n="audit.th.bss_model">BSS model</th><th data-i18n="audit.th.bss_piata">BSS piață</th><th data-i18n="audit.th.brier_model">Brier model</th><th data-i18n="audit.th.brier_piata">Brier piață</th><th data-i18n="audit.th.ece_model">ECE model</th><th data-i18n="audit.th.ece_piata">ECE piață</th></tr></thead><tbody>'
         )
         for k, v in vs.items():
             L.append(

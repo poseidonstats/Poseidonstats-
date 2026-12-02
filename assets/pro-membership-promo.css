@@ -10,6 +10,7 @@
   margin-block: 0 18px;
   background: #102333;
 }
+.patreon-price-heading [data-pro-membership-promo]:not([hidden]) + .patreon-standard-price { display: none; }
 .pro-membership-promo-card p { margin: 0 0 5px; }
 .pro-membership-promo-card small { display: block; color: #b8cbd9; }
 .pro-membership-promo-card code { color: #ecc974; white-space: nowrap; }

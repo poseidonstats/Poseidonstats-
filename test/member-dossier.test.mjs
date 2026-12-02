@@ -172,3 +172,38 @@ test('the generated preview links its own public article and restores the origin
   await mount(url);
   assert.equal(link,null);
 });
+
+test('both archive result links keep the UI language and match when the source and browser languages differ', async () => {
+  const script = source('member-dossier.js');
+  const functions = script.slice(script.indexOf('  function watchResult('), script.indexOf('  async function fetchDossier('));
+  const day = '2026-11-21', fixture = 1575226, requests = [];
+  const card = {
+    closest: () => ({dataset:{lang:'en'}}),
+    querySelector: () => ({textContent:'2–1'}),
+    querySelectorAll: () => [],
+  };
+  const archive = {
+    querySelector: () => ({dataset:{date:day}}),
+    querySelectorAll: () => [card],
+  };
+  const env = {
+    fetch: async path => { requests.push(path); return {ok:true}; },
+    archivedMatch: async () => archive,
+    navigator: {language:'ro-RO'}, document: {documentElement:{lang:'fr'}},
+    text: (tag,textContent) => ({tag,textContent}), label: key => key, stillOpen: () => true,
+  };
+  const {watchResult,watchSampleResult} = runInNewContext(functions + '\n({watchResult,watchSampleResult})',env);
+  const state = {day,fixture,lang:'fr',sourceLang:'en',kickoff:0,controller:new AbortController()};
+  const report = {archiveReviewLabels: () => ({open:'Voir le match',final:'Score final'})};
+  let dossierLink, sampleLink;
+  const panel = {setAttribute(){},removeAttribute(){},replaceChildren(line,link){dossierLink=link;}};
+  const review = {open:true,dataset:{},addEventListener(){},querySelector:()=>panel};
+  watchResult({isConnected:true,classList:{contains:()=>false},querySelector:()=>review},state,report);
+  const sample = {isConnected:true,dataset:{},after(link){sampleLink=link;}};
+  await watchSampleResult([{querySelector:()=>sample}],state,null,report);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(requests,[`analize/${day}.html`,`analize/${day}.html`]);
+  for (const link of [dossierLink,sampleLink]) {
+    assert.equal(link?.href,`analize/${day}.html?lang=fr#m${fixture}`);
+  }
+});

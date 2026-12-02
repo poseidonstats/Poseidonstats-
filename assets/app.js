@@ -5,7 +5,7 @@ const CALIB_URL = "data/calibration.json";
 const FORWARD_URL = "data/forward.json";
 const HISTORY_URL = "data/history.json";
 const SCORECARD_URL = "data/scorecard.json";
-const I18N_URL = "assets/i18n.json?release=20261129-inainte-start";
+const I18N_URL = "assets/i18n.json?release=20261202-remedieri-site";
 
 // Scorecard skill per piață (din backtest OOS), folosit pentru contextul piețelor.
 let SCORECARD = {};                       // key -> card (label, tier, threshold, skill_stars, lift_pp, hit)
@@ -601,7 +601,7 @@ function renderUnlockCta(nLocked, nLockedAzi = null) {
     <p class="unlock-steps">${tt("unlock.steps", "3 pași: alegi Pro sau Basic pe Patreon → apeși „Intră cu Patreon” aici pe site → accesul se deschide pe loc.")}
       <span class="muted">${tt("unlock.cancel", "Plata se face la Patreon, cu card sau PayPal; anulezi oricând din contul tău Patreon, iar accesul rămâne până la sfârșitul perioadei plătite.")}</span></p>
     <div class="unlock-btns">
-      <a href="#abonament" class="unlock-btn">${tt("unlock.btn", "💎 Alege Pro — $20/lună")}</a>
+      <a href="#abonament" class="unlock-btn">${tt("unlock.btn", "Alege Pro")}</a>
       <a href="#abonament" class="unlock-btn unlock-btn-basic">${tt("unlock.basic.btn", "⭐ Deblochează toate predicțiile — Basic, 5 $/lună")}</a>
     </div>
   </div>`;
@@ -645,7 +645,7 @@ function simPct(p, digits = 0) {
   return p.toLocaleString(_loc(), { style: "percent", minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
 
-const SIM = { sel: new Map(), free: [], nTotal: 0, varianta: 0, nGen: 3 };
+const SIM = { edition: null, sel: new Map(), free: [], nTotal: 0, varianta: 0, nGen: 3 };
 
 function simFmtOdds(p) {
   if (!p || p <= 0) return "—";
@@ -779,7 +779,7 @@ function simCtaPro() {
   return `<div class="unlock-cta">
     <div class="unlock-txt"><span class="unlock-icon">💎</span> ${tt("sim.cta", "Vrei biletul din 10+ meciuri, ales din toate cele {n} meciuri ale zilei — sau unul construit către o cotă anume, până la 200? Abonații Pro le primesc zilnic pe Discord, fiecare cu șansa reală scrisă alături. La ținte mari de cotă, aceea e de ordinul unu la zeci sau sute, și scrie acolo.")
       .replace("{n}", nUnits(SIM.nTotal))}</div>
-    <a href="index.html#abonament" class="unlock-btn">${tt("freemium.cta.btn", "Vezi abonamentele")}</a>
+    <a href="meciuri.html?lang=${LANG}#abonament" class="unlock-btn">${tt("freemium.cta.btn", "Vezi abonamentele")}</a>
   </div>`;
 }
 
@@ -810,9 +810,10 @@ function simGenereaza() {
 function simCard(m) {
   const chips = Object.keys(SIM_MARKETS).map(market => {
     const p = m[`prob_${SIM_MARKET_FIELDS[market] || market}`];
-    if (p == null) return "";
+    if (!Number.isFinite(p)) return "";
     const title = esc(simMarketLabel(market)).replace(/"/g, "&quot;");
-    return `<button type="button" class="sim-chip" data-fix="${m.fixture_id}" data-key="${market}"
+    const selected = SIM.sel.get(String(m.fixture_id))?.market === market;
+    return `<button type="button" class="sim-chip${selected ? " on" : ""}" aria-pressed="${selected}" data-fix="${m.fixture_id}" data-key="${market}"
          data-p="${p}" title="${title}">
          ${esc(simMarketLabel(market, true))} <span class="sim-chip-p">${simPct(p)}</span>
        </button>`;
@@ -857,6 +858,8 @@ async function renderSimulator() {
     const msg = `<p class="muted">${message}</p>`;
     if (genEl) genEl.innerHTML = msg;
     if (el) el.innerHTML = "";
+    const manualResult = document.getElementById("sim-result");
+    if (manualResult) manualResult.innerHTML = "";
     return;
   }
 
@@ -874,11 +877,20 @@ async function renderSimulator() {
     free = data.matches.filter(m => m.free && ziRO(m.match_date) >= azi);
     if (free.length < 2) free = data.matches.filter(m => m.free);   // pauze: iau tot ce e liber
   }
+  const edition = ziRO(data.generated_at || azi + "T12:00:00Z");
+  if (SIM.edition !== edition) SIM.sel.clear();
+  SIM.edition = edition;
   SIM.free = free;
+  const available = new Map(free.map(m => [String(m.fixture_id), m]));
+  for (const [id, pick] of SIM.sel) {
+    const m = available.get(id);
+    const prob = m?.[`prob_${SIM_MARKET_FIELDS[pick.market] || pick.market}`];
+    if (Number.isFinite(prob)) SIM.sel.set(id, { ...pick, prob, meci: simNume(m) });
+    else SIM.sel.delete(id);
+  }
   // 2 oct 2026 — „toate cele {n} meciuri ale zilei” = doar ziua curentă (ora României), nu fereastra de 7 zile
   const aziRO = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Bucharest" });
   SIM.nTotal = data.matches.filter(m => ziRO(m.match_date) === aziRO).length || data.matches.length;
-  SIM.sel.clear();
 
   if (free.length < 2) {
     const msg = `<p class="muted">${tt("sim.few", "Azi sunt sub două meciuri publicate gratuit, deci n-avem ce combina — se întâmplă în pauzele competiționale. Explicația de mai jos rămâne valabilă, iar meciurile revin odată cu etapele.")}</p>`;
@@ -922,16 +934,19 @@ async function renderSimulator() {
       const activ = chip.classList.contains("on");
       // Max o selecție per meci: două rezultate din același meci s-ar exclude
       // reciproc, iar produsul lor ar fi o cifră fără sens.
-      el.querySelectorAll(`.sim-chip[data-fix="${fix}"]`).forEach(c => c.classList.remove("on"));
+      el.querySelectorAll(`.sim-chip[data-fix="${fix}"]`).forEach(c => {
+        c.classList.remove("on");
+        c.setAttribute("aria-pressed", "false");
+      });
       if (activ) {
         SIM.sel.delete(fix);
       } else {
         chip.classList.add("on");
-        const card = chip.closest(".sim-card").querySelector(".sim-card-head");
+        chip.setAttribute("aria-pressed", "true");
         SIM.sel.set(fix, {
           market: chip.dataset.key,
           prob: parseFloat(chip.dataset.p),
-          meci: card.textContent.trim().split("\n")[0].trim(),
+          meci: simNume(SIM.free.find(m => String(m.fixture_id) === fix)),
         });
       }
       simUpdate();
@@ -1091,7 +1106,7 @@ async function renderIndex() {
 
     // 6 oct 2026 — banda Pro deasupra primului meci (doar pentru nemembri); blocul mare rămâne după cele 5 gratuite. 20 oct 2026: fără probă gratuită (decizia Andreei); clasa „trial-banner” rămâne, pentru CSS și evenimentul GoatCounter.
     let html = blocate.length && !member
-      ? `<a href="#abonament" class="trial-banner">${tt("trial.banner", "💎 <strong>Pro, 20 $/lună</strong>: analizele scrise ale zilei, verificate a doua zi cu scorul real · <span class=\"trial-banner-cta\">Alege →</span>")}</a>`
+      ? `<a href="#abonament" class="trial-banner">${tt("trial.banner", "Analize Pro pentru meciurile selectate")}</a>`
       : "";
     // Citim starea după așteptarea datelor, ca să preluăm și clicurile făcute între timp.
     const openReport = matchesEl.querySelector(".match-report.open[data-fid]:not([data-fid=''])");
@@ -1446,7 +1461,7 @@ async function renderTrackRecord() {
     const meta = calib.meta || {};
     let html = `<p class="muted">${tt("tr.bt.sample", "Sample: <strong>{n}</strong> meciuri TEST 2026 (ratings înghețate la 31 dec 2025, train/test split strict, zero leakage).").replace("{n}", meta.n_total ? new Intl.NumberFormat(_loc()).format(meta.n_total) : "—")}</p>`;
     for (const market of (calib.markets || [])) {
-      html += `<div class="calibration-card">
+      html += `<div class="calibration-card" tabindex="0">
         <h4>${_numePiataBT(market.name)}</h4>
         <p class="muted">${_scopeBT(market.scope)} ${tt("tr.bt.real", "Coloana „Real” = procent din meciuri unde evenimentul s-a întâmplat efectiv.")}</p>
         <table>
@@ -1454,7 +1469,7 @@ async function renderTrackRecord() {
             <tr><th>${tt("tr.bt.th.bucket", "Interval prob.")}</th><th>N</th><th>${tt("tr.bt.th.real", "Real %")}</th><th>Wlo 95%</th><th>${tt("tr.bt.th.diff", "Diferență")}</th></tr>
           </thead>
           <tbody>
-            ${market.buckets.map(b => `<tr${b.low_sample ? ' style="opacity:.45"' : ''}>
+            ${market.buckets.map(b => `<tr>
               <td>${b.range}</td>
               <td>${b.n}${b.low_sample ? ` <span class="muted" title="${tt("tr.bt.lowsample.title", "sub 100 meciuri")}">${tt("tr.bt.lowsample", "sample mic")}</span>` : ''}</td>
               <td>${b.hit_pct.toFixed(1)}%</td>
@@ -1472,7 +1487,7 @@ async function renderTrackRecord() {
   if (calib && calib.leagues) {
     const ok = calib.leagues.filter(l => l.calibrated);
     const bad = calib.leagues.filter(l => !l.calibrated);
-    let html = `<div class="calibration-card">
+    let html = `<div class="calibration-card" tabindex="0">
       <h4>${tt("tr.lg.ok.h", "Ligi calibrate ({n})").replace("{n}", ok.length)}</h4>
       <p class="muted">${tt("tr.lg.ok.p", "Bias între goluri prezise vs reale: ±10%.")}</p>
       <table><thead><tr><th>${tt("tr.lg.th.liga", "Țară / Ligă")}</th><th>N</th><th>Bias</th></tr></thead>
@@ -1485,7 +1500,7 @@ async function renderTrackRecord() {
       ${ok.length > 30 ? `<p class="muted">${tt("tr.lg.more", "… +{n} ligi").replace("{n}", ok.length - 30)}</p>` : ""}
     </div>
 
-    <div class="calibration-card">
+    <div class="calibration-card" tabindex="0">
       <h4>${tt("tr.lg.bad.h", "Ligi cu calibrare slabă ({n})").replace("{n}", bad.length)}</h4>
       <p class="muted">${tt("tr.lg.bad.p", "Bias mai mare de ±10% sau sample sub 80 — predicții afișate cu marker de rezervă pe pagina principală.")}</p>
       <table><thead><tr><th>${tt("tr.lg.th.liga", "Țară / Ligă")}</th><th>N</th><th>Bias</th></tr></thead>
@@ -1506,7 +1521,7 @@ async function renderTrackRecord() {
   // Forward — date reale SAU empty state onest (niciodată loader infinit)
   const fwd = await fetchJSON(FORWARD_URL);
   const fwdHtml = (fwd && fwd.n_resolved > 0)
-    ? `<div class="calibration-card">
+    ? `<div class="calibration-card" tabindex="0">
         <p class="muted" style="border-left:3px solid #b45309;padding-left:.6em">${tt("tr.fwd.p", "<strong>Calibrare live, out-of-sample</strong> — în acumulare din {data}.").replace("{data}", new Intl.DateTimeFormat(_loc(), { day: "numeric", month: "long", year: "numeric" }).format(new Date("2026-06-02T12:00:00Z")))}</p>
         ${fwd.calibration_note ? `<p class="muted" style="font-size:.82em">${tt("tr.fwd.calnote", esc(fwd.calibration_note))}</p>` : ""}
         <p class="muted" style="font-size:.82em">${tt("tr.fwd.note", "Notă: «tier» reflectă mărimea eșantionului + Wilson 95%, NU edge-ul peste baseline.")}</p>
@@ -1515,7 +1530,7 @@ async function renderTrackRecord() {
         ${(fwd.markets || []).map(m => `<div>
           <h4>${_numePiataBT(m.name)}</h4>
           <table><thead><tr><th>${tt("tr.bt.th.bucket", "Interval prob.")}</th><th>N</th><th>${tt("tr.bt.th.real", "Real %")}</th></tr></thead>
-          <tbody>${m.buckets.map(b => `<tr${b.low_sample ? ' style="opacity:.45"' : ''}>
+          <tbody>${m.buckets.map(b => `<tr>
             <td>${b.range}</td><td>${b.n}${b.low_sample ? ` <span class="muted">${tt("tr.bt.lowsample", "sample mic")}</span>` : ''}</td><td>${b.low_sample ? "—" : b.hit_pct.toFixed(1) + "%"}</td>
           </tr>`).join("")}</tbody></table>
         </div>`).join("")}
@@ -1667,7 +1682,7 @@ function renderIstoricDays() {
       <summary>
         <span class="day-date">${fmtDayDate(d.date)}</span>
         ${statusBadge}
-        <span class="day-totals">${totalsLine}</span>
+        <span class="day-totals">${tt("ist.dayTotal", "Total zi")} · ${totalsLine}</span>
       </summary>
       <div class="day-matches">
         ${visibleMatches.map(m => renderHistMatch(m)).join("")}
@@ -1725,11 +1740,11 @@ let PRO_REPORT_LOAD;
 function loadProReport() {
   if (window.PoseidonProReport) return Promise.resolve(window.PoseidonProReport);
   if (PRO_REPORT_LOAD) return PRO_REPORT_LOAD;
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "assets/pro-report.css?release=20261129-inainte-start"; document.head.appendChild(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "assets/pro-report.css?release=20261202-remedieri-site"; document.head.appendChild(css);
   PRO_REPORT_LOAD = new Promise((resolve,reject) => {
-    const script = document.createElement("script"); script.id = "pro-report-script"; script.src = "assets/pro-context.js?release=20261129-inainte-start";
+    const script = document.createElement("script"); script.id = "pro-report-script"; script.src = "assets/pro-context.js?release=20261202-remedieri-site";
     script.onload = script.onerror = () => {
-      const report = document.createElement("script"); report.src = "assets/pro-report.js?release=20261129-inainte-start";
+      const report = document.createElement("script"); report.src = "assets/pro-report.js?release=20261202-remedieri-site";
       report.onload = () => resolve(window.PoseidonProReport);
       report.onerror = () => { PRO_REPORT_LOAD = null; css.remove(); script.remove(); report.remove(); reject(new Error("Pro report unavailable")); };
       document.head.appendChild(report);

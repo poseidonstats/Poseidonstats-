@@ -37,6 +37,9 @@ const provenanceCopy = new Set(['pro.intro','unlock.exemplu.h','metod.p.2b','met
   ...['home','draw','away','over_1_5','over_2_5','over_3_5','btts','ht_over_0_5','ht_over_1_5'].map(m=>`ds.col.cal_prob_${m}`)]);
 // Audit 19 Nov: fix localization, missing-data messages and neutral editorial copy.
 const auditCopy = new Set([
+  // December audit: keep the current offer and selected-match entitlement consistent at each entry point.
+  'plans.h2','plans.lead','plans.get.h','plans.get.p','oferta.pro','members.hint','freemium.cta',
+  'support.btn','pro.btn.pro','unlock.btn','trial.banner','faq.a1','faq.a5','faq.a7','ligi.plans',
   'arhiva.bilant.h','arhiva.bilant.note','arhiva.bilant.prospectiv','arhiva.lectie.baza','arhiva.lectie.neev',
   'arhiva.lectie.principal','arhiva.lectie.principal0','arhiva.model.arhivat','arhiva.th.pick','arhiva.zi.baza',
   'arhiva.nota_ro','arhiva.zi.descriptiv','istoric.leg.tier','ligi.jur.ok','ligi.jur.putine','metod.h3.5','plans.basic.btn',
@@ -104,17 +107,20 @@ test('recent chart falls back only to verified free fixtures and uses a separate
   assert.deepEqual(dashboard.cumulativeVerifiedFreeMatches(null),[]);
 });
 
-test('service worker accepts the previous dictionary and requires the prematch heading for this release', async () => {
+test('service worker accepts the previous dictionary and requires the day-total label for this release', async () => {
   const context = createContext({ URL, self:{ registration:{ scope:'https://poseidonstats.com/' }, addEventListener() {} } });
   runInContext(readFileSync(new URL('../sw.js',import.meta.url), 'utf8'),context);
   const acceptsDictionary = runInContext('(response, previous) => matchesRelease(I18N_PATH, response, previous ? PREVIOUS_RELEASE : RELEASE)',context);
   const old = structuredClone(i18n);
   for (const language of Object.keys(old)) {
-    delete old[language]['prematch.title'];
+    delete old[language]['ist.dayTotal'];
   }
   assert.equal(await acceptsDictionary(Response.json(i18n),false),true);
   assert.equal(await acceptsDictionary(Response.json(old),false),false);
   assert.equal(await acceptsDictionary(Response.json(old),true),true);
+  delete old.en['prematch.title'];
+  assert.equal(await acceptsDictionary(Response.json(old),true),false);
+  old.en['prematch.title'] = i18n.en['prematch.title'];
   delete old.en['conversion.pro.summary'];
   assert.equal(await acceptsDictionary(Response.json(old),true),false);
 });
@@ -411,14 +417,14 @@ test('concise login decoration preserves destination and full accessible labels 
   assert.equal(attributes.href,'https://members.invalid/login');
   assert.equal(visible,'Account');
   assert.equal(attributes['data-i18n'],'approved.nav.account');
-  assert.equal(attributes['data-i18n-attr'],'aria-label:members.login,title:members.login');
-  assert.equal(attributes['aria-label'],i18n.en['members.login']);
+  assert.equal(attributes['data-i18n-attr'],'aria-label:approved.nav.account,title:members.login');
+  assert.equal(attributes['aria-label'],visible);
   assert.equal(attributes.title,i18n.en['members.login']);
   callback();
   assert.equal(textWrites,1,'an unchanged label cannot trigger an observer text-mutation loop');
   language='fr';dashboard.decorateMemberLogin(doc,translate);
   assert.equal(visible,'Compte');
-  assert.equal(attributes['aria-label'],i18n.fr['members.login']);
+  assert.equal(attributes['aria-label'],visible);
   assert.equal(attributes.title,i18n.fr['members.login']);
   assert.equal(attributes.href,'https://members.invalid/login');
 });
@@ -518,7 +524,7 @@ test('match demonstration precedes the plans, with public evidence linked in the
   const strip=html.slice(plans,activation);
   assert.match(strip,/conversion-plan-free[\s\S]*conversion-price">\$0</);
   assert.match(strip,/conversion-plan-basic[\s\S]*conversion-price">\$5 /);
-  assert.match(strip,/conversion-plan-pro[\s\S]*conversion-price">\$20 /);
+  assert.match(strip,/conversion-plan-pro[\s\S]*conversion-price patreon-price-heading">[\s\S]*patreon-standard-price">20 USD /);
   for (const [tier,rid] of [['basic','28975826'],['pro','28975836']]) {
     const tag=Array.from(strip.matchAll(/<a\b[^>]*>/g),m=>m[0]).find(tag=>tag.includes(`data-conversion-tier="${tier}"`));
     assert(tag);

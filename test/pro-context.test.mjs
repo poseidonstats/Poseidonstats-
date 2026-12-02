@@ -1,3 +1,4 @@
+import {readArchive} from './helpers/pro-sample.mjs';
 import test from 'node:test';
 import {proSample as sampleSlots} from './fixtures/pro-sample.mjs';
 import assert from 'node:assert/strict';
@@ -26,7 +27,7 @@ test('venue frequencies preserve market orientation and reject duplicates, futur
  assert.equal(marketFrequency(dossier,10,'constructor'),null);
 });
 function fixture(file,lang) {
- const html=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+ const html=readArchive(new URL('../'+file,import.meta.url));
  const block=html.split(`data-lang="${lang}"`)[1];
  const find=key=>block.match(new RegExp(`<p><strong data-i18n="arhiva\\.sect\\.${key}">[\\s\\S]*?<\\/p>`))?.[0];
  return {home:'Sorrento',away:'SS Monopoli',language:lang,evidence:find('model'),context:find('context')};
@@ -72,7 +73,7 @@ test('current public sample conserves the published context and never converts a
  }
 });
 test('escaped team names in legitimate source HTML conserve the same context facts',()=>{
- const html=readFileSync(new URL('../analize/2026-11-16.html',import.meta.url),'utf8').replace(/\bSorrento\b/g,'Sorrento &amp; Co &#x27;A&#x27;');
+ const html=readArchive(new URL('../analize/2026-11-16.html',import.meta.url)).replace(/\bSorrento\b/g,'Sorrento &amp; Co &#x27;A&#x27;');
  const sample=proSample(html);assert.equal(sample.home,"Sorrento & Co 'A'");
  assertSampleFacts(sample);
 });

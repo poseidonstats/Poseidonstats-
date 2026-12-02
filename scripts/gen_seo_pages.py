@@ -42,6 +42,7 @@ import html
 import json
 import re
 import sys
+import subprocess
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -577,8 +578,8 @@ def pagina_liga(tara: str, liga: str, slug: str, nume: str, *,
 
   <section class="plans-free" style="margin-top:26px" data-i18n="ligi.plans">
     În fiecare zi publicăm gratuit 5 predicții complete, plus track record-ul integral — inclusiv
-    meciurile pe care le-am ratat. Restul predicțiilor zilei, livrarea pe Discord și analiza scrisă
-    per meci sunt la <a href="../index.html#abonament">abonamente</a>.
+    meciurile pe care le-am ratat. Restul predicțiilor zilei, livrarea pe Discord și analizele scrise
+    pentru meciurile selectate sunt la <a href="../index.html#abonament">abonamente</a>.
     Restul ligilor: <a href="index.html">toate paginile pe ligi</a>.
   </section>
 
@@ -816,32 +817,60 @@ def scrie_legaturi_index(randuri: list[dict]) -> None:
 
 # ───────────────────────────── sitemap ─────────────────────────────
 
-def _lastmod(loc: str, freq: str) -> str:
-    """Pentru paginile care se schimbă zilnic: azi. Pentru restul: data reală a
-    fișierului — un lastmod fals pe terms.html doar învață crawler-ul să nu ne creadă."""
-    azi_iso = azi().date().isoformat()
-    if freq == "daily":
-        return azi_iso
-    rel = loc.replace(BASE + "/", "") or "index.html"
-    f = SITE / rel
-    try:
-        return datetime.fromtimestamp(f.stat().st_mtime, TZ).date().isoformat()
-    except OSError:
-        return azi_iso
+# These pages display daily data loaded after the HTML is served.
+PAGE_DATA = {
+    "index.html": ("data/predictions.json", "data/public-pro-samples.json", "data/home-last-result.json"),
+    "meciuri.html": ("data/predictions.json", "data/citire.json"),
+    "istoric.html": ("data/history.json",),
+    "simulator.html": ("data/history.json",),
+}
+
+
+def page_modifications(paths):
+    """Use actual content changes. A checkout or an identical regeneration is irrelevant."""
+    history = {}
+    if not (SITE / ".git").exists():
+        return history
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(SITE), *args], text=True)
+    spec = ["*.html", *sorted({source for sources in PAGE_DATA.values() for source in sources})]
+    dirty = set(git("diff", "--name-only", "HEAD", "--", *spec).splitlines())
+    dirty.update(git("ls-files", "--others", "--exclude-standard", "--", *spec).splitlines())
+    current = azi().date().isoformat()
+    history.update(dict.fromkeys(dirty, current))
+    # Stop traversing history as soon as all still-relevant files have a commit.
+    needed = paths - dirty
+    with subprocess.Popen(["git", "-C", str(SITE), "log", "--format=%cs", "--name-only",
+                           "--no-renames", "--", *spec], stdout=subprocess.PIPE, text=True) as proc:
+        commit_day = None
+        for line in proc.stdout:
+            line = line.rstrip("\n")
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", line):
+                commit_day = line
+            elif line in needed:
+                history[line] = commit_day
+                needed.remove(line)
+            if not needed:
+                break
+        proc.stdout.close()
+    return history
 
 
 def scrie_sitemap(pagini: list[tuple[str, str, str]]) -> None:
-    """pagini = [(loc, changefreq, priority)]."""
-    corp = "\n".join(
-        f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{_lastmod(loc, freq)}</lastmod>\n"
-        f"    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>"
-        for loc, freq, prio in pagini
-    )
-    SITEMAP.write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f"{corp}\n</urlset>\n"
-    )
+    paths = {loc: loc.removeprefix(BASE + "/") or "index.html" for loc, _, _ in pagini}
+    sources = {loc: (path, *PAGE_DATA.get(path, ())) for loc, path in paths.items()}
+    modified = page_modifications({path for group in sources.values() for path in group
+                                   if (SITE / path).is_file()})
+    entries = []
+    for loc, freq, priority in pagini:
+        last = max((modified.get(path) or "" for path in sources[loc]), default="")
+        stamp = f"    <lastmod>{last}</lastmod>\n" if last else ""
+        entries.append(f"  <url>\n    <loc>{loc}</loc>\n{stamp}"
+                       f"    <changefreq>{freq}</changefreq>\n    <priority>{priority}</priority>\n  </url>")
+    body = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "\n".join(entries) + "\n</urlset>\n")
+    samples.write_if_changed(SITEMAP, body.encode())
 
 
 # ───────────────────────────── main ─────────────────────────────

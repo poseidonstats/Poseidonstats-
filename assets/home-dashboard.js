@@ -565,8 +565,8 @@
     links.forEach(link => {
       const concise = tr('approved.nav.account'), full = tr('members.login');
       link.setAttribute('data-i18n','approved.nav.account');
-      link.setAttribute('data-i18n-attr','aria-label:members.login,title:members.login');
-      link.setAttribute('aria-label',full);
+      link.setAttribute('data-i18n-attr','aria-label:approved.nav.account,title:members.login');
+      link.setAttribute('aria-label',concise);
       link.setAttribute('title',full);
       if (link.textContent !== concise) link.textContent = concise;
     });

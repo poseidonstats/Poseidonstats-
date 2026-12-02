@@ -75,7 +75,7 @@
     document.body.classList.add("home-modern", "secondary-modern", analysis ? "analysis-modern" : prediction ? "prediction-modern" : "stats-modern");
     var currentKey = analysis ? "nav.analize" : prediction ? "nav.ligi" : "";
     ["home-modern", "pages-modern"].forEach(function (name) {
-      var href = sus + "assets/" + name + ".css?v=20261119-functions";
+      var href = sus + "assets/" + name + ".css?release=20261202-remedieri-site";
       var absolute = new URL(href, document.baseURI);
       var present = document.getElementById("public-" + name + "-style") || Array.prototype.some.call(document.querySelectorAll('link[rel="stylesheet"]'), function (link) {
         var existing = new URL(link.getAttribute("href"), document.baseURI);
@@ -287,7 +287,7 @@
           try {
             var options = {cache: "no-cache"};
             if (typeof AbortSignal !== "undefined" && AbortSignal.timeout) options.signal = AbortSignal.timeout(8000);
-            var response = await fetch(sus + "assets/i18n.json?v=20261119-functions", options);
+            var response = await fetch(sus + "assets/i18n.json?release=20261202-remedieri-site", options);
             if (response.ok === false) throw new Error("HTTP " + response.status);
             var catalog = await response.json();
             if (!LANGS.every(function (lang) { return catalog[lang] && catalog[lang]["lang.name"]; })) throw new Error("Incomplete translations");
@@ -302,6 +302,7 @@
     return dictionaryReady;
   }
   function translatePage() { loadDictionary().then(traduceCandGata).catch(function () {}); }
+  if (window.addEventListener) window.addEventListener("poseidon:archive-page", translatePage);
   translatePage();
   if (window.addEventListener) window.addEventListener("online", function () { if (!dictionaryReady) translatePage(); });
 })();

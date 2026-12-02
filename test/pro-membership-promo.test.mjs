@@ -9,23 +9,41 @@ function simulatePromo(now, deadlines = [undefined, undefined]) {
   const timers = new Map();
   const handlers = new Map();
   let nextTimer = 0;
+  let PriceElement, changedLanguage;
+  const html = {lang: 'ro'};
+  const customElements = { define(name, element) {
+    assert.equal(name, "poseidon-patreon-price");
+    PriceElement = element;
+  }};
   runInNewContext(script, {
     Date: class extends Date { static now() { return now; } },
+    customElements,
+    HTMLElement: class {},
+    MutationObserver: class {
+      constructor(fn) { changedLanguage = fn; }
+      observe(node, options) { assert.equal(node, html); assert.equal(options.attributeFilter.join(), 'lang'); }
+    },
     document: {
+      documentElement: html,
       querySelectorAll(selector) {
         assert.equal(selector, "[data-pro-membership-promo]");
         return blocks;
       },
       addEventListener(name, handler) { handlers.set(name, handler); },
     },
-    window: { addEventListener(name, handler) { handlers.set(name, handler); } },
+    window: { customElements, addEventListener(name, handler) { handlers.set(name, handler); } },
     setTimeout(handler, delay) {
       timers.set(++nextTimer, { handler, delay });
       return nextTimer;
     },
     clearTimeout(id) { timers.delete(id); },
   });
-  return { blocks, timers, handlers, advance: (timestamp) => { now = timestamp; } };
+  return {
+    blocks, timers, handlers,
+    advance(timestamp) { now = timestamp; },
+    addPrice() { const price = new PriceElement(); price.connectedCallback(); return price; },
+    setLanguage(lang) { html.lang = lang; changedLanguage(); }
+  };
 }
 
 const expires = Date.parse("2026-12-07T12:34:00+02:00");
@@ -98,9 +116,11 @@ test("both promotions start hidden, link to the existing Pro checkout and provid
   const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const catalogue = readFileSync(new URL("../meciuri.html", import.meta.url), "utf8");
   const dictionary = JSON.parse(readFileSync(new URL("../assets/i18n.json", import.meta.url), "utf8"));
+  const worker = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
+  const release = worker.match(/^const RELEASE = "([^"]+)";/m)[1];
   for (const html of [home, catalogue]) {
     assert.match(html, /data-pro-membership-promo hidden/);
-    assert.match(html, /src="assets\/pro-membership-promo\.js(?:\?v=[\w-]+)?"/);
+    assert.ok(html.includes(`src="assets/pro-membership-promo.js?release=${release}"`));
   }
   assert.match(home, /href="meciuri\.html#abonament-pro" data-visitor-language/);
   const pro = catalogue.match(/<article class="conversion-plan conversion-plan-pro"[\s\S]*?<\/article>/)[0];
@@ -110,5 +130,63 @@ test("both promotions start hidden, link to the existing Pro checkout and provid
   for (const locale of ["ro", "en", "es", "it", "fr", "id"]) {
     assert.equal(home.split(`data-promo-locale="${locale}"`).length - 1, 2);
     for (const key of ["price", "code", "end"]) assert.ok(dictionary[locale][`proPromo.${key}`]);
+  }
+});
+
+test("every standalone sample and both legacy Pro checkouts display the same expiring Patreon price", () => {
+  const catalogue = readFileSync(new URL("../meciuri.html", import.meta.url), "utf8");
+  const registry = JSON.parse(readFileSync(new URL("../data/public-pro-samples.json", import.meta.url)));
+  for (const sample of registry.samples) for (const lang of sample.languages) {
+    const page = readFileSync(new URL(`../analize/meci/${sample.fixture_id}/${lang}.html`, import.meta.url), "utf8");
+    assert.match(page, /<poseidon-patreon-price>/);
+    assert.match(page, /src="\.\.\/\.\.\/\.\.\/assets\/pro-membership-promo\.js\?v=/);
+  }
+  assert.match(catalogue, /<poseidon-patreon-price>[\s\S]+?<p class="plans-steps pro-cta-inline">/);
+  assert.match(catalogue, /class="plan plan-featured">[\s\S]+?class="plan-price patreon-price-heading">/);
+});
+
+
+test("standalone and dynamically added price labels change language and return to the standard price at the deadline", () => {
+  const page = simulatePromo(expires - 1000, []);
+  const price = page.addPrice();
+  const locales = ['ro','en','es','it','fr','id'];
+  const sale = new Set(), regular = new Set();
+  for (const lang of locales) {
+    page.setLanguage(lang);
+    assert.match(price.textContent, /PROFIRST85/);
+    assert.match(price.textContent, /3/);
+    assert.match(price.textContent, /20/);
+    sale.add(price.textContent);
+  }
+  assert.equal(sale.size, locales.length);
+  const [timer] = page.timers.values();
+  assert.equal(timer.delay, 1000);
+  page.advance(expires);
+  timer.handler();
+  for (const lang of locales) {
+    page.setLanguage(lang);
+    assert.match(price.textContent, /20/);
+    assert.doesNotMatch(price.textContent, /PROFIRST85/);
+    regular.add(price.textContent);
+  }
+  assert.equal(regular.size, locales.length);
+});
+
+test("the two actual Pro price headings lead with the offer during the campaign and with the monthly rate at expiry", () => {
+  const html = readFileSync(new URL("../meciuri.html", import.meta.url), "utf8");
+  const headings = [...html.matchAll(/<div class="(?:conversion-price|plan-price) patreon-price-heading">([\s\S]*?)\n\s*<\/div>(?=<\/div>|\n)/g)];
+  assert.equal(headings.length, 2);
+  const css = readFileSync(new URL("../assets/pro-membership-promo.css", import.meta.url), "utf8");
+  assert.match(css, /\[data-pro-membership-promo\]:not\(\[hidden\]\)\s*\+\s*\.patreon-standard-price\s*\{\s*display:\s*none;/);
+  for (const [, heading] of headings) {
+    const offer = heading.match(/<div data-pro-membership-promo hidden>([^<]+) <span data-i18n="proPromo.firstMonth">([^<]+)<\/span><\/div>/);
+    const standard = heading.match(/<div class="patreon-standard-price">([^<]+) <span data-i18n="plans.per">([^<]+)<\/span><\/div>/);
+    assert.ok(offer && standard);
+    const page = simulatePromo(expires - 1, [undefined]);
+    const headingText = () => (page.blocks[0].hidden ? standard : offer).slice(1).join(' ');
+    assert.equal(headingText(), '3 USD prima lună');
+    page.advance(expires);
+    page.timers.values().next().value.handler();
+    assert.equal(headingText(), '20 USD / lună');
   }
 });

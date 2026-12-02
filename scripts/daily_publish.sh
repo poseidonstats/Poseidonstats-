@@ -33,16 +33,83 @@ tg_send_quick() {
 
 on_err() {
     local rc=$? line=$1
-    echo "[$(ts)] [ERR] daily_publish FAIL rc=$rc la linia $line" >> "$LOG"
+    echo "[$(ts)] [ERR] daily_publish FAIL rc=$rc la linia $line ${PUBLISH_STAGE:-}" >> "$LOG"
     if [ "$POSEIDON_FROM_SELF_HEAL" != "1" ]; then
         tg_send_quick "❌ <b>POSEIDON daily_publish (standalone) FAIL</b>
-rc=$rc la linia $line
+rc=$rc la linia $line ${PUBLISH_STAGE:-}
 Verifică ~/poseidon-site/logs/publish.log"
     fi
 }
 trap 'on_err $LINENO' ERR
 
 echo "[$(ts)] === POSEIDON publish cycle ===" >> "$LOG"
+
+# Store the pending commit in the repository's private Git directory. A failed
+# CDN check can then resume without rebuilding the edition or repeating its uploads.
+PUBLISH_DAY=$(TZ=Europe/Bucharest date +%F)
+SITE_REPO=~/poseidon-site
+PENDING_PAGES="$(git -C "$SITE_REPO" rev-parse --absolute-git-dir)/poseidon-pages-pending"
+PUBLISH_PATHS=(data/ ':(exclude)data/citire.json' meciuri.html sitemap.xml predictii/ en/ track-record.html statistici-pariuri.html analize/ assets/i18n.json)
+
+check_pages() {
+    PUBLISH_STAGE="Verificare HTTP GitHub Pages pentru commitul $1"
+    "$PY" "$SITE_REPO/scripts/prepare_public_readings.py" --check-served "$1" >> "$LOG" 2>&1
+    PUBLISH_STAGE=""
+}
+
+finish_publication() {
+    cd "$SITE_REPO"
+    # Lista obișnuită este deja publicată. Pro reutilizează exportul verificat mai sus.
+    # Joburile programate pot relua arhiva originală dacă un serviciu e indisponibil.
+    PRO_DAY=$(TZ=Europe/Bucharest date +%F)
+    if "$PY" scripts/prepare_daily_pro.py "$PRO_DAY" >> "$LOG" 2>&1 &&
+        /bin/bash scripts/publish_pro_sample.sh "$PRO_DAY" >> "$LOG" 2>&1; then
+        echo "[$(ts)] [pro] Publicarea după export s-a încheiat pentru $PRO_DAY." >> "$LOG"
+    else
+        echo "[$(ts)] [WARN] Publicarea imediată Pro a eșuat pentru $PRO_DAY; reîncercările programate rămân active." >> "$LOG"
+    fi
+
+    # 3. Telegram notify — plasă siguranță (nu blochează publish dacă cade)
+    $PY ~/poseidon-site/scripts/notify_publish.py >> "$LOG" 2>&1 || \
+        echo "[$(ts)] [WARN] notify_publish failed (publish OK, doar Telegram)" >> "$LOG"
+
+    # 🆕 6 oct 2026 — WARN-urile „best-effort” din ciclul ăsta ajung pe Telegram (4 zile de „gen_pro_sample failed” n-au fost citite de nimeni).
+    WARNS=$(awk -v start="$(date +%Y-%m-%d)" '$0 ~ "^\\[" start {blk=1} blk && /\[WARN\]/' "$LOG" | tail -n 20)
+    if [ -n "$WARNS" ]; then
+        ~/odds_decoder/scripts/tg_trimite.sh "⚠️ POSEIDON publish: avertismente în ciclul de azi (site publicat, dar verifică):
+$WARNS" >/dev/null 2>&1 || true
+    fi
+}
+
+complete_pending_publication() {
+    local revision=$1
+    cd "$SITE_REPO"
+    # An interrupted push may already have updated the remote. An exact, non-forced
+    # refspec never uploads an unrelated local commit. No push is needed on a CDN retry.
+    if ! git merge-base --is-ancestor "$revision" origin/main; then
+        PUBLISH_STAGE="Push al ediției $revision"
+        # Refresh the tracking branch in case a previous push succeeded before
+        # the local ref was updated and another GitHub Pages commit followed.
+        git fetch -q origin refs/heads/main:refs/remotes/origin/main >> "$LOG" 2>&1
+        if ! git merge-base --is-ancestor "$revision" origin/main; then
+            git push origin "$revision:refs/heads/main" >> "$LOG" 2>&1
+        fi
+    fi
+    check_pages "$revision"
+    rm -f "$PENDING_PAGES"
+    echo "[$(ts)] Published and verified: $revision." >> "$LOG"
+    finish_publication
+}
+
+if [ -f "$PENDING_PAGES" ]; then
+    read -r pending_day pending_revision < "$PENDING_PAGES"
+    if [ "$pending_day" = "$PUBLISH_DAY" ]; then
+        echo "[$(ts)] [RETRY] Reiau confirmarea ediției $pending_revision." >> "$LOG"
+        complete_pending_publication "$pending_revision"
+        exit 0
+    fi
+    echo "[$(ts)] [WARN] Ediția $pending_day a rămas neconfirmată. Continui cu ediția $PUBLISH_DAY." >> "$LOG"
+fi
 
 # 🆕 10 iun 2026 — Anti-dublă-publicare (Opțiunea 3 flag-based).
 # Cauza: cronul publish 07:50 + self-heal 07:15-08:01 generau 2 publicări (146 incompletă + 964 completă).
@@ -70,11 +137,12 @@ else
         NOW=$(date +%s)
         AGE_MIN=$(( (NOW - MTIME) / 60 ))
         if [ "$AGE_MIN" -lt 45 ]; then
-            if [ -f "$PUBLISH_MARKER" ]; then
+            if [ -f "$PUBLISH_MARKER" ] && "$PY" ~/poseidon-site/scripts/prepare_public_readings.py --check-committed >> "$LOG" 2>&1; then
+                check_pages "$(git -C "$SITE_REPO" rev-parse HEAD)"
                 echo "[$(ts)] [SKIP] CSV publicat recent (${AGE_MIN}min < 45) + marker E2E prezent — self-heal a finalizat lanțul" >> "$LOG"
                 exit 0
             fi
-            echo "[$(ts)] [INFO] CSV recent (${AGE_MIN}min) dar marker publish LIPSĂ — continui publish (safety net R1)" >> "$LOG"
+            echo "[$(ts)] [INFO] CSV recent (${AGE_MIN}min) dar ediția publicată nu este confirmată — continui publish" >> "$LOG"
         fi
     fi
 fi
@@ -125,6 +193,14 @@ $PY scripts/poseidon/build_public_json.py >> "$LOG" 2>&1
 # crapă, set -e + trap ERR opresc publish-ul — NU publicăm fullul din greșeală.
 $PY ~/poseidon-site/scripts/make_public_predictions.py >> "$LOG" 2>&1
 
+# Freeze the verified bytes after free fixture selection. The separate 05:50
+# writer can change the working file while the remaining publication gates run.
+READINGS_TMP=$(mktemp "$(git -C ~/poseidon-site rev-parse --absolute-git-dir)/poseidon-citire.XXXXXX")
+trap 'rm -f "$READINGS_TMP"' EXIT
+"$PY" ~/poseidon-site/scripts/prepare_public_readings.py --output "$READINGS_TMP" >> "$LOG" 2>&1
+READINGS_BLOB=$(git -C ~/poseidon-site hash-object -w "$READINGS_TMP")
+mv "$READINGS_TMP" ~/poseidon-site/data/citire.json
+
 # Lista de pe homepage citește doar predicțiile publice, bilanțuri agregate și scoruri confirmate.
 $PY ~/poseidon-site/scripts/gen_dashboard_market_history.py >> "$LOG" 2>&1 || \
     echo "[$(ts)] [WARN] gen_dashboard_market_history failed (exportul anterior rămâne)" >> "$LOG"
@@ -148,9 +224,8 @@ $PY ~/poseidon-site/scripts/gen_static_daily.py >> "$LOG" 2>&1 || \
 $PY ~/poseidon-site/scripts/gen_pro_sample.py >> "$LOG" 2>&1 || \
     echo "[$(ts)] [WARN] gen_pro_sample failed (cardul Pro rămâne cel de ieri)" >> "$LOG"
 
-# 🆕 1 oct 2026 — arhiva publică a analizelor Pro (toate zilele trecute) cu verificarea de a doua zi; best-effort.
-$PY ~/poseidon-site/scripts/gen_pro_arhiva.py >> "$LOG" 2>&1 || \
-    echo "[$(ts)] [WARN] gen_pro_arhiva failed (arhiva de ieri rămâne)" >> "$LOG"
+# Archive generation must complete before sitemap generation or staging the edition.
+"$PY" ~/poseidon-site/scripts/gen_pro_arhiva.py >> "$LOG" 2>&1
 
 # Pagini SEO per ligă, arhiva predicțiilor și sitemap — după arhiva Pro, ca sitemapul să includă ziua nouă.
 $PY ~/poseidon-site/scripts/gen_seo_pages.py >> "$LOG" 2>&1 || \
@@ -176,7 +251,10 @@ cd ~/poseidon-site
 # 19 nov 2026 — badge-ul Google Play se activează în aceeași publicare cu meciuri.html.
 "$PY" scripts/google_play_badge.py meciuri.html >> "$LOG" 2>&1 || \
     echo "[$(ts)] [WARN] Google Play badge refresh failed (publish continuă)" >> "$LOG"
-if [ -z "$(git status --porcelain data/ meciuri.html sitemap.xml predictii/ analize/meci/)" ]; then
+if [ -z "$(git status --porcelain -- "${PUBLISH_PATHS[@]}")" ] &&
+   [ "$READINGS_BLOB" = "$(git rev-parse HEAD:data/citire.json)" ] &&
+   [ "$(git rev-list --count origin/main..HEAD)" = "0" ]; then
+    check_pages "$(git rev-parse HEAD)"
     echo "[$(ts)] No changes to publish." >> "$LOG"
     exit 0
 fi
@@ -222,28 +300,13 @@ echo "[$(ts)] [GATE HTML] $HTML_OUT" >> "$LOG"
 
 # (13 iun — R2: verificarea RC2 era COD MORT sub set -e; push eșuat → trap ERR.)
 # 15 oct 2026: și assets/i18n.json — gen_static_daily scrie acolo proof.metrici în 6 limbi; fără add, cifrele de pe site rămâneau cu o zi în urmă
-git add data/ meciuri.html sitemap.xml predictii/ en/ track-record.html statistici-pariuri.html analize/ assets/i18n.json
-git commit -m "data: $(date +%Y-%m-%d) refresh predicții + jurnal" >> "$LOG" 2>&1
-git push origin main >> "$LOG" 2>&1
-echo "[$(ts)] Published." >> "$LOG"
-
-# Lista obișnuită este deja publicată. Pro reutilizează exportul verificat mai sus.
-# Joburile programate pot relua arhiva originală dacă un serviciu e indisponibil.
-PRO_DAY=$(TZ=Europe/Bucharest date +%F)
-if "$PY" scripts/prepare_daily_pro.py "$PRO_DAY" >> "$LOG" 2>&1 &&
-    /bin/bash scripts/publish_pro_sample.sh "$PRO_DAY" >> "$LOG" 2>&1; then
-    echo "[$(ts)] [pro] Publicarea după export s-a încheiat pentru $PRO_DAY." >> "$LOG"
-else
-    echo "[$(ts)] [WARN] Publicarea imediată Pro a eșuat pentru $PRO_DAY; reîncercările programate rămân active." >> "$LOG"
+git add -- "${PUBLISH_PATHS[@]}"
+git update-index --cacheinfo 100644 "$READINGS_BLOB" data/citire.json
+if ! git diff --cached --quiet; then
+    git commit -m "data: $(date +%Y-%m-%d) refresh predicții + jurnal" >> "$LOG" 2>&1
 fi
-
-# 3. Telegram notify — plasă siguranță (nu blochează publish dacă cade)
-$PY ~/poseidon-site/scripts/notify_publish.py >> "$LOG" 2>&1 || \
-    echo "[$(ts)] [WARN] notify_publish failed (publish OK, doar Telegram)" >> "$LOG"
-
-# 🆕 6 oct 2026 — WARN-urile „best-effort” din ciclul ăsta ajung pe Telegram (4 zile de „gen_pro_sample failed” n-au fost citite de nimeni).
-WARNS=$(awk -v start="$(date +%Y-%m-%d)" '$0 ~ "^\\[" start {blk=1} blk && /\[WARN\]/' "$LOG" | tail -n 20)
-if [ -n "$WARNS" ]; then
-    ~/odds_decoder/scripts/tg_trimite.sh "⚠️ POSEIDON publish: avertismente în ciclul de azi (site publicat, dar verifică):
-$WARNS" >/dev/null 2>&1 || true
-fi
+revision=$(git rev-parse HEAD)
+pending_tmp=$(mktemp "${PENDING_PAGES}.XXXXXX")
+printf '%s %s\n' "$PUBLISH_DAY" "$revision" > "$pending_tmp"
+mv "$pending_tmp" "$PENDING_PAGES"
+complete_pending_publication "$revision"

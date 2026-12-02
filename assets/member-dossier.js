@@ -793,6 +793,23 @@
     }
   }
 
+  async function archivedMatch(response,state,preferredLanguage) {
+    const archive = new DOMParser().parseFromString(await response.text(),"text/html");
+    const day = archive.querySelector("[data-archive-day]");
+    if (!day || day.dataset.archiveDay !== state.day) return archive;
+    const fixture = "m" + Number(state.fixture);
+    const option = day.querySelector('option[value="' + fixture + '"]');
+    if (!option || !/^\d+$/.test(option.dataset.page)) return archive;
+    const language = ["ro","en","es","it","fr","id"].includes(preferredLanguage) ? preferredLanguage : "en";
+    if (language === "ro" && option.dataset.page === "1") return archive;
+    const path = "analize/pagini/" + state.day + "/" + language + "-" + option.dataset.page
+      + ".json?v=" + encodeURIComponent(day.dataset.revision);
+    const chunk = await fetch(path,{credentials:"omit",signal:state.controller.signal});
+    if (!chunk.ok) throw Error("Archive page unavailable");
+    day.querySelector("[data-archive-cards]").innerHTML = await chunk.json();
+    return archive;
+  }
+
   function watchResult(target,state,report) {
     const review = target.querySelector(".dossier-review[data-review-lookup]");
     if (!review || !state.fixture) return;
@@ -809,7 +826,7 @@
       try {
         const response = await fetch(path,{credentials:"omit",signal:state.controller.signal});
         if (!response.ok) return;
-        const archive = new DOMParser().parseFromString(await response.text(),"text/html");
+        const archive = await archivedMatch(response,state,lang);
         if ((state.publicSample ? state.controller.signal.aborted : !stillOpen(state)) || !target.isConnected || state.lang !== lang) return;
         if (archive.querySelector(".intro h1 [data-date]")?.dataset.date !== state.day) return;
         const candidates = [...archive.querySelectorAll(`.pro-archive-match[id="${id}"] article.pro-card-full, article[id="${id}"]`)]
@@ -819,7 +836,7 @@
         if (!score) return;
         const line = text("p",labels.final + " " + score.replace(/\s*[-–]\s*/,"–"));
         const link = text("a",labels.open);
-        link.href = path + "#" + id;
+        link.href = path + "?lang=" + encodeURIComponent(lang) + "#" + id;
         panel.replaceChildren(line,link);
         const inputs = state.item?.provenance?.inputs;
         if (inputs?.selection_mode === "contextual") {
@@ -906,7 +923,7 @@
     try {
       const response = await fetch(path,{credentials:"omit",signal:state.controller.signal});
       if (response.ok) {
-        const archive = new DOMParser().parseFromString(await response.text(),"text/html");
+        const archive = await archivedMatch(response,state,state.sourceLang);
         result = archiveSampleResult(archive,state);
         if (result) status = "resultConfirmed";
       } else if (response.status!==404 && response.status!==410) {
@@ -923,7 +940,7 @@
       if (!result) continue;
       if (result.outcome) panel.append(text("span",label(result.outcome),"edition-selection-outcome"));
       const link = text("a",report.archiveReviewLabels(state.lang).open,"edition-result-link");
-      link.href = path + "#m" + state.fixture;
+      link.href = path + "?lang=" + encodeURIComponent(state.lang) + "#m" + state.fixture;
       panel.after(link);
       if (index>0 && result.alternatives.length) {
         const review = text("div");

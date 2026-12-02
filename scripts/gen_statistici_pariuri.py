@@ -182,7 +182,7 @@ def _shell(*, lang: str, title: str, description: str, canonical: str, body: str
 
 def _tabel(head: list[str], rows: list[list[str]]) -> str:
     th = "".join(f"<th>{h}</th>" for h in head); tr = "\n".join("      <tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
-    return f'    <div class="table-wrap"><table class="audit-table"><thead><tr>{th}</tr></thead><tbody>\n{tr}\n    </tbody></table></div>'
+    return f'    <div class="table-wrap" tabindex="0"><table class="audit-table"><thead><tr>{th}</tr></thead><tbody>\n{tr}\n    </tbody></table></div>'
 
 
 def html_ro(S: dict) -> str:

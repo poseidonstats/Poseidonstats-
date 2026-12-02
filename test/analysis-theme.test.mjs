@@ -173,7 +173,7 @@ test('archive index and dated canonical paths get the navy theme before content 
   for (const filename of ['index.html','2026-10-22.html','2026-07-09.html']) {
     const state = await run({canonical:`https://poseidonstats.com/analize/${filename}`, pathname:'/preview.html'});
     for (const name of ['home-modern','secondary-modern','analysis-modern']) assert(state.body.classList.contains(name));
-    assert.deepEqual(state.head.querySelectorAll('link[rel="stylesheet"]').map(link => link.getAttribute('href')), ['../assets/home-modern.css?v=20261119-functions','../assets/pages-modern.css?v=20261119-functions']);
+    assert.deepEqual(state.head.querySelectorAll('link[rel="stylesheet"]').map(link => link.getAttribute('href')), ['../assets/home-modern.css?release=20261202-remedieri-site','../assets/pages-modern.css?release=20261202-remedieri-site']);
     assert.deepEqual(state.mainQueries, []);
     assert.equal(state.script.parentElement, state.container);
     assert.equal(state.tagline.getAttribute('data-i18n'), 'arhiva.tagline');
@@ -181,7 +181,7 @@ test('archive index and dated canonical paths get the navy theme before content 
     assert.match(state.brand.innerHTML, /POSEIDON<span>STATS/);
     assert.match(state.brand.innerHTML, /<svg/);
     assert.equal(state.brand.getAttribute('href'), '../index.html');
-    assert.deepEqual(state.requests, ['../assets/i18n.json?v=20261119-functions']);
+    assert.deepEqual(state.requests, ['../assets/i18n.json?release=20261202-remedieri-site']);
   }
 });
 
@@ -215,7 +215,7 @@ test('missing canonical falls back to analysis pathname, but canonical unknown r
     assert.equal(state.body.className, ''); assert.equal(state.brand.innerHTML, '<img>POSEIDON');
     assert.equal(state.head.querySelectorAll('link[rel="stylesheet"]').length, 0);
     assert.equal(state.nav.querySelectorAll('details').length, 0);
-    assert.deepEqual(state.requests, ['../assets/i18n.json?v=20261119-functions']);
+    assert.deepEqual(state.requests, ['../assets/i18n.json?release=20261202-remedieri-site']);
   }
 });
 
@@ -250,7 +250,7 @@ test('prediction, nested archive and future English helper routes use real root 
     const locale = pathname.startsWith('/en/') ? `?lang=${state.document.documentElement.lang}` : '';
     assert(state.body.classList.contains('prediction-modern'));
     assert(!state.body.classList.contains('analysis-modern'));
-    assert.deepEqual(state.head.querySelectorAll('link[rel="stylesheet"]').map(link => link.getAttribute('href')), [`${prefix}assets/home-modern.css?v=20261119-functions`,`${prefix}assets/pages-modern.css?v=20261119-functions`]);
+    assert.deepEqual(state.head.querySelectorAll('link[rel="stylesheet"]').map(link => link.getAttribute('href')), [`${prefix}assets/home-modern.css?release=20261202-remedieri-site`,`${prefix}assets/pages-modern.css?release=20261202-remedieri-site`]);
     assert.equal(state.brand.getAttribute('href'), `${prefix}index.html${locale}`);
     const active = state.nav.querySelectorAll('a').filter(link => link.classList.contains('active'));
     assert.equal(active.length,1); assert.equal(active[0].getAttribute('data-i18n'),'nav.ligi');
@@ -258,17 +258,17 @@ test('prediction, nested archive and future English helper routes use real root 
     assert.equal(active[0].getAttribute('href'), `${prefix}${pathname.startsWith('/en/') ? 'en/predictions/index.html' : 'predictii/index.html'}`);
     assert(state.nav.querySelector('summary').classList.contains('active'));
     assert.equal(state.nav.querySelector('a[data-i18n="nav.analize"]').getAttribute('href'), `${prefix}analize/index.html${locale}`);
-    assert.deepEqual(state.requests,[`${prefix}assets/i18n.json?v=20261119-functions`]);
+    assert.deepEqual(state.requests,[`${prefix}assets/i18n.json?release=20261202-remedieri-site`]);
   }
 });
 
 test('root statistics use local assets and do not falsely mark another section as current', async () => {
   const state = await run({canonical:'https://poseidonstats.com/statistici-pariuri.html', pathname:'/statistici-pariuri.html',prefix:''});
   assert(state.body.classList.contains('stats-modern'));
-  assert.deepEqual(state.head.querySelectorAll('link[rel="stylesheet"]').map(link => link.getAttribute('href')), ['assets/home-modern.css?v=20261119-functions','assets/pages-modern.css?v=20261119-functions']);
+  assert.deepEqual(state.head.querySelectorAll('link[rel="stylesheet"]').map(link => link.getAttribute('href')), ['assets/home-modern.css?release=20261202-remedieri-site','assets/pages-modern.css?release=20261202-remedieri-site']);
   assert.equal(state.brand.getAttribute('href'),'index.html');
   assert.equal(state.nav.querySelectorAll('a').filter(link => link.classList.contains('active')).length,0);
-  assert.deepEqual(state.requests,['assets/i18n.json?v=20261119-functions']);
+  assert.deepEqual(state.requests,['assets/i18n.json?release=20261202-remedieri-site']);
 });
 
 test('every existing public HTML using lite is accepted with its actual canonical and prefix', async () => {
@@ -286,7 +286,7 @@ test('every existing public HTML using lite is accepted with its actual canonica
     const state = await run({canonical,pathname:new URL(canonical).pathname,prefix});
     assert(state.body.classList.contains('secondary-modern'), file.pathname);
     assert.equal(state.script.parentElement,state.container);
-    assert.deepEqual(state.requests,[`${prefix}assets/i18n.json?v=20261119-functions`]);
+    assert.deepEqual(state.requests,[`${prefix}assets/i18n.json?release=20261202-remedieri-site`]);
     assert.equal(state.nav.querySelectorAll('.lang-switcher').length,1);
   }
 });

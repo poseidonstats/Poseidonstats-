@@ -12,21 +12,22 @@
 <meta property="og:image" content="https://poseidonstats.com/assets/icon-512.png">
 <meta property="og:url" content="https://poseidonstats.com/">
 <link rel="canonical" href="https://poseidonstats.com/">
+<link rel="preload" as="image" href="assets/prematch-stadium.webp">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/style.css?v=20261119-native-pro-anchor">
-<link rel="stylesheet" href="assets/home-modern.css?release=20261129-inainte-start">
-<link rel="stylesheet" href="assets/member-dossier.css?release=20261129-inainte-start">
-<link rel="stylesheet" href="assets/home-visitor.css?release=20261129-inainte-start">
-<link rel="stylesheet" href="assets/home-prematch.css?release=20261129-inainte-start">
-<script src="assets/home-visitor.js?release=20261129-inainte-start"></script>
-<link rel="stylesheet" href="assets/pro-membership-promo.css">
-<link rel="stylesheet" href="assets/app-offer.css?v=20261201">
-<script src="assets/pro-membership-promo.js?v=20261201-app-offer" defer></script>
+<link rel="stylesheet" href="assets/home-modern.css?release=20261202-remedieri-site">
+<link rel="stylesheet" href="assets/member-dossier.css?release=20261202-remedieri-site">
+<link rel="stylesheet" href="assets/home-visitor.css?release=20261202-remedieri-site">
+<link rel="stylesheet" href="assets/home-prematch.css?release=20261202-remedieri-site">
+<script src="assets/home-visitor.js?release=20261202-remedieri-site"></script>
+<link rel="stylesheet" href="assets/pro-membership-promo.css?release=20261202-remedieri-site">
+<link rel="stylesheet" href="assets/app-offer.css?release=20261202-remedieri-site">
+<script src="assets/pro-membership-promo.js?release=20261202-remedieri-site" defer></script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1e3a8a">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
-<script src="assets/conversion.js?release=20261129-inainte-start"></script>
+<script src="assets/conversion.js?release=20261202-remedieri-site"></script>
 <script data-goatcounter="https://poseidonstats.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true,"no_events":true}' async src="//gc.zgo.at/count.js"></script>
 <script type="application/ld+json">
 {
@@ -133,8 +134,8 @@
       </nav>
     </div>
     <div class="visitor-resources">
-      <a href="predictii/index.html" hreflang="ro" data-i18n="nav.ligi">Pe ligi</a>
-      <a href="en/predictions/index.html" hreflang="en">By league</a>
+      <a href="predictii/index.html" hreflang="ro" lang="ro">Pe ligi<span class="league-language">&nbsp;(RO)</span></a>
+      <a href="en/predictions/index.html" hreflang="en" lang="en">By league<span class="league-language">&nbsp;(EN)</span></a>
       <a href="analize/index.html" data-visitor-language data-i18n="visitor.home.verifiedAnalyses">Analize verificate</a>
     </div>
     <div id="members-bar" class="members-bar"></div>
@@ -234,7 +235,7 @@
       <span lang="id">Aktifkan paling lambat 28 Desember. Toko aplikasi menampilkan harga lokal sebelum pembayaran.</span>
     </p>
   </section>
-  <div class="pro-membership-promo pro-membership-promo-home" data-pro-membership-promo hidden>
+  <div class="pro-membership-promo pro-membership-promo-home" data-pro-membership-promo hidden data-offer-until="2026-12-07T12:34:00+02:00">
     <strong>
       <span data-promo-locale="ro">Pro pe Patreon · 3 USD în prima lună</span>
       <span data-promo-locale="en">Pro on Patreon · US$3 for the first month</span>
@@ -243,7 +244,7 @@
       <span data-promo-locale="fr">Pro sur Patreon · 3 USD le premier mois</span>
       <span data-promo-locale="id">Pro di Patreon · 3 USD untuk bulan pertama</span>
     </strong>
-    <a class="visitor-link" href="meciuri.html#abonament-pro" data-visitor-language>
+    <a class="visitor-link" href="meciuri.html#abonament-pro" data-visitor-language data-conversion="plan-intent" data-conversion-source="promo" data-conversion-tier="pro">
       <span data-promo-locale="ro">Vezi oferta Pro</span>
       <span data-promo-locale="en">See the Pro offer</span>
       <span data-promo-locale="es">Ver la oferta Pro</span>
@@ -252,6 +253,12 @@
       <span data-promo-locale="id">Lihat penawaran Pro</span>
     </a>
   </div>
+  <script>
+    // Establish the active offers before the match is laid out. The deferred script handles expiry in open tabs.
+    for (const offer of document.querySelectorAll("main > [data-offer-until]")) {
+      offer.hidden = !(Date.parse(offer.dataset.offerUntil) > Date.now());
+    }
+  </script>
   <div class="prematch-grid">
     <section id="prematch-feature"><p class="pm-loading" role="status" data-i18n="loading">Se încarcă…</p></section>
     <div class="prematch-aside">
@@ -264,7 +271,7 @@
       <h2 id="visitor-free-title" data-visitor-free-title data-i18n="visitor.home.freeTitle">Meciuri gratuite</h2>
     </div>
     <p class="home-download-row">
-      <a href="https://apps.apple.com/ro/app/poseidon-stats/id6824537161" class="app-store-badge">
+      <a href="https://apps.apple.com/app/poseidon-stats/id6824537161" class="app-store-badge">
         <img src="assets/app-store/ro.svg" width="120" height="40" alt="Descarcă din App Store · iPhone" data-i18n-attr="alt:app.download,src:app.store.badge">
       </a>
       <!-- GOOGLE_PLAY_FOOTER_START -->
@@ -350,14 +357,14 @@
   <div class="dossier-body" data-dossier-body></div>
 </dialog>
 <script>window.PoseidonVisitor?.bootstrapLanguage()</script>
-<script src="assets/members.js?release=20261129-inainte-start"></script>
-<script src="assets/member-dossier.js?release=20261129-inainte-start"></script>
-<script src="assets/country-label.js?release=20261129-inainte-start"></script>
-<script src="assets/home-watchlist.js?release=20261129-inainte-start"></script>
-<script src="assets/home-dashboard.js?release=20261129-inainte-start"></script>
-<script src="assets/app.js?release=20261129-inainte-start"></script>
-<script src="assets/home-prematch.js?release=20261129-inainte-start"></script>
-<script src="assets/home-ticket-search.js?release=20261129-inainte-start"></script>
-<script src="assets/home-last-result.js?release=20261129-inainte-start"></script>
+<script src="assets/members.js?release=20261202-remedieri-site"></script>
+<script src="assets/member-dossier.js?release=20261202-remedieri-site"></script>
+<script src="assets/country-label.js?release=20261202-remedieri-site"></script>
+<script src="assets/home-watchlist.js?release=20261202-remedieri-site"></script>
+<script src="assets/home-dashboard.js?release=20261202-remedieri-site"></script>
+<script src="assets/app.js?release=20261202-remedieri-site"></script>
+<script src="assets/home-prematch.js?release=20261202-remedieri-site"></script>
+<script src="assets/home-ticket-search.js?release=20261202-remedieri-site"></script>
+<script src="assets/home-last-result.js?release=20261202-remedieri-site"></script>
 </body>
 </html>

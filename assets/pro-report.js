@@ -704,7 +704,7 @@
   function reviewMarkup(html,lang) {
     const neutral={en:'Market',ro:'Piața',es:'Mercado',it:'Mercato',fr:'Marché',id:'Pasar'};
     let text=cleanReview(html);
-    text=text.replace(/<div class="table-wrap">\s*<table\b[^>]*>[\s\S]*?<tbody>([\s\S]*?)<\/tbody>\s*<\/table>\s*<\/div>/gi,(table,body)=>{
+    text=text.replace(/<div class="table-wrap"[^>]*>\s*<table\b[^>]*>[\s\S]*?<tbody>([\s\S]*?)<\/tbody>\s*<\/table>\s*<\/div>/gi,(table,body)=>{
       const rows=[...body.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map(row=>[...row[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(cell=>cell[1]));
       if(!rows.length||rows.some(row=>row.length!==3))return table;
       return '<div class="report-outcomes">'+rows.map(([market,pct,result])=>`<div class="report-outcome"><div class="report-outcome-top"><h4>${market}</h4><span>${pct}</span></div><div class="report-outcome-status">${result}</div></div>`).join('')+'</div>';

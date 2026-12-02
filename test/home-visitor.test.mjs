@@ -218,9 +218,9 @@ test('the homepage keeps the daily Pro sample, archived plan comparison and subs
   for (const part of ['data-visitor-locked-first','data-visitor-locked-rest','data-visitor-locked-more','data-visitor-member-pro']) assert(markup.includes(part));
   assert(!html.includes('visitor-expanded'));
   const catalog = readFileSync(new URL('../meciuri.html',import.meta.url),'utf8');
-  for (const [tier,id,price] of [['basic',28975826,5],['pro',28975836,20]]) {
+  for (const [tier,id,standardPrice] of [['basic',28975826,'$5'],['pro',28975836,'class="patreon-standard-price">20 USD']]) {
     const plan = catalog.match(new RegExp('<article class="conversion-plan conversion-plan-'+tier+'"[^>]*>[\\s\\S]*?</article>'))?.[0];
-    assert(plan?.includes('$'+price));
+    assert(plan?.includes(standardPrice));
     assert(plan.includes('rid='+id) && plan.includes('data-conversion-tier="'+tier+'"'));
   }
   for (const link of ['meciuri.html#dashboard','meciuri.html#pro-analize','meciuri.html#abonament','track-record.html','metodologie.html']) assert(markup.includes('href="'+link+'"'));
