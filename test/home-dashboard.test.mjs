@@ -37,6 +37,7 @@ const provenanceCopy = new Set(['pro.intro','unlock.exemplu.h','metod.p.2b','met
   ...['home','draw','away','over_1_5','over_2_5','over_3_5','btts','ht_over_0_5','ht_over_1_5'].map(m=>`ds.col.cal_prob_${m}`)]);
 // Audit 19 Nov: fix localization, missing-data messages and neutral editorial copy.
 const auditCopy = new Set([
+  'comparison.basic','comparison.pro','comparison.archive',
   // December audit: keep the current offer and selected-match entitlement consistent at each entry point.
   'plans.h2','plans.lead','plans.get.h','plans.get.p','oferta.pro','members.hint','freemium.cta',
   'support.btn','pro.btn.pro','unlock.btn','trial.banner','faq.a1','faq.a5','faq.a7','ligi.plans',
@@ -107,13 +108,13 @@ test('recent chart falls back only to verified free fixtures and uses a separate
   assert.deepEqual(dashboard.cumulativeVerifiedFreeMatches(null),[]);
 });
 
-test('service worker accepts the previous dictionary and requires the day-total label for this release', async () => {
+test('service worker accepts the previous dictionary and requires the new homepage labels for this release', async () => {
   const context = createContext({ URL, self:{ registration:{ scope:'https://poseidonstats.com/' }, addEventListener() {} } });
   runInContext(readFileSync(new URL('../sw.js',import.meta.url), 'utf8'),context);
   const acceptsDictionary = runInContext('(response, previous) => matchesRelease(I18N_PATH, response, previous ? PREVIOUS_RELEASE : RELEASE)',context);
   const old = structuredClone(i18n);
   for (const language of Object.keys(old)) {
-    delete old[language]['ist.dayTotal'];
+    delete old[language]['visitor.home.proofTitle'];
   }
   assert.equal(await acceptsDictionary(Response.json(i18n),false),true);
   assert.equal(await acceptsDictionary(Response.json(old),false),false);

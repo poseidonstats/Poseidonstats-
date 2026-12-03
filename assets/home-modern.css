@@ -602,7 +602,12 @@ body.home-modern.tier-pro #exemplu-pro-source, body.home-modern.tier-basic #exem
 .home-modern .conversion-plan-pro .conversion-plan-cta { border-color: #e8c666; background: linear-gradient(#f7db81, #dbae47); color: #17212b; }
 .home-modern .conversion-proof-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; margin-top: 12px; }
 .home-modern .conversion-proof-row a { font-size: 13px; font-weight: 600; }
-.home-modern .conversion-proof-row p { color: #a8bfce; font-size: 12px; margin: 0; }
+.home-modern .conversion-apps { margin-top: 14px; padding-top: 12px; border-top: 1px solid #354957; }
+.home-modern .conversion-apps h3 { font-size: 16px; margin: 0; }
+.home-modern .conversion-apps p { margin: 4px 0 0; }
+.home-modern .conversion-apps .app-store-download { margin: 6px 0 0; }
+.home-modern .conversion-apps .app-store-download a { display: inline-flex; align-items: center; min-height: 44px; }
+.home-modern .conversion-apps .app-store-download img { height: 40px; width: auto; }
 .home-modern .conversion-paypal { color: #a8bfce; font-size: 12px; margin: 8px 0 0; }
 .home-modern .plans-paypal { margin-top: 6px; }
 body.home-modern.tier-pro .conversion-plans { display: none; }

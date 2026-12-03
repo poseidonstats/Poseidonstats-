@@ -212,8 +212,8 @@ test('the homepage keeps the daily Pro sample, archived plan comparison and subs
   assert(markup);
   const sections = [...markup.matchAll(/<section[^>]* id="([^"]+)"/g)].map(m=>m[1]);
   assert.deepEqual(sections, [
-    'oferta-aplicatii', 'prematch-feature', 'prematch-search', 'prematch-last-result',
-    'dashboard', 'public-pro-demo', 'comparatie-basic-pro', 'meciuri-cu-abonament'
+    'comparatie-basic-pro', 'oferta-aplicatii', 'prematch-feature', 'prematch-search',
+    'prematch-last-result', 'dashboard', 'public-pro-demo', 'meciuri-cu-abonament'
   ]);
   for (const part of ['data-visitor-locked-first','data-visitor-locked-rest','data-visitor-locked-more','data-visitor-member-pro']) assert(markup.includes(part));
   assert(!html.includes('visitor-expanded'));

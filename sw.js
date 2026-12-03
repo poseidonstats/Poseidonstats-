@@ -1,10 +1,37 @@
 /* Public responses only. Keep the homepage and its versioned assets together. */
-const CACHE = "poseidon-v136";
-const RELEASE = "20261202-remedieri-site";
-const PREVIOUS_CACHE = "poseidon-v135";
-const PREVIOUS_RELEASE = "20261129-inainte-start";
+const CACHE = "poseidon-v137";
+const RELEASE = "20261203-pro-valoare";
+const PREVIOUS_CACHE = "poseidon-v136";
+const PREVIOUS_RELEASE = "20261202-remedieri-site";
 // Update with RELEASE when these static files change. The daily dictionary is validated separately.
 const RELEASE_ASSET_SHA256 = {
+  "assets/app.js": "90678ba47e22eadf7f70a132f10fded9c5317cbacb4af6bf99b515ec71c606ca",
+  "assets/home-dashboard.js": "80d1aaf806261c360f3108eb6942d137d04e1e4285f98c0141fe4e5e985ebd2f",
+  "assets/i18n-lite.js": "cd383b91d19b52bc3fcb77e8ac2e75d7f68b7a73197b8c06ea0bae62ee98b04c",
+  "assets/member-dossier.css": "b7627b9e0d2794b9047261b61ebdbac182dd697ef4a1330c06cdf278d7a7ef94",
+  "assets/member-dossier.js": "91da8e4cb10b826f8efaf8cea29ca33d0d805dfacbae818dc27a9f605e3db697",
+  "assets/pro-report.js": "aa8fed44d4b3f4227f53992bd93662892af3fe4f6a9907286ea98383505fca47",
+  "assets/pro-context.js": "85883d7956fd08c68addc2966880103308b678f902c92eb4a3c68d719c3c987c",
+  "assets/home-modern.css": "c01eb31916b150d2d23bbbaefce418bb4aeb8cf01a506e34a9bd5b8a5336658e",
+  "assets/members.js": "c9137e54186179973fa343b20b56e50d5f204ceee389a1119d9f1b041e0bf1e9",
+  "assets/home-watchlist.js": "ab2473d038e3c2ac0f2d465dd35afd7ed616d38926a270c81ea9190465be35db",
+  "assets/pro-report.css": "0354032afbda4e020f84c16c62960f6bf0d42256578e32b9843b76c3721b7939",
+  "assets/conversion.js": "c69ee1b738e4fa4172342f618aa07cb7cbac4aa88a66b6794d4f49e4911e34da",
+  "assets/country-label.js": "8d2bc3956ddfab93f81fb7341b677a12ecb8525bdb603e05ca93b4401c8d34bd",
+  "assets/home-visitor.css": "4341c7977758bfd139e532e916a7f841bafbfd4ed0ffbd6ec3ce5b37cdcf7bc6",
+  "assets/home-visitor.js": "a37ed461d32db0eb7ad70271a30965d1432cf1165232a4f777d2dd8f11eed21a",
+  "assets/home-prematch.css": "649d9314ae304b56328c8dc25eee217128e1475f4e5770ed2d6ef41f2613fb38",
+  "assets/home-prematch.js": "463709ac817683543915fc3a36c1feef039982151a5405538b9b2c47b6d369ad",
+  "assets/home-ticket-search.js": "886a9cb3bc4d99f266b26f794cf08f235c5aa80e0738011557b39f4fcb085e3c",
+  "assets/home-last-result.js": "5b305adaee6d0505a375eac3118207a0aa4d9a65217d92a50cf79c5d9fd42ff0",
+  "assets/citire.js": "c04076fc22bc2e93904cba4d98c780302ba8d80b9d30798cb67c2e0e06a82f10",
+  "assets/pages-modern.css": "d7235a941fc1ae9b47cd53e0df447dbddeb6164f36814f3f99ffedcf2c0e8983",
+  "assets/archive-pages.js": "299a3be996c34901240b235b5e1a57e4a8e5b2219add24da44879e2d1a0ba58b",
+  "assets/pro-membership-promo.js": "6e83802e1e96c29e1a7d1925db4d8312d121c4d30a2f0ccdf3846ee737c34434",
+  "assets/pro-membership-promo.css": "a8c49ea1f8c7d15beef0cba82ff5384f74675305fe543bb36c6929c899e18c3a",
+  "assets/app-offer.css": "3298fd3db4873bc7f5d04fb95ac7b399aa3beaeb69dab3af90ff42ddb176fc15",
+};
+const PREVIOUS_ASSET_SHA256 = {
   "assets/app.js": "1d2dad728cd3cb889603ffbaa590cbf04ae681f04d26f431069f0904a3ab1bfe",
   "assets/home-dashboard.js": "80d1aaf806261c360f3108eb6942d137d04e1e4285f98c0141fe4e5e985ebd2f",
   "assets/i18n-lite.js": "cd383b91d19b52bc3fcb77e8ac2e75d7f68b7a73197b8c06ea0bae62ee98b04c",
@@ -30,27 +57,6 @@ const RELEASE_ASSET_SHA256 = {
   "assets/pro-membership-promo.js": "6e83802e1e96c29e1a7d1925db4d8312d121c4d30a2f0ccdf3846ee737c34434",
   "assets/pro-membership-promo.css": "a8c49ea1f8c7d15beef0cba82ff5384f74675305fe543bb36c6929c899e18c3a",
   "assets/app-offer.css": "3298fd3db4873bc7f5d04fb95ac7b399aa3beaeb69dab3af90ff42ddb176fc15",
-};
-const PREVIOUS_ASSET_SHA256 = {
-  "assets/app.js": "9e5f3d8f59e97ecc58bcfcc803a03a4f512a6ee4be8b8eb4a4b332f72ba5e4a3",
-  "assets/home-dashboard.js": "ab376d7b2baae7d55bdca83d78b7d01c2071de959796a3773667db8ac9682d27",
-  "assets/i18n-lite.js": "c5bd8e691a9640a986df7d8186b376480452ec5cc7870eed374bce3ff9c4be76",
-  "assets/member-dossier.css": "b7627b9e0d2794b9047261b61ebdbac182dd697ef4a1330c06cdf278d7a7ef94",
-  "assets/member-dossier.js": "6778dd2961ec924fbefe28847862e521f007842aa68ba269b0c0f89783d8cf6b",
-  "assets/pro-report.js": "59f49fe21a062c564eaa3ca0b7dea418fe88f3758e8cfa6b6e97e2e5941c9b0b",
-  "assets/pro-context.js": "85883d7956fd08c68addc2966880103308b678f902c92eb4a3c68d719c3c987c",
-  "assets/home-modern.css": "fc58f3b44897a83a439238ee97ba452eef60727406024b93b08ba4e1f74566ae",
-  "assets/members.js": "a25510651b61bda03af790d9f38aaa6e95027343ac57335437c305737eb029ed",
-  "assets/home-watchlist.js": "ab2473d038e3c2ac0f2d465dd35afd7ed616d38926a270c81ea9190465be35db",
-  "assets/pro-report.css": "0354032afbda4e020f84c16c62960f6bf0d42256578e32b9843b76c3721b7939",
-  "assets/conversion.js": "bf127b1ee3eb30cefb30655db091821955cd35c4bf4e473779976d4941f40a21",
-  "assets/country-label.js": "8d2bc3956ddfab93f81fb7341b677a12ecb8525bdb603e05ca93b4401c8d34bd",
-  "assets/home-visitor.css": "608d9997e0ac5914597d358f09b0fbe888efd8d12f18d4c4003fdca0179ad040",
-  "assets/home-visitor.js": "e6b9f78cb7aba9bbe9e642a25f0e2fc0354961421981b3196148d5572a6fb79e",
-  "assets/home-prematch.css": "03519bd1c630e3144ff8b7923259568250ee5d549a507e3129782ee9c62f550b",
-  "assets/home-prematch.js": "463709ac817683543915fc3a36c1feef039982151a5405538b9b2c47b6d369ad",
-  "assets/home-ticket-search.js": "015d69cf6164703d86961e693edb1f08920a9201bdd5339f3f001361ab359408",
-  "assets/home-last-result.js": "5b305adaee6d0505a375eac3118207a0aa4d9a65217d92a50cf79c5d9fd42ff0",
 };
 const HOME_PATHS = ["", "index.html", "meciuri.html"];
 const HOME_ASSETS = [
@@ -188,7 +194,10 @@ async function matchesRelease(path, response, version = RELEASE) {
         && dictionary?.[lang]?.["conversion.basic.summary"] && dictionary?.[lang]?.["conversion.pro.summary"]
         && dictionary?.[lang]?.["visitor.home.verifiedAnalyses"]
         && dictionary?.[lang]?.["prematch.title"]
-        && (version === PREVIOUS_RELEASE || dictionary?.[lang]?.["ist.dayTotal"])
+        && dictionary?.[lang]?.["ist.dayTotal"]
+        && (version === PREVIOUS_RELEASE || ["visitor.home.proofTitle", "visitor.home.proofLink",
+          "comparison.resultTitle", "comparison.membership", "comparison.webCheckout"]
+          .every(key => Boolean(dictionary?.[lang]?.[key])))
         && (["title", "basic", "pro", "basicText", "proText", "result", "archive", "timing"]
           .every(key => Boolean(dictionary?.[lang]?.[`comparison.${key}`])) && dictionary?.[lang]?.["istoric.recent"] && dictionary?.[lang]?.["istoric.recentPeriod"]
           && ["freeTitle", "freeNote", "freeTotal"]
