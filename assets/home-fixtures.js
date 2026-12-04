@@ -27,7 +27,36 @@
     }
     return [...rows.values()].sort((a,b)=>Date.parse(a.match_date)-Date.parse(b.match_date) || a.fixture_id-b.fixture_id);
   }
-  function section(row,now) {
+  function verifiedFinals(payload, day) {
+    if (!day || payload?.day !== day || !Array.isArray(payload.results) ||
+        typeof payload.updated_at !== 'string' || !/(?:Z|[+-]\d{2}:\d{2})$/i.test(payload.updated_at) ||
+        !Number.isFinite(Date.parse(payload.updated_at))) return null;
+    const finals=new Map(), seen=new Set();
+    for (const record of payload.results) {
+      const id=record?.fixture_id;
+      if (!Number.isSafeInteger(id) || id<1) continue;
+      if (seen.has(id)) { finals.delete(id); continue; }
+      seen.add(id);
+      if (record.status==='FT' && [record.ft_h,record.ft_a].every(n=>Number.isSafeInteger(n) && n>=0))
+        finals.set(id,record.ft_h+'–'+record.ft_a);
+    }
+    return finals;
+  }
+  const hourlyResultsUrl='https://raw.githubusercontent.com/poseidonstats/Poseidonstats-/poseidon-results-feed/data/home-results.json';
+  async function fetchResults(day, earliest, read) {
+    for (const [url,timeout] of [[hourlyResultsUrl,4000],['data/home-results.json',8000]]) {
+      try {
+        const payload=await read(url,timeout);
+        const scores=verifiedFinals(payload,day), updated=Date.parse(payload?.updated_at);
+        if (scores && updated>=earliest) return {scores,updated};
+      } catch {
+        // The same-origin snapshot is also available from the offline cache.
+      }
+    }
+    throw new Error('No current result snapshot available');
+  }
+  function section(row,now,finals) {
+    if (Date.parse(row.match_date)<=now && finals?.has(row.fixture_id)) return 'elapsed';
     if (Object.hasOwn(statusKeys,row.status)) return 'other';
     return started.has(row.status) || Date.parse(row.match_date) <= now ? 'elapsed' : 'next';
   }
@@ -40,18 +69,20 @@
     }
     return ids;
   }
-  function selections(rows,term,free,now,pro=null) {
+  function selections(rows,term,free,now,pro=null,elapsedOnly=false,finals=null) {
     const query = fold(term);
     const groups = {next:new Map(),elapsed:new Map(),other:new Map()};
     for (const row of rows) {
       if ((free && !row.free) || (pro && !pro.has(row.fixture_id)) || (query && ![row.home_team,row.away_team].some(team=>fold(team).includes(query)))) continue;
-      const list = groups[section(row,now)], key = JSON.stringify([row.country,row.league]);
+      const stage=section(row,now,finals);
+      if (elapsedOnly && (stage==='next' || (stage==='other' && Date.parse(row.match_date)>now))) continue;
+      const list = groups[stage], key = JSON.stringify([row.country,row.league]);
       if (!list.has(key)) list.set(key,[]);
       list.get(key).push(row);
     }
     return groups;
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = {editionRows,section,selections,verifiedProIds};
+  if (typeof module !== 'undefined' && module.exports) module.exports = {editionRows,section,selections,verifiedProIds,verifiedFinals,fetchResults};
   if (!root?.document) return;
   const doc = root.document, board = doc.querySelector('[data-today-board]');
   if (!board) return;
@@ -116,6 +147,16 @@
     fr:["Analyses Pro","La liste des analyses Pro de cette édition est momentanément indisponible.","Cette édition ne contient aucune analyse Pro."],
     id:["Analisis Pro","Daftar analisis Pro untuk edisi ini belum tersedia.","Tidak ada analisis Pro dalam edisi ini."]
   };
+  const resultLabels={
+    ro:['Începute / Terminate','În așteptarea rezultatului','Scor final'],
+    en:['Started / Finished','Awaiting result','Full time'],
+    es:['Iniciados / Finalizados','Resultado pendiente','Resultado final'],
+    it:['Iniziate / Terminate','In attesa del risultato','Risultato finale'],
+    fr:['Commencés / Terminés','Résultat en attente','Score final'],
+    id:['Dimulai / Selesai','Menunggu hasil','Skor akhir']
+  };
+  const resultText=()=>resultLabels[lang()] || resultLabels.en;
+  let finals=new Map(), resultsRequest=null, nextResultsCheck=0, resultsTimestamp=-Infinity;
   const labels=()=>discovery[lang()] || discovery.en;
   let feed,rows=[],edition='',readyDay='',filter='all', openId=null, lastLang='', nextChange=0;
   let privateFeed=null, verifiedRows=new Map(), memberRequest=null, memberRevision=0;
@@ -156,10 +197,38 @@
     const match=verifiedRows.get(row.fixture_id);
     return match && Date.parse(match.match_date)===Date.parse(row.match_date) ? match : null;
   }
-  async function getPublic(path) {
-    const res=await fetch(path,{credentials:'omit',cache:'no-cache',signal:AbortSignal.timeout(8000)});
+  async function getPublic(path,timeout=8000) {
+    const res=await fetch(path,{credentials:'omit',cache:'no-cache',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(timeout)});
     if (!res.ok) throw new Error('Public metadata unavailable');
     return res.json();
+  }
+  function loadFinals(resumed=false) {
+    const now=Date.now();
+    if (!edition || resultsRequest || now<nextResultsCheck && !resumed) return;
+    const saved=edition;
+    const req=fetchResults(saved,resultsTimestamp,getPublic);
+    resultsRequest=req;
+    nextResultsCheck=now+15*60*1000;
+    req.then(({scores:next,updated})=>{
+      if (resultsRequest!==req || edition!==saved) return;
+      resultsTimestamp=updated;
+      const regroup=rows.some(row=>section(row,Date.now(),finals)!==section(row,Date.now(),next));
+      finals=next;
+      if (regroup) render();
+      else for (const node of board.querySelectorAll('[data-result-for]')) {
+        const source=rowsById.get(Number(node.dataset.resultFor));
+        if (source) showResult(node,source);
+      }
+    }).catch(()=>{
+      if (resultsRequest===req) nextResultsCheck=Date.now()+60000;
+    }).finally(()=>{if(resultsRequest===req) resultsRequest=null;});
+  }
+  let rowsById=new Map();
+  function showResult(node,row) {
+    const past=Date.parse(row.match_date)<=Date.now(), final=past ? finals.get(row.fixture_id) : undefined;
+    node.hidden=final===undefined && (!past || Object.hasOwn(statusKeys,row.status));
+    node.textContent=node.hidden ? '' : final!==undefined ? resultText()[2]+' · '+final : resultText()[1];
+    node.classList.toggle('is-final',final!==undefined);
   }
   function loadManifest() {
     if (manifestRequest || !edition || Date.now()<refreshAfter) return;
@@ -328,9 +397,11 @@
     const label=el('span','match-label'),time=el('time','match-time',row.status==='TBD'?'—':clock.format(Date.parse(row.match_date)));
     time.dateTime=row.match_date;
     const timeWrap=el('span','time-wrap');timeWrap.append(time);
-    if (Object.hasOwn(statusKeys,row.status)) timeWrap.append(el('small','status-text',tr('today.'+statusKeys[row.status])));
+    if (Object.hasOwn(statusKeys,row.status) && section(row,Date.now(),finals)==='other') timeWrap.append(el('small','status-text',tr('today.'+statusKeys[row.status])));
     const names=el('span','team-names');names.append(el('span','',row.home_team),el('span','versus','–'),el('span','',row.away_team));
     const teams=el('span','match-teams');teams.append(names);
+    const resultNote=el('small','result-note');
+    resultNote.dataset.resultFor=String(row.fixture_id);showResult(resultNote,row);teams.append(resultNote);
     if (row.free) teams.append(el('small','free-note',tr('today.freeDossier')));
     const showP=oneXTwo.every(key=>valid(row.forecast?.[key]));
     if (!showP) teams.append(el('small','missing-note',tr('today.missing')));
@@ -373,15 +444,15 @@
     const freeCount=rows.filter(m=>m.free).length,freeButton=q('#free-fixtures');
     freeButton.removeAttribute('data-i18n');freeButton.textContent=feed?tr('today.free',freeCount):tr('matchlist.free');
     const previous=!!edition && edition!==today();
-    updateProButton();
+    updateProButton();q('#elapsed-fixtures').textContent=resultText()[0];
     q('#pro-filter-sample').hidden = filter !== 'pro' || edition !== today();
-    for (const name of ['all','free','pro']) q('#'+name+'-fixtures').setAttribute('aria-pressed',String(filter===name));
+    for (const name of ['all','free','pro','elapsed']) q('#'+name+'-fixtures').setAttribute('aria-pressed',String(filter===name));
     state.hidden=!!feed && !previous;
     const message=previous?'visitor.home.previousEdition':readyDay!==today()?'loading':'dashboard.data.unavailable';
     state.dataset.i18n=message;state.textContent=tr(message);
-    const result=q('#day-fixtures'),fragment=doc.createDocumentFragment(),groups=selections(rows,q('#team-query').value,filter==='free',now,filter==='pro' ? filterProIds || new Set() : null);
+    const result=q('#day-fixtures'),fragment=doc.createDocumentFragment(),groups=selections(rows,q('#team-query').value,filter==='free',now,filter==='pro' ? filterProIds || new Set() : null,filter==='elapsed',finals);
     let shown=0;nextChange=Infinity;
-    for (const row of rows) if (section(row,now)==='next') nextChange=Math.min(nextChange,Date.parse(row.match_date));
+    for (const row of rows) if (section(row,now,finals)==='next') nextChange=Math.min(nextChange,Date.parse(row.match_date));
     for (const [stage,leagues] of Object.entries(groups)) {
       if (!leagues.size) continue;
       const sectionEl=el('section','day-section'),heading=el('div','section-heading');
@@ -418,7 +489,7 @@
     openId=openId===id?null:id;
     if(openId!==null){button.setAttribute('aria-expanded','true');doc.getElementById(button.getAttribute('aria-controls')).hidden=false;refreshPanel();}
   });
-  for (const name of ['all','free','pro']) q('#'+name+'-fixtures').addEventListener('click',()=>{filter=name;render();});
+  for (const name of ['all','free','pro','elapsed']) q('#'+name+'-fixtures').addEventListener('click',()=>{filter=name;render();});
   q('#team-query').addEventListener('input',()=>{openId=null;render();});
   function update(data,ready) {
     const currentDay=dayOf(data?.generated_at), changed=data!==feed;
@@ -426,20 +497,23 @@
       if (edition && (edition!==currentDay || feed.generated_at!==data?.generated_at)) {
         clearPrivate();checkedAccess='';filterProIds=null;proIds=null;sampleId=null;publicEntries=[];manifestRequest=null;refreshAfter=0;openId=null;
       }
-      rows=editionRows(data);feed=data;edition=currentDay;
+      if (edition!==currentDay) {finals=new Map();resultsRequest=null;nextResultsCheck=0;resultsTimestamp=-Infinity;}
+      rows=editionRows(data);rowsById=new Map(rows.map(row=>[row.fixture_id,row]));feed=data;edition=currentDay;
     }
     const renderNow=changed || readyDay!==ready || lastLang!==lang() || Date.now()>=nextChange;
     readyDay=ready;
     if (renderNow) render();
-    syncAccess();loadManifest();
+    syncAccess();loadManifest();loadFinals();
   }
   function tick() {
-    syncAccess();loadManifest();
+    syncAccess();loadManifest();loadFinals();
     if (Date.now()>=nextChange || lang()!==lastLang) render();
   }
   root.addEventListener('storage',e=>{if (!e.key || e.key==='poseidon_members_token')syncAccess(true);});
-  root.addEventListener('pageshow',tick);
+  const resume=()=>{loadFinals(true);tick();};
+  root.addEventListener('pageshow',resume);
+  root.addEventListener('online',resume);
   root.addEventListener('poseidon:dictionary-ready',render);
-  doc.addEventListener('visibilitychange',()=>{if(!doc.hidden) tick();});
+  doc.addEventListener('visibilitychange',()=>{if(!doc.hidden) resume();});
   root.PoseidonToday={update,tick};
 })(typeof window==='undefined'?null:window);

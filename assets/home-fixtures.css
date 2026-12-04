@@ -272,3 +272,8 @@
 .pd-panel .sample-b-inline :is(.sample-b-badge,.sample-b-row-verdict) {display:block}
 .pd-panel .sample-b-inline .sample-b-row-verdict {margin-block:.35rem;color:#193e35}
 .pd-panel .sample-b-inline .sample-b-link {display:inline-flex;align-items:center;min-height:44px;color:#194b3d}
+
+.today-board .tools .filters {max-width:100%;flex-wrap:wrap}
+.today-board .result-note {display:block;color:var(--muted);font-size:.8125rem}
+.today-board .result-note[hidden] {display:none}
+.today-board .result-note.is-final {color:var(--ink,#f2f4f6);font-weight:700}
