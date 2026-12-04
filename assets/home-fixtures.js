@@ -374,6 +374,7 @@
     freeButton.removeAttribute('data-i18n');freeButton.textContent=feed?tr('today.free',freeCount):tr('matchlist.free');
     const previous=!!edition && edition!==today();
     updateProButton();
+    q('#pro-filter-sample').hidden = filter !== 'pro' || edition !== today();
     for (const name of ['all','free','pro']) q('#'+name+'-fixtures').setAttribute('aria-pressed',String(filter===name));
     state.hidden=!!feed && !previous;
     const message=previous?'visitor.home.previousEdition':readyDay!==today()?'loading':'dashboard.data.unavailable';

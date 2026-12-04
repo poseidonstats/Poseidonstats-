@@ -212,8 +212,9 @@ test('the homepage keeps the daily Pro sample, archived plan comparison and subs
   assert(markup);
   const sections = [...markup.matchAll(/<section[^>]* id="([^"]+)"/g)].map(m=>m[1]);
   assert.deepEqual(sections, [
-    'dashboard', 'comparatie-basic-pro', 'oferta-aplicatii', 'public-pro-demo'
+    'dashboard', 'public-pro-demo', 'comparatie-basic-pro', 'oferta-aplicatii'
   ]);
+  assert.match(markup, /<div id="pro-filter-sample" hidden>\s*<section id="public-pro-demo"[\s\S]*?<\/section>\s*<\/div>\s*<div id="day-fixtures">/);
   for (const part of ['data-today-board','id="day-fixtures"','id="team-query"','data-visitor-member-pro']) assert(markup.includes(part));
   assert(!html.includes('visitor-expanded'));
   const catalog = readFileSync(new URL('../meciuri.html',import.meta.url),'utf8');

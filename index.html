@@ -15,20 +15,20 @@
 <link rel="preload" as="image" href="assets/prematch-stadium.webp">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/style.css?v=20261119-native-pro-anchor">
-<link rel="stylesheet" href="assets/home-modern.css?release=20261204-mostra-pro">
-<link rel="stylesheet" href="assets/member-dossier.css?release=20261204-mostra-pro">
-<link rel="stylesheet" href="assets/home-visitor.css?release=20261204-mostra-pro">
-<link rel="stylesheet" href="assets/home-prematch.css?release=20261204-mostra-pro">
-<script src="assets/home-visitor.js?release=20261204-mostra-pro"></script>
-<link rel="stylesheet" href="assets/pro-membership-promo.css?release=20261204-mostra-pro">
-<link rel="stylesheet" href="assets/app-offer.css?release=20261204-mostra-pro">
-<script src="assets/pro-membership-promo.js?release=20261204-mostra-pro" defer></script>
-<link rel="stylesheet" href="assets/home-fixtures.css?release=20261204-mostra-pro">
+<link rel="stylesheet" href="assets/home-modern.css?release=20261204-filtru-exemplu">
+<link rel="stylesheet" href="assets/member-dossier.css?release=20261204-filtru-exemplu">
+<link rel="stylesheet" href="assets/home-visitor.css?release=20261204-filtru-exemplu">
+<link rel="stylesheet" href="assets/home-prematch.css?release=20261204-filtru-exemplu">
+<script src="assets/home-visitor.js?release=20261204-filtru-exemplu"></script>
+<link rel="stylesheet" href="assets/pro-membership-promo.css?release=20261204-filtru-exemplu">
+<link rel="stylesheet" href="assets/app-offer.css?release=20261204-filtru-exemplu">
+<script src="assets/pro-membership-promo.js?release=20261204-filtru-exemplu" defer></script>
+<link rel="stylesheet" href="assets/home-fixtures.css?release=20261204-filtru-exemplu">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1e3a8a">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
-<script src="assets/conversion.js?release=20261204-mostra-pro"></script>
+<script src="assets/conversion.js?release=20261204-filtru-exemplu"></script>
 <script data-goatcounter="https://poseidonstats.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true,"no_events":true}' async src="//gc.zgo.at/count.js"></script>
 <script type="application/ld+json">
 {
@@ -155,9 +155,20 @@
         <span class="sr-only" data-i18n="simplify.search.label">Caută o echipă</span>
         <input id="team-query" type="search" autocomplete="off" placeholder="Caută o echipă" data-i18n-attr="placeholder:simplify.search.label">
       </label>
-      <div class="filters"><button id="all-fixtures" type="button" aria-pressed="true" data-i18n="today.all">Toate</button><button id="free-fixtures" type="button" aria-pressed="false" data-i18n="matchlist.free">Gratuit</button><button id="pro-fixtures" type="button" aria-pressed="false" aria-controls="day-fixtures">Analize Pro</button></div>
+      <div class="filters"><button id="all-fixtures" type="button" aria-pressed="true" data-i18n="today.all">Toate</button><button id="free-fixtures" type="button" aria-pressed="false" data-i18n="matchlist.free">Gratuit</button><button id="pro-fixtures" type="button" aria-pressed="false" aria-controls="pro-filter-sample day-fixtures">Analize Pro</button></div>
     </div>
     <p data-edition-status role="status" data-i18n="loading">Se încarcă…</p>
+    <div id="pro-filter-sample" hidden>
+      <section id="public-pro-demo" class="visitor-sample" data-visitor-sample data-conversion-view="sample" data-conversion-source="dashboard" hidden>
+        <small data-i18n="redesign.edition.badge">Exemplu public · Pro</small>
+        <h2 data-visitor-sample-title></h2>
+        <p data-visitor-sample-meta></p>
+        <strong class="visitor-pick" data-visitor-sample-pick></strong>
+        <button class="visitor-sample-action" type="button" data-visitor-sample-action data-conversion="sample" data-conversion-source="dashboard"><span data-i18n="redesign.edition.read">Citește analiza completă</span> →</button>
+        <a class="visitor-sample-action" data-visitor-sample-link data-conversion="sample" data-conversion-source="dashboard" hidden><span data-i18n="redesign.edition.read">Citește analiza completă</span> →</a>
+        <div data-visitor-sample-reader></div>
+      </section>
+    </div>
     <div id="day-fixtures"></div>
     <p id="query-status" class="sr-only" role="status"></p>
   </section>
@@ -304,15 +315,6 @@
       offer.hidden = !(Date.parse(offer.dataset.offerUntil) > Date.now());
     }
   </script>
-  <section id="public-pro-demo" class="visitor-sample" data-visitor-sample data-conversion-view="sample" data-conversion-source="dashboard" hidden>
-    <small data-i18n="redesign.edition.badge">Exemplu public · Pro</small>
-    <h2 data-visitor-sample-title></h2>
-    <p data-visitor-sample-meta></p>
-    <strong class="visitor-pick" data-visitor-sample-pick></strong>
-    <button class="visitor-sample-action" type="button" data-visitor-sample-action data-conversion="sample" data-conversion-source="dashboard"><span data-i18n="redesign.edition.read">Citește analiza completă</span> →</button>
-    <a class="visitor-sample-action" data-visitor-sample-link data-conversion="sample" data-conversion-source="dashboard" hidden><span data-i18n="redesign.edition.read">Citește analiza completă</span> →</a>
-    <div data-visitor-sample-reader></div>
-  </section>
     <p class="home-download-row">
       <a href="https://apps.apple.com/app/poseidon-stats/id6824537161" class="app-store-badge">
         <img src="assets/app-store/ro.svg" width="120" height="40" alt="Descarcă din App Store · iPhone" data-i18n-attr="alt:app.download,src:app.store.badge">
@@ -352,13 +354,13 @@
   <div class="dossier-body" data-dossier-body></div>
 </dialog>
 <script>window.PoseidonVisitor?.bootstrapLanguage()</script>
-<script src="assets/members.js?release=20261204-mostra-pro"></script>
-<script src="assets/member-dossier.js?release=20261204-mostra-pro"></script>
-<script src="assets/country-label.js?release=20261204-mostra-pro"></script>
-<script src="assets/home-watchlist.js?release=20261204-mostra-pro"></script>
-<script src="assets/home-dashboard.js?release=20261204-mostra-pro"></script>
-<script src="assets/app.js?release=20261204-mostra-pro"></script>
-<script src="assets/public-editorial-b.js?release=20261204-mostra-pro"></script>
-<script src="assets/home-fixtures.js?release=20261204-mostra-pro"></script>
+<script src="assets/members.js?release=20261204-filtru-exemplu"></script>
+<script src="assets/member-dossier.js?release=20261204-filtru-exemplu"></script>
+<script src="assets/country-label.js?release=20261204-filtru-exemplu"></script>
+<script src="assets/home-watchlist.js?release=20261204-filtru-exemplu"></script>
+<script src="assets/home-dashboard.js?release=20261204-filtru-exemplu"></script>
+<script src="assets/app.js?release=20261204-filtru-exemplu"></script>
+<script src="assets/public-editorial-b.js?release=20261204-filtru-exemplu"></script>
+<script src="assets/home-fixtures.js?release=20261204-filtru-exemplu"></script>
 </body>
 </html>

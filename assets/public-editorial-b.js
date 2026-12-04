@@ -19,8 +19,12 @@
   const supports=lang=>Object.hasOwn(words,lang);
   const language=lang=>supports(lang)?lang:'en';
   const fallbackLabels={es:'Ficha en inglés',it:'Scheda in inglese',fr:'Fiche en anglais',id:'Laporan dalam bahasa Inggris'};
-  function translatedBadge(lang) {
-    const reportLang=language(lang), badge=make('small',words[reportLang].badge,'sample-b-badge');
+  const freeExampleLabels={ro:'Exemplu gratuit · Pro',en:'Free example · Pro',es:'Ejemplo gratuito · Pro',it:'Esempio gratuito · Pro',fr:'Exemple gratuit · Pro',id:'Contoh gratis · Pro'};
+  function translatedBadge(lang,card=false) {
+    const reportLang=language(lang);
+    const label=card ? (freeExampleLabels[lang] || freeExampleLabels.en) : words[reportLang].badge;
+    const badge=make('small',label,'sample-b-badge');
+    badge.lang=card ? lang : reportLang;
     if (reportLang!==lang) {
       const note=make('span',' · '+(fallbackLabels[lang] || 'English'));
       note.lang=Object.hasOwn(fallbackLabels,lang)?lang:'en';
@@ -85,7 +89,7 @@
     if (!article) {article=make('div',undefined,'sample-b-feature');card.prepend(article);}
     const roundedLeague=Math.round(100*data.league_hits/data.league_n);
     article.lang=lang;
-    article.replaceChildren(translatedBadge(locale),make('h2',data.home+' – '+data.away),make('p',data.league+' · '+fmt.format(Date.parse(data.kickoff))),
+    article.replaceChildren(translatedBadge(locale,true),make('h2',data.home+' – '+data.away),make('p',data.league+' · '+fmt.format(Date.parse(data.kickoff))),
       make('strong',copy.verdict,'sample-b-verdict'),metrics(data,lang),make('p',roundedLeague===Math.round(data.model_pct)?w.close:w.distinct,'sample-b-limit'),
       make('p',copy.context),link(data,lang));
     card.classList.add('sample-b-active');
