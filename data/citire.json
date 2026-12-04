@@ -1,13 +1,52 @@
 {
- "generated_at": "2026-12-03T05:25:22+02:00",
+ "generated_at": "2026-12-04T05:25:16+02:00",
  "zile": [
-  "2026-12-03"
+  "2026-12-04"
  ],
  "meciuri": {
-  "1603095": {
+  "1603089": {
    "echipe": [
-    "Al Shabab",
-    "Al-Ettifaq"
+    "Al-Ahli Jeddah",
+    "Al-Faisaly FC"
+   ],
+   "familia": [
+    "2-1",
+    "3-1"
+   ],
+   "directia": "1",
+   "p1x2": [
+    67,
+    17,
+    16
+   ],
+   "goluri": {
+    "interval": [
+     2,
+     4
+    ],
+    "cel_mai_probabil": 3,
+    "p_interval": 56
+   },
+   "deschide": {
+    "echipa": null,
+    "p": 52
+   },
+   "p00_pauza": 17,
+   "n": [
+    20,
+    20
+   ],
+   "versiune": "formule_psg 24 oct 2026",
+   "ko_utc": "2026-12-04T15:15:00Z",
+   "zi_ro": "2026-12-04",
+   "liga": "Pro League",
+   "tara": "Saudi-Arabia",
+   "lam": 3.77
+  },
+  "1584488": {
+   "echipe": [
+    "Galatasaray",
+    "Rizespor"
    ],
    "familia": [
     "1-1",
@@ -15,9 +54,48 @@
    ],
    "directia": "1",
    "p1x2": [
-    44,
+    52,
     23,
-    33
+    25
+   ],
+   "goluri": {
+    "interval": [
+     1,
+     3
+    ],
+    "cel_mai_probabil": 2,
+    "p_interval": 60
+   },
+   "deschide": {
+    "echipa": "gazda",
+    "p": 68
+   },
+   "p00_pauza": 24,
+   "n": [
+    20,
+    20
+   ],
+   "versiune": "formule_psg 24 oct 2026",
+   "ko_utc": "2026-12-04T17:00:00Z",
+   "zi_ro": "2026-12-04",
+   "liga": "Süper Lig",
+   "tara": "Turkey",
+   "lam": 2.99
+  },
+  "1576251": {
+   "echipe": [
+    "Arminia Bielefeld",
+    "Dynamo Dresden"
+   ],
+   "familia": [
+    "2-1",
+    "1-1"
+   ],
+   "directia": "1",
+   "p1x2": [
+    56,
+    21,
+    23
    ],
    "goluri": {
     "interval": [
@@ -29,24 +107,24 @@
    },
    "deschide": {
     "echipa": null,
-    "p": 54
+    "p": 47
    },
-   "p00_pauza": 24,
+   "p00_pauza": 22,
    "n": [
     20,
     20
    ],
    "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-12-03T14:40:00Z",
-   "zi_ro": "2026-12-03",
-   "liga": "Pro League",
-   "tara": "Saudi-Arabia",
-   "lam": 3.3
+   "ko_utc": "2026-12-04T17:30:00Z",
+   "zi_ro": "2026-12-04",
+   "liga": "2. Bundesliga",
+   "tara": "Germany",
+   "lam": 3.32
   },
-  "1548504": {
+  "1603093": {
    "echipe": [
-    "HNK Rijeka",
-    "Dinamo Zagreb"
+    "Al-Nassr",
+    "Al-Qadisiyah FC"
    ],
    "familia": [
     "1-1",
@@ -54,9 +132,9 @@
    ],
    "directia": "2",
    "p1x2": [
-    37,
-    23,
-    39
+    30,
+    22,
+    47
    ],
    "goluri": {
     "interval": [
@@ -64,101 +142,62 @@
      4
     ],
     "cel_mai_probabil": 3,
-    "p_interval": 61
+    "p_interval": 60
    },
    "deschide": {
     "echipa": null,
-    "p": 49
+    "p": 41
    },
-   "p00_pauza": 14,
+   "p00_pauza": 19,
    "n": [
     20,
     20
    ],
    "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-12-03T17:00:00Z",
-   "zi_ro": "2026-12-03",
-   "liga": "HNL",
-   "tara": "Croatia",
-   "lam": 3.26
-  },
-  "1603091": {
-   "echipe": [
-    "Al-Hilal Saudi FC",
-    "Al Diriyah"
-   ],
-   "familia": [
-    "2-1",
-    "1-1"
-   ],
-   "directia": "1",
-   "p1x2": [
-    60,
-    21,
-    19
-   ],
-   "goluri": {
-    "interval": [
-     2,
-     4
-    ],
-    "cel_mai_probabil": 3,
-    "p_interval": 61
-   },
-   "deschide": {
-    "echipa": "gazda",
-    "p": 66
-   },
-   "p00_pauza": 18,
-   "n": [
-    20,
-    20
-   ],
-   "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-12-03T17:30:00Z",
-   "zi_ro": "2026-12-03",
+   "ko_utc": "2026-12-04T17:30:00Z",
+   "zi_ro": "2026-12-04",
    "liga": "Pro League",
    "tara": "Saudi-Arabia",
-   "lam": 3.18
+   "lam": 3.41
   },
-  "1557496": {
+  "1552844": {
    "echipe": [
-    "Tottenham",
-    "Fulham"
+    "Toulouse",
+    "Paris Saint Germain"
    ],
    "familia": [
     "1-1",
-    "1-0"
+    "1-2"
    ],
-   "directia": "1",
+   "directia": "2",
    "p1x2": [
-    44,
-    27,
-    28
+    26,
+    23,
+    51
    ],
    "goluri": {
     "interval": [
-     1,
-     3
+     2,
+     4
     ],
-    "cel_mai_probabil": 2,
-    "p_interval": 69
+    "cel_mai_probabil": 3,
+    "p_interval": 61
    },
    "deschide": {
     "echipa": null,
-    "p": 51
+    "p": 44
    },
-   "p00_pauza": 31,
+   "p00_pauza": 26,
    "n": [
     20,
     20
    ],
    "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-12-03T20:00:00Z",
-   "zi_ro": "2026-12-03",
-   "liga": "Premier League",
-   "tara": "England",
-   "lam": 2.37
+   "ko_utc": "2026-12-04T19:45:00Z",
+   "zi_ro": "2026-12-04",
+   "liga": "Ligue 1",
+   "tara": "France",
+   "lam": 3.09
   }
  },
  "test": {
@@ -233,10 +272,10 @@
  },
  "nota": "Citire din echipe (forțe ajustate, profilurile pe 20 de meciuri pe teren, xG; sezonul soccerstats doar la cine deschide), nu din preț. Numerele de test sunt pe o variantă simplificată a formulei (λ doar din profiluri), split temporal, fiecare cu N-ul ei; formula completă are deocamdată doar un diagnostic descriptiv pe un eșantion de 3.189 meciuri din test (backtest_formula_psg_2026-10-23.md), nu o validare finală. Fiecare citire intră în bilanțul de a doua zi, cu rezultatele confirmate.",
  "free_fixture_ids": [
-  "1548504",
-  "1557496",
-  "1603091",
-  "1603095",
-  "1653396"
+  "1552844",
+  "1576251",
+  "1584488",
+  "1603089",
+  "1603093"
  ]
 }
