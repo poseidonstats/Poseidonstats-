@@ -435,7 +435,7 @@
     if (linkedSample?.fixture_id === row.fixture_id && linkedSample.day === day(row.match_date)) {
       const label = tr('matchlist.readFreePro',{},'Citește analiza Pro gratuită');
       const link = text('a',label,'visitor-unlock');
-      link.href = 'analize/meci/' + row.fixture_id + '/' + html.lang + '.html';
+      link.href = 'analize/meci/' + row.fixture_id + '/' + (linkedSample.articleLanguage || html.lang) + '.html';
       link.dataset.conversion = 'sample';
       link.dataset.conversionSource = 'locked-match';
       name.append(link);
@@ -621,14 +621,14 @@
     }
   }
 
-  async function publishedSample(today,lang) {
+  async function publishedSamples(today) {
     const response = await view.fetch('data/public-pro-samples.json',{credentials:'omit',cache:'no-cache',
       signal:AbortSignal.timeout(5000)});
-    if (!response.ok) return null;
+    if (!response.ok) return [];
     const manifest = await response.json();
-    return manifest.samples?.find(row => row.day === today && day(row.match_date) === today &&
-      Number.isSafeInteger(row.fixture_id) && row.fixture_id > 0 && row.languages?.includes(lang) &&
-      row.home_team && row.away_team && row.league) ?? null;
+    return manifest.samples?.filter(row => row.day === today && day(row.match_date) === today &&
+      Number.isSafeInteger(row.fixture_id) && row.fixture_id > 0 && Array.isArray(row.languages) &&
+      row.home_team && row.away_team && row.league) ?? [];
   }
 
   async function renderSample() {
@@ -639,13 +639,14 @@
     const article = card.querySelector('[data-visitor-sample-link]');
     const action = card.querySelector('[data-visitor-sample-action]');
     const pick = card.querySelector('[data-visitor-sample-pick]');
-    const entry = publishedSample(today,lang).catch(() => null);
-    function showLink(row) {
-      if (row) article.href = 'analize/meci/' + row.fixture_id + '/' + lang + '.html';
+    const published = publishedSamples(today).catch(() => []);
+    const entry = published.then(rows=>rows.find(row=>row.languages.includes(lang)) || null);
+    function showLink(row,articleLanguage=lang) {
+      if (row) article.href = 'analize/meci/' + row.fixture_id + '/' + articleLanguage + '.html';
       article.hidden = !row;
       action.hidden = !!row;
-      if (linkedSample?.fixture_id !== row?.fixture_id || linkedSample?.day !== row?.day) {
-        linkedSample = row;
+      if (linkedSample?.fixture_id !== row?.fixture_id || linkedSample?.day !== row?.day || (row && linkedSample?.articleLanguage!==articleLanguage)) {
+        linkedSample = row ? {...row,articleLanguage} : null;
         if (predictions) renderMatches();
       }
     }
@@ -656,6 +657,24 @@
       hideLegacySample(true);
     }
     try {
+      const publicB=view.PoseidonPublicEditorial;
+      if (publicB) {
+        const reportLang=publicB.language(lang);
+        const sample=(await published).find(row=>row.languages.includes(reportLang));
+        if (!active()) return;
+        const tactical=await publicB.forEntry(sample,reportLang);
+        if (!active()) return;
+        if (tactical) {
+          publicB.renderCard(card,tactical,lang);
+          currentSample=sample;
+          sampleLanguage=lang;
+          showLink(sample,reportLang);
+          hideLegacySample(false);
+          card.hidden=false;
+          return;
+        }
+        publicB.clearCard(card);
+      }
       const available = selectSample(await dossier.samplePayload(today),today);
       if (!active()) return;
       if (!available) throw new Error('Public analysis is unavailable');

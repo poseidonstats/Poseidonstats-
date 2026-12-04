@@ -1,0 +1,63 @@
+{
+  "day": "2026-12-04",
+  "fixture_id": 1563307,
+  "home": "Sheffield Utd",
+  "away": "West Ham",
+  "league": "Championship",
+  "kickoff": "2026-12-04T20:00:00+00:00",
+  "original_at": "2026-12-04T03:28:17.869898+00:00",
+  "revision_at": "2026-12-04T11:33:00Z",
+  "model_pct": 74,
+  "league_hits": 133,
+  "league_n": 180,
+  "league_from": "2026-08-14",
+  "league_to": "2026-11-29",
+  "sources": [
+    {
+      "url": "https://www.qpr.co.uk/news/2026/november/28/qpr-sheff-utd-report/",
+      "date": "2026-11-28",
+      "title": {
+        "ro": "QPR – Sheffield, 28 nov. · lovitura liberă",
+        "en": "QPR match report · Burrows’ free kick"
+      }
+    },
+    {
+      "url": "https://www.skysports.com/football/qpr-vs-sheff-utd/report/560708",
+      "date": "2026-11-28",
+      "title": {
+        "ro": "Sky Sports, 28 nov. · devierea lui Bamford în minutul 2",
+        "en": "Sky Sports · Bamford’s second-minute deflection"
+      }
+    },
+    {
+      "url": "https://www.pnefc.net/news/2026/november/21/match-report---west-ham-united-1---1-preston-north-end/",
+      "date": "2026-11-21",
+      "title": {
+        "ro": "Preston North End, 21 nov. · golul lui Lindsay",
+        "en": "Preston match report · Lindsay’s goal"
+      }
+    },
+    {
+      "url": "https://www.skysports.com/football/sheffield-united-vs-southampton/live/560696",
+      "date": "2026-11-24",
+      "title": {
+        "ro": "Sky Sports, 24 nov. · ocazia lui McGuinness în minutul 37",
+        "en": "Sky Sports · McGuinness’ 37th-minute chance"
+      }
+    }
+  ],
+  "copy": {
+    "ro": {
+      "verdict": "Peste 0,5 goluri în prima repriză",
+      "context": "La QPR, lovitura liberă a lui Burrows a fost deviată de Bamford în gol în minutul 2. West Ham a primit gol de la Preston în minutul 18, după un corner.",
+      "watch": "Urmărim dacă Sheffield ajunge prima la mingea deviată în careu.",
+      "risk": "O fază fixă poate produce o ocazie și fără gol. Cu Southampton, McGuinness a reluat cu capul pe lângă poartă în minutul 37, după un corner."
+    },
+    "en": {
+      "verdict": "Over 0.5 first-half goals",
+      "context": "At QPR, Burrows’ free kick went in off Bamford in the second minute. West Ham conceded from a Preston corner in the 18th minute.",
+      "watch": "Watch whether Sheffield get to the deflected ball first in the penalty area.",
+      "risk": "A set piece can create a chance without producing a goal. Against Southampton, McGuinness headed wide from a corner in the 37th minute."
+    }
+  }
+}

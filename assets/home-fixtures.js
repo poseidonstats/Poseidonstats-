@@ -31,18 +31,27 @@
     if (Object.hasOwn(statusKeys,row.status)) return 'other';
     return started.has(row.status) || Date.parse(row.match_date) <= now ? 'elapsed' : 'next';
   }
-  function selections(rows,term,free,now) {
+  function verifiedProIds(index,day,rows) {
+    if (!day || index?.day!==day || !Array.isArray(index.pro_fixtures)) return null;
+    const listed=new Set(rows.map(row=>row.fixture_id)), ids=new Set();
+    for (const id of index.pro_fixtures) {
+      if (!Number.isSafeInteger(id) || id<1 || !listed.has(id) || ids.has(id)) return null;
+      ids.add(id);
+    }
+    return ids;
+  }
+  function selections(rows,term,free,now,pro=null) {
     const query = fold(term);
     const groups = {next:new Map(),elapsed:new Map(),other:new Map()};
     for (const row of rows) {
-      if ((free && !row.free) || (query && ![row.home_team,row.away_team].some(team=>fold(team).includes(query)))) continue;
+      if ((free && !row.free) || (pro && !pro.has(row.fixture_id)) || (query && ![row.home_team,row.away_team].some(team=>fold(team).includes(query)))) continue;
       const list = groups[section(row,now)], key = JSON.stringify([row.country,row.league]);
       if (!list.has(key)) list.set(key,[]);
       list.get(key).push(row);
     }
     return groups;
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = {editionRows,section,selections};
+  if (typeof module !== 'undefined' && module.exports) module.exports = {editionRows,section,selections,verifiedProIds};
   if (!root?.document) return;
   const doc = root.document, board = doc.querySelector('[data-today-board]');
   if (!board) return;
@@ -99,9 +108,18 @@
     return String(value || initialRo[key] || '—').replace('{n}',n ?? '');
   };
   const lang = () => doc.documentElement.lang || 'ro';
-  let feed,rows=[],edition='',readyDay='',freeOnly=false, openId=null, lastLang='', nextChange=0;
+  const discovery = {
+    ro:["Analize Pro","Lista analizelor Pro pentru această ediție este momentan indisponibilă.","Niciun meci din această ediție nu are analiză Pro."],
+    en:["Pro analyses","The Pro analysis list for this edition is currently unavailable.","There are no Pro analyses in this edition."],
+    es:["Análisis Pro","La lista de análisis Pro de esta edición no está disponible en este momento.","No hay análisis Pro en esta edición."],
+    it:["Analisi Pro","L’elenco delle analisi Pro per questa edizione non è al momento disponibile.","Questa edizione non contiene analisi Pro."],
+    fr:["Analyses Pro","La liste des analyses Pro de cette édition est momentanément indisponible.","Cette édition ne contient aucune analyse Pro."],
+    id:["Analisis Pro","Daftar analisis Pro untuk edisi ini belum tersedia.","Tidak ada analisis Pro dalam edisi ini."]
+  };
+  const labels=()=>discovery[lang()] || discovery.en;
+  let feed,rows=[],edition='',readyDay='',filter='all', openId=null, lastLang='', nextChange=0;
   let privateFeed=null, verifiedRows=new Map(), memberRequest=null, memberRevision=0;
-  let proIds=null, sampleId=null, manifestRequest=null, refreshAfter=0, articleRequest=null;
+  let filterProIds=null, proIds=null, sampleId=null, publicEntries=[], manifestRequest=null, refreshAfter=0, articleRequest=null;
   let memberAttempt=0, checkedAccess='';
   const today = () => calendar.format(Date.now());
   const members = () => root.PoseidonMembers;
@@ -144,23 +162,35 @@
     return res.json();
   }
   function loadManifest() {
-    if (manifestRequest || !edition || edition!==today() || Date.now()<refreshAfter) return;
+    if (manifestRequest || !edition || Date.now()<refreshAfter) return;
     const saved=edition;
     refreshAfter=Date.now()+60000;
-    const req=Promise.allSettled([getPublic('data/home-prematch.json'),getPublic('data/public-pro-samples.json')]);
+    const req=Promise.allSettled([getPublic('data/home-prematch.json'),saved===today() ? getPublic('data/public-pro-samples.json') : null]);
     manifestRequest=req;
     req.then(([index,sample])=>{
       if (manifestRequest!==req || edition!==saved) return;
-      const previousPro=proIds?.has(openId), previousSample=sampleId===openId;
+      const nextIds=verifiedProIds(index.value,saved,rows);
+      const changed=(filterProIds===null)!==(nextIds===null) ||
+        (nextIds && (filterProIds?.size!==nextIds.size || [...nextIds].some(id=>!filterProIds?.has(id))));
+      filterProIds=nextIds;
+      updateProButton();
+      if (saved!==today()) {
+        manifestRequest=null;
+        if (changed && filter==='pro') render();
+        return;
+      }
+      const previousPro=proIds?.has(openId), previousSample=sampleId===openId, previousTactical=tacticalSample(openId);
       const ids=index.value?.pro_fixtures;
       if (index.value?.day===saved && Array.isArray(ids) && ids.every(id=>Number.isSafeInteger(id) && id>0) && new Set(ids).size===ids.length) proIds=new Set(ids);
-      const sampleRow=sample.value?.samples?.find(s=>s.day===saved && s.languages?.includes(lang()));
+      publicEntries=Array.isArray(sample.value?.samples) ? sample.value.samples.filter(s=>s.day===saved) : [];
+      const sampleRow=publicEntries.find(s=>s.languages?.includes(lang()));
       sampleId=sampleRow?.fixture_id ?? null;
       manifestRequest=null;
-      if (openId!==null && (previousPro!==proIds?.has(openId) || previousSample!==(sampleId===openId))) {
+      if (openId!==null && (previousPro!==proIds?.has(openId) || previousSample!==(sampleId===openId) || previousTactical!==tacticalSample(openId))) {
         const slot=doc.getElementById('editorial-'+openId), row=rows.find(m=>m.fixture_id===openId);
         if (slot && row) {slot.replaceChildren(); editorial(slot,row);}
       }
+      if (changed && filter==='pro') render();
     });
   }
   function lazy(target,label,task) {
@@ -181,7 +211,26 @@
     box.addEventListener('toggle',run);
     return body;
   }
-  function editorial(panel,row) {
+  function tacticalSample(id) {
+    const reportLang=root.PoseidonPublicEditorial?.language(lang());
+    return !!reportLang && publicEntries.some(row=>row.fixture_id===id && row.languages?.includes(reportLang));
+  }
+  const editorialRuns=new WeakMap();
+  async function editorial(panel,row) {
+    const publicB=root.PoseidonPublicEditorial;
+    const savedDay=edition,language=lang(),ticket={};
+    editorialRuns.set(panel,ticket);
+    if (tacticalSample(row.fixture_id) && savedDay===today()) {
+      const match=await publicB.forEntry({day:savedDay,...row},publicB.language(language));
+      if (!panel.isConnected || editorialRuns.get(panel)!==ticket || savedDay!==edition || language!==lang() || !tacticalSample(row.fixture_id)) return;
+      if (match) {
+        publicB.renderRow(panel,match,language);
+        if (!verified() || access()!=='pro') return;
+      }
+    }
+    originalEditorial(panel,row);
+  }
+  function originalEditorial(panel,row) {
     if (edition!==today()) return;
     const sample=sampleId===row.fixture_id, exists=proIds?.has(row.fixture_id);
     if (!sample && exists===false) {panel.append(el('p','pd-note',tr('today.noPro')));return;}
@@ -306,6 +355,9 @@
     panel.replaceChildren();
     details(panel,row);
   }
+  function updateProButton() {
+    q('#pro-fixtures').textContent=labels()[0]+(filterProIds ? ' · '+filterProIds.size : '');
+  }
   function render() {
     const now=Date.now(),language=lang(),state=q('[data-edition-status]');
     fraction=new Intl.NumberFormat(language,{style:'percent',maximumFractionDigits:1});
@@ -320,13 +372,13 @@
     q('[data-home-count]').textContent=feed?count(rows.length):'';
     const freeCount=rows.filter(m=>m.free).length,freeButton=q('#free-fixtures');
     freeButton.removeAttribute('data-i18n');freeButton.textContent=feed?tr('today.free',freeCount):tr('matchlist.free');
-    freeButton.setAttribute('aria-pressed',String(freeOnly));
-    q('#all-fixtures').setAttribute('aria-pressed',String(!freeOnly));
     const previous=!!edition && edition!==today();
+    updateProButton();
+    for (const name of ['all','free','pro']) q('#'+name+'-fixtures').setAttribute('aria-pressed',String(filter===name));
     state.hidden=!!feed && !previous;
     const message=previous?'visitor.home.previousEdition':readyDay!==today()?'loading':'dashboard.data.unavailable';
     state.dataset.i18n=message;state.textContent=tr(message);
-    const result=q('#day-fixtures'),fragment=doc.createDocumentFragment(),groups=selections(rows,q('#team-query').value,freeOnly,now);
+    const result=q('#day-fixtures'),fragment=doc.createDocumentFragment(),groups=selections(rows,q('#team-query').value,filter==='free',now,filter==='pro' ? filterProIds || new Set() : null);
     let shown=0;nextChange=Infinity;
     for (const row of rows) if (section(row,now)==='next') nextChange=Math.min(nextChange,Date.parse(row.match_date));
     for (const [stage,leagues] of Object.entries(groups)) {
@@ -348,8 +400,9 @@
       }
       fragment.append(sectionEl);
     }
-    if (feed && !shown) fragment.append(el('p','empty-state',tr('dashboard.table.empty')));
-    result.replaceChildren(fragment);q('#query-status').textContent=count(shown);
+    if (filter==='pro' && !filterProIds) fragment.append(el('p','empty-state',labels()[1]));
+    else if (feed && !shown) fragment.append(el('p','empty-state',filter==='pro' && filterProIds.size===0 ? labels()[2] : tr('dashboard.table.empty')));
+    result.replaceChildren(fragment);q('#query-status').textContent=filter==='pro' && !filterProIds ? labels()[1] : count(shown);
     lastLang=language;refreshPanel();
   }
   board.addEventListener('click',event=>{
@@ -364,14 +417,13 @@
     openId=openId===id?null:id;
     if(openId!==null){button.setAttribute('aria-expanded','true');doc.getElementById(button.getAttribute('aria-controls')).hidden=false;refreshPanel();}
   });
-  q('#all-fixtures').addEventListener('click',()=>{freeOnly=false;render();});
-  q('#free-fixtures').addEventListener('click',()=>{freeOnly=true;render();});
+  for (const name of ['all','free','pro']) q('#'+name+'-fixtures').addEventListener('click',()=>{filter=name;render();});
   q('#team-query').addEventListener('input',()=>{openId=null;render();});
   function update(data,ready) {
     const currentDay=dayOf(data?.generated_at), changed=data!==feed;
     if (changed) {
       if (edition && (edition!==currentDay || feed.generated_at!==data?.generated_at)) {
-        clearPrivate();checkedAccess='';proIds=null;sampleId=null;manifestRequest=null;refreshAfter=0;openId=null;
+        clearPrivate();checkedAccess='';filterProIds=null;proIds=null;sampleId=null;publicEntries=[];manifestRequest=null;refreshAfter=0;openId=null;
       }
       rows=editionRows(data);feed=data;edition=currentDay;
     }
