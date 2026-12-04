@@ -190,10 +190,11 @@
       if (exists) panel.append(el('p','pd-pro-lock',tr('today.editorial')+' · '+tr('today.locked')));
       return;
     }
-    lazy(panel,sample ? tr('redesign.edition.badge') : tr('today.editorial'),async body=>{
-      const active=()=>body.isConnected && edition===dayOf(row.match_date) && (sample || (verified() && access()===checkedAccess));
+    const publicSample=sample && !(paid && access()==='pro');
+    lazy(panel,publicSample ? tr('redesign.edition.badge') : tr('today.editorial'),async body=>{
+      const active=()=>body.isConnected && edition===dayOf(row.match_date) && (publicSample || (verified() && access()===checkedAccess));
       let item;
-      if (sample) {
+      if (publicSample) {
         const payload=await root.PoseidonDossier.samplePayload(edition);
         if (payload?.date===edition && payload.item?.match?.fixture_id===row.fixture_id) item=payload.item;
       } else {
@@ -218,6 +219,9 @@
       const report=el('article','pd-article'); report.lang=analysis.lang;
       report.innerHTML=root._md(analysis.text); // Existing renderer escapes editorial input first.
       body.replaceChildren(report);
+      if (!publicSample && access()==='pro') {
+        void root.PoseidonDossier.tacticalRevision(body,item,edition,preferred,active);
+      }
       if (analysis.lang!==preferred) {
         const language=new Intl.DisplayNames([preferred],{type:'language'}).of(analysis.lang);
         body.prepend(el('p','pd-note',tr('dashboard.analysis.fallback').replace('{language}',language)));

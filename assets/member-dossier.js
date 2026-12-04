@@ -712,6 +712,81 @@
     return original;
   }
 
+  // Optional web-only supplement to the archived 4 December edition.
+  async function tacticalRevision(target,item,day,lang,isCurrent) {
+    const allowed = () => day === "2026-12-04" && tier() === "pro" && target.isConnected && isCurrent();
+    if (!allowed()) return;
+    const originals = [...target.childNodes];
+    const fid = item?.match?.fixture_id;
+    const picks = item?.provenance?.inputs?.picks?.filter(pick => pick.rol === "Principal");
+    if (!Number.isSafeInteger(fid) || picks?.length !== 1) return;
+    try {
+      const preview = new URLSearchParams(location.search).get("previzualizare") === "fisa-b-0412";
+      const route = "/api/analize/2026-12-04?fisa=b" + (preview ? "&preview=1" : "");
+      const response = await root.PoseidonMembers.getProtected(route,AbortSignal.timeout(9000));
+      if (!response.ok || !allowed()) return;
+      const payload = await response.json();
+      const r = payload.revisions?.[fid];
+      const p = picks[0], league = r?.league;
+      const originalTime = Date.parse(item.site_published_at_utc), checked = Date.parse(r?.reviewed_at);
+      const published = Date.parse(payload.published_at), kickoff = Date.parse(item.match.match_date);
+      if (!allowed() || (payload.preview === true && !preview) || payload.day !== day || r?.schema !== 1 || r.lang !== "ro" ||
+          !(originalTime <= checked && checked <= published && published < kickoff) ||
+          r.prediction_id !== item.provenance.prediction_id || r.market !== p.key || r.verdict !== p.piata ||
+          !Number.isFinite(p.p) || r.model_probability_pct !== p.p || p.p < 0 || p.p > 100 ||
+          league?.criteria !== "competition_excluding_both_teams" || !Number.isSafeInteger(league.n) || league.n <= 0 ||
+          !Number.isSafeInteger(league.k) || league.k < 0 || league.k > league.n ||
+          ![league.from, league.to, league.unit, r.context, r.watch, r.risk].every(s => typeof s === "string" && s.trim()) ||
+          !Array.isArray(r.sources) || !r.sources.length || !r.sources.every(s => s?.title && s.date && /^https:\/\//.test(s.url))) return;
+      const section = text("section",undefined,"edition-paragraph");
+      section.lang = "ro";
+      const percent = new Intl.NumberFormat("ro-RO",{maximumFractionDigits:1,style:"percent"});
+      const time = new Intl.DateTimeFormat("ro-RO",{timeZone:"Europe/Bucharest",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+      if (payload.preview === true) section.append(text("p","Previzualizare privată"));
+      section.append(text("h4","Fișă tactică Pro"),text("strong",r.verdict),
+        text("p","Model Poseidon · "+percent.format(p.p/100)),
+        text("p","Restul competiției, fără meciurile celor două echipe · "+percent.format(league.k/league.n)+
+          " ("+league.k+"/"+league.n+"). Comparația nu dovedește un avantaj predictiv."),
+        text("h4","Ce aduce Pro"),text("p",r.context),text("h4","Ce urmărim"),text("p",r.watch),
+        text("h4","Riscul principal"),text("p",r.risk));
+      const details=text("details",undefined,"edition-original");
+      details.append(text("summary","Detalii și surse"),text("p","Perioada reperului: "+league.from+" – "+league.to+" · "+league.unit+"."),
+        text("p","Verdict publicat la "+time.format(originalTime)+". "+(payload.preview === true ? "Activare programată" : "Activarea ediției tactice")+" la "+time.format(published)+" (ora Bucureștiului)."));
+      for (const s of r.sources) {
+        const row=text("p"), link=text("a",s.title);
+        link.href=s.url;
+        row.append(link,document.createTextNode(" · "+s.date));
+        details.append(row);
+      }
+      section.append(details);
+      if (lang !== "ro") {
+        const labels={en:"Tactical report in Romanian",fr:"Fiche tactique en roumain",it:"Scheda tattica in romeno",es:"Ficha táctica en rumano",id:"Laporan taktik dalam bahasa Rumania"};
+        const option=text("details",undefined,"edition-original");
+        option.append(text("summary",labels[lang] || labels.en),section);
+        target.prepend(option);
+        return;
+      }
+      const result=target.querySelector("details.dossier-review")?.closest("section");
+      const archive=text("details",undefined,"edition-original");
+      archive.append(text("summary","Analiza originală și datele arhivate"));
+      if (result && result !== target) result.remove();
+      for (const node of originals) if (node.parentNode===target && node!==result) archive.append(node);
+      target.prepend(section);
+      if (result && result!==target) section.after(result);
+      else {
+        const note=text("section",undefined,"edition-paragraph");
+        const open=text("button","Deschide verificarea din dosar","edition-read-member");
+        open.type="button";
+        open.addEventListener("click",()=>{ if (allowed()) openPro(open,item,day); });
+        note.append(text("h4","Verificarea rezultatului"),open);
+        section.after(note);
+      }
+      target.append(archive);
+    } catch {
+      // The published original is already visible if the optional supplement fails.
+    }
+  }
+
   async function showEditorial(state, anchor) {
     const c = state.copy;
     let target;
@@ -764,6 +839,9 @@
       target.classList.add("edition-member");
       target.innerHTML = report.dossierReport(html,item,state.dossier,state.day,state.lang,analysis.lang,false,{compact:false,label,metric});
       target.append(originalReading(html,analysis.lang));
+      if (!state.guest && !state.publicSample && !state.publicAccess) {
+        void tacticalRevision(target,item,state.day,state.lang,()=>stillOpen(state) && canPro(state));
+      }
       if (state.dossier) {
         const basic = text("button",label("basic"),"edition-basic");
         basic.type = "button";
@@ -1327,7 +1405,7 @@
 
   root.PoseidonDossier = {
     setPredictions, setPublicPredictions, predictions:()=>authorized() ? verifiedPredictions : null, publicFixtureIds, button, copy:words,
-    inlineStatistics, loadCatalog, catalog, openPro, openProForMatch, openPredictionStats, switchLanguage, expireWebFree,
+    tacticalRevision, inlineStatistics, loadCatalog, catalog, openPro, openProForMatch, openPredictionStats, switchLanguage, expireWebFree,
     guestPredictionDay:()=>authorized() ? guestPredictionDay : null,
     mountPublicSample, samplePayload,
     recentDays:()=>[siteDay.format(new Date(Date.now()-86_400_000)),siteDay.format(new Date())],
