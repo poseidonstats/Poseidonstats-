@@ -16,6 +16,28 @@
   const locales = {ro:'ro-RO',en:'en-GB',es:'es-ES',it:'it-IT',fr:'fr-FR',id:'id-ID'};
   // Keep the English home, match-list controls and offer usable while the full dictionary loads.
   const earlyEnglish = {
+    "today.title": "Today’s matches",
+    "today.freeOdds": "Free 1X2",
+    "today.all": "All",
+    "today.account": "My account",
+    "today.free": "{n} free",
+    "today.freeDossier": "Free dossier",
+    "today.next": "Upcoming",
+    "today.other": "Other matches",
+    "today.missing": "Prediction unavailable",
+    "today.postponed": "Postponed",
+    "today.cancelled": "Cancelled",
+    "today.suspended": "Suspended",
+    "today.abandoned": "Abandoned",
+    "today.awarded": "Awarded",
+    "today.tbd": "Kick-off time unconfirmed",
+    "today.locked": "Locked",
+    "today.unlock": "Unlock all predictions with Basic",
+    "today.stats": "Team statistics",
+    "today.editorial": "Editorial analysis · Pro",
+    "today.noPro": "There is no Pro analysis for this match.",
+    "today.latest": "Latest published edition",
+
     "visitor.home.proofTitle": "Pre-match predictions. Results you can verify.",
     "visitor.home.proofLink": "See what you get with Pro",
     "comparison.basic": "What the model said (Basic)",
@@ -66,7 +88,7 @@
     'app.google.badge':'assets/google-play/en.svg',
     'banner.legal':'Statistical information only. The model can be wrong. Verify the source. 18+.',
     'redesign.hero.title':"Analyse today's matches with probabilities and verifiable results.",
-    'redesign.hero.subtitle':'See 5 complete predictions free each day. Basic gives you access to all predictions, and Pro adds editorial analysis.',
+    'redesign.hero.subtitle':'Free 1X2 for today’s matches with predictions. Five full predictions each day. Basic unlocks the other markets and statistical dossiers. Pro adds editorial analysis.',
     'redesign.hero.free':'See the 5 free predictions',
     'redesign.hero.pro':'See the Pro example',
     "approved.access.apps":"App access",
@@ -75,12 +97,12 @@
     "approved.access.billingText":"Patreon charges at sign-up and renews monthly. You can cancel in your account. Access continues until the end of the period you paid for.",
     "approved.access.site":"Website access",
     "approved.access.title":"Access and payment",
-    "approved.plan.basic.1":"All available predictions",
+    "approved.plan.basic.1":"Basic unlocks the other markets and statistical dossiers.",
     "approved.plan.basic.2":"Statistics reports with sample sizes",
     "approved.plan.basic.3":"Home and away comparisons",
     "approved.plan.basic.4":"Goals, halves and corners where data is available",
     "approved.plan.basic.5":"Simulator with member data",
-    "approved.plan.free.1":"5 complete predictions per day",
+    "approved.plan.free.1":"Free 1X2 for today’s matches with predictions. Five full predictions each day.",
     "approved.plan.free.2":"Eligible free reports",
     "approved.plan.free.3":"Access to public results",
     "approved.plan.pro.1":"Everything in Basic",
@@ -90,10 +112,10 @@
     "approved.plan.pro.5":"Pro selection record",
     "approved.plan.pro.6":"Editorial verdict and result verification",
     "approved.plans.scope":"These prices are for the website. App subscriptions are purchased separately.",
-    "conversion.basic.body":"All predictions and the simulator. For those who want the numbers.",
+    "conversion.basic.body":"Basic unlocks the other markets and statistical dossiers.",
     "conversion.basic.cta":"Choose Basic",
     "conversion.details":"Compare all benefits",
-    "conversion.free.body":"5 full predictions daily and the entire public track record. No account.",
+    "conversion.free.body":"Free 1X2 for today’s matches with predictions. Five full predictions each day.",
     "conversion.free.cta":"View free",
     "conversion.free.name":"Free",
     "conversion.note":"Prices in USD · Payment via Patreon · cancel anytime.",
@@ -493,6 +515,11 @@
   }
 
   function renderMatches() {
+    if (view.PoseidonToday && doc.querySelector('[data-today-board]')) {
+      view.PoseidonToday.update(predictions,readyDay);
+      alignComparisonLink();
+      return;
+    }
     const list = doc.querySelector('[data-visitor-matches]');
     if (!list) return;
     const today = siteDay.format(Date.now());
@@ -679,6 +706,7 @@
       renderMatches();
     }
     void loadPublicPredictions(refresh);
+    view.PoseidonToday?.tick();
     if (sampleInFlightDay !== today && day(currentSample?.match_date) !== today) void renderSample();
   }
 

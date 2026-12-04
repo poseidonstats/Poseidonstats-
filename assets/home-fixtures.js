@@ -1,0 +1,388 @@
+/* One edition, one list. The public schedule is also the source of fixture identities
+   for matches without predictions. Private values stay in the verified session. */
+(function (root) {
+  'use strict';
+  const zone = 'Europe/Bucharest';
+  const calendar = new Intl.DateTimeFormat('sv-SE',{timeZone:zone});
+  const dayOf = value => Number.isFinite(Date.parse(value)) ? calendar.format(Date.parse(value)) : '';
+  const valid = value => Number.isFinite(value) && value >= 0 && value <= 1;
+  const oneXTwo = ['prob_home','prob_draw','prob_away'];
+  const statusKeys = {PST:'postponed',CANC:'cancelled',SUSP:'suspended',INT:'suspended',ABD:'abandoned',AWD:'awarded',WO:'awarded',TBD:'tbd'};
+  const started = new Set(['1H','2H','HT','ET','BT','P','FT','AET','PEN','LIVE']);
+  const fold = value => String(value || '').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
+  function editionRows(feed) {
+    const day = dayOf(feed?.generated_at);
+    if (!day) return [];
+    const rows = new Map(), predictions = new Map();
+    for (const match of feed.matches || []) {
+      if (dayOf(match?.match_date) === day) predictions.set(match.fixture_id,match);
+    }
+    for (const match of [...predictions.values(),...(feed.schedule || [])]) {
+      if (!Number.isSafeInteger(match?.fixture_id) || match.fixture_id < 1 ||
+          !match.home_team || !match.away_team || dayOf(match.match_date) !== day) continue;
+      const prediction = predictions.get(match.fixture_id);
+      // A moved kickoff must not reuse a prediction whose identity no longer matches.
+      const current = prediction && Date.parse(match.match_date) === Date.parse(prediction.match_date) ? prediction : null;
+      rows.set(match.fixture_id,{...match,forecast:current,free:current?.free === true && !current.locked});
+    }
+    return [...rows.values()].sort((a,b)=>Date.parse(a.match_date)-Date.parse(b.match_date) || a.fixture_id-b.fixture_id);
+  }
+  function section(row,now) {
+    if (Object.hasOwn(statusKeys,row.status)) return 'other';
+    return started.has(row.status) || Date.parse(row.match_date) <= now ? 'elapsed' : 'next';
+  }
+  function selections(rows,term,free,now) {
+    const query = fold(term);
+    const groups = {next:new Map(),elapsed:new Map(),other:new Map()};
+    for (const row of rows) {
+      if ((free && !row.free) || (query && ![row.home_team,row.away_team].some(team=>fold(team).includes(query)))) continue;
+      const list = groups[section(row,now)], key = JSON.stringify([row.country,row.league]);
+      if (!list.has(key)) list.set(key,[]);
+      list.get(key).push(row);
+    }
+    return groups;
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports = {editionRows,section,selections};
+  if (!root?.document) return;
+  const doc = root.document, board = doc.querySelector('[data-today-board]');
+  if (!board) return;
+  const q = key => board.querySelector(key);
+  const el = (tag, cls, value) => {
+    const n = doc.createElement(tag);
+    if (cls) n.className=cls;
+    if (value !== undefined) n.textContent=value;
+    return n;
+  };
+  const initialRo = {
+  "dashboard.analysis.fallback": "Conținutul analizei este disponibil în {language}.",
+  "dashboard.data.unavailable": "Date indisponibile momentan.",
+  "dashboard.market.btts": "Ambele marchează",
+  "dashboard.market.ht_over_0_5": "Gol în prima repriză",
+  "dashboard.market.over_2_5": "Peste 2,5 goluri",
+  "dashboard.table.empty": "Nu sunt meciuri pentru filtrele alese.",
+  "filters.allmarket": "Toate piețele",
+  "loading": "Se încarcă...",
+  "matchlist.dossierLoadError": "Dosarul nu a putut fi încărcat.",
+  "matchlist.free": "Gratuit",
+  "matchlist.matchCount": "{n} meciuri",
+  "matchlist.oneMatch": "1 meci",
+  "matchlist.retryDossier": "Încearcă din nou",
+  "redesign.edition.badge": "Exemplu public · Pro",
+  "today.abandoned": "Abandonat",
+  "today.account": "Contul meu",
+  "today.all": "Toate",
+  "today.awarded": "Decis administrativ",
+  "today.cancelled": "Anulat",
+  "today.editorial": "Analiză editorială · Pro",
+  "today.free": "{n} gratuite",
+  "today.freeDossier": "Dosar gratuit",
+  "today.freeOdds": "1X2 gratuit",
+  "today.latest": "Ultima ediție publicată",
+  "today.locked": "Blocat",
+  "today.missing": "Predicție indisponibilă",
+  "today.next": "Urmează",
+  "today.noPro": "Nu există analiză Pro pentru acest meci.",
+  "today.other": "Alte meciuri",
+  "today.postponed": "Amânat",
+  "today.stats": "Statistici echipe",
+  "today.suspended": "Suspendat",
+  "today.tbd": "Oră neconfirmată",
+  "today.title": "Meciurile de azi",
+  "today.unlock": "Deblochează toate pronosticurile cu Basic",
+  "visitor.home.previousEdition": "Ultima ediție publicată. Lista se actualizează după publicarea noilor predicții.",
+  "visitor.home.started": "Meciuri cu ora de start depășită"
+};
+  const tr = (key,n) => {
+    const translated=root.t?.(key);
+    const value=translated && translated!==key ? translated :
+      lang()==='ro' ? initialRo[key] : root.PoseidonVisitor?.englishText(key);
+    return String(value || initialRo[key] || '—').replace('{n}',n ?? '');
+  };
+  const lang = () => doc.documentElement.lang || 'ro';
+  let feed,rows=[],edition='',readyDay='',freeOnly=false, openId=null, lastLang='', nextChange=0;
+  let privateFeed=null, verifiedRows=new Map(), memberRequest=null, memberRevision=0;
+  let proIds=null, sampleId=null, manifestRequest=null, refreshAfter=0, articleRequest=null;
+  let memberAttempt=0, checkedAccess='';
+  const today = () => calendar.format(Date.now());
+  const members = () => root.PoseidonMembers;
+  const access = () => members()?.tier?.() || members()?.webFreeDay?.() || '';
+  const verified = () => !!privateFeed && privateFeed.sameSession() && access() === checkedAccess;
+  function clearPrivate() {
+    memberRevision++; privateFeed=null; memberRequest=null; articleRequest=null;
+    verifiedRows.clear();
+    root.PoseidonDossier?.setPredictions(null);
+  }
+  function syncAccess(force=false) {
+    const current=access(), changed=current !== checkedAccess || (privateFeed && !verified());
+    if (changed || force) {
+      clearPrivate(); checkedAccess=current; memberAttempt=0;
+      render();
+    }
+    if (!current || !edition || edition !== today() || verified() || memberRequest || Date.now()<memberAttempt) return;
+    const run=++memberRevision;
+    memberAttempt=Date.now()+60000;
+    memberRequest=root.loadPredictions(()=>run===memberRevision).then(result=>{
+      if (run!==memberRevision || !result.sameSession?.()) return;
+      root.showPredictionSource?.(result);
+      if (!['membru','web-free'].includes(result.sursa) || dayOf(result.data?.generated_at)!==edition ||
+          result.data.generated_at !== feed.generated_at || !Array.isArray(result.data.matches)) return;
+      privateFeed=result;
+      verifiedRows=new Map(result.data.matches.filter(m=>!m.locked && dayOf(m.match_date)===edition).map(m=>[m.fixture_id,m]));
+      root.PoseidonDossier?.setPredictions(result.data,result.sursa === 'web-free' ? edition : null);
+    }).catch(()=>{}).finally(()=>{
+      if (run===memberRevision) {memberRequest=null;render();}
+    });
+  }
+  function availablePrivate(row) {
+    if (!verified() || !row.forecast) return null;
+    const match=verifiedRows.get(row.fixture_id);
+    return match && Date.parse(match.match_date)===Date.parse(row.match_date) ? match : null;
+  }
+  async function getPublic(path) {
+    const res=await fetch(path,{credentials:'omit',cache:'no-cache',signal:AbortSignal.timeout(8000)});
+    if (!res.ok) throw new Error('Public metadata unavailable');
+    return res.json();
+  }
+  function loadManifest() {
+    if (manifestRequest || !edition || edition!==today() || Date.now()<refreshAfter) return;
+    const saved=edition;
+    refreshAfter=Date.now()+60000;
+    const req=Promise.allSettled([getPublic('data/home-prematch.json'),getPublic('data/public-pro-samples.json')]);
+    manifestRequest=req;
+    req.then(([index,sample])=>{
+      if (manifestRequest!==req || edition!==saved) return;
+      const previousPro=proIds?.has(openId), previousSample=sampleId===openId;
+      const ids=index.value?.pro_fixtures;
+      if (index.value?.day===saved && Array.isArray(ids) && ids.every(id=>Number.isSafeInteger(id) && id>0) && new Set(ids).size===ids.length) proIds=new Set(ids);
+      const sampleRow=sample.value?.samples?.find(s=>s.day===saved && s.languages?.includes(lang()));
+      sampleId=sampleRow?.fixture_id ?? null;
+      manifestRequest=null;
+      if (openId!==null && (previousPro!==proIds?.has(openId) || previousSample!==(sampleId===openId))) {
+        const slot=doc.getElementById('editorial-'+openId), row=rows.find(m=>m.fixture_id===openId);
+        if (slot && row) {slot.replaceChildren(); editorial(slot,row);}
+      }
+    });
+  }
+  function lazy(target,label,task) {
+    const box=el('details','pd-fold'), summary=el('summary','pd-summary',label), body=el('div','');
+    box.append(summary,body);target.append(box);
+    let loaded=false;
+    const run=async()=>{
+      if (!box.open || loaded) return;
+      loaded=true;body.replaceChildren(el('p','pd-status',tr('loading')));
+      try { await task(body); }
+      catch (_) {
+        if (!body.isConnected) return;
+        const retry=el('button','pd-retry',tr('matchlist.retryDossier'));
+        retry.type='button'; retry.addEventListener('click',()=>{loaded=false;run();});
+        body.replaceChildren(el('p','pd-status',tr('matchlist.dossierLoadError')),retry);
+      }
+    };
+    box.addEventListener('toggle',run);
+    return body;
+  }
+  function editorial(panel,row) {
+    if (edition!==today()) return;
+    const sample=sampleId===row.fixture_id, exists=proIds?.has(row.fixture_id);
+    if (!sample && exists===false) {panel.append(el('p','pd-note',tr('today.noPro')));return;}
+    const paid=verified() && (access()==='pro' || privateFeed.sursa==='web-free');
+    if (!sample && !paid) {
+      if (exists) panel.append(el('p','pd-pro-lock',tr('today.editorial')+' · '+tr('today.locked')));
+      return;
+    }
+    lazy(panel,sample ? tr('redesign.edition.badge') : tr('today.editorial'),async body=>{
+      const active=()=>body.isConnected && edition===dayOf(row.match_date) && (sample || (verified() && access()===checkedAccess));
+      let item;
+      if (sample) {
+        const payload=await root.PoseidonDossier.samplePayload(edition);
+        if (payload?.date===edition && payload.item?.match?.fixture_id===row.fixture_id) item=payload.item;
+      } else {
+        const promise=articleRequest ??= (async()=>{
+          const response=await (privateFeed.sursa==='web-free' ? members().getWebFree('analize',AbortSignal.timeout(9000)) :
+            members().getProtected('/api/analize/'+edition,AbortSignal.timeout(9000)));
+          if (!response.ok) throw new Error('Editorial unavailable');
+          const payload=await response.json();
+          if (payload.date!==edition || !Array.isArray(payload.items)) throw new Error('Invalid edition');
+          return payload;
+        })();
+        let data;
+        try {data=await promise;} catch(err) {if(articleRequest===promise) articleRequest=null;throw err;}
+        item=root.proAnalysisForFixture(data,edition,row.fixture_id);
+      }
+      if (!active()) return;
+      if (!item || Date.parse(item.match?.match_date)!==Date.parse(row.match_date)) {
+        body.textContent=tr('today.noPro');return;
+      }
+      const preferred=lang(), analysis=root.proAnalysisText(item,preferred);
+      if (!analysis?.text) throw new Error('Editorial unavailable');
+      const report=el('article','pd-article'); report.lang=analysis.lang;
+      report.innerHTML=root._md(analysis.text); // Existing renderer escapes editorial input first.
+      body.replaceChildren(report);
+      if (analysis.lang!==preferred) {
+        const language=new Intl.DisplayNames([preferred],{type:'language'}).of(analysis.lang);
+        body.prepend(el('p','pd-note',tr('dashboard.analysis.fallback').replace('{language}',language)));
+      }
+    });
+  }
+  function details(panel,row) {
+    const paid=availablePrivate(row);
+    const match=paid || (row.free ? row.forecast : null);
+    const slot=el('div','pd-editorial');slot.id='editorial-'+row.fixture_id;
+    if (!row.forecast) {panel.append(el('p','pd-note',tr('today.missing')),slot);editorial(slot,row);return;}
+    const cells=el('dl','pd-cells');
+    for (const [label,key] of [['over_2_5','prob_over_2_5'],['btts','prob_btts'],['ht_over_0_5','prob_ht_over_0_5']]) {
+      const col=el('div','pd-cell'), value=match?.[key];
+      const locked=!match && !access();
+      col.append(el('dt','',tr('dashboard.market.'+label)),el('dd',locked?'pd-locked':'', locked ? tr('today.locked') : valid(value)?formatP(value):'—'));
+      cells.append(col);
+    }
+    panel.append(cells);
+    if (match) {
+      lazy(panel,tr('filters.allmarket'),async body=>{
+        const tmp=el('div','');
+        tmp.innerHTML=root.renderMatch(match,'',!!paid,'overview',false);
+        const report=tmp.querySelector('.match-report');
+        if (!report) throw new Error('Invalid markets');
+        report.querySelector('.report-summary')?.remove();
+        body.replaceChildren(report);
+      });
+      if (edition===today()) {
+        const publicId=row.free && root.PoseidonDossier.publicFixtureIds(feed).has(row.fixture_id);
+        if (paid || publicId) lazy(panel,tr('today.stats'),async body=>{
+          body.className='pd-history-content';
+          await root.PoseidonDossier.inlineStatistics(body,row,edition,lang(),!!publicId,()=>body.isConnected && (!!publicId || !!availablePrivate(row)));
+        });
+      }
+    } else if (access()) {
+      panel.append(el('p','pd-note',tr(memberRequest?'loading':'dashboard.data.unavailable')));
+    } else if (edition===today()) {
+      const cta=el('a','pd-cta visitor-unlock',tr('today.unlock'));
+      cta.href='meciuri.html?lang='+encodeURIComponent(lang())+'#abonament-basic';
+      cta.dataset.fixture=String(row.fixture_id);
+      cta.dataset.conversion='plan-intent';cta.dataset.conversionSource='locked-match';cta.dataset.conversionTier='basic';
+      panel.append(cta);
+    }
+    panel.append(slot);editorial(slot,row);
+  }
+  let fraction,clock;
+  const formatP=p=>fraction.format(p).replace(/[\s\u00a0\u202f]+(?=%)/g,'');
+  function fixture(row) {
+    const shell=el('div','fixture-shell'),button=el('button','fixture-toggle');
+    button.type='button';button.dataset.fixture=row.fixture_id;
+    const id='match-'+row.fixture_id, expanded=openId===row.fixture_id;
+    button.id=id;button.setAttribute('aria-expanded',String(expanded));
+    button.setAttribute('aria-controls',id+'-panel');
+    const label=el('span','match-label'),time=el('time','match-time',row.status==='TBD'?'—':clock.format(Date.parse(row.match_date)));
+    time.dateTime=row.match_date;
+    const timeWrap=el('span','time-wrap');timeWrap.append(time);
+    if (Object.hasOwn(statusKeys,row.status)) timeWrap.append(el('small','status-text',tr('today.'+statusKeys[row.status])));
+    const names=el('span','team-names');names.append(el('span','',row.home_team),el('span','versus','–'),el('span','',row.away_team));
+    const teams=el('span','match-teams');teams.append(names);
+    if (row.free) teams.append(el('small','free-note',tr('today.freeDossier')));
+    const showP=oneXTwo.every(key=>valid(row.forecast?.[key]));
+    if (!showP) teams.append(el('small','missing-note',tr('today.missing')));
+    label.append(timeWrap,teams);button.append(label);
+    for (const [i,key] of oneXTwo.entries()) {
+      const value=showP?formatP(row.forecast[key]):'—',mark=['1','X','2'][i];
+      const cell=el('span','pct'), inlineLabel=el('span','inline-outcome',mark);
+      inlineLabel.setAttribute('aria-hidden','true');
+      cell.append(inlineLabel,el('b','pct-value',value));
+      cell.setAttribute('aria-label',mark+' '+value);
+      button.append(cell);
+    }
+    const arrow=el('span','disclosure');arrow.setAttribute('aria-hidden','true');button.append(arrow);
+    const panel=el('div','match-detail pd-panel');panel.id=id+'-panel';panel.hidden=!expanded;
+    panel.setAttribute('aria-labelledby',id);
+    shell.append(button,panel);return shell;
+  }
+  function refreshPanel() {
+    if (!openId) return;
+    const row=rows.find(m=>m.fixture_id===openId), panel=doc.getElementById('match-'+openId+'-panel');
+    if (!panel || !row || panel.hidden) return;
+    panel.replaceChildren();
+    details(panel,row);
+  }
+  function render() {
+    const now=Date.now(),language=lang(),state=q('[data-edition-status]');
+    fraction=new Intl.NumberFormat(language,{style:'percent',maximumFractionDigits:1});
+    clock=new Intl.DateTimeFormat(language,{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:zone});
+    const day=edition || today(), date=q('[data-home-date]');
+    date.dateTime=day;
+    date.textContent=new Intl.DateTimeFormat(language,{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:zone}).format(Date.parse(day+'T12:00:00Z'));
+    const title=q('#today-title');
+    title.dataset.i18n=edition && edition!==today() ? 'today.latest':'today.title';
+    title.textContent=tr(title.dataset.i18n);
+    const count=n=>tr(n===1?'matchlist.oneMatch':'matchlist.matchCount',n);
+    q('[data-home-count]').textContent=feed?count(rows.length):'';
+    const freeCount=rows.filter(m=>m.free).length,freeButton=q('#free-fixtures');
+    freeButton.removeAttribute('data-i18n');freeButton.textContent=feed?tr('today.free',freeCount):tr('matchlist.free');
+    freeButton.setAttribute('aria-pressed',String(freeOnly));
+    q('#all-fixtures').setAttribute('aria-pressed',String(!freeOnly));
+    const previous=!!edition && edition!==today();
+    state.hidden=!!feed && !previous;
+    const message=previous?'visitor.home.previousEdition':readyDay!==today()?'loading':'dashboard.data.unavailable';
+    state.dataset.i18n=message;state.textContent=tr(message);
+    const result=q('#day-fixtures'),fragment=doc.createDocumentFragment(),groups=selections(rows,q('#team-query').value,freeOnly,now);
+    let shown=0;nextChange=Infinity;
+    for (const row of rows) if (section(row,now)==='next') nextChange=Math.min(nextChange,Date.parse(row.match_date));
+    for (const [stage,leagues] of Object.entries(groups)) {
+      if (!leagues.size) continue;
+      const sectionEl=el('section','day-section'),heading=el('div','section-heading');
+      sectionEl.dataset.section=stage;
+      const size=[...leagues.values()].reduce((s,g)=>s+g.length,0);
+      heading.append(el('h2','',tr(stage==='elapsed'?'visitor.home.started':'today.'+stage)),el('span','section-count',size));
+      sectionEl.append(heading); shown+=size;
+      for (const fixtures of leagues.values()) {
+        const {country,league}=fixtures[0],card=el('section','league-card'),head=el('div','league-head'),leagueName=el('h3','');
+        if (country) {
+          const label=el('span','country'),flag=el('span','country-flag',root.PoseidonCountry.flag(country));flag.setAttribute('aria-hidden','true');
+          label.append(flag,doc.createTextNode(root.PoseidonCountry.label(country,language)));leagueName.append(label);
+        }
+        leagueName.append(el('span','league-title',league));head.append(leagueName);
+        for (const mark of ['1','X','2']) head.append(el('span','column-key',mark));
+        card.append(head,...fixtures.map(fixture));sectionEl.append(card);
+      }
+      fragment.append(sectionEl);
+    }
+    if (feed && !shown) fragment.append(el('p','empty-state',tr('dashboard.table.empty')));
+    result.replaceChildren(fragment);q('#query-status').textContent=count(shown);
+    lastLang=language;refreshPanel();
+  }
+  board.addEventListener('click',event=>{
+    const button=event.target.closest('button[data-fixture]');
+    if (!button) return;
+    const id=Number(button.dataset.fixture);
+    if(openId!==null) {
+      const old=doc.getElementById('match-'+openId),panel=doc.getElementById('match-'+openId+'-panel');
+      old?.setAttribute('aria-expanded','false');
+      if(panel){panel.hidden=true;panel.replaceChildren();}
+    }
+    openId=openId===id?null:id;
+    if(openId!==null){button.setAttribute('aria-expanded','true');doc.getElementById(button.getAttribute('aria-controls')).hidden=false;refreshPanel();}
+  });
+  q('#all-fixtures').addEventListener('click',()=>{freeOnly=false;render();});
+  q('#free-fixtures').addEventListener('click',()=>{freeOnly=true;render();});
+  q('#team-query').addEventListener('input',()=>{openId=null;render();});
+  function update(data,ready) {
+    const currentDay=dayOf(data?.generated_at), changed=data!==feed;
+    if (changed) {
+      if (edition && (edition!==currentDay || feed.generated_at!==data?.generated_at)) {
+        clearPrivate();checkedAccess='';proIds=null;sampleId=null;manifestRequest=null;refreshAfter=0;openId=null;
+      }
+      rows=editionRows(data);feed=data;edition=currentDay;
+    }
+    const renderNow=changed || readyDay!==ready || lastLang!==lang() || Date.now()>=nextChange;
+    readyDay=ready;
+    if (renderNow) render();
+    syncAccess();loadManifest();
+  }
+  function tick() {
+    syncAccess();loadManifest();
+    if (Date.now()>=nextChange || lang()!==lastLang) render();
+  }
+  root.addEventListener('storage',e=>{if (!e.key || e.key==='poseidon_members_token')syncAccess(true);});
+  root.addEventListener('pageshow',tick);
+  root.addEventListener('poseidon:dictionary-ready',render);
+  doc.addEventListener('visibilitychange',()=>{if(!doc.hidden) tick();});
+  root.PoseidonToday={update,tick};
+})(typeof window==='undefined'?null:window);

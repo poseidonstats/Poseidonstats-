@@ -74,7 +74,7 @@
   }
   function textBara(tier, api) {
     // textele implicite sunt în română; app.js (applyI18n) le rescrie după limba aleasă, prin data-i18n
-    if (!tier) return `<span class="members-hint" data-i18n="members.hint">Basic (5 USD/lună pe Patreon) deblochează toate meciurile zilei. Pro include și analize scrise pentru meciurile selectate.</span>`
+    if (!tier) return `<span class="members-hint" data-i18n="members.hint">Basic (5 USD/lună pe Patreon) deblochează piețele suplimentare și dosarele statistice. Pro include și analize scrise pentru meciurile selectate.</span>`
       + `<a class="members-sub" href="index.html#abonament" data-i18n="members.sub">Abonează-te</a>`
       + `<a class="members-login" href="${api}/login" data-i18n="members.login">🔑 Ai deja abonament? Intră cu Patreon</a>`;
     const et = tier === "pro" ? `<span class="members-badge" data-i18n="members.badge.pro">💎 Membru Pro</span>` : `<span class="members-badge" data-i18n="members.badge.basic">⭐ Membru Basic</span>`;

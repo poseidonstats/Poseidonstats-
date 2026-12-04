@@ -37,6 +37,8 @@ const provenanceCopy = new Set(['pro.intro','unlock.exemplu.h','metod.p.2b','met
   ...['home','draw','away','over_1_5','over_2_5','over_3_5','btts','ht_over_0_5','ht_over_1_5'].map(m=>`ds.col.cal_prob_${m}`)]);
 // Audit 19 Nov: fix localization, missing-data messages and neutral editorial copy.
 const auditCopy = new Set([
+  'conversion.free.body','conversion.basic.body','conversion.basic.summary','redesign.hero.subtitle',
+  'approved.plan.free.1','approved.plan.basic.1',
   'comparison.basic','comparison.pro','comparison.archive',
   // December audit: keep the current offer and selected-match entitlement consistent at each entry point.
   'plans.h2','plans.lead','plans.get.h','plans.get.p','oferta.pro','members.hint','freemium.cta',
@@ -567,7 +569,9 @@ test('conversion labels are complete in six languages and legacy dictionary valu
       assert(i18n[lang][key].trim(),`${lang}.${key}`);
       assert.deepEqual(tokens(i18n[lang][key]),tokens(i18n.ro[key]),`${lang}.${key}`);
     }
-    assert.match(i18n[lang]['conversion.free.body'],/5/);
+    const five = {ro:'cinci',en:'five',es:'cinco',it:'cinque',fr:'cinq',id:'lima'}[lang];
+    assert.match(i18n[lang]['conversion.free.body'],new RegExp(`\\b(5|${five})\\b`,'i'));
+    assert.match(i18n[lang]['conversion.free.body'],/1X2/);
     assert.match(i18n[lang]['conversion.note'],/\bUSD\b/);
   }
 });

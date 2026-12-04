@@ -6,13 +6,14 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 const home = read('index.html');
 const catalog = read('meciuri.html');
 
-test('the hero offers direct access to the free list and the archived proof before either promotion', () => {
-  const title = home.indexOf('Predicții înainte de meci. Rezultate pe care le poți verifica.');
+test('today’s match search and free filter precede the proof and both promotions', () => {
+  const title = home.indexOf('id="today-title"');
   const proof = home.indexOf('id="comparatie-basic-pro"');
   assert.ok(title > 0 && proof > title);
-  const hero = home.slice(title, proof);
-  assert.match(hero, /href="#dashboard"[^>]+data-conversion="predictions"/);
-  assert.match(hero, /href="#comparatie-basic-pro"[^>]+data-conversion="sample"[^>]+data-conversion-source="hero"/);
+  const list = home.slice(title, proof);
+  assert.match(list, /id="team-query" type="search"/);
+  assert.match(list, /id="free-fixtures"/);
+  assert.match(list, /id="day-fixtures"/);
   for (const offer of ['id="oferta-aplicatii"', 'pro-membership-promo-home']) assert.ok(proof < home.indexOf(offer));
   const evidence = home.slice(proof, home.indexOf('id="oferta-aplicatii"'));
   for (const [a, b] of [['comparison.basic"', 'comparison.pro"'], ['comparison.pro"', 'comparison.resultTitle"']]) {

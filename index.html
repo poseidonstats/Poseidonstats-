@@ -15,19 +15,20 @@
 <link rel="preload" as="image" href="assets/prematch-stadium.webp">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/style.css?v=20261119-native-pro-anchor">
-<link rel="stylesheet" href="assets/home-modern.css?release=20261203-pro-valoare">
-<link rel="stylesheet" href="assets/member-dossier.css?release=20261203-pro-valoare">
-<link rel="stylesheet" href="assets/home-visitor.css?release=20261203-pro-valoare">
-<link rel="stylesheet" href="assets/home-prematch.css?release=20261203-pro-valoare">
-<script src="assets/home-visitor.js?release=20261203-pro-valoare"></script>
-<link rel="stylesheet" href="assets/pro-membership-promo.css?release=20261203-pro-valoare">
-<link rel="stylesheet" href="assets/app-offer.css?release=20261203-pro-valoare">
-<script src="assets/pro-membership-promo.js?release=20261203-pro-valoare" defer></script>
+<link rel="stylesheet" href="assets/home-modern.css?release=20261204-meciurile-zilei">
+<link rel="stylesheet" href="assets/member-dossier.css?release=20261204-meciurile-zilei">
+<link rel="stylesheet" href="assets/home-visitor.css?release=20261204-meciurile-zilei">
+<link rel="stylesheet" href="assets/home-prematch.css?release=20261204-meciurile-zilei">
+<script src="assets/home-visitor.js?release=20261204-meciurile-zilei"></script>
+<link rel="stylesheet" href="assets/pro-membership-promo.css?release=20261204-meciurile-zilei">
+<link rel="stylesheet" href="assets/app-offer.css?release=20261204-meciurile-zilei">
+<script src="assets/pro-membership-promo.js?release=20261204-meciurile-zilei" defer></script>
+<link rel="stylesheet" href="assets/home-fixtures.css?release=20261204-meciurile-zilei">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1e3a8a">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
-<script src="assets/conversion.js?release=20261203-pro-valoare"></script>
+<script src="assets/conversion.js?release=20261204-meciurile-zilei"></script>
 <script data-goatcounter="https://poseidonstats.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true,"no_events":true}' async src="//gc.zgo.at/count.js"></script>
 <script type="application/ld+json">
 {
@@ -75,6 +76,7 @@
 <script>
 (function () {
   const aliases = {
+    "#meciuri-cu-abonament": "#dashboard",
     "#exemplu-pro": "#public-pro-demo", "#visitor-plans": "#abonament",
     "#plans": "#abonament", "#lista-completa": "#full-predictions-details",
     "#predictii": "#dashboard", "#predictions": "#dashboard",
@@ -129,26 +131,36 @@
       <span class="brand-name">POSEIDON<span>STATS</span></span>
       <span class="brand-pulse"></span>
     </a>
+    <div class="visitor-resources">
+      <a href="istoric.html" data-visitor-language data-i18n="nav.istoric">Istoric</a>
+      <a href="https://poseidon-members.poseidonstats.workers.dev/login" class="today-account" aria-label="Contul meu" data-i18n-attr="aria-label:today.account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg></a>
+    </div>
     <div class="home-nav-bar">
       <nav id="home-nav" aria-label="Navigare principală" data-i18n-attr="aria-label:dashboard.nav.label">
       </nav>
-    </div>
-    <div class="visitor-resources">
-      <a href="predictii/index.html" hreflang="ro" lang="ro">Pe ligi<span class="league-language">&nbsp;(RO)</span></a>
-      <a href="en/predictions/index.html" hreflang="en" lang="en">By league<span class="league-language">&nbsp;(EN)</span></a>
-      <a href="analize/index.html" data-visitor-language data-i18n="visitor.home.verifiedAnalyses">Analize verificate</a>
     </div>
     <div id="members-bar" class="members-bar"></div>
   </div>
 </header>
 <main class="visitor-home" data-home-page data-compact-home>
-  <div class="visitor-proof-hero">
-    <h1 data-i18n="visitor.home.proofTitle">Predicții înainte de meci. Rezultate pe care le poți verifica.</h1>
-    <div class="visitor-proof-hero-actions">
-      <a class="gold-button" href="#dashboard" data-i18n="redesign.hero.free" data-conversion="predictions" data-conversion-source="hero">Vezi cele 5 predicții gratuite</a>
-      <a class="visitor-link" href="#comparatie-basic-pro" data-i18n="visitor.home.proofLink" data-conversion="sample" data-conversion-source="hero">Vezi ce primești în Pro</a>
+  <section id="dashboard" class="today-board" data-today-board tabindex="-1" aria-labelledby="today-title">
+    <div class="intro">
+      <time class="date-line" data-home-date></time>
+      <h1 id="today-title" data-i18n="today.title">Meciurile de azi</h1>
+      <div class="summary"><span data-home-count></span><span data-i18n="today.freeOdds">1X2 gratuit</span><span data-i18n="dashboard.table.timezone">Ora Bucureștiului</span></div>
     </div>
-  </div>
+    <div class="tools">
+      <label class="team-search">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        <span class="sr-only" data-i18n="simplify.search.label">Caută o echipă</span>
+        <input id="team-query" type="search" autocomplete="off" placeholder="Caută o echipă" data-i18n-attr="placeholder:simplify.search.label">
+      </label>
+      <div class="filters"><button id="all-fixtures" type="button" aria-pressed="true" data-i18n="today.all">Toate</button><button id="free-fixtures" type="button" aria-pressed="false" data-i18n="matchlist.free">Gratuit</button></div>
+    </div>
+    <p data-edition-status role="status" data-i18n="loading">Se încarcă…</p>
+    <div id="day-fixtures"></div>
+    <p id="query-status" class="sr-only" role="status"></p>
+  </section>
   <section id="comparatie-basic-pro" class="visitor-comparison" aria-labelledby="comparison-title comparison-match">
     <div class="visitor-comparison-heading">
       <p id="comparison-title" data-i18n="comparison.title">Basic și Pro pe același meci</p>
@@ -292,29 +304,6 @@
       offer.hidden = !(Date.parse(offer.dataset.offerUntil) > Date.now());
     }
   </script>
-  <div class="prematch-grid">
-    <section id="prematch-feature"><p class="pm-loading" role="status" data-i18n="loading">Se încarcă…</p></section>
-    <div class="prematch-aside">
-      <section id="prematch-search" class="prematch-panel"></section>
-      <section id="prematch-last-result" class="prematch-panel"></section>
-    </div>
-  </div>
-  <section id="dashboard" tabindex="-1" aria-labelledby="visitor-free-title">
-    <div class="visitor-caption">
-      <h2 id="visitor-free-title" data-visitor-free-title data-i18n="visitor.home.freeTitle">Meciuri gratuite</h2>
-    <p><time data-visitor-today></time> · <span data-i18n="dashboard.table.timezone">Ora Bucureștiului</span></p>
-    </div>
-    <p class="home-download-row">
-      <a href="https://apps.apple.com/app/poseidon-stats/id6824537161" class="app-store-badge">
-        <img src="assets/app-store/ro.svg" width="120" height="40" alt="Descarcă din App Store · iPhone" data-i18n-attr="alt:app.download,src:app.store.badge">
-      </a>
-      <!-- GOOGLE_PLAY_FOOTER_START -->
-      <a href="https://play.google.com/store/apps/details?id=com.poseidonstats.app" class="google-play-badge"><img src="assets/google-play/ro.svg" alt="Descarcă de pe Google Play · Android" data-i18n-attr="alt:app.google.download,src:app.google.badge"></a>
-      <!-- GOOGLE_PLAY_FOOTER_END -->
-    </p>
-    <p data-visitor-status role="status" data-i18n="loading">Se încarcă…</p>
-    <ul class="visitor-fixtures" data-visitor-matches></ul>
-  </section>
   <section id="public-pro-demo" class="visitor-sample" data-visitor-sample data-conversion-view="sample" data-conversion-source="dashboard" hidden>
     <small data-i18n="redesign.edition.badge">Exemplu public · Pro</small>
     <h2 data-visitor-sample-title></h2>
@@ -324,29 +313,26 @@
     <a class="visitor-sample-action" data-visitor-sample-link data-conversion="sample" data-conversion-source="dashboard" hidden><span data-i18n="redesign.edition.read">Citește analiza completă</span> →</a>
     <div data-visitor-sample-reader></div>
   </section>
-  <section id="meciuri-cu-abonament" data-visitor-locked aria-labelledby="visitor-locked-title" hidden>
-    <h2 id="visitor-locked-title"><span data-i18n="visitor.home.lockedTitle">Meciuri cu abonament</span> <small data-visitor-locked-count></small></h2>
-    <label class="visitor-team-search">
-      <span data-i18n="simplify.search.label">Caută o echipă</span>
-      <input type="search" data-visitor-team-search autocomplete="off" placeholder="Numele echipei" data-i18n-attr="placeholder:simplify.search.placeholder">
-    </label>
-    <p data-visitor-search-empty data-i18n="simplify.search.empty" role="status" hidden>Niciun meci pentru această căutare.</p>
-    <ul class="visitor-fixtures" data-visitor-locked-first></ul>
-    <details data-visitor-locked-more>
-      <summary data-visitor-locked-toggle></summary>
-      <ul class="visitor-fixtures" data-visitor-locked-rest></ul>
-    </details>
-    <details data-visitor-started hidden>
-      <summary><span data-i18n="visitor.home.started">Meciuri cu ora de start depășită</span> <small data-visitor-started-count></small></summary>
-      <ul class="visitor-fixtures" data-visitor-started-list></ul>
-    </details>
-  </section>
+    <p class="home-download-row">
+      <a href="https://apps.apple.com/app/poseidon-stats/id6824537161" class="app-store-badge">
+        <img src="assets/app-store/ro.svg" width="120" height="40" alt="Descarcă din App Store · iPhone" data-i18n-attr="alt:app.download,src:app.store.badge">
+      </a>
+      <!-- GOOGLE_PLAY_FOOTER_START -->
+      <a href="https://play.google.com/store/apps/details?id=com.poseidonstats.app" class="google-play-badge"><img src="assets/google-play/ro.svg" alt="Descarcă de pe Google Play · Android" data-i18n-attr="alt:app.google.download,src:app.google.badge"></a>
+      <!-- GOOGLE_PLAY_FOOTER_END -->
+    </p>
   <nav class="visitor-footer" aria-label="Navigare" data-i18n-attr="aria-label:dashboard.nav.label">
     <a href="meciuri.html#dashboard" data-visitor-catalog data-visitor-language data-i18n="dashboard.predictions.all" data-conversion="predictions" data-conversion-source="dashboard">Vezi toate predicțiile</a>
     <a href="meciuri.html#pro-analize" data-visitor-member-pro data-visitor-language data-i18n="pro.analize.h2" hidden>Analizele tale Pro</a>
     <a href="meciuri.html#abonament" data-visitor-language data-i18n="nav.abonamente" data-conversion="plan-intent" data-conversion-source="planstrip">Abonamente</a>
     <details>
       <summary data-i18n="approved.nav.menu">Meniu</summary>
+    <div class="league-resources">
+      <a href="predictii/index.html" hreflang="ro" lang="ro">Pe ligi<span class="league-language">&nbsp;(RO)</span></a>
+      <a href="en/predictions/index.html" hreflang="en" lang="en">By league<span class="league-language">&nbsp;(EN)</span></a>
+      <a href="analize/index.html" data-visitor-language data-i18n="visitor.home.verifiedAnalyses">Analize verificate</a>
+    </div>
+
       <a href="simulator.html" data-visitor-language data-i18n="nav.simulator">Simulator</a>
       <a href="track-record.html" data-visitor-language data-i18n="nav.trackrecord">Track record</a>
       <a href="metodologie.html" data-visitor-language data-i18n="nav.metodologie">Metodologie</a>
@@ -366,14 +352,12 @@
   <div class="dossier-body" data-dossier-body></div>
 </dialog>
 <script>window.PoseidonVisitor?.bootstrapLanguage()</script>
-<script src="assets/members.js?release=20261203-pro-valoare"></script>
-<script src="assets/member-dossier.js?release=20261203-pro-valoare"></script>
-<script src="assets/country-label.js?release=20261203-pro-valoare"></script>
-<script src="assets/home-watchlist.js?release=20261203-pro-valoare"></script>
-<script src="assets/home-dashboard.js?release=20261203-pro-valoare"></script>
-<script src="assets/app.js?release=20261203-pro-valoare"></script>
-<script src="assets/home-prematch.js?release=20261203-pro-valoare"></script>
-<script src="assets/home-ticket-search.js?release=20261203-pro-valoare"></script>
-<script src="assets/home-last-result.js?release=20261203-pro-valoare"></script>
+<script src="assets/members.js?release=20261204-meciurile-zilei"></script>
+<script src="assets/member-dossier.js?release=20261204-meciurile-zilei"></script>
+<script src="assets/country-label.js?release=20261204-meciurile-zilei"></script>
+<script src="assets/home-watchlist.js?release=20261204-meciurile-zilei"></script>
+<script src="assets/home-dashboard.js?release=20261204-meciurile-zilei"></script>
+<script src="assets/app.js?release=20261204-meciurile-zilei"></script>
+<script src="assets/home-fixtures.js?release=20261204-meciurile-zilei"></script>
 </body>
 </html>

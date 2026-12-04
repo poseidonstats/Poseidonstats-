@@ -80,7 +80,7 @@ test("un 403 întârziat de la o cerere înlocuită nu șterge sesiunea curentă
 
 test("textul din bară: neautentificat → buton de login; basic/pro → etichetă + ieșire", () => {
   const h = textBara(null, "https://m.example");
-  assert.match(h, /Basic \(5 USD\/lună pe Patreon\) deblochează toate meciurile zilei/);
+  assert.match(h, /Basic \(5 USD\/lună pe Patreon\) deblochează piețele suplimentare și dosarele statistice/);
   assert.match(h, /Pro include și analize scrise pentru meciurile selectate/);
   assert.match(h, /href="index.html#abonament"[^>]*>[^<]*Abonează-te/);
   assert.match(h, /Ai deja abonament\? Intră cu Patreon/);

@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-"""FREEMIUM (decizia Andreei 29 aug 2026): reduce predictions.json PUBLIC la
-5 meciuri gratuite pe zi, dacă există suficiente meciuri calibrate; restul rămân DOAR ca listă (echipe/ligă/oră) cu
-`locked: true`, FĂRĂ probabilități/xG/scoruri — nepublicate tehnic nicăieri.
+"""Proiecția publică: programul ediției, 1X2 pe ziua ediției și cinci fișe complete.
 
 Fluxul (daily_publish.sh, imediat după build_public_json):
   1. copiază FULL-ul în ~/football_predictor/data/predictions_full.json
@@ -33,9 +31,11 @@ from __future__ import annotations
 
 import json
 import os
+import sqlite3
 import sys
 import tempfile
-from datetime import datetime
+from contextlib import closing
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -45,26 +45,46 @@ from _leagues_public import is_public_league  # noqa: E402
 SITE_JSON = Path.home() / "poseidon-site" / "data" / "predictions.json"
 HIST_JSON = SITE_JSON.parent / "history.json"
 FULL_JSON = Path.home() / "football_predictor" / "data" / "predictions_full.json"
+DB_PATH = FULL_JSON.parents[1] / "football.db"
 RO = ZoneInfo("Europe/Bucharest")
 
 N_FREE = 5
 PROB_LO, PROB_HI = 0.70, 0.88   # bucketul O1.5 calibrat (aceleași praguri ca vitrina)
 MAX_PER_LEAGUE = 2
 
-# Câmpurile păstrate la meciurile LOCKED — identitate, zero predicție.
+# Identitatea disponibilă inclusiv pentru rândurile din alte zile.
 LOCKED_KEYS = ("fixture_id", "match_date", "country", "league",
                "home_team", "away_team", "calibrated")
 
 
-def pick_free(matches: list[dict]) -> set[int]:
-    today = datetime.now(RO).date()
+OUTCOMES = ("prob_home", "prob_draw", "prob_away")
+# Contractul fișei gratuite existente. Câmpurile editoriale/interne noi rămân private.
+FREE_KEYS = frozenset(LOCKED_KEYS + OUTCOMES + (
+    "prob_home_raw", "prob_draw_raw", "prob_away_raw", "prob_12", "prob_1x", "prob_x2",
+    "prob_over_1_5", "prob_over_2_5", "prob_over_2_5_raw", "prob_over_3_5",
+    "prob_btts", "prob_btts_raw", "prob_ht_btts", "prob_ht_btts_raw",
+    "prob_ht_btts_calibrated", "prob_ht_over_0_5", "prob_ht_over_0_5_raw",
+    "prob_ht_over_1_5", "prob_ht_over_1_5_raw", "ht_prob_home", "ht_prob_home_raw",
+    "ht_prob_draw", "ht_prob_draw_raw", "ht_prob_away", "ht_prob_away_raw",
+    "ht_top_score_a", "ht_top_score_a_raw", "ht_top_score_h", "ht_top_score_h_raw",
+    "ht_top_score_prob", "ht_top_score_prob_raw", "top_score_h", "top_score_a",
+    "top_score_prob", "xg_home", "xg_away", "xg_home_ht", "xg_away_ht",
+))
+
+
+def local_day(stamp):
+    try:
+        dt = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        return dt.astimezone(RO).date() if dt.tzinfo else None
+    except (AttributeError, ValueError):
+        return None
+
+
+def pick_free(matches: list[dict], today: date | None = None) -> set[int]:
+    today = today or datetime.now(RO).date()
 
     def is_today(m):
-        try:
-            md = datetime.fromisoformat(m["match_date"].replace("Z", "+00:00"))
-        except (KeyError, ValueError):
-            return False
-        return md.astimezone(RO).date() == today
+        return local_day(m.get("match_date")) == today
 
     def in_bucket(m):
         p = m.get("prob_over_1_5")
@@ -105,6 +125,56 @@ def pick_free(matches: list[dict]) -> set[int]:
             break
         free_ids.add(m["fixture_id"])
     return free_ids
+
+
+def edition_schedule(day: date, db_path: Path) -> list[dict]:
+    start = datetime.combine(day, time.min, tzinfo=RO)
+    query = """
+        SELECT f.id, f.timestamp, f.status_short, l.country, l.name, h.name, a.name
+        FROM fixtures f
+        LEFT JOIN leagues l ON l.id = f.league_id
+        LEFT JOIN teams h ON h.id = f.home_team_id
+        LEFT JOIN teams a ON a.id = f.away_team_id
+        WHERE f.timestamp >= ? AND f.timestamp < ?
+        ORDER BY f.timestamp, f.id
+    """
+    with closing(sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        return [
+            dict(fixture_id=fid, match_date=datetime.fromtimestamp(ts, timezone.utc).isoformat(),
+                 status=status, country=country, league=league, home_team=home, away_team=away)
+            for fid, ts, status, country, league, home, away in db.execute(
+                query, (int(start.timestamp()), int((start + timedelta(days=1)).timestamp()))
+            )
+        ]
+
+
+def public_projection(full: dict, db_path: Path) -> dict:
+    edition = local_day(full["generated_at"])
+    captured = datetime.now(timezone.utc)
+    if edition is None or edition > captured.astimezone(RO).date():
+        raise ValueError("Invalid prediction edition date")
+    schedule = edition_schedule(edition, db_path)
+    scheduled_ids = {row["fixture_id"] for row in schedule}
+    free_ids = pick_free(full["matches"], edition)
+    out = []
+    for row in full["matches"]:
+        fid = row["fixture_id"]
+        if fid in free_ids:
+            out.append({**{k: v for k, v in row.items() if k in FREE_KEYS}, "free": True})
+            continue
+        entry = {k: row.get(k) for k in LOCKED_KEYS}
+        if fid in scheduled_ids and local_day(row.get("match_date")) == edition:
+            probabilities = [row.get(k) for k in OUTCOMES]
+            if (all(type(v) in (float, int) and 0 <= v <= 1 for v in probabilities)
+                    and abs(sum(probabilities) - 1) <= 0.001501):
+                entry.update(zip(OUTCOMES, probabilities))
+        out.append({**entry, "locked": True})
+    return {
+        "generated_at": full["generated_at"], "n_matches": len(out), "matches": out,
+        "schedule_as_of": captured.isoformat(), "schedule": schedule,
+        "freemium": {"free": len(free_ids), "locked": len(out) - len(free_ids),
+                     "policy": "1X2 gratuit în ediția zilei; până la 5 meciuri complete gratuite."},
+    }
 
 
 def reduce_history(hist: dict, free_ids: set[int]) -> dict:
@@ -167,26 +237,10 @@ def main() -> int:
         atomic_write(FULL_JSON, json.dumps(data, ensure_ascii=False, indent=1))
 
         # 2) predictions.json redus.
-        free_ids = pick_free(matches)
-        out_matches = []
-        for m in matches:
-            if m["fixture_id"] in free_ids:
-                m2 = dict(m)
-                m2["free"] = True
-                out_matches.append(m2)
-            else:
-                locked = {k: m.get(k) for k in LOCKED_KEYS}
-                locked["locked"] = True
-                out_matches.append(locked)
-
-        data["matches"] = out_matches
-        data["freemium"] = {
-            "free": len(free_ids),
-            "locked": len(out_matches) - len(free_ids),
-            "policy": f"{N_FREE} meciuri gratuite pe zi; restul pe abonament (Patreon).",
-        }
-        atomic_write(SITE_JSON, json.dumps(data, ensure_ascii=False, indent=1))
-        print(f"[make_public] OK: {len(free_ids)} free + {len(out_matches)-len(free_ids)} locked "
+        public = public_projection(data, DB_PATH)
+        free_ids = {m["fixture_id"] for m in public["matches"] if m.get("free")}
+        atomic_write(SITE_JSON, json.dumps(public, ensure_ascii=False, indent=1))
+        print(f"[make_public] OK: {len(free_ids)} free + {len(matches)-len(free_ids)} locked "
               f"| FULL intern: {FULL_JSON}")
 
     # 3) history.json redus cu aceleași free_ids (18 oct 2026). Lipsa fișierului nu e scurgere → doar mesaj.

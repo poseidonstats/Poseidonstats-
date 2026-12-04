@@ -950,6 +950,31 @@
     }
   }
 
+  // The homepage embeds the same validated Basic dossier and tabs as the catalog.
+  async function inlineStatistics(target, match, day, lang, allowPublic, isCurrent) {
+    const fixture = match.fixture_id, kickoff = timed(match.match_date);
+    const isPublic = allowPublic && publicFixtureIds(publicPredictions).has(fixture);
+    const guest = guestPredictionDay === day && authorized();
+    const permitted = () => isPublic ? publicFixtureIds(publicPredictions).has(fixture) : authorized();
+    if (!isCurrent() || !permitted()) return;
+    const controller = new AbortController();
+    const deadline = root.setTimeout(() => controller.abort(),8000);
+    try {
+      const path = `/api/dosar/${day}/${fixture}`;
+      const response = await (isPublic ? publicGet(path,controller.signal) :
+        request({guest,controller}, "dosar/" + fixture,path));
+      const data = response.ok ? await response.json() : null;
+      if (!isCurrent() || !permitted()) return;
+      if (!dossierMatches(data,fixture,day,kickoff)) {
+        if (response.status !== 404) throw new Error("Dossier unavailable");
+        target.textContent = words(lang).missing;
+        return;
+      }
+      target.replaceChildren();
+      mountStatistics(target,data,lang,"home-dossier-" + fixture,null,true);
+    } finally { root.clearTimeout(deadline); }
+  }
+
   async function fetchDossier(state, message) {
     try {
       const path = `/api/dosar/${state.day}/${state.fixture}`;
@@ -1302,7 +1327,7 @@
 
   root.PoseidonDossier = {
     setPredictions, setPublicPredictions, predictions:()=>authorized() ? verifiedPredictions : null, publicFixtureIds, button, copy:words,
-    loadCatalog, catalog, openPro, openProForMatch, openPredictionStats, switchLanguage, expireWebFree,
+    inlineStatistics, loadCatalog, catalog, openPro, openProForMatch, openPredictionStats, switchLanguage, expireWebFree,
     guestPredictionDay:()=>authorized() ? guestPredictionDay : null,
     mountPublicSample, samplePayload,
     recentDays:()=>[siteDay.format(new Date(Date.now()-86_400_000)),siteDay.format(new Date())],

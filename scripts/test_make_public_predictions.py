@@ -91,3 +91,58 @@ def test_un_meci_blocat_cu_o_selectie_rezolvata_si_una_pending_pastreaza_doar_re
     m4 = next(m for m in azi["matches"] if m["fixture_id"] == 4)
     assert [p["outcome"] for p in m4["picks"]] == ["LOSS"]
     assert azi["totals"]["locked_pending"] == 2
+
+
+def test_public_projection_current_calendar_day_only_and_explicit_allowlists(tmp_path):
+    import sqlite3
+    from make_public_predictions import FREE_KEYS, LOCKED_KEYS, OUTCOMES, public_projection
+
+    db_file = tmp_path / "test.db"
+    db = sqlite3.connect(db_file)
+    db.executescript("""
+        CREATE TABLE fixtures(id, timestamp, status_short, league_id, home_team_id, away_team_id);
+        CREATE TABLE teams(id, name);
+        CREATE TABLE leagues(id, name, country);
+        INSERT INTO teams VALUES (1, 'Home'), (2, 'Away');
+        INSERT INTO leagues VALUES (12, 'League', 'Country');
+    """)
+    # Winter: edition 2 December starts at 22:00 UTC on 1 December.
+    start = datetime.fromisoformat("2026-12-01T22:00:00+00:00")
+    future = start + timedelta(days=1)
+    for i in range(1, 13):
+        ts = future if i == 12 else start
+        db.execute("INSERT INTO fixtures VALUES (?, ?, ?, 12, 1, 2)",
+                   (i, int(ts.timestamp()), 'PST' if i == 10 else 'NS'))
+    db.commit()
+    db.close()
+
+    def match(i):
+        return dict(fixture_id=i, match_date=(future if i == 12 else start).isoformat(),
+                    calibrated=i <= 5, prob_over_1_5=.83, prob_home=0, prob_draw=.4, prob_away=.6,
+                    prob_btts=.68, xg_home=2.1, private_editorial={'arr': ['private-marker']})
+
+    rows = [match(i) for i in [*range(1, 10), 12, 13]]
+    rows[6]['prob_draw'] = None
+    rows[7]['prob_home'] = False
+    rows[8]['prob_draw'] = 1.4
+    source = {'generated_at': '2026-12-02T03:00:00Z', 'matches': rows,
+              'private_new_feature': {'pro': 'private-marker'}}
+    pristine = copy.deepcopy(source)
+    result = public_projection(source, db_file)
+    assert source == pristine
+    assert {r['fixture_id'] for r in result['schedule']} == set(range(1, 12))
+    assert {r['fixture_id'] for r in result['schedule'] if r['status'] == 'PST'} == {10}
+    assert all(set(r) == {'fixture_id', 'match_date', 'home_team', 'away_team', 'league', 'country', 'status'}
+               for r in result['schedule'])
+    assert set(result) == {'generated_at', 'n_matches', 'matches', 'schedule', 'schedule_as_of', 'freemium'}
+    indexed = {r['fixture_id']: r for r in result['matches']}
+    assert set(indexed) == {r['fixture_id'] for r in rows}
+    assert {i for i, r in indexed.items() if r.get('free')} == set(range(1, 6))
+    for row in rows[:5]:
+        assert indexed[row['fixture_id']] == {**{k: v for k, v in row.items() if k in FREE_KEYS}, 'free': True}
+    assert {k: indexed[6][k] for k in OUTCOMES} == {'prob_home': 0, 'prob_draw': .4, 'prob_away': .6}
+    assert set(indexed[6]) == set(LOCKED_KEYS) | set(OUTCOMES) | {'locked'}
+    for fid in [7, 8, 9, 12, 13]:  # invalid, future or rescheduled/absent from today's schedule
+        assert set(indexed[fid]) == set(LOCKED_KEYS) | {'locked'}
+    assert "private-marker" not in repr(result)
+    assert result['freemium']['free'] == 5

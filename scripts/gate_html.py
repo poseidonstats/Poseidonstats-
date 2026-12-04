@@ -36,12 +36,14 @@ class Structura(HTMLParser):
 def verifica_prima_pagina(html: str) -> list[str]:
     pagina = Structura(html)
     erori = []
-    etape = ("data-visitor-matches", "data-visitor-sample", "data-visitor-locked")
-    for nume in ("data-home-page", "data-compact-home", *etape):
+    for nume in ("data-home-page", "data-compact-home", "data-today-board"):
         if pagina.atribute.count(nume) != 1:
             erori.append(f"{nume}: trebuie să apară o singură dată")
-    if not erori and sorted(etape, key=pagina.atribute.index) != list(etape):
-        erori.append("ordinea obligatorie este gratuite, exemplul Pro, meciuri cu lacăt")
+    if not {"team-query", "day-fixtures", "all-fixtures", "free-fixtures"} <= pagina.iduri:
+        erori.append("lipsesc căutarea, lista meciurilor sau filtrul gratuit")
+    main = re.search(r"<main\b[^>]*>\s*<section\b[^>]*\bdata-today-board\b", html)
+    if main is None:
+        erori.append("lista meciurilor trebuie să fie prima secțiune")
     if pagina.taguri.count("main") != 1:
         erori.append("prima pagină trebuie să conțină un singur element main")
     if "data-match-catalog" in pagina.atribute or pagina.iduri & {"dovada", "repere-azi", "pro-analize", "discord-access-details"}:

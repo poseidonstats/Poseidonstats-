@@ -56,12 +56,12 @@ test('the active worker fetches future asset versions by their exact URL and kee
     assert.deepEqual(await get(query),{status:200,body:'installed bytes'});
   }
   assert.equal(requested.length,0);
-  for(const query of ['release=20261204-next','v=20261203-later','v=unknown']){
+  for(const query of ['release=20261204-next','v=20261205-later','v=unknown']){
     assert.deepEqual(await get(query),{status:200,body:'network bytes for '+base+'assets/app.js?'+query});
     assert.equal(requested.at(-1),base+'assets/app.js?'+query);
   }
   offline=true;
-  assert.equal((await get('v=20261203-absent')).status,503);
+  assert.equal((await get('v=20261205-absent')).status,503);
   assert.equal((await get('release=20261204-absent')).status,503);
   assert.match((await get('release=20261204-next')).body,/network bytes/);
   assert.equal((await get('v=20261119-functions')).body,'installed bytes');

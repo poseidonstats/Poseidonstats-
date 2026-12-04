@@ -21,8 +21,10 @@ CATALOG = ('<main data-match-catalog><section id="exemplu-pro">' + PREVIEW + '</
 PREDICTII = json.dumps({"generated_at": "2026-10-16T02:28:11+00:00", "matches": [{"free": True, "fixture_id": i+1, "home_team":"A", "away_team":"B", "match_date":"2026-10-16T17:30:00Z", "prob_home":0.4, "prob_draw":0.2, "prob_away":0.4} for i in range(5)]})
 HEALTH = json.dumps({"predictions_full": {"generated_at": "2026-10-16T02:28:11+00:00"}, "pro": 3})
 EXEMPLU = json.dumps({"date": "2026-10-16", "item": {"match": {"fixture_id": 123}}})
-INDEX = ('<main data-home-page data-compact-home><section data-visitor-matches></section>'
-         '<section data-visitor-sample></section><section data-visitor-locked></section></main>')
+INDEX = ('<main data-home-page data-compact-home><section data-today-board>'
+         '<input id="team-query" type="search"><button id="all-fixtures">Toate</button>'
+         '<button id="free-fixtures">Gratuite</button><div id="day-fixtures"></div>'
+         '</section><section data-visitor-sample></section></main>')
 
 
 class Raspuns:
@@ -156,9 +158,9 @@ def test_pagina_compacta_verifica_acelasi_meci_din_exemplu(monkeypatch):
 
 
 def test_monitorul_verifica_ordinea_pe_prima_pagina_si_disponibilitatea_catalogului(monkeypatch):
-    eronat = INDEX.replace("data-visitor-matches", "temporar").replace("data-visitor-locked", "data-visitor-matches").replace("temporar", "data-visitor-locked")
+    eronat = INDEX.replace("<section data-today-board>", "<section>Ofertă</section><section data-today-board>")
     site_fals(monkeypatch, **{"index.html": (200, eronat), "meciuri.html": (503, "")})
-    assert S.verifica(ACUM) == ["index.html: ordinea obligatorie este gratuite, exemplul Pro, meciuri cu lacăt", "meciuri.html: HTTP 503"]
+    assert S.verifica(ACUM) == ["index.html: lista meciurilor trebuie să fie prima secțiune", "meciuri.html: HTTP 503"]
 
 
 def test_monitorul_detecteaza_date_incorecte_chiar_daca_sunt_cinci_gratuite():

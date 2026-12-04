@@ -165,7 +165,7 @@ test('catalogue market filters use translated labels and HTML entries use the se
   assert.ok(release, 'service worker declares a release');
   const home=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   for (const asset of ['app.js','members.js','home-visitor.js','home-visitor.css','member-dossier.js','member-dossier.css','conversion.js',
-    'home-prematch.css','home-prematch.js','home-ticket-search.js','home-last-result.js']) {
+    'home-prematch.css','home-fixtures.js','home-fixtures.css']) {
     assert(home.includes(`assets/${asset}?release=${release}`), `clean homepage loads ${asset} for the current release`);
   }
   for (const asset of ['country-label.js','app.js','member-dossier.js','member-dossier.css','home-dashboard.js','home-watchlist.js','home-modern.css','home-visitor.css','home-visitor.js','conversion.js']) {
