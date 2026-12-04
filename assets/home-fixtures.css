@@ -25,9 +25,6 @@
 .team-search svg { flex: none; width: 17px }
 .team-search input { width: 100%; padding: 8px 0; border: 0; font-size: 14px; color: var(--ink); background: transparent; outline: 0 }
 .team-search input::placeholder { color: var(--muted) }
-.filters { display: inline-flex; gap: 3px; padding: 3px; border-radius: 8px; border: 1px solid var(--line); background: #0d1822 }
-.filters button { border: 1px solid transparent; border-radius: 5px; background: none; color: var(--muted); padding: 7px 13px; min-height: 34px; font-size: 13px; font-weight: 600 }
-.filters button[aria-pressed=true] { border-color: #675a42; color: #f1ce8e; background: #2a2a27 }
 .section-heading { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; margin: 23px 0 12px }
 .section-heading h2 { margin: 0; font-size: 21px; font-weight: 650; letter-spacing: -.04em }
 .section-count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums }
@@ -62,7 +59,6 @@
 .free-note, .missing-note { font-size:12px; color:var(--gold) }
 .match-teams,.time-wrap { display:grid; min-width:0 }
 .status-text { font-size:11px; color:var(--muted) }
-.tools .filters button { min-height:44px }
 .match-detail { padding:0 }
 @media (max-width:700px) {
   .intro { padding-block:25px 19px }
@@ -220,7 +216,48 @@
 .visitor-compact .home-modern > header .today-account {min-width:36px;justify-content:center}
 .today-account svg {width:20px;height:20px}
 .today-board .tools {display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center}
-.today-board .tools .filters {flex-direction:row;align-items:center;justify-self:start;margin:0}
+.today-board .tools .filters {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 8px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.today-board .tools .filters button {
+  min-height: 48px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid #61778a;
+  border-radius: 8px;
+  background: #152939;
+  color: #e4edf3;
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: normal;
+}
+.today-board .tools .filters button[aria-pressed=true] {
+  background: #edca80;
+  color: #18212a;
+  border-color: #edca80;
+  font-weight: 700;
+}
+.today-board .tools .filters button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+@media (max-width: 700px) {
+  .today-board .tools {grid-template-columns: minmax(0, 1fr)}
+  .today-board .tools .filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    width: 100%;
+  }
+}
 .today-board .team-search {width:100%;box-sizing:border-box}
 .today-board .team-search input {min-width:0;font-size:16px}
 .today-board .pct {white-space:nowrap}
@@ -273,7 +310,6 @@
 .pd-panel .sample-b-inline .sample-b-row-verdict {margin-block:.35rem;color:#193e35}
 .pd-panel .sample-b-inline .sample-b-link {display:inline-flex;align-items:center;min-height:44px;color:#194b3d}
 
-.today-board .tools .filters {max-width:100%;flex-wrap:wrap}
 .today-board .result-note {display:block;color:var(--muted);font-size:.8125rem}
 .today-board .result-note[hidden] {display:none}
 .today-board .result-note.is-final {color:var(--ink,#f2f4f6);font-weight:700}
