@@ -208,21 +208,21 @@
         })();
         let data;
         try {data=await promise;} catch(err) {if(articleRequest===promise) articleRequest=null;throw err;}
-        item=root.proAnalysisForFixture(data,edition,row.fixture_id);
+        item=root.proAnalysisForFixture(data,edition,row.fixture_id,access()==='pro');
       }
       if (!active()) return;
       if (!item || Date.parse(item.match?.match_date)!==Date.parse(row.match_date)) {
         body.textContent=tr('today.noPro');return;
       }
       const preferred=lang(), analysis=root.proAnalysisText(item,preferred);
-      if (!analysis?.text) throw new Error('Editorial unavailable');
+      if (!analysis?.text && (publicSample || access()!=='pro' || !root.isSaturdaySelection(item,edition))) throw new Error('Editorial unavailable');
       const report=el('article','pd-article'); report.lang=analysis.lang;
       report.innerHTML=root._md(analysis.text); // Existing renderer escapes editorial input first.
       body.replaceChildren(report);
       if (!publicSample && access()==='pro') {
         void root.PoseidonDossier.tacticalRevision(body,item,edition,preferred,active);
       }
-      if (analysis.lang!==preferred) {
+      if (analysis.text && analysis.lang!==preferred) {
         const language=new Intl.DisplayNames([preferred],{type:'language'}).of(analysis.lang);
         body.prepend(el('p','pd-note',tr('dashboard.analysis.fallback').replace('{language}',language)));
       }

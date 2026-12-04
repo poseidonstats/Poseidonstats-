@@ -681,7 +681,7 @@
       if (!response.ok) return { status: "retry" };
       const payload = await response.json();
       if (!Array.isArray(payload?.items) || (payload.date && payload.date !== state.day)) return { status: "retry" };
-      return { item: proAnalysisForFixture(payload,state.day,state.fixture) };
+      return { item: proAnalysisForFixture(payload,state.day,state.fixture,!state.guest && tier()==="pro") };
     } catch (_) {
       return { status: "retry" };
     }
@@ -710,6 +710,282 @@
     reading.innerHTML = html;
     original.append(reading);
     return original;
+  }
+
+  const saturdayCopy = {
+    "ro": {
+      "title": "Fișă tactică Pro",
+      "verdict": "Pronostic editorial",
+      "unavailable": "Selecție indisponibilă",
+      "model": "Estimarea modelului",
+      "no_model": "Modelul nu are o estimare arhivată pentru această selecție.",
+      "no_context": "Contextul tactic nu a putut fi confirmat din surse premeci.",
+      "late": "Fișa tactică nu a fost gata înainte de start.",
+      "schedule": "Ora sau starea meciului nu a putut fi confirmată la timp.",
+      "unverified": "Contextul tactic rămâne neconfirmat.",
+      "not_ready": "Nu este disponibilă o fișă tactică verificată pentru acest meci.",
+      "original": "Explicația originală",
+      "result": "Verificarea rezultatului",
+      "open_result": "Deschide verificarea din dosar",
+      "reference": "Frecvență în competiție, fără cele două echipe",
+      "no_reference": "Reper indisponibil",
+      "matches": "meciuri",
+      "team_games": "observații echipă–meci",
+      "context": "Ce aduce Pro",
+      "watch": "Ce urmărim",
+      "risk": "Riscul principal",
+      "details": "Detalii și surse",
+      "activation": "Publicarea fișei tactice",
+      "first": "Publicarea pronosticului original",
+      "romanian": "Context tactic în română"
+    },
+    "en": {
+      "title": "Pro tactical report",
+      "verdict": "Editorial pick",
+      "unavailable": "Selection unavailable",
+      "model": "Model estimate",
+      "no_model": "No model estimate was archived for this selection.",
+      "no_context": "The tactical context could not be verified using pre-match sources.",
+      "late": "The tactical report was not ready before kick-off.",
+      "schedule": "The kick-off time or match status could not be confirmed in time.",
+      "unverified": "The tactical context remains unconfirmed.",
+      "not_ready": "A verified tactical supplement is unavailable for this match.",
+      "original": "Original analysis",
+      "result": "Result review",
+      "open_result": "Open the result review",
+      "reference": "Competition frequency, excluding both teams",
+      "no_reference": "Competition reference unavailable",
+      "matches": "matches",
+      "team_games": "team-match observations",
+      "context": "Tactical context",
+      "watch": "What to watch",
+      "risk": "Main risk",
+      "details": "Details and sources",
+      "activation": "Tactical report published",
+      "first": "Original prediction published",
+      "romanian": "Tactical context in Romanian"
+    },
+    "es": {
+      "title": "Ficha táctica Pro",
+      "verdict": "Pronóstico editorial",
+      "unavailable": "Selección no disponible",
+      "model": "Estimación del modelo",
+      "no_model": "No se archivó una estimación del modelo para esta selección.",
+      "no_context": "No se pudo verificar el contexto táctico con fuentes previas al partido.",
+      "late": "La ficha táctica no estaba lista antes del inicio.",
+      "schedule": "No se pudo confirmar a tiempo la hora o el estado del partido.",
+      "unverified": "El contexto táctico sigue sin confirmar.",
+      "not_ready": "No hay una ficha táctica verificada para este partido.",
+      "original": "Análisis original",
+      "result": "Verificación del resultado",
+      "open_result": "Abrir la revisión del resultado",
+      "reference": "Frecuencia en la competición, sin los dos equipos",
+      "no_reference": "Referencia de la competición no disponible",
+      "matches": "partidos",
+      "team_games": "observaciones equipo-partido",
+      "context": "Contexto táctico",
+      "watch": "Qué observar",
+      "risk": "Riesgo principal",
+      "details": "Detalles y fuentes",
+      "activation": "Publicación de la ficha táctica",
+      "first": "Publicación del pronóstico original",
+      "romanian": "Contexto táctico en rumano"
+    },
+    "it": {
+      "title": "Scheda tattica Pro",
+      "verdict": "Pronostico editoriale",
+      "unavailable": "Selezione non disponibile",
+      "model": "Stima del modello",
+      "no_model": "Nessuna stima del modello archiviata per questa selezione.",
+      "no_context": "Il contesto tattico non è stato verificato con fonti precedenti alla partita.",
+      "late": "La scheda tattica non era pronta prima del calcio d’inizio.",
+      "schedule": "L’orario o lo stato della partita non sono stati confermati in tempo.",
+      "unverified": "Il contesto tattico resta da confermare.",
+      "not_ready": "Non è disponibile una scheda tattica verificata per questa partita.",
+      "original": "Analisi originale",
+      "result": "Verifica del risultato",
+      "open_result": "Apri la verifica del risultato",
+      "reference": "Frequenza nella competizione, escluse le due squadre",
+      "no_reference": "Riferimento della competizione non disponibile",
+      "matches": "partite",
+      "team_games": "osservazioni squadra-partita",
+      "context": "Contesto tattico",
+      "watch": "Cosa osservare",
+      "risk": "Rischio principale",
+      "details": "Dettagli e fonti",
+      "activation": "Pubblicazione della scheda tattica",
+      "first": "Pubblicazione del pronostico originale",
+      "romanian": "Contesto tattico in romeno"
+    },
+    "fr": {
+      "title": "Fiche tactique Pro",
+      "verdict": "Pronostic éditorial",
+      "unavailable": "Sélection indisponible",
+      "model": "Estimation du modèle",
+      "no_model": "Aucune estimation du modèle archivée pour cette sélection.",
+      "no_context": "Le contexte tactique n’a pas pu être vérifié avant le match.",
+      "late": "La fiche tactique n’était pas prête avant le coup d’envoi.",
+      "schedule": "L’horaire ou le statut du match n’a pas pu être confirmé à temps.",
+      "unverified": "Le contexte tactique reste à confirmer.",
+      "not_ready": "Aucune fiche tactique vérifiée n’est disponible pour ce match.",
+      "original": "Analyse originale",
+      "result": "Vérification du résultat",
+      "open_result": "Ouvrir la vérification du résultat",
+      "reference": "Fréquence dans la compétition, hors matchs des deux équipes",
+      "no_reference": "Référence de compétition indisponible",
+      "matches": "matchs",
+      "team_games": "observations équipe-match",
+      "context": "Contexte tactique",
+      "watch": "À surveiller",
+      "risk": "Risque principal",
+      "details": "Détails et sources",
+      "activation": "Publication de la fiche tactique",
+      "first": "Publication du pronostic initial",
+      "romanian": "Contexte tactique en roumain"
+    },
+    "id": {
+      "title": "Laporan taktik Pro",
+      "verdict": "Prediksi editorial",
+      "unavailable": "Pilihan tidak tersedia",
+      "model": "Estimasi model",
+      "no_model": "Tidak ada estimasi model yang diarsipkan untuk pilihan ini.",
+      "no_context": "Konteks taktik belum terverifikasi dari sumber sebelum laga.",
+      "late": "Laporan taktik belum siap sebelum pertandingan dimulai.",
+      "schedule": "Waktu mulai atau status laga belum terkonfirmasi tepat waktu.",
+      "unverified": "Konteks taktik masih belum terkonfirmasi.",
+      "not_ready": "Laporan taktik terverifikasi belum tersedia untuk laga ini.",
+      "original": "Analisis asli",
+      "result": "Verifikasi hasil",
+      "open_result": "Buka verifikasi hasil",
+      "reference": "Frekuensi kompetisi, tanpa kedua tim",
+      "no_reference": "Acuan kompetisi tidak tersedia",
+      "matches": "pertandingan",
+      "team_games": "observasi tim per pertandingan",
+      "context": "Konteks taktik",
+      "watch": "Yang perlu diamati",
+      "risk": "Risiko utama",
+      "details": "Rincian dan sumber",
+      "activation": "Publikasi laporan taktik",
+      "first": "Publikasi prediksi asli",
+      "romanian": "Konteks taktik dalam bahasa Rumania"
+    }
+  };
+
+  function presentTactical(target,item,day,lang,isCurrent) {
+    if (day === "2026-12-05") return saturdayTactical(target,item,lang,isCurrent);
+    return tacticalRevision(target,item,day,lang,isCurrent);
+  }
+
+  // Construct the basic report from the original authenticated edition, even if its supplement is absent.
+  async function saturdayTactical(target,item,lang,isCurrent) {
+    const allowed = () => tier() === "pro" && target.isConnected && isCurrent();
+    if (!allowed()) return;
+    const fid = item?.match?.fixture_id;
+    if (!Number.isSafeInteger(fid)) return;
+    const w=saturdayCopy[lang] || saturdayCopy.en;
+    const picks = item.provenance?.inputs?.picks?.filter(p => p.rol === "Principal");
+    const pick = picks?.length === 1 ? picks[0] : null;
+    const hasModel = Number.isFinite(pick?.p) && pick.p >= 0 && pick.p <= 100;
+    const percent = new Intl.NumberFormat(lang,{maximumFractionDigits:2,style:"percent"});
+    const time = new Intl.DateTimeFormat(lang,{timeZone:"Europe/Bucharest",timeZoneName:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+    const lead=text("section",undefined,"edition-paragraph"), notes=text("div"), supplement=text("div");
+    lead.dataset.fixtureId=String(fid);
+    lead.dataset.tacticalState="limited";
+    const translated = root.PoseidonProReport?.structuredSelection(picks,lang,true,item.match)?.market;
+    const verdict=text("strong",translated || pick?.piata || w.unavailable);
+    if (!translated && pick?.piata) verdict.lang="ro";
+    lead.append(text("h4",w.title),text("p",w.verdict),verdict,
+      text("p",hasModel ? w.model+" · "+percent.format(pick.p/100) : w.no_model));
+    const originalTime=Date.parse(item.site_published_at_utc);
+    if (Number.isFinite(originalTime)) lead.append(text("small",w.first+" · "+time.format(originalTime)));
+    const primaryLeague=pick?.context?.competitie;
+    const validCounts=league=>Number.isSafeInteger(league?.n) && league.n>0 &&
+      Number.isSafeInteger(league.k) && league.k>=0 && league.k<=league.n;
+    const leagueLine=league=>{
+      const unit=league.unit==="observații echipă–meci"?w.team_games:w.matches;
+      return w.reference+" · "+percent.format(league.k/league.n)+" ("+league.k+"/"+league.n+" "+unit+")";
+    };
+    const sourceUnit=pick?.key?.startsWith("team_goals_") && pick.context?.split_teren!==true ? "observații echipă–meci" : "meciuri";
+    const inputs=item.provenance?.inputs;
+    const comparison=inputs?.cifre?.competitie?.[pick?.key];
+    const agrees=inputs?.selection_mode==="contextual" && validCounts(primaryLeague) && validCounts(comparison) &&
+      primaryLeague.n===comparison.n && primaryLeague.k===comparison.k;
+    const originalLeague=agrees ? {...primaryLeague,unit:sourceUnit} : null;
+    const reference=text("p",originalLeague ? leagueLine(originalLeague) : w.no_reference);
+    lead.append(reference);
+    notes.append(text("p",w.not_ready));
+    const original=text("details",undefined,"edition-original");
+    original.append(text("summary",w.original));
+    const result=target.querySelector("details.dossier-review")?.closest("section");
+    if (result && result !== target) result.remove();
+    original.append(...target.childNodes);
+    if (!root.proAnalysisText(item,lang)?.text) original.append(text("p",w.unavailable));
+    target.append(lead,notes,supplement,original);
+    if (result && result !== target) target.append(result);
+    else {
+      const review=text("section",undefined,"edition-paragraph"), open=text("button",w.open_result,"edition-read-member");
+      open.type="button";
+      open.addEventListener("click",()=>{if (allowed()) openPro(open,item,"2026-12-05");});
+      review.append(text("h4",w.result),open);target.append(review);
+    }
+    // The full report renderer holds the same archived market translations as the Pro area.
+    if (!translated && pick?.piata && lang !== "ro") {
+      loadProReport().then(api=>{
+        if (!allowed() || !verdict.isConnected) return;
+        const market=api.structuredSelection(picks,lang,true,item.match)?.market;
+        if (market) {verdict.lang=lang;verdict.textContent=market;}
+      }).catch(()=>{});
+    }
+    try {
+      const response=await root.PoseidonMembers.getProtected("/api/analize/2026-12-05?fisa=b",AbortSignal.timeout(9000));
+      if (!response.ok || !allowed()) return;
+      const payload=await response.json(), r=payload?.revisions?.[fid];
+      if (!allowed() || !lead.isConnected || payload?.day !== "2026-12-05" || payload.preview || !pick ||
+          !r || r.schema!==1 || !item.provenance.prediction_id || r.prediction_id !== item.provenance.prediction_id || r.market !== pick.key) return;
+      if (r.status === "limited") {
+        const reasons=new Set(Array.isArray(r.reason_codes) ? r.reason_codes : []);
+        const valid=["no_context","late","schedule","unverified","not_ready"].filter(code=>reasons.has(code));
+        if (valid.length) notes.replaceChildren(...valid.map(code=>text("p",w[code])));
+        else if (reasons.has("no_model") && !hasModel) notes.replaceChildren(text("p",w.unverified));
+        return;
+      }
+      const published=Date.parse(payload.published_at), kickoff=Date.parse(item.match.match_date);
+      const reviewed=Date.parse(r.reviewed_at), prepared=Date.parse(r.prepared_at);
+      if (r.status && r.status !== "complete" || !hasModel || r.model_probability_pct !== pick.p || r.verdict !== pick.piata ||
+          Date.parse(r.kickoff)!==kickoff || (item.site_published_at_utc != null && !(originalTime<=published)) ||
+          !(reviewed<=prepared && prepared<=published && published<kickoff && published<=Date.now()) ||
+          ![r.context,r.watch,r.risk].every(value=>typeof value==="string" && value.trim()) ||
+          !Array.isArray(r.sources) || !r.sources.length || !r.sources.every(s=>s?.title && s.date && /^https:\/\//.test(s.url))) return;
+      const league=r.league;
+      const qualified=league?.criteria==="competition_excluding_both_teams" && validCounts(league) &&
+        ["meciuri","observații echipă–meci"].includes(league.unit);
+      if (league && (!qualified || (originalLeague && (league.k!==originalLeague.k || league.n!==originalLeague.n || league.unit!==sourceUnit)))) return;
+      reference.textContent=qualified ? leagueLine(league) : w.no_reference;
+      notes.replaceChildren();
+      const context=text("section",undefined,"edition-paragraph");
+      context.lang="ro";
+      const ro=saturdayCopy.ro;
+      context.append(text("h4",ro.context),text("p",r.context),text("h4",ro.watch),text("p",r.watch),text("h4",ro.risk),text("p",r.risk));
+      if (lang==="ro") supplement.append(context);
+      else {
+        const article=text("details",undefined,"edition-original");
+        article.append(text("summary",w.romanian),context);supplement.append(article);
+      }
+      const details=text("details",undefined,"edition-original");
+      details.append(text("summary",w.details),text("p",w.activation+" · "+time.format(published)));
+      if (qualified) {
+        const period=[league.from,league.to].filter(Boolean).join(" – ") || [league.season,league.cutoff].filter(Boolean).join(" · ");
+        if (period) details.append(text("p",period));
+      }
+      for (const source of r.sources) {
+        const link=text("a",source.title),row=text("p");link.href=source.url;
+        row.append(link,document.createTextNode(" · "+source.date));details.append(row);
+      }
+      supplement.append(details);
+      lead.dataset.tacticalState="complete";
+    } catch {
+      // The authenticated original and its result remain available during an outage.
+    }
   }
 
   // Optional web-only supplement to the archived 4 December edition.
@@ -799,7 +1075,7 @@
         anchor.replaceWith(message);
         return;
       }
-      if (!item?.analysis?.trim()) {
+      if (!item?.analysis?.trim() && (state.guest || state.publicAccess || tier()!=="pro" || !isSaturdaySelection(item,state.day))) {
         if (state.readingPro ?? state.fromPro) {
           const message = text("p",c.editorialMissing,"dossier-note");
           message.setAttribute("role","status");
@@ -840,7 +1116,7 @@
       target.innerHTML = report.dossierReport(html,item,state.dossier,state.day,state.lang,analysis.lang,false,{compact:false,label,metric});
       target.append(originalReading(html,analysis.lang));
       if (!state.guest && !state.publicSample && !state.publicAccess) {
-        void tacticalRevision(target,item,state.day,state.lang,()=>stillOpen(state) && canPro(state));
+        void presentTactical(target,item,state.day,state.lang,()=>stillOpen(state) && canPro(state));
       }
       if (state.dossier) {
         const basic = text("button",label("basic"),"edition-basic");
@@ -860,7 +1136,7 @@
       }
       for (const selector of state.openDetails || []) target.querySelector(selector)?.setAttribute("open", "");
       watchResult(target,state,report);
-      if (analysis.lang !== state.lang) {
+      if (analysis.text && analysis.lang !== state.lang) {
         const english = analysis.lang === "en";
         const language = tt(english ? "dashboard.language.english" : "dashboard.language.romanian", english ? "English" : "română");
         const notice = tt("dashboard.analysis.fallback","Textul analizei este disponibil în {language}.").replace("{language}",language);
@@ -1186,7 +1462,7 @@
 
   function openPro(trigger, item, day) {
     const guest = guestDay() === day;
-    if ((!guest && tier() !== "pro") || !item?.analysis || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return false;
+    if ((!guest && tier() !== "pro") || (!item?.analysis && (guest || !isSaturdaySelection(item,day))) || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return false;
     const fixture = Number(item.match?.fixture_id);
     return start({ trigger,item,day,guest,fromPro:true,fixture:Number.isSafeInteger(fixture) && fixture>0 ? fixture : null });
   }
@@ -1405,7 +1681,7 @@
 
   root.PoseidonDossier = {
     setPredictions, setPublicPredictions, predictions:()=>authorized() ? verifiedPredictions : null, publicFixtureIds, button, copy:words,
-    tacticalRevision, inlineStatistics, loadCatalog, catalog, openPro, openProForMatch, openPredictionStats, switchLanguage, expireWebFree,
+    tacticalRevision:presentTactical, inlineStatistics, loadCatalog, catalog, openPro, openProForMatch, openPredictionStats, switchLanguage, expireWebFree,
     guestPredictionDay:()=>authorized() ? guestPredictionDay : null,
     mountPublicSample, samplePayload,
     recentDays:()=>[siteDay.format(new Date(Date.now()-86_400_000)),siteDay.format(new Date())],

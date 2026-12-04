@@ -5,7 +5,7 @@ const CALIB_URL = "data/calibration.json";
 const FORWARD_URL = "data/forward.json";
 const HISTORY_URL = "data/history.json";
 const SCORECARD_URL = "data/scorecard.json";
-const I18N_URL = "assets/i18n.json?release=20261204-fisa-tactica";
+const I18N_URL = "assets/i18n.json?release=20261204-editie-tactica-5dec";
 
 // Scorecard skill per piață (din backtest OOS), folosit pentru contextul piețelor.
 let SCORECARD = {};                       // key -> card (label, tier, threshold, skill_stars, lift_pp, hit)
@@ -1744,11 +1744,11 @@ let PRO_REPORT_LOAD;
 function loadProReport() {
   if (window.PoseidonProReport) return Promise.resolve(window.PoseidonProReport);
   if (PRO_REPORT_LOAD) return PRO_REPORT_LOAD;
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "assets/pro-report.css?release=20261204-fisa-tactica"; document.head.appendChild(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "assets/pro-report.css?release=20261204-editie-tactica-5dec"; document.head.appendChild(css);
   PRO_REPORT_LOAD = new Promise((resolve,reject) => {
-    const script = document.createElement("script"); script.id = "pro-report-script"; script.src = "assets/pro-context.js?release=20261204-fisa-tactica";
+    const script = document.createElement("script"); script.id = "pro-report-script"; script.src = "assets/pro-context.js?release=20261204-editie-tactica-5dec";
     script.onload = script.onerror = () => {
-      const report = document.createElement("script"); report.src = "assets/pro-report.js?release=20261204-fisa-tactica";
+      const report = document.createElement("script"); report.src = "assets/pro-report.js?release=20261204-editie-tactica-5dec";
       report.onload = () => resolve(window.PoseidonProReport);
       report.onerror = () => { PRO_REPORT_LOAD = null; css.remove(); script.remove(); report.remove(); reject(new Error("Pro report unavailable")); };
       document.head.appendChild(report);
@@ -1774,10 +1774,14 @@ function _md(s) {
   // 7 oct 2026: analiza începe cu „## 💎 Meci · Ligă · dată” — titlul e deja în capul cardului, îl scoatem; alte „#” devin text simplu
   return String(s || "").trim().replace(/^#{1,6}\s[^\n]*\n?/, "").replace(/^#{1,6}\s+/gm, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
 }
-function proAnalysisForFixture(data, day, fixture) {
+function proAnalysisForFixture(data, day, fixture, memberReport = false) {
   if (!Array.isArray(data?.items) || (data.date && data.date !== day)) return null;
   return data.items.find(item => Number(item?.match?.fixture_id) === fixture
-    && typeof item.analysis === "string" && item.analysis.trim()) || null;
+    && ((typeof item.analysis === "string" && item.analysis.trim()) || (memberReport && isSaturdaySelection(item,day)))) || null;
+}
+function isSaturdaySelection(item, day) {
+  return day === "2026-12-05" && Number.isSafeInteger(item?.match?.fixture_id) && item.match.fixture_id>0 &&
+    typeof item.provenance?.prediction_id === "string" && !!item.provenance.prediction_id;
 }
 // Keep legacy provider references out of displayed editorial copy. The source payload is unchanged.
 function editorialText(text, lang) {
@@ -1915,7 +1919,8 @@ async function renderProAnalize(zi) {
   const meciuri = [];
   const dupaId = new Map(), dupaNume = new Map();
   for (const [index, item] of articole.entries()) {
-    if (typeof item?.analysis !== "string" || !item.analysis.trim()) continue;
+    if (!(typeof item?.analysis === "string" && item.analysis.trim()) &&
+        !(!guestDay && M.tier() === "pro" && isSaturdaySelection(item,data))) continue;
     const { fixture_id, home, away, league } = item.match || {};
     const id = Number(fixture_id);
     const areId = Number.isSafeInteger(id) && id > 0;
