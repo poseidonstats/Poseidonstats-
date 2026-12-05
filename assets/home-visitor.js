@@ -775,17 +775,44 @@
     if (liveDay) void renderSample();
   }
 
+  function catalogSampleLink(entry) {
+    const section=doc.getElementById('exemplu-pro');
+    const original=section?.querySelector('[data-dashboard-pro-summary]');
+    if (!original) return;
+    let link=section.querySelector('[data-published-sample-link]');
+    original.hidden=Boolean(entry);
+    if (!entry) {link?.remove();return;}
+    const language=entry.languages.includes(html.lang) ? html.lang : entry.languages.find(lang=>Object.hasOwn(locales,lang));
+    if (!language) {hideLegacySample(true);return;}
+    if (!link) {
+      link=doc.createElement('a');
+      link.className='dashboard-text-link';
+      link.dataset.publishedSampleLink='';
+      section.append(link);
+    }
+    link.href='analize/meci/'+entry.fixture_id+'/'+language+'.html';
+    link.textContent=entry.home_team+' – '+entry.away_team+' →';
+    section.hidden=false;
+    html.classList.remove('visitor-no-sample');
+    const duplicate=doc.getElementById('exemplu-pro-source');
+    if (duplicate) duplicate.hidden=true;
+  }
+
   async function guardCatalogSample() {
-    const marker = doc.querySelector('#exemplu-pro [data-sample-fixture]');
     await loadPublicPredictions();
-    if (!marker || !view.PoseidonDossier) {hideLegacySample(true);return;}
-    const edition=bundle?.day, fixture=Number(marker.dataset.sampleFixture);
-    const listed=bundle?.samples.samples.some(entry=>entry.fixture_id===fixture);
-    if (!listed || marker.dataset.sampleDay!==edition) {hideLegacySample(true);return;}
+    const edition=bundle?.day, entry=bundle?.samples.samples[0];
+    const marker=doc.querySelector('#exemplu-pro [data-sample-fixture]');
+    if (!entry) {catalogSampleLink(null);hideLegacySample(true);return;}
+    const fallback=()=>catalogSampleLink(entry);
+    if (!marker || marker.dataset.sampleDay!==edition || Number(marker.dataset.sampleFixture)!==entry.fixture_id ||
+        !view.PoseidonDossier) {fallback();return;}
     try {
       const sample=selectSample(await view.PoseidonDossier.samplePayload(edition),edition);
-      if (edition===bundle?.day) hideLegacySample(sample?.fixture_id!==fixture);
-    } catch { if (edition===bundle?.day) hideLegacySample(true); }
+      if (edition!==bundle?.day) return;
+      if (sample?.fixture_id!==entry.fixture_id) {fallback();return;}
+      catalogSampleLink(null);
+      hideLegacySample(false);
+    } catch { if (edition===bundle?.day) fallback(); }
   }
 
   function mount() {
@@ -794,6 +821,9 @@
         guardCatalogSample();
         view.addEventListener('pageshow',guardCatalogSample);
         view.addEventListener('online',guardCatalogSample);
+        doc.addEventListener('change',event=>{
+          if (event.target.matches?.('.lang-select')) void guardCatalogSample();
+        });
         doc.addEventListener('visibilitychange',() => {if (!doc.hidden) guardCatalogSample();});
         view.setInterval(() => {if (!doc.hidden) guardCatalogSample();},60000);
       }
