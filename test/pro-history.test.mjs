@@ -23,7 +23,7 @@ function harness({ language = 'ro', tier = 'pro', now = '2026-10-30T04:00:00Z', 
   // The real renderer owns markup, request URL/headers and event registration.
   // The small DOM boundary records HTML and exposes actual input change handlers.
   const controlIds = ['pro-date', 'pro-content', 'pro-match-choice', 'pro-match-search', 'pro-match-name', 'pro-match-clear', 'pro-match-status', 'pro-match-results', 'pro-active-report'];
-  const elements = new Map(), requests = [], dossierOpens = [], warnings = [], documentEvents = {};
+  const elements = new Map(), requests = [], dossierOpens = [], warnings = [], documentEvents = {}, windowEvents = {};
   let documentFocus;
   function node(id) {
     let html = '', children = [];
@@ -55,7 +55,7 @@ function harness({ language = 'ro', tier = 'pro', now = '2026-10-30T04:00:00Z', 
   const context = createContext({ LANG: language, I18N: dictionary, Date: Clock, Intl,
     document: { getElementById: id => elements.get(id) || null, querySelector: () => null, createElement: node,
       addEventListener: (type,handler) => { documentEvents[type] = handler; } },
-    window: { PoseidonDashboard: dashboard, PoseidonMembers: { MEMBERS_API: 'https://members.invalid', tier: () => context.memberTier },
+    window: { addEventListener:(type,fn)=>{windowEvents[type]=fn;}, PoseidonDashboard: dashboard, PoseidonMembers: { MEMBERS_API: 'https://members.invalid', tier: () => context.memberTier },
       PoseidonDossier: { predictions: () => ({ matches: predictions }),
         copy: lang => ({ viewEditorial: 'VIEW-PRO-' + lang, open: 'STATS-' + lang, editorialMissing: 'NO-REPORT-' + lang }),
         openPredictionStats: (trigger, match, noEditorial) => {
@@ -85,7 +85,7 @@ function harness({ language = 'ro', tier = 'pro', now = '2026-10-30T04:00:00Z', 
   return { context, requests, dossierOpens, warnings, focused: () => documentFocus,
     search: query => { const input = elements.get('pro-match-search'); assert(input, 'visible team search'); input.value = query; input.listeners.input(); },
     results: () => elements.get('pro-match-results')?.children.map(row => row.children[0]) || [],
-    element: id => elements.get(id), open, documentEvents,
+    element: id => elements.get(id), open, documentEvents, windowEvents,
     selectedText: () => { const selection = open(); return selection && runInContext('proAnalysisText',context)(selection.item,context.LANG); },
     render: date => { context.selected = date; return runInContext('renderProAnalize(selected)', context); },
     body: () => [elements.get('pro-match-choice')?.innerHTML, elements.get('pro-content')?.innerHTML || elements.get('pro-analize').innerHTML,
@@ -406,4 +406,21 @@ test('Pro follows the last published edition after midnight until the next is co
     assert.equal(h.open().day,'2026-12-03');
     assert.equal(h.requests.at(-1).url,'https://members.invalid/api/analize/2026-12-03');
   }
+});
+
+
+test('a concurrent superseded list render cannot cancel the Pro edition refresh',async()=>{
+  let day='2026-12-04';
+  const h=harness({tier:'pro',now:'2026-12-05T05:30:00Z',fetchImpl:async url=>reply(payload(url.slice(-10)))});
+  h.context.window.PoseidonVisitor={editionDay:()=>day};
+  h.context.document.querySelector=selector=>selector==='[data-match-catalog]' ? {} : null;
+  let indexRequests=0;
+  h.context.renderIndex=async()=>{indexRequests++;return false;};
+  await h.render();
+  day='2026-12-05';
+  h.windowEvents['poseidon:published-edition']();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(indexRequests,1);
+  assert.equal(h.open().day,day);
+  assert.equal(h.requests.at(-1).url,'https://members.invalid/api/analize/'+day);
 });
