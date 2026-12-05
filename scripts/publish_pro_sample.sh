@@ -22,7 +22,8 @@ $PY "$SITE/scripts/gate_html.py" "$SITE/meciuri.html" --vs HEAD >> "$LOG" 2>&1 |
 message="Actualizează exemplul Pro: $day"
 # Only the verified sample and its public discovery links belong in the late retry.
 release_paths=$("$PY" "$SITE/scripts/public_match_pages.py" --release-paths "$day") || exit 1
-paths=()
+( set -a; . "$HOME/.config/cloudflare/env" || exit 1; set +a; exec "$PY" "$SITE/scripts/prepare_home_edition.py" "$day" ) >> "$LOG" 2>&1 || { echo "[$(ts)] Ediția rămâne la ultima publicare completă." >> "$LOG"; exit 1; }
+paths=(data/home-edition.json)
 while IFS= read -r file; do paths+=("$file"); done <<< "$release_paths"
 if [ -n "$(git status --porcelain -- "${paths[@]}")" ]; then
     git add -- "${paths[@]}" && git commit -q --only -m "$message" -- "${paths[@]}" || exit 1

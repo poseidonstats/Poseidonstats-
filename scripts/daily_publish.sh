@@ -49,7 +49,7 @@ echo "[$(ts)] === POSEIDON publish cycle ===" >> "$LOG"
 PUBLISH_DAY=$(TZ=Europe/Bucharest date +%F)
 SITE_REPO=~/poseidon-site
 PENDING_PAGES="$(git -C "$SITE_REPO" rev-parse --absolute-git-dir)/poseidon-pages-pending"
-PUBLISH_PATHS=(data/ ':(exclude)data/citire.json' meciuri.html sitemap.xml predictii/ en/ track-record.html statistici-pariuri.html analize/ assets/i18n.json)
+PUBLISH_PATHS=(data/ ':(exclude)data/home-edition.json' ':(exclude)data/citire.json' meciuri.html sitemap.xml predictii/ en/ track-record.html statistici-pariuri.html analize/ assets/i18n.json)
 
 check_pages() {
     PUBLISH_STAGE="Verificare HTTP GitHub Pages pentru commitul $1"
