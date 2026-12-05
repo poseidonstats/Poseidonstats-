@@ -49,8 +49,10 @@
         !Array.isArray(data.sources) || !data.sources.length || !data.sources.every(validSource)) return false;
     return ['ro','en'].every(l=>['verdict','context','watch','risk'].every(k=>nonempty(data.copy?.[l]?.[k])));
   }
-  async function forEntry(entry,lang) {
-    if (!entry || !supports(lang) || entry.day!==calendar.format(Date.now())) return null;
+  async function forEntry(entry,lang,frozen) {
+    if (!entry || !supports(lang)) return null;
+    if (frozen!==undefined) return verified(frozen,entry,lang) ? frozen : null;
+    if (entry.day!==calendar.format(Date.now())) return null;
     if (requestedDay!==entry.day || Date.now()>=retryAfter || !request) {
       requestedDay=entry.day;retryAfter=Date.now()+60000;
       request=fetch('data/public-editorial-b.json',{credentials:'omit',cache:'no-cache',signal:AbortSignal.timeout(3000)})

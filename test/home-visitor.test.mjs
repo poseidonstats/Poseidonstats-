@@ -44,7 +44,7 @@ function mockFeed(start, render = false, members, lang = 'en') {
   };
   class Clock extends Date { static now() { return now; } }
   runInNewContext(source,{window,URLSearchParams,AbortController,Date:Clock});
-  return {load:window.PoseidonVisitor.loadPublicPredictions,requests,published,field,advance:time=>{now=Date.parse(time);}};
+  return {window,load:window.PoseidonVisitor.loadPublicPredictions,requests,published,field,advance:time=>{now=Date.parse(time);}};
 }
 
 test('public feed shares the initial request, retries a failure and retains today on a stale refresh', async () => {
@@ -341,4 +341,40 @@ test('at Bucharest midnight a refresh serves the published edition with its date
   assert.equal(field('[data-visitor-locked-first]').children[0].children[1].children[1].textContent,'Locked 2026-11-24 – Opponent');
   assert.equal(await reply(publishedFeed('2026-11-24T05:00:00Z'),true),next);
   assert.equal(await reply(previous,true),next);
+});
+
+
+test('published homepage keeps the complete edition after midnight, rejects a partial successor and switches atomically',async()=>{
+  for (const language of ['ro','en']) {
+    const {window,load,requests,published,advance}=mockFeed('2026-12-04T21:59:59Z',false,undefined,language);
+    let shown=null;
+    window.document.querySelector=selector=>selector==='[data-today-board]' ? {dataset:{todayBoard:''}} : null;
+    window.PoseidonToday={update:(feed,ready,bundle)=>{shown=bundle;}};
+    function edition(day) {
+      const feed=publishedFeed(day+'T03:25:00Z');
+      return {schema:1,day,generated_at:feed.generated_at,predictions:feed,prematch:{day,pro_fixtures:[2]},
+        samples:{samples:[]},tactical:null,results:null};
+    }
+    const before=edition('2026-12-04'),after=edition('2026-12-05');
+    const reply=async value=>{
+      const pending=load(), req=requests.at(-1);
+      assert.equal(req.path,'data/home-edition.json');
+      assert.equal(req.options.credentials,'omit');
+      req.resolve({ok:true,json:async()=>value});
+      return pending;
+    };
+    assert.equal(await reply(before),before.predictions);
+    advance('2026-12-05T05:30:00Z');
+    for (const partial of [{...after,prematch:before.prematch},{...after,samples:{samples:[{day:before.day}]}},
+      {...after,prematch:{day:after.day,pro_fixtures:[999]}},{...after,results:{day:before.day,results:[]}},
+      {...after,tactical:{day:before.day,fixture_id:2}}]) {
+      assert.equal(await reply(partial),before.predictions);assert.equal(shown,before);
+    }
+    assert.equal(await reply(after),after.predictions);assert.equal(shown,after);
+    assert.equal(await reply(before),after.predictions);
+    const revised={...after,prematch:{day:after.day,pro_fixtures:[1,2]}};
+    await reply(revised);
+    assert.equal(shown,revised);assert.deepEqual(shown.prematch.pro_fixtures,[1,2]);
+    assert.deepEqual(published,[before.predictions,after.predictions,revised.predictions]);
+  }
 });

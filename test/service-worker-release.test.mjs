@@ -42,6 +42,8 @@ test('the active worker fetches future asset versions by their exact URL and kee
       return new Response('network bytes for '+key(request));
     }};
   const release=runInNewContext(script+'\n;RELEASE',context);
+  const currentDay = release.slice(0, 8);
+  const nextDay = String(Number(currentDay) + 1); // Only used as a synthetic asset version.
   entries.set(base+'assets/app.js?release='+release,new Response('installed bytes'));
   entries.set(base+'assets/app.js',new Response('installed bytes'));
   async function get(query){
@@ -56,13 +58,13 @@ test('the active worker fetches future asset versions by their exact URL and kee
     assert.deepEqual(await get(query),{status:200,body:'installed bytes'});
   }
   assert.equal(requested.length,0);
-  for(const query of ['release=20261204-next','v=20261205-later','v=unknown']){
+  for(const query of [`release=${currentDay}-next`,`v=${nextDay}-later`,'v=unknown']){
     assert.deepEqual(await get(query),{status:200,body:'network bytes for '+base+'assets/app.js?'+query});
     assert.equal(requested.at(-1),base+'assets/app.js?'+query);
   }
   offline=true;
-  assert.equal((await get('v=20261205-absent')).status,503);
-  assert.equal((await get('release=20261204-absent')).status,503);
-  assert.match((await get('release=20261204-next')).body,/network bytes/);
+  assert.equal((await get(`v=${nextDay}-absent`)).status,503);
+  assert.equal((await get(`release=${currentDay}-absent`)).status,503);
+  assert.match((await get(`release=${currentDay}-next`)).body,/network bytes/);
   assert.equal((await get('v=20261119-functions')).body,'installed bytes');
 });

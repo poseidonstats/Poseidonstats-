@@ -43,10 +43,10 @@
     return finals;
   }
   const hourlyResultsUrl='https://raw.githubusercontent.com/poseidonstats/Poseidonstats-/poseidon-results-feed/data/home-results.json';
-  async function fetchResults(day, earliest, read) {
+  async function fetchResults(day, earliest, read, snapshot) {
     for (const [url,timeout] of [[hourlyResultsUrl,4000],['data/home-results.json',8000]]) {
       try {
-        const payload=await read(url,timeout);
+        const payload=url==='data/home-results.json' && snapshot!==undefined ? snapshot : await read(url,timeout);
         const scores=verifiedFinals(payload,day), updated=Date.parse(payload?.updated_at);
         if (scores && updated>=earliest) return {scores,updated};
       } catch {
@@ -160,7 +160,7 @@
   const labels=()=>discovery[lang()] || discovery.en;
   let feed,rows=[],edition='',readyDay='',filter='all', openId=null, lastLang='', nextChange=0;
   let privateFeed=null, verifiedRows=new Map(), memberRequest=null, memberRevision=0;
-  let filterProIds=null, proIds=null, sampleId=null, publicEntries=[], manifestRequest=null, refreshAfter=0, articleRequest=null;
+  let filterProIds=null, proIds=null, sampleId=null, publicEntries=[], activeBundle=null, articleRequest=null;
   let memberAttempt=0, checkedAccess='';
   const today = () => calendar.format(Date.now());
   const members = () => root.PoseidonMembers;
@@ -177,10 +177,10 @@
       clearPrivate(); checkedAccess=current; memberAttempt=0;
       render();
     }
-    if (!current || !edition || edition !== today() || verified() || memberRequest || Date.now()<memberAttempt) return;
+    if (!current || !edition || verified() || memberRequest || Date.now()<memberAttempt) return;
     const run=++memberRevision;
     memberAttempt=Date.now()+60000;
-    memberRequest=root.loadPredictions(()=>run===memberRevision).then(result=>{
+    memberRequest=root.loadPredictions(()=>run===memberRevision,edition,feed).then(result=>{
       if (run!==memberRevision || !result.sameSession?.()) return;
       root.showPredictionSource?.(result);
       if (!['membru','web-free'].includes(result.sursa) || dayOf(result.data?.generated_at)!==edition ||
@@ -206,7 +206,7 @@
     const now=Date.now();
     if (!edition || resultsRequest || now<nextResultsCheck && !resumed) return;
     const saved=edition;
-    const req=fetchResults(saved,resultsTimestamp,getPublic);
+    const req=fetchResults(saved,resultsTimestamp,getPublic,activeBundle?.results ?? null);
     resultsRequest=req;
     nextResultsCheck=now+15*60*1000;
     req.then(({scores:next,updated})=>{
@@ -230,37 +230,11 @@
     node.textContent=node.hidden ? '' : final!==undefined ? resultText()[2]+' · '+final : resultText()[1];
     node.classList.toggle('is-final',final!==undefined);
   }
-  function loadManifest() {
-    if (manifestRequest || !edition || Date.now()<refreshAfter) return;
-    const saved=edition;
-    refreshAfter=Date.now()+60000;
-    const req=Promise.allSettled([getPublic('data/home-prematch.json'),saved===today() ? getPublic('data/public-pro-samples.json') : null]);
-    manifestRequest=req;
-    req.then(([index,sample])=>{
-      if (manifestRequest!==req || edition!==saved) return;
-      const nextIds=verifiedProIds(index.value,saved,rows);
-      const changed=(filterProIds===null)!==(nextIds===null) ||
-        (nextIds && (filterProIds?.size!==nextIds.size || [...nextIds].some(id=>!filterProIds?.has(id))));
-      filterProIds=nextIds;
-      updateProButton();
-      if (saved!==today()) {
-        manifestRequest=null;
-        if (changed && filter==='pro') render();
-        return;
-      }
-      const previousPro=proIds?.has(openId), previousSample=sampleId===openId, previousTactical=tacticalSample(openId);
-      const ids=index.value?.pro_fixtures;
-      if (index.value?.day===saved && Array.isArray(ids) && ids.every(id=>Number.isSafeInteger(id) && id>0) && new Set(ids).size===ids.length) proIds=new Set(ids);
-      publicEntries=Array.isArray(sample.value?.samples) ? sample.value.samples.filter(s=>s.day===saved) : [];
-      const sampleRow=publicEntries.find(s=>s.languages?.includes(lang()));
-      sampleId=sampleRow?.fixture_id ?? null;
-      manifestRequest=null;
-      if (openId!==null && (previousPro!==proIds?.has(openId) || previousSample!==(sampleId===openId) || previousTactical!==tacticalSample(openId))) {
-        const slot=doc.getElementById('editorial-'+openId), row=rows.find(m=>m.fixture_id===openId);
-        if (slot && row) {slot.replaceChildren(); editorial(slot,row);}
-      }
-      if (changed && filter==='pro') render();
-    });
+  function applyManifest(bundle) {
+    filterProIds=verifiedProIds(bundle?.prematch,edition,rows);
+    proIds=filterProIds;
+    publicEntries=bundle?.samples.samples || [];
+    sampleId=publicEntries.find(row=>row.languages?.includes(lang()))?.fixture_id ?? null;
   }
   function lazy(target,label,task) {
     const box=el('details','pd-fold'), summary=el('summary','pd-summary',label), body=el('div','');
@@ -289,8 +263,8 @@
     const publicB=root.PoseidonPublicEditorial;
     const savedDay=edition,language=lang(),ticket={};
     editorialRuns.set(panel,ticket);
-    if (tacticalSample(row.fixture_id) && savedDay===today()) {
-      const match=await publicB.forEntry({day:savedDay,...row},publicB.language(language));
+    if (tacticalSample(row.fixture_id)) {
+      const match=await publicB.forEntry({day:savedDay,...row},publicB.language(language),activeBundle?.tactical ?? null);
       if (!panel.isConnected || editorialRuns.get(panel)!==ticket || savedDay!==edition || language!==lang() || !tacticalSample(row.fixture_id)) return;
       if (match) {
         publicB.renderRow(panel,match,language);
@@ -300,7 +274,6 @@
     originalEditorial(panel,row);
   }
   function originalEditorial(panel,row) {
-    if (edition!==today()) return;
     const sample=sampleId===row.fixture_id, exists=proIds?.has(row.fixture_id);
     if (!sample && exists===false) {panel.append(el('p','pd-note',tr('today.noPro')));return;}
     const paid=verified() && (access()==='pro' || privateFeed.sursa==='web-free');
@@ -368,16 +341,14 @@
         report.querySelector('.report-summary')?.remove();
         body.replaceChildren(report);
       });
-      if (edition===today()) {
-        const publicId=row.free && root.PoseidonDossier.publicFixtureIds(feed).has(row.fixture_id);
-        if (paid || publicId) lazy(panel,tr('today.stats'),async body=>{
-          body.className='pd-history-content';
-          await root.PoseidonDossier.inlineStatistics(body,row,edition,lang(),!!publicId,()=>body.isConnected && (!!publicId || !!availablePrivate(row)));
-        });
-      }
+      const publicId=row.free && root.PoseidonDossier.publicFixtureIds(feed).has(row.fixture_id);
+      if (paid || publicId) lazy(panel,tr('today.stats'),async body=>{
+        body.className='pd-history-content';
+        await root.PoseidonDossier.inlineStatistics(body,row,edition,lang(),!!publicId,()=>body.isConnected && (!!publicId || !!availablePrivate(row)));
+      });
     } else if (access()) {
       panel.append(el('p','pd-note',tr(memberRequest?'loading':'dashboard.data.unavailable')));
-    } else if (edition===today()) {
+    } else {
       const cta=el('a','pd-cta visitor-unlock',tr('today.unlock'));
       cta.href='meciuri.html?lang='+encodeURIComponent(lang())+'#abonament-basic';
       cta.dataset.fixture=String(row.fixture_id);
@@ -444,8 +415,9 @@
     const freeCount=rows.filter(m=>m.free).length,freeButton=q('#free-fixtures');
     freeButton.removeAttribute('data-i18n');freeButton.textContent=feed?tr('today.free',freeCount):tr('matchlist.free');
     const previous=!!edition && edition!==today();
+    sampleId=publicEntries.find(row=>row.languages?.includes(language))?.fixture_id ?? null;
     updateProButton();q('#elapsed-fixtures').textContent=resultText()[0];
-    q('#pro-filter-sample').hidden = filter !== 'pro' || edition !== today();
+    q('#pro-filter-sample').hidden = filter !== 'pro' || !edition;
     for (const name of ['all','free','pro','elapsed']) q('#'+name+'-fixtures').setAttribute('aria-pressed',String(filter===name));
     state.hidden=!!feed && !previous;
     const message=previous?'visitor.home.previousEdition':readyDay!==today()?'loading':'dashboard.data.unavailable';
@@ -491,22 +463,26 @@
   });
   for (const name of ['all','free','pro','elapsed']) q('#'+name+'-fixtures').addEventListener('click',()=>{filter=name;render();});
   q('#team-query').addEventListener('input',()=>{openId=null;render();});
-  function update(data,ready) {
-    const currentDay=dayOf(data?.generated_at), changed=data!==feed;
+  function update(data,ready,bundle=null) {
+    const currentDay=dayOf(data?.generated_at), changed=data!==feed || bundle!==activeBundle;
     if (changed) {
-      if (edition && (edition!==currentDay || feed.generated_at!==data?.generated_at)) {
-        clearPrivate();checkedAccess='';filterProIds=null;proIds=null;sampleId=null;publicEntries=[];manifestRequest=null;refreshAfter=0;openId=null;
+      if (edition && data!==feed) {
+        clearPrivate();checkedAccess='';filterProIds=null;proIds=null;sampleId=null;publicEntries=[];openId=null;
       }
       if (edition!==currentDay) {finals=new Map();resultsRequest=null;nextResultsCheck=0;resultsTimestamp=-Infinity;}
-      rows=editionRows(data);rowsById=new Map(rows.map(row=>[row.fixture_id,row]));feed=data;edition=currentDay;
+      rows=editionRows(data);rowsById=new Map(rows.map(row=>[row.fixture_id,row]));feed=data;edition=currentDay;activeBundle=bundle;
+      applyManifest(bundle);
+      const scores=verifiedFinals(bundle?.results,edition);
+      const updated=Date.parse(bundle?.results?.updated_at);
+      if (scores && updated>=resultsTimestamp) {finals=scores;resultsTimestamp=updated;}
     }
     const renderNow=changed || readyDay!==ready || lastLang!==lang() || Date.now()>=nextChange;
     readyDay=ready;
     if (renderNow) render();
-    syncAccess();loadManifest();loadFinals();
+    syncAccess();loadFinals();
   }
   function tick() {
-    syncAccess();loadManifest();loadFinals();
+    syncAccess();loadFinals();
     if (Date.now()>=nextChange || lang()!==lastLang) render();
   }
   root.addEventListener('storage',e=>{if (!e.key || e.key==='poseidon_members_token')syncAccess(true);});

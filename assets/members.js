@@ -48,14 +48,15 @@
       return p && p.exp > now && (p.tier === "basic" || p.tier === "pro") ? p.tier : null;
     } catch { return null; }
   }
-  async function incarcaPredictii({ api, token, publicUrl, fetchImpl, sterge, onAccess }) {
+  async function incarcaPredictii({ api, token, publicUrl, fetchImpl, sterge, onAccess, edition, publicEdition }) {
     const f = fetchImpl || ((u, o) => fetch(u, o));
     const report = detail => { try { if (onAccess) onAccess(detail); } catch {} };
     let eroare = null;
     if (api && token) {
       let responseReceived = false;
       try {
-        const r = await f(api + "/api/predictions", { headers: { authorization: "Bearer " + token }, cache: "no-store" });
+        const path = /^\d{4}-\d{2}-\d{2}$/.test(edition) ? "/api/predictions/" + edition : "/api/predictions";
+        const r = await f(api + path, { headers: { authorization: "Bearer " + token }, cache: "no-store" });
         responseReceived = true;
         if (r.ok) {
           const data = await r.json();
@@ -67,6 +68,7 @@
         report({ outcome: "failure", status: r.status });
       } catch (e) { console.warn("[membri] API indisponibil, cad pe public", e); eroare = "rețea"; report({ outcome: "failure", status: responseReceived ? "invalid-response" : "network" }); }
     }
+    if (publicEdition!==undefined) return {sursa:"public",data:publicEdition,eroare};
     try {
       const r = await f(publicUrl, { cache: "no-cache" });
       return { sursa: "public", data: r.ok ? await r.json() : null, eroare };
@@ -126,11 +128,11 @@
     getProtected: (path, signal) => fetch(MEMBERS_API + path, {
       headers: { authorization: "Bearer " + token() }, credentials: "omit", cache: "no-store", signal,
     }),
-    incarca: async (publicUrl, isCurrent = () => true) => {
+    incarca: async (publicUrl, isCurrent = () => true, edition, publicEdition) => {
       let session = token();
       const sameSession = () => token() === session;
       const result = await incarcaPredictii({
-        api: MEMBERS_API, token: session, publicUrl,
+        api: MEMBERS_API, token: session, publicUrl, edition, publicEdition,
         sterge: () => {
           if (isCurrent() && sameSession()) {
             sterge();

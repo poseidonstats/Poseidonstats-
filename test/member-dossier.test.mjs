@@ -59,7 +59,7 @@ test('stats-only member rows keep their dossier without drawing empty forecast c
   assert.doesNotMatch(html,/dashboard-prob|data-reading-fixture/);
 });
 
-test('public buttons are offered only for official free fixtures on the current Bucharest day, in all site languages', () => {
+test('public buttons are offered only for official free fixtures in the selected published edition, in all site languages', () => {
   const doc = { documentElement: { lang: 'ro' }, readyState: 'loading', addEventListener() {} };
   const window = { PoseidonMembers: { tier: () => 'none' } };
   const time = Date.parse('2026-11-18T22:30:00Z');
@@ -68,6 +68,7 @@ test('public buttons are offered only for official free fixtures on the current 
   const { button, copy, publicFixtureIds } = window.PoseidonDossier;
   const match = { fixture_id: 7, match_date: '2026-11-19T17:00:00Z', home_team: 'Home', away_team: 'Away', free: true };
   const snapshot = { generated_at: '2026-11-18T22:00:00Z', freemium: { free: 1 }, matches: [match] };
+  window.PoseidonDossier.setPublicPredictions(snapshot);
   assert(publicFixtureIds(snapshot).has(match.fixture_id));
   assert(!publicFixtureIds({ ...snapshot, generated_at:'2026-11-18T21:59:59Z' }).size);
   assert(!publicFixtureIds({ ...snapshot, freemium: { free: 2 } }).size);

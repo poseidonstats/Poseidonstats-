@@ -119,3 +119,22 @@ test("după login fără abonament (?members=none) mesajul e traductibil în toa
     assert.ok(i18n[lang]["members.none"].includes(i18n[lang]["members.login"].split("? ").pop()), `${lang}: numește butonul de login exact ca în bară`);
   }
 });
+
+
+test("selected previous edition supplies only public data to guests and uses dated private endpoint for both member tiers", async () => {
+  const day="2026-12-04", feed={matches:[{fixture_id:7,locked:true}]};
+  for (const tier of ["guest","basic","pro"]) {
+    const paths=[];
+    const result=await incarcaPredictii({api:"https://m.example",edition:day,token:tier==="guest" ? null : "test-"+tier,
+      publicEdition:feed, fetchImpl:async(url,options)=>{
+        paths.push(url);assert.equal(options.headers.authorization,"Bearer test-"+tier);
+        return Response.json({matches:[{fixture_id:7,prob_btts:0.6}]});
+      }});
+    assert.deepEqual(paths,tier==="guest" ? [] : ["https://m.example/api/predictions/"+day]);
+    assert.equal(result.sursa,tier==="guest" ? "public" : "membru");
+    assert.equal(result.data.matches[0].prob_btts,tier==="guest" ? undefined : 0.6);
+  }
+  const rejected=await incarcaPredictii({api:"https://m.example",edition:day,token:"test-basic",publicEdition:feed,
+    fetchImpl:async()=>new Response(null,{status:403})});
+  assert.equal(rejected.sursa,"public");assert.equal(rejected.data,feed);
+});

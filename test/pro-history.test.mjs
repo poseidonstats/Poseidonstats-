@@ -389,3 +389,21 @@ test('sticky analyses link opens the daily feed only for a verified Pro member a
   assert.equal(nav.href, 'analize/index.html');
   assert(archive.hidden);
 });
+
+test('Pro follows the last published edition after midnight until the next is committed and preserves a manually chosen archive date',async()=>{
+  for (const language of ['ro','en']) {
+    let published='2026-12-04';
+    const h=harness({language,now:'2026-12-05T05:30:00Z',fetchImpl:async url=>reply(payload(url.slice(-10)))});
+    h.context.window.PoseidonVisitor={editionDay:()=>published};
+    await h.render();
+    assert.equal(h.open().day,published);
+    published='2026-12-05';
+    await h.render();
+    assert.equal(h.element('pro-date').value,published);
+    assert.equal(h.open().day,published);
+    await h.change('2026-12-03');
+    await h.render();
+    assert.equal(h.open().day,'2026-12-03');
+    assert.equal(h.requests.at(-1).url,'https://members.invalid/api/analize/2026-12-03');
+  }
+});

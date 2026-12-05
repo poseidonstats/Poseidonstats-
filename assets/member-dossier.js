@@ -319,9 +319,9 @@
 
   function publicFixtureIds(data) {
     const none = new Set();
-    const now = Date.now(), today = siteDay.format(now);
     const generated = timed(data?.generated_at);
-    if (!(generated <= now) || siteDay.format(generated) !== today || !Array.isArray(data?.matches)) return none;
+    if (!Number.isFinite(generated) || generated > Date.now() || !Array.isArray(data?.matches)) return none;
+    const edition = siteDay.format(generated);
 
     const free = data.matches.filter(match => match?.free === true);
     if (free.length === 0 || free.length > 5 || data.freemium?.free !== free.length) return none;
@@ -329,7 +329,7 @@
     if (ids.size !== free.length || free.some(match => {
       const kickoff = timed(match.match_date);
       return !Number.isSafeInteger(match.fixture_id) || match.fixture_id <= 0 || match.locked ||
-        !Number.isFinite(kickoff) || siteDay.format(kickoff) !== today;
+        !Number.isFinite(kickoff) || siteDay.format(kickoff) !== edition;
     })) return none;
     for (const id of ids) {
       if (data.matches.filter(match => match?.fixture_id === id).length !== 1) ids.delete(id);
@@ -347,7 +347,7 @@
     if (!Number.isSafeInteger(fid) || fid < 1 || !Number.isFinite(kickoff)) return "";
     const member = authorized() && (!guestPredictionDay || siteDay.format(kickoff) === guestPredictionDay);
     const publicAccess = !member && offerPublic && match.free === true && !match.locked
-      && siteDay.format(kickoff) === siteDay.format(Date.now());
+      && publicFixtureIds(publicPredictions).has(fid) && siteDay.format(kickoff) === siteDay.format(timed(publicPredictions.generated_at));
     if (!member && !publicAccess) return "";
     const title = (match.home_team || "") + " – " + (match.away_team || "");
     const dedicated = options.list && root.matchMedia?.("(max-width: 767px)").matches;
@@ -1439,7 +1439,8 @@
     const kickoff = timed(trigger.dataset.dossierKickoff), fixture = Number(trigger.dataset.dossierFixture);
     if (!Number.isSafeInteger(fixture) || fixture < 1 || !Number.isFinite(kickoff)) return;
     const day = siteDay.format(kickoff);
-    const publicAccess = trigger.dataset.dossierPublic === "true" && day === siteDay.format(Date.now());
+    const publicAccess = trigger.dataset.dossierPublic === "true" && publicFixtureIds(publicPredictions).has(fixture)
+      && day === siteDay.format(timed(publicPredictions.generated_at));
     if (!publicAccess && (!authorized() || (guestPredictionDay && day !== guestPredictionDay))) return;
     const guest = !publicAccess && guestPredictionDay === day;
     const focusRoot = trigger.closest("#dashboard-predictions, #matches, [data-visitor-matches]");

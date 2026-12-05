@@ -278,6 +278,23 @@
     return time;
   }
 
+  function verifiedBundle(bundle) {
+    if (bundle?.schema!==1 || !validDay(bundle.day) || !Number.isFinite(validatedExportTime(bundle.predictions)) ||
+        bundle.day!==day(bundle.generated_at) || bundle.generated_at!==bundle.predictions.generated_at ||
+        bundle.prematch?.day!==bundle.day || !Array.isArray(bundle.prematch.pro_fixtures) ||
+        !Array.isArray(bundle.samples?.samples)) return false;
+    const listed=new Set([...bundle.predictions.matches,...(bundle.predictions.schedule || [])]
+      .filter(row=>day(row?.match_date)===bundle.day).map(row=>row.fixture_id));
+    const pro=bundle.prematch.pro_fixtures;
+    if (new Set(pro).size!==pro.length || !pro.every(id=>Number.isSafeInteger(id) && id>0 && listed.has(id))) return false;
+    const samples=bundle.samples.samples;
+    if (!samples.every(entry=>entry?.day===bundle.day && listed.has(entry.fixture_id) &&
+        day(entry.match_date)===bundle.day && Array.isArray(entry.languages))) return false;
+    if (bundle.tactical!==null && (bundle.tactical?.day!==bundle.day ||
+        !samples.some(entry=>entry.fixture_id===bundle.tactical.fixture_id))) return false;
+    return bundle.results===null || bundle.results?.day===bundle.day && Array.isArray(bundle.results.results);
+  }
+
   function selectSample(payload, today) {
     const item = payload?.item, match = item?.match, kickoff = Date.parse(match?.match_date);
     if (!validDay(today) || payload?.date !== today || day(match?.match_date) !== today
@@ -287,11 +304,15 @@
     return match;
   }
 
-  if (!view) return {compactRoute, selectFreeMatches, selectLockedMatches, splitLockedMatches, selectSample};
+  if (!view) return {compactRoute, selectFreeMatches, selectLockedMatches, splitLockedMatches, selectSample, verifiedBundle};
   const doc = view.document, html = doc.documentElement;
   html.classList.add('visitor-no-sample');
   html.classList.toggle('visitor-compact',compactRoute(view.location));
   let predictions, history, readyDay = '', liveDay = '', revision = 0;
+  let bundle = null, bundleSignature = '';
+  const publishedBoard = () => doc.querySelector('[data-today-board]')?.dataset?.todayBoard !== undefined;
+  const publishedCatalog = () => /^\/meciuri(?:\.html)?\/?$/.test(view.location.pathname) && Boolean(doc.querySelector('[data-match-catalog]'));
+  const sampleDay = () => publishedBoard() ? bundle?.day || '' : siteDay.format(Date.now());
   let predictionRequest, sampleInFlightDay = '', currentSample = null, sampleLanguage = '';
   let alignComparison = view.location.hash === '#comparatie-basic-pro';
   function alignComparisonLink() {
@@ -384,7 +405,7 @@
     const link = event.target.closest?.('a.visitor-unlock');
     if (!link || event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1)) return;
     const edition = day(predictions?.generated_at), fixture = Number(link.dataset.fixture);
-    if (edition !== siteDay.format(Date.now()) || !Number.isSafeInteger(fixture) || fixture < 1) return;
+    if (!edition || !Number.isSafeInteger(fixture) || fixture < 1) return;
     try { view.localStorage.setItem(basicMatchKey,JSON.stringify({edition,fixture})); } catch (_) {}
   }
 
@@ -407,7 +428,7 @@
       const query = url.toString();
       view.history.replaceState(view.history.state,'',view.location.pathname + (query ? '?' + query : ''));
     } catch (_) { return; }
-    if (!selection || selection.edition !== siteDay.format(Date.now()) ||
+    if (!selection || selection.edition !== (day(memberPredictions?.generated_at) || siteDay.format(Date.now())) ||
         !Number.isSafeInteger(selection.fixture) || selection.fixture < 1) return;
     const row = memberPredictions?.matches?.find(match => match.fixture_id === selection.fixture &&
       match.locked !== true && day(match.match_date) === selection.edition);
@@ -516,12 +537,12 @@
 
   function renderMatches() {
     if (view.PoseidonToday && doc.querySelector('[data-today-board]')) {
-      view.PoseidonToday.update(predictions,readyDay);
+      view.PoseidonToday.update(predictions,readyDay,bundle);
       alignComparisonLink();
       return;
     }
     const list = doc.querySelector('[data-visitor-matches]');
-    if (!list) return;
+    if (!list || publishedCatalog()) return;
     const today = siteDay.format(Date.now());
     const edition = day(predictions?.generated_at);
     const previous = Boolean(edition && edition < today);
@@ -579,22 +600,37 @@
   function loadPublicPredictions(refresh = false) {
     const today = siteDay.format(Date.now());
     if (predictionRequest?.day === today) return predictionRequest.promise;
-    if (!refresh && readyDay === today && day(predictions?.generated_at) === today) return Promise.resolve(predictions);
+    if (!publishedBoard() && !publishedCatalog() && !refresh && readyDay === today && day(predictions?.generated_at) === today) return Promise.resolve(predictions);
     const controller = new AbortController();
     const request = {day:today};
     predictionRequest = request;
     const deadline = view.setTimeout(() => controller.abort(),8000);
     request.promise = (async () => {
       try {
-        const response = await view.fetch('data/predictions.json',{credentials:'omit',cache:'no-cache',signal:controller.signal});
+        const useBundle = publishedBoard() || publishedCatalog();
+        const response = await view.fetch(useBundle ? 'data/home-edition.json' : 'data/predictions.json',{credentials:'omit',cache:'no-cache',signal:controller.signal});
         if (!response.ok) throw new Error('Public predictions unavailable');
-        const data = await response.json();
+        const payload = await response.json();
+        if (useBundle && !verifiedBundle(payload)) throw new Error('Incomplete homepage edition');
+        const data = useBundle ? payload.predictions : payload;
         if (predictionRequest !== request || siteDay.format(Date.now()) !== today) return null;
         const generated = validatedExportTime(data);
         if (!Number.isFinite(generated)) throw new Error('Invalid public edition');
-        if (predictions && generated <= Date.parse(predictions.generated_at)) return predictions;
+        if (predictions && (generated < Date.parse(predictions.generated_at) ||
+            !useBundle && generated === Date.parse(predictions.generated_at))) return predictions;
+        const previous=bundle;
+        if (useBundle) {
+          const signature=JSON.stringify(payload);
+          if (signature===bundleSignature) return predictions;
+          bundleSignature=signature;
+          bundle=payload;
+        }
         predictions = data;
         view.PoseidonDossier?.setPublicPredictions(data);
+        if (publishedBoard()) void renderSample();
+        if (publishedCatalog() && previous && previous.day!==bundle.day) {
+          view.dispatchEvent(new Event('poseidon:published-edition'));
+        }
         return data;
       } catch (_) {
         // Keep the last published edition on transient errors, identified by its actual date.
@@ -622,6 +658,7 @@
   }
 
   async function publishedSamples(today) {
+    if (publishedBoard()) return bundle?.day===today ? bundle.samples.samples : [];
     const response = await view.fetch('data/public-pro-samples.json',{credentials:'omit',cache:'no-cache',
       signal:AbortSignal.timeout(5000)});
     if (!response.ok) return [];
@@ -634,8 +671,9 @@
   async function renderSample() {
     const card = doc.querySelector('[data-visitor-sample]'), dossier = view.PoseidonDossier;
     if (!card || !dossier) return;
-    const today = siteDay.format(Date.now()), run = ++revision, lang = html.lang;
-    const active = () => run === revision && lang === html.lang && siteDay.format(Date.now()) === today;
+    const today = sampleDay(), run = ++revision, lang = html.lang;
+    if (!today) {card.hidden=true;return;}
+    const active = () => run === revision && lang === html.lang && sampleDay() === today;
     const article = card.querySelector('[data-visitor-sample-link]');
     const action = card.querySelector('[data-visitor-sample-action]');
     const pick = card.querySelector('[data-visitor-sample-pick]');
@@ -662,7 +700,7 @@
         const reportLang=publicB.language(lang);
         const sample=(await published).find(row=>row.languages.includes(reportLang));
         if (!active()) return;
-        const tactical=await publicB.forEntry(sample,reportLang);
+        const tactical=await publicB.forEntry(sample,reportLang,publishedBoard() ? bundle.tactical : undefined);
         if (!active()) return;
         if (tactical) {
           publicB.renderCard(card,tactical,lang);
@@ -677,7 +715,8 @@
       }
       const available = selectSample(await dossier.samplePayload(today),today);
       if (!active()) return;
-      if (!available) throw new Error('Public analysis is unavailable');
+      if (!available || publishedBoard() && !(await published).some(row=>row.fixture_id===available.fixture_id &&
+          Date.parse(row.match_date)===Date.parse(available.match_date))) throw new Error('Public analysis is unavailable');
       const selection = await dossier.mountPublicSample(card.querySelector('[data-visitor-sample-reader]'),
         {dataset:{sampleFixture:available.fixture_id,sampleDay:today}}, lang, day(predictions?.generated_at) === today ? predictions : null, history, action);
       if (!active()) return;
@@ -726,7 +765,8 @@
     }
     void loadPublicPredictions(refresh);
     view.PoseidonToday?.tick();
-    if (sampleInFlightDay !== today && day(currentSample?.match_date) !== today) void renderSample();
+    const selectedDay=sampleDay();
+    if (selectedDay && sampleInFlightDay !== selectedDay && day(currentSample?.match_date) !== selectedDay) void renderSample();
   }
 
   function refreshLanguage() {
@@ -735,17 +775,17 @@
     if (liveDay) void renderSample();
   }
 
-  function guardCatalogSample() {
+  async function guardCatalogSample() {
     const marker = doc.querySelector('#exemplu-pro [data-sample-fixture]');
-    const today = siteDay.format(Date.now());
-    if (!marker || marker.dataset.sampleDay !== today || !view.PoseidonDossier) {
-      hideLegacySample(true);
-      return;
-    }
-    view.PoseidonDossier.samplePayload(today).then(payload => {
-      const sample = selectSample(payload,siteDay.format(Date.now()));
-      hideLegacySample(!sample || sample.fixture_id !== Number(marker.dataset.sampleFixture));
-    }).catch(() => hideLegacySample(true));
+    await loadPublicPredictions();
+    if (!marker || !view.PoseidonDossier) {hideLegacySample(true);return;}
+    const edition=bundle?.day, fixture=Number(marker.dataset.sampleFixture);
+    const listed=bundle?.samples.samples.some(entry=>entry.fixture_id===fixture);
+    if (!listed || marker.dataset.sampleDay!==edition) {hideLegacySample(true);return;}
+    try {
+      const sample=selectSample(await view.PoseidonDossier.samplePayload(edition),edition);
+      if (edition===bundle?.day) hideLegacySample(sample?.fixture_id!==fixture);
+    } catch { if (edition===bundle?.day) hideLegacySample(true); }
   }
 
   function mount() {
@@ -793,7 +833,7 @@
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded',mount);
   else mount();
-  return {compactRoute, selectFreeMatches, selectLockedMatches, selectSample, bootstrapLanguage, englishText, loadPublicPredictions, resumeBasicMatch, setPublicHistory(journal) {
+  return {compactRoute, selectFreeMatches, selectLockedMatches, selectSample, bootstrapLanguage, englishText, loadPublicPredictions, publishedPredictions:()=>bundle?.predictions, editionDay:()=>bundle?.day, resumeBasicMatch, setPublicHistory(journal) {
     history = journal;
   }};
 });

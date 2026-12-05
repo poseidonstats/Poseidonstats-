@@ -5,7 +5,7 @@ const CALIB_URL = "data/calibration.json";
 const FORWARD_URL = "data/forward.json";
 const HISTORY_URL = "data/history.json";
 const SCORECARD_URL = "data/scorecard.json";
-const I18N_URL = "assets/i18n.json?release=20261204-grila-filtre";
+const I18N_URL = "assets/i18n.json?release=20261205-editie-publicata";
 
 // Scorecard skill per piață (din backtest OOS), folosit pentru contextul piețelor.
 let SCORECARD = {};                       // key -> card (label, tier, threshold, skill_stars, lift_pp, hit)
@@ -218,7 +218,7 @@ if (typeof window !== "undefined") {
 // fără token sau fără API configurat → fișierul public (5 gratuite + restul cu lacăt), exact ca înainte.
 let PRED_SURSA = "public";
 let PRED_CU_TOKEN = false;   // prima încărcare a pornit deja cu token → plasa de siguranță de la DOMContentLoaded nu mai redesenează (evita 2× 2 MB)
-async function loadPredictions(isCurrent) {
+async function loadPredictions(isCurrent, edition, publicEdition) {
   const M = (typeof window !== "undefined") ? window.PoseidonMembers : null;
   if (M && M.MEMBERS_API) {
     PRED_CU_TOKEN = Boolean(M.tier());
@@ -235,9 +235,9 @@ async function loadPredictions(isCurrent) {
         }
       } catch (_) { /* Keep the regular homepage available. */ }
     }
-    return M.incarca(PRED_URL, isCurrent);
+    return M.incarca(PRED_URL, isCurrent, edition, publicEdition);
   }
-  return { sursa: "public", data: await fetchJSON(PRED_URL) };
+  return { sursa: "public", data: publicEdition===undefined ? await fetchJSON(PRED_URL) : publicEdition };
 }
 
 let PRED_NEEDS_LOGIN = false;
@@ -963,20 +963,28 @@ async function renderSimulator() {
 
 /* ============== INDEX (predicții) ============== */
 let INDEX_CERERE = 0;
+let catalogEdition = null, catalogManualDay = false;
 async function renderIndex() {
   const request = ++INDEX_CERERE;
   const isCurrent = () => request === INDEX_CERERE;
   const formatDay = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bucharest" });
-  const aziRO = formatDay.format(new Date());
+  const visitor = typeof window!=="undefined" && document.querySelector?.("[data-match-catalog]") ? window.PoseidonVisitor : null;
+  const published = visitor ? visitor.publishedPredictions?.() || await visitor.loadPublicPredictions() : undefined;
+  if (!isCurrent()) return false;
+  const edition = visitor?.editionDay?.();
+  const aziRO = edition || formatDay.format(new Date());
   // F3 — încarc și calibration.json pt eligibilitatea per piață (badge data-driven).
   // Fallback grațios: dacă lipsește, MARKET_CERT={} → marketState cade pe PROMOTED (ca înainte).
-  const [prediction, calib] = await Promise.all([loadPredictions(isCurrent), fetchJSON(CALIB_URL)]);
+  let [prediction, calib] = await Promise.all([
+    visitor && !edition ? {sursa:"public",data:null} : loadPredictions(isCurrent, edition, published), fetchJSON(CALIB_URL)
+  ]);
   await i18nGata();
   if (!isCurrent()) return false;
   const scData = await fetchJSON(SCORECARD_URL);
   if (!isCurrent()) return false;
   if (prediction.sameSession && !prediction.sameSession()) return renderIndex();
 
+  if (edition && prediction.data?.generated_at !== published?.generated_at) prediction={sursa:"public",data:published};
   showPredictionSource(prediction);
   const { data, sursa } = prediction;
   const guest = sursa === "web-free";
@@ -1019,9 +1027,18 @@ async function renderIndex() {
       if (option.value && !byDay.has(option.value)) option.remove();
     }
   }
-  const setInitialDay = selDay.options.length === 1 && !selDay.value && byDay.has(aziRO);
+  const editionChanged=edition && catalogEdition && catalogEdition!==edition;
+  const previousDay=selDay.value;
+  const setInitialDay = selDay.options.length === 1 && !previousDay && byDay.has(aziRO);
+  const followEdition = editionChanged && (!catalogManualDay || previousDay && !byDay.has(previousDay));
+  catalogEdition=edition;
   [[selDay, days], [selLeague, leagues], [selCountry, countries]].forEach(([select, values]) => {
-    if (select === selLeague && competitions) {
+    if (editionChanged) {
+      const currentOptions=new Set(values);
+      for (const option of Array.from(select.options)) {
+        if (option.value && !currentOptions.has(option.value)) option.remove();
+      }
+    } else if (select === selLeague && competitions) {
       for (const option of Array.from(select.options)) {
         if (option.value && !leagueOptions.has(option.value)) option.remove();
       }
@@ -1035,7 +1052,10 @@ async function renderIndex() {
     }
   });
 
-  if (setInitialDay) selDay.value = aziRO;
+  if (setInitialDay || followEdition) {
+    selDay.value=aziRO;
+    catalogManualDay=false;
+  }
 
   // Pe baza calibrată (afișată). Returnează valoarea pentru piața selectată.
   function probForMarket(m, mk) {
@@ -1132,10 +1152,10 @@ async function renderIndex() {
   }
 
   [selDay, selLeague, selCountry, selMarket, selMinProb, selSort, chkCalib, chkCalibMk].filter(Boolean).forEach(control => {
-    control.onchange = update;
+    control.onchange = () => {if (control===selDay) catalogManualDay=true;update();};
   });
   document.getElementById("filter-reset").onclick = () => {
-    selDay.value = ""; selLeague.value = ""; selCountry.value = "";
+    selDay.value = ""; catalogManualDay=true; selLeague.value = ""; selCountry.value = "";
     selMarket.value = ""; selMinProb.value = "0.70"; selSort.value = "time";
     chkCalib.checked = false;
     if (chkCalibMk) chkCalibMk.checked = false;
@@ -1744,11 +1764,11 @@ let PRO_REPORT_LOAD;
 function loadProReport() {
   if (window.PoseidonProReport) return Promise.resolve(window.PoseidonProReport);
   if (PRO_REPORT_LOAD) return PRO_REPORT_LOAD;
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "assets/pro-report.css?release=20261204-grila-filtre"; document.head.appendChild(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "assets/pro-report.css?release=20261205-editie-publicata"; document.head.appendChild(css);
   PRO_REPORT_LOAD = new Promise((resolve,reject) => {
-    const script = document.createElement("script"); script.id = "pro-report-script"; script.src = "assets/pro-context.js?release=20261204-grila-filtre";
+    const script = document.createElement("script"); script.id = "pro-report-script"; script.src = "assets/pro-context.js?release=20261205-editie-publicata";
     script.onload = script.onerror = () => {
-      const report = document.createElement("script"); report.src = "assets/pro-report.js?release=20261204-grila-filtre";
+      const report = document.createElement("script"); report.src = "assets/pro-report.js?release=20261205-editie-publicata";
       report.onload = () => resolve(window.PoseidonProReport);
       report.onerror = () => { PRO_REPORT_LOAD = null; css.remove(); script.remove(); report.remove(); reject(new Error("Pro report unavailable")); };
       document.head.appendChild(report);
@@ -1825,6 +1845,10 @@ function proAnalysisText(item, language) {
 }
 // 30 oct 2026: zi selectabilă în zona Pro; o cerere veche nu suprascrie ziua/limba curentă.
 let PRO_ZI = null;
+let proManualDay = false;
+if (typeof window !== "undefined") window.addEventListener?.("poseidon:published-edition", () => {
+  if (document.querySelector?.("[data-match-catalog]")) void renderHome();
+});
 let PRO_CERERE = 0;
 let PRO_MECI = null;
 async function renderProAnalize(zi) {
@@ -1845,7 +1869,8 @@ async function renderProAnalize(zi) {
   const valida = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)
     && value <= azi && Number.isFinite(new Date(value + "T12:00:00Z").getTime())
     && new Date(value + "T12:00:00Z").toISOString().slice(0, 10) === value;
-  const data = guestDay || (valida(zi) ? zi : valida(PRO_ZI) ? PRO_ZI : azi);
+  if (valida(zi)) proManualDay=true;
+  const data = guestDay || (valida(zi) ? zi : proManualDay && valida(PRO_ZI) ? PRO_ZI : window.PoseidonVisitor?.editionDay?.() || azi);
   if (data !== PRO_ZI) PRO_MECI = null;
   PRO_ZI = data;
   await i18nGata();
