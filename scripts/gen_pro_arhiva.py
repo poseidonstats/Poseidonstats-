@@ -43,6 +43,7 @@ from gen_pro_sample import (  # noqa: E402
     pro_market_label,
 )
 from archive_pages import package_day, protect_history, write_changed
+from archive_copy import copy as archive_text
 from archive_copy import NO_PICKS_LOCALIZED, display_pick, lesson_copy, role_badge  # noqa: E402
 
 SITE = Path(__file__).resolve().parent.parent
@@ -462,6 +463,20 @@ def citeste_arhiva() -> list[dict]:
 
 
 # ----------------------------------------------------------------- verificare
+def summary_key(picks: list[dict]) -> str:
+    """Summarize only the settled rows of the same table shown to readers."""
+    settled = [p["ok"] for p in picks if p.get("ok") is not None]
+    if not settled:
+        return "neev"
+    if len(settled) == 1:
+        return "singleHit" if settled[0] else "singleMiss"
+    if all(settled):
+        return "allHit"
+    if not any(settled):
+        return "allMiss"
+    return "mixed"
+
+
 def verifica(item: dict, rez: dict | None) -> dict:
     m = item["match"]
     p = parseaza(item["analysis"])
@@ -494,11 +509,6 @@ def verifica(item: dict, rez: dict | None) -> dict:
     semn = "1" if gh > ga else "2" if ga > gh else "X"
     pr = {"1": m.get("p_home"), "X": m.get("p_draw"), "2": m.get("p_away")}[semn]
     v["p_rezultat"] = (semn, pr)
-    baza = next((pk for pk in picks if pk["tip"] == "Bază"), None)
-    princ = next((pk for pk in picks if pk["tip"] == "Principal"), None)
-    ev = [pk for pk in picks if pk.get("ok") is not None]
-    # 28 oct 2026 (Andreea: „Avem o greșeală de traducere”): fiecare frază a lecției are cheia ei în i18n.json, ca să se traducă în pagină;
-    # textul românesc rămâne identic în v["lectie"]
     frz: list[tuple[str, dict[str, str], str]] = []
 
     def fraza(cheie: str, text: str, **variabile) -> None:
@@ -506,46 +516,8 @@ def verifica(item: dict, rez: dict | None) -> dict:
             (f"arhiva.lectie.{cheie}", {k: str(x) for k, x in variabile.items()}, text)
         )
 
-    if contextual_pro(item):
-        ev = [pk for pk in ev if pk["tip"] == "Principal"]
-    if ev and all(pk["ok"] for pk in ev):
-        fraza(
-            "confirmat",
-            "Modelul și contextul au mers în aceeași direcție, iar rezultatul le-a confirmat.",
-        )
-    elif baza and baza.get("ok") and princ and princ.get("ok") is False:
-        if princ.get("prob"):
-            fraza(
-                "principal",
-                f"Cifra de bază a ținut; pick-ul principal ({princ['prob']}%) nu — rezultatul a căzut în cei {100 - princ['prob']}% pe care analiza îi declara.",
-                p=princ["prob"],
-                r=100 - princ["prob"],
-            )
-        else:
-            fraza("principal0", "Cifra de bază a ținut; pick-ul principal nu a ieșit.")
-    elif baza and baza.get("ok") is False:
-        if v["model_goluri"] and re.search(
-            r"(?i)peste|over|sub|under|\bo\d|\bu\d", baza["piata"]
-        ):
-            a, b = v["model_goluri"]
-            fraza(
-                "supra" if a > b else "sub",
-                f"Modelul a {'supra' if a > b else 'sub'}estimat golurile: aștepta {a:.1f}, au fost {b}.",
-                a=f"{a:.1f}",
-                b=b,
-            )
-        else:
-            fraza(
-                "baza",
-                "Pick-ul de bază, cel cu probabilitatea cea mai mare din analiză, nu a ieșit.",
-            )
-    elif ev:
-        fraza(
-            "amestecat",
-            "Rezultat amestecat: o parte din pick-uri au ieșit, o parte nu.",
-        )
-    else:
-        fraza("neev", "Pick-urile nu pot fi judecate automat din scor.")
+    key = summary_key(picks)
+    fraza(key, archive_text("arhiva.lectie." + key, "ro"))
     if pr is not None:
         fraza(
             "rezultat",
