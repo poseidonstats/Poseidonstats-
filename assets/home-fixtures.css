@@ -313,23 +313,22 @@
 .today-board .result-note {display:block;color:var(--muted);font-size:.8125rem}
 .today-board .result-note[hidden] {display:none}
 .today-board .result-note.is-final {color:var(--ink,#f2f4f6);font-weight:700}
-.today-board .back-to-search {display:none}
+.today-board .section-heading {
+  position:sticky;top:0;z-index:3;align-items:center;gap:6px;
+  margin:16px 0 6px;background:#08141f;box-shadow:0 -2px 0 #08141f
+}
+.today-board .section-heading h2 {font-size:1.13rem;overflow-wrap:anywhere}
+.today-board .section-count {font-size:.875rem}
+.today-board button.back-to-search {
+  display:inline-flex;align-items:center;gap:.48em;margin-left:auto;
+  min-height:44px;padding:0 8px;color:var(--gold);background:none;border:0;
+  font-size:.94rem;font-weight:600;cursor:pointer
+}
+.back-to-search::before {
+  content:'';width:1.12em;height:1.12em;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23e6bf77' fill='none' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E")
+}
 @media (max-width:700px) {
-  .today-board .section-heading {
-    position:sticky;top:0;z-index:3;align-items:center;gap:6px;
-    margin:16px 0 6px;background:#08141f;box-shadow:0 -2px 0 #08141f
-  }
-  .today-board .section-heading h2 {font-size:1.13rem;overflow-wrap:anywhere}
-  .today-board .section-count {font-size:.875rem}
-  .today-board button.back-to-search {
-    display:inline-flex;align-items:center;gap:.48em;margin-left:auto;
-    min-height:44px;padding:0 8px;color:var(--gold);background:none;border:0;
-    font-size:.94rem;font-weight:600;cursor:pointer
-  }
-  .back-to-search::before {
-    content:'';width:1.12em;height:1.12em;
-    background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23e6bf77' fill='none' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E")
-  }
   .today-board .league-head {
     display:block;background:#1b3145;border-left:3px solid #e5bf79;
     min-height:0;padding:9px 11px
@@ -359,4 +358,35 @@
   }
   .today-board .inline-outcome {display:inline;color:#b7ccdd;font-size:.81rem;font-weight:500}
   .today-board .pct-value {font:inherit}
+}
+
+@media (min-width:701px) {
+  .today-board .section-heading {gap:10px;margin:18px 0 10px}
+  .today-board .section-heading h2 {font-size:1.375rem}
+  .today-board .league-card {margin-bottom:14px}
+  .today-board .league-head,.today-board .fixture-toggle {
+    grid-template-columns:minmax(0,1fr) repeat(3,5.25rem) 22px;
+    gap:10px;padding-inline:18px
+  }
+  .today-board .league-head {
+    min-height:44px;background:#1b3145;box-shadow:inset 3px 0 #e5bf79
+  }
+  .today-board .league-head h3 {font-size:1rem;gap:4px 10px}
+  .today-board .league-title,.today-board .country {min-width:0;overflow-wrap:anywhere}
+  .today-board .country {color:#c6d6e4}
+  .today-board .league-title {color:#fff}
+  .today-board .column-key {color:#d4e3ef;font:650 .9rem system-ui,sans-serif}
+  .today-board .fixture-toggle {min-height:64px;scroll-margin-top:60px}
+  .today-board .match-label {grid-template-columns:4.5rem minmax(0,1fr)}
+  .today-board .match-time {font:650 1.0625rem/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .today-board .status-text {overflow-wrap:anywhere}
+  .today-board .team-names {font-size:1.125rem;line-height:1.35;font-weight:600;letter-spacing:-.01em}
+  .today-board .pct {
+    font-size:1.0625rem;line-height:1.35;padding:7px 2px;
+    background:#162839;border-color:#334b60;color:#f5f8fb
+  }
+  .today-board .tools {display:flex;flex-wrap:wrap}
+  .today-board .team-search {flex:1 1 14rem}
+  .today-board .tools .filters {flex:0 1 auto}
+  .today-board button:focus-visible {outline:2px solid var(--gold);outline-offset:-3px}
 }

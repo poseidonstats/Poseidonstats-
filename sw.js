@@ -1,13 +1,13 @@
 /* Public responses only. Keep the homepage and its versioned assets together. */
-const CACHE = "poseidon-v149";
-const RELEASE = "20261206-mobile-list";
-const PREVIOUS_CACHE = "poseidon-v148";
-const PREVIOUS_RELEASE = "20261206-pro-return";
+const CACHE = "poseidon-v150";
+const RELEASE = "20261206-desktop-list";
+const PREVIOUS_CACHE = "poseidon-v149";
+const PREVIOUS_RELEASE = "20261206-mobile-list";
 // Update with RELEASE when these static files change. The daily dictionary is validated separately.
 const RELEASE_ASSET_SHA256 = {
   "assets/home-fixtures.js": "4c6023bc0ebc73a6e6465dc4c51dc08a3ebe83a3d284396682e9d91d8d56615b",
-  "assets/home-fixtures.css": "e7950e2a1f48e5efbcddbdf94171d444a61201cc704f86cc2197792a44eab862",
-  "assets/app.js": "8e94af62e0ea597259a06d658164975c20f004dff9ad1231b468770937cc0b48",
+  "assets/home-fixtures.css": "2fc4155f7710fbe01f7502edd973fcffb4e45adc940a1e07ad5d75724ef66322",
+  "assets/app.js": "3c9463d87720cd8000345bb8df10561e29e7c79038756d486efffc3192fac729",
   "assets/home-dashboard.js": "80d1aaf806261c360f3108eb6942d137d04e1e4285f98c0141fe4e5e985ebd2f",
   "assets/i18n-lite.js": "cd383b91d19b52bc3fcb77e8ac2e75d7f68b7a73197b8c06ea0bae62ee98b04c",
   "assets/member-dossier.css": "b7627b9e0d2794b9047261b61ebdbac182dd697ef4a1330c06cdf278d7a7ef94",
@@ -35,9 +35,9 @@ const RELEASE_ASSET_SHA256 = {
   "assets/public-editorial-b.js": "b86ddf8a881833284c2252b1aa1188d9aba173a266dd2849c386185298150399"
 };
 const PREVIOUS_ASSET_SHA256 = {
-  "assets/home-fixtures.js": "db1cf534b3e88daf1032b43b3217f47488e56ee4d9c102ab923361cb35fb33bb",
-  "assets/home-fixtures.css": "a974677600841ab3ed3b70c0611ebe2e4ae5f9d146a612ad8989cce7ad20601b",
-  "assets/app.js": "b6d01ae57fb9817cb78736de7ade767f53e83591fc527efbfdd3ea6dfeae2325",
+  "assets/home-fixtures.js": "4c6023bc0ebc73a6e6465dc4c51dc08a3ebe83a3d284396682e9d91d8d56615b",
+  "assets/home-fixtures.css": "e7950e2a1f48e5efbcddbdf94171d444a61201cc704f86cc2197792a44eab862",
+  "assets/app.js": "8e94af62e0ea597259a06d658164975c20f004dff9ad1231b468770937cc0b48",
   "assets/home-dashboard.js": "80d1aaf806261c360f3108eb6942d137d04e1e4285f98c0141fe4e5e985ebd2f",
   "assets/i18n-lite.js": "cd383b91d19b52bc3fcb77e8ac2e75d7f68b7a73197b8c06ea0bae62ee98b04c",
   "assets/member-dossier.css": "b7627b9e0d2794b9047261b61ebdbac182dd697ef4a1330c06cdf278d7a7ef94",
