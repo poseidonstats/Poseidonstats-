@@ -413,7 +413,9 @@
       const end=start+(viewport?.height || root.innerHeight);
       const header=doc.querySelector('.home-nav-bar')?.getBoundingClientRect();
       const inset=header && header.top<=start+1 ? Math.max(start,header.bottom) : start;
-      top=Math.max(inset+8,Math.min(top,end-rect.height-112));
+      const heading=button.closest('.day-section')?.querySelector('.section-heading');
+      const bar=heading && root.getComputedStyle(heading).position==='sticky' ? heading.offsetHeight : 0;
+      top=Math.max(inset+bar+8,Math.min(top,end-rect.height-112));
     }
     const delta=rect.top-top;
     if (Math.abs(delta)>=1) root.scrollBy({top:delta,behavior:'instant'});
@@ -452,6 +454,15 @@
       sectionEl.dataset.section=stage;
       const size=[...leagues.values()].reduce((s,g)=>s+g.length,0);
       heading.append(el('h2','',tr(stage==='elapsed'?'visitor.home.started':'today.'+stage)),el('span','section-count',size));
+      const shortcut=el('button','back-to-search',({ro:'Caută',en:'Search',it:'Cerca',es:'Buscar',fr:'Chercher',id:'Cari'})[language] || 'Search');
+      shortcut.type='button';
+      shortcut.setAttribute('aria-label',tr('simplify.search.label'));
+      shortcut.addEventListener('click',()=>{
+        const field=q('#team-query');
+        field.focus({preventScroll:true});
+        field.scrollIntoView({block:'center',behavior:'instant'});
+      });
+      heading.append(shortcut);
       sectionEl.append(heading); shown+=size;
       for (const fixtures of leagues.values()) {
         const {country,league}=fixtures[0],card=el('section','league-card'),head=el('div','league-head'),leagueName=el('h3','');

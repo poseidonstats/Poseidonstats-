@@ -313,3 +313,50 @@
 .today-board .result-note {display:block;color:var(--muted);font-size:.8125rem}
 .today-board .result-note[hidden] {display:none}
 .today-board .result-note.is-final {color:var(--ink,#f2f4f6);font-weight:700}
+.today-board .back-to-search {display:none}
+@media (max-width:700px) {
+  .today-board .section-heading {
+    position:sticky;top:0;z-index:3;align-items:center;gap:6px;
+    margin:16px 0 6px;background:#08141f;box-shadow:0 -2px 0 #08141f
+  }
+  .today-board .section-heading h2 {font-size:1.13rem;overflow-wrap:anywhere}
+  .today-board .section-count {font-size:.875rem}
+  .today-board button.back-to-search {
+    display:inline-flex;align-items:center;gap:.48em;margin-left:auto;
+    min-height:44px;padding:0 8px;color:var(--gold);background:none;border:0;
+    font-size:.94rem;font-weight:600;cursor:pointer
+  }
+  .back-to-search::before {
+    content:'';width:1.12em;height:1.12em;
+    background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23e6bf77' fill='none' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E")
+  }
+  .today-board .league-head {
+    display:block;background:#1b3145;border-left:3px solid #e5bf79;
+    min-height:0;padding:9px 11px
+  }
+  .today-board .league-head h3 {font-size:.92rem;line-height:1.32;gap:4px 9px}
+  .today-board .league-head .column-key {display:none}
+  .today-board .country,.today-board .league-title {min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .today-board .country {color:#c6d6e4}
+  .today-board .league-title {color:#fff}
+  .today-board .league-title::before {display:none}
+  .today-board .fixture-toggle {
+    position:relative;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px;
+    padding:10px 12px 11px
+  }
+  .today-board .match-label {
+    grid-column:1/-1;grid-row:1;grid-template-columns:3rem minmax(0,1fr);
+    padding-right:17px;gap:10px
+  }
+  .today-board .match-time {font:650 .94rem/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .today-board .team-names {font-size:1.04rem;line-height:1.26;gap:3px;font-weight:600}
+  .today-board .status-text {overflow-wrap:anywhere}
+  .today-board .disclosure {position:absolute;right:15px;top:calc((100% - 2.4rem)/2)}
+  .today-board .pct {
+    grid-row:2;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+    gap:1px .55em;min-width:0;padding:5px 1px;line-height:1.25;
+    background:#162839;border:1px solid #334b60;font-size:.94rem;color:#f5f8fb
+  }
+  .today-board .inline-outcome {display:inline;color:#b7ccdd;font-size:.81rem;font-weight:500}
+  .today-board .pct-value {font:inherit}
+}
