@@ -69,11 +69,13 @@
     }
     return ids;
   }
+  const matchesQuery=(row,query)=>!!row && (!query ||
+    [row.home_team,row.away_team].some(team=>fold(team).includes(query)));
   function selections(rows,term,free,now,pro=null,elapsedOnly=false,finals=null) {
     const query = fold(term);
     const groups = {next:new Map(),elapsed:new Map(),other:new Map()};
     for (const row of rows) {
-      if ((free && !row.free) || (pro && !pro.has(row.fixture_id)) || (query && ![row.home_team,row.away_team].some(team=>fold(team).includes(query)))) continue;
+      if ((free && !row.free) || (pro && !pro.has(row.fixture_id)) || !matchesQuery(row,query)) continue;
       const stage=section(row,now,finals);
       if (elapsedOnly && (stage==='next' || (stage==='other' && Date.parse(row.match_date)>now))) continue;
       const list = groups[stage], key = JSON.stringify([row.country,row.league]);
@@ -435,7 +437,8 @@
     const previous=!!edition && edition!==today();
     sampleId=publicEntries.find(row=>row.languages?.includes(language))?.fixture_id ?? null;
     updateProButton();q('#elapsed-fixtures').textContent=resultText()[0];
-    q('#pro-filter-sample').hidden = filter !== 'pro' || !edition;
+    q('#pro-filter-sample').hidden = filter !== 'pro' || !filterProIds?.has(sampleId) ||
+      !matchesQuery(rowsById.get(sampleId),fold(q('#team-query').value));
     for (const name of ['all','free','pro','elapsed']) q('#'+name+'-fixtures').setAttribute('aria-pressed',String(filter===name));
     state.hidden=!!feed && !previous;
     const message=previous?'visitor.home.previousEdition':readyDay!==today()?'loading':'dashboard.data.unavailable';
@@ -482,6 +485,42 @@
     if(openId!==null){button.setAttribute('aria-expanded','true');doc.getElementById(button.getAttribute('aria-controls')).hidden=false;refreshPanel();}
     keepPosition(button,top,openId!==null);
   });
+  // Keep only this history entry's public list context, never member data or URL parameters.
+  let returning=null;
+  const sampleLink=q('[data-visitor-sample-link]');
+  sampleLink.addEventListener('click',event=>{
+    if (filter!=='pro' || !sampleId || event.defaultPrevented || event.button ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const proReturn={edition,sampleId,term:q('#team-query').value,top:sampleLink.getBoundingClientRect().top};
+    try {root.history.replaceState({...root.history.state,proReturn},'');}
+    catch { /* Native navigation remains available if history writes are restricted. */ }
+  });
+  function restoreList() {
+    const saved=root.history.state?.proReturn;
+    if (!saved || !edition) return false;
+    const state={...root.history.state};
+    delete state.proReturn;
+    try {root.history.replaceState(state,'');} catch {return false;}
+    if (saved.edition!==edition || saved.sampleId!==sampleId || !filterProIds?.has(sampleId) ||
+        typeof saved.term!=='string' || !Number.isFinite(saved.top) ||
+        !matchesQuery(rowsById.get(sampleId),fold(saved.term))) return false;
+    filter='pro';
+    q('#team-query').value=saved.term;
+    returning=saved;
+    return true;
+  }
+  function restoreSamplePosition() {
+    const saved=returning;
+    if (!saved || !sampleLink.getClientRects().length) return;
+    root.requestAnimationFrame(()=>{
+      if (returning!==saved) return;
+      returning=null;
+      if (saved.edition===edition && saved.sampleId===sampleId && sampleLink.getClientRects().length)
+        keepPosition(sampleLink,Math.max(0,Math.min(saved.top,root.innerHeight-sampleLink.offsetHeight)),false);
+    });
+  }
+  for (const name of ['pointerdown','keydown','wheel','touchstart'])
+    root.addEventListener(name,()=>{returning=null;},{passive:true});
   for (const name of ['all','free','pro','elapsed']) q('#'+name+'-fixtures').addEventListener('click',()=>{filter=name;render(false);});
   q('#team-query').addEventListener('input',()=>{openId=null;render();});
   function update(data,ready,bundle=null) {
@@ -493,6 +532,7 @@
       if (edition!==currentDay) {finals=new Map();resultsRequest=null;nextResultsCheck=0;resultsTimestamp=-Infinity;}
       rows=editionRows(data);rowsById=new Map(rows.map(row=>[row.fixture_id,row]));feed=data;edition=currentDay;activeBundle=bundle;
       applyManifest(bundle);
+      restoreList();
       const scores=verifiedFinals(bundle?.results,edition);
       const updated=Date.parse(bundle?.results?.updated_at);
       if (scores && updated>=resultsTimestamp) {finals=scores;resultsTimestamp=updated;}
@@ -500,6 +540,7 @@
     const renderNow=changed || readyDay!==ready || lastLang!==lang() || Date.now()>=nextChange;
     readyDay=ready;
     if (renderNow) render();
+    restoreSamplePosition();
     syncAccess();loadFinals();
   }
   function tick() {
@@ -508,9 +549,12 @@
   }
   root.addEventListener('storage',e=>{if (!e.key || e.key==='poseidon_members_token')syncAccess(true);});
   const resume=()=>{loadFinals(true);tick();};
-  root.addEventListener('pageshow',resume);
+  root.addEventListener('pageshow',event=>{
+    if (event.persisted && restoreList()) {render(false);restoreSamplePosition();}
+    resume();
+  });
   root.addEventListener('online',resume);
   root.addEventListener('poseidon:dictionary-ready',render);
   doc.addEventListener('visibilitychange',()=>{if(!doc.hidden) resume();});
-  root.PoseidonToday={update,tick};
+  root.PoseidonToday={update,tick,restoreSamplePosition};
 })(typeof window==='undefined'?null:window);

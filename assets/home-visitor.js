@@ -752,7 +752,10 @@
         hideLegacySample(true);
       }
     } finally {
-      if (run === revision) sampleInFlightDay = '';
+      if (run === revision) {
+        sampleInFlightDay = '';
+        view.PoseidonToday?.restoreSamplePosition?.();
+      }
       alignComparisonLink();
     }
   }
