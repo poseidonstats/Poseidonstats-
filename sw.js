@@ -1,13 +1,13 @@
 /* Public responses only. Keep the homepage and its versioned assets together. */
-const CACHE = "poseidon-v146";
-const RELEASE = "20261205-editie-catalog";
-const PREVIOUS_CACHE = "poseidon-v145";
-const PREVIOUS_RELEASE = "20261205-editie-publicata";
+const CACHE = "poseidon-v147";
+const RELEASE = "20261206-scroll";
+const PREVIOUS_CACHE = "poseidon-v146";
+const PREVIOUS_RELEASE = "20261205-editie-catalog";
 // Update with RELEASE when these static files change. The daily dictionary is validated separately.
 const RELEASE_ASSET_SHA256 = {
-  "assets/home-fixtures.js": "cb53670252b55156a66a675fe3b8dfa1fac40357fb4f0912b2db01378c65944c",
+  "assets/home-fixtures.js": "4bccdfad3d0d4b050280e88acadb57dc49222f5e5941ffc40b13cfdea2bdba5c",
   "assets/home-fixtures.css": "a974677600841ab3ed3b70c0611ebe2e4ae5f9d146a612ad8989cce7ad20601b",
-  "assets/app.js": "290206508b4b8d9834996ad5ea000ceb80590da6e9354f84261210b37cded500",
+  "assets/app.js": "edeecb6f082ed8e3d0b2d26ec12dba46bb0dc014c18131a405d8d679d3f3e73e",
   "assets/home-dashboard.js": "80d1aaf806261c360f3108eb6942d137d04e1e4285f98c0141fe4e5e985ebd2f",
   "assets/i18n-lite.js": "cd383b91d19b52bc3fcb77e8ac2e75d7f68b7a73197b8c06ea0bae62ee98b04c",
   "assets/member-dossier.css": "b7627b9e0d2794b9047261b61ebdbac182dd697ef4a1330c06cdf278d7a7ef94",
@@ -37,7 +37,7 @@ const RELEASE_ASSET_SHA256 = {
 const PREVIOUS_ASSET_SHA256 = {
   "assets/home-fixtures.js": "cb53670252b55156a66a675fe3b8dfa1fac40357fb4f0912b2db01378c65944c",
   "assets/home-fixtures.css": "a974677600841ab3ed3b70c0611ebe2e4ae5f9d146a612ad8989cce7ad20601b",
-  "assets/app.js": "2f1fdf2b51d33d0c292d1a07efac032f4b881b20aa67b158a31f67433563aa47",
+  "assets/app.js": "290206508b4b8d9834996ad5ea000ceb80590da6e9354f84261210b37cded500",
   "assets/home-dashboard.js": "80d1aaf806261c360f3108eb6942d137d04e1e4285f98c0141fe4e5e985ebd2f",
   "assets/i18n-lite.js": "cd383b91d19b52bc3fcb77e8ac2e75d7f68b7a73197b8c06ea0bae62ee98b04c",
   "assets/member-dossier.css": "b7627b9e0d2794b9047261b61ebdbac182dd697ef4a1330c06cdf278d7a7ef94",
@@ -51,7 +51,7 @@ const PREVIOUS_ASSET_SHA256 = {
   "assets/conversion.js": "c69ee1b738e4fa4172342f618aa07cb7cbac4aa88a66b6794d4f49e4911e34da",
   "assets/country-label.js": "8d2bc3956ddfab93f81fb7341b677a12ecb8525bdb603e05ca93b4401c8d34bd",
   "assets/home-visitor.css": "4341c7977758bfd139e532e916a7f841bafbfd4ed0ffbd6ec3ce5b37cdcf7bc6",
-  "assets/home-visitor.js": "1926ce0bfa23fa643c797e903dd02407a616cc5394c035ce089b28983cc641f2",
+  "assets/home-visitor.js": "a23e0040afb0342c6621515efa4c43b5226f2ff1df5795cd2a52f3f612d8c3c2",
   "assets/home-prematch.css": "649d9314ae304b56328c8dc25eee217128e1475f4e5770ed2d6ef41f2613fb38",
   "assets/home-prematch.js": "463709ac817683543915fc3a36c1feef039982151a5405538b9b2c47b6d369ad",
   "assets/home-ticket-search.js": "886a9cb3bc4d99f266b26f794cf08f235c5aa80e0738011557b39f4fcb085e3c",

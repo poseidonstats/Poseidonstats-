@@ -400,7 +400,25 @@
   function updateProButton() {
     q('#pro-fixtures').textContent=labels()[0]+(filterProIds ? ' · '+filterProIds.size : '');
   }
-  function render() {
+  // Closing an earlier panel removes its entire height above the tapped row.
+  // Correct the residual displacement after layout, including native scroll anchoring.
+  function keepPosition(button, top, opening) {
+    if (!button?.isConnected) return;
+    const rect=button.getBoundingClientRect();
+    if (opening) {
+      const viewport=root.visualViewport;
+      const start=viewport?.offsetTop || 0;
+      const end=start+(viewport?.height || root.innerHeight);
+      const header=doc.querySelector('.home-nav-bar')?.getBoundingClientRect();
+      const inset=header && header.top<=start+1 ? Math.max(start,header.bottom) : start;
+      top=Math.max(inset+8,Math.min(top,end-rect.height-112));
+    }
+    const delta=rect.top-top;
+    if (Math.abs(delta)>=1) root.scrollBy({top:delta,behavior:'instant'});
+  }
+  function render(preserve=true) {
+    const anchor=preserve && openId ? doc.getElementById('match-'+openId) : null;
+    const prior=anchor?.getBoundingClientRect();
     const now=Date.now(),language=lang(),state=q('[data-edition-status]');
     fraction=new Intl.NumberFormat(language,{style:'percent',maximumFractionDigits:1});
     clock=new Intl.DateTimeFormat(language,{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:zone});
@@ -448,11 +466,13 @@
     else if (feed && !shown) fragment.append(el('p','empty-state',filter==='pro' && filterProIds.size===0 ? labels()[2] : tr('dashboard.table.empty')));
     result.replaceChildren(fragment);q('#query-status').textContent=filter==='pro' && !filterProIds ? labels()[1] : count(shown);
     lastLang=language;refreshPanel();
+    if (prior && prior.bottom>0 && prior.top<root.innerHeight)
+      keepPosition(doc.getElementById(anchor.id),prior.top,false);
   }
   board.addEventListener('click',event=>{
     const button=event.target.closest('button[data-fixture]');
     if (!button) return;
-    const id=Number(button.dataset.fixture);
+    const id=Number(button.dataset.fixture), top=button.getBoundingClientRect().top;
     if(openId!==null) {
       const old=doc.getElementById('match-'+openId),panel=doc.getElementById('match-'+openId+'-panel');
       old?.setAttribute('aria-expanded','false');
@@ -460,8 +480,9 @@
     }
     openId=openId===id?null:id;
     if(openId!==null){button.setAttribute('aria-expanded','true');doc.getElementById(button.getAttribute('aria-controls')).hidden=false;refreshPanel();}
+    keepPosition(button,top,openId!==null);
   });
-  for (const name of ['all','free','pro','elapsed']) q('#'+name+'-fixtures').addEventListener('click',()=>{filter=name;render();});
+  for (const name of ['all','free','pro','elapsed']) q('#'+name+'-fixtures').addEventListener('click',()=>{filter=name;render(false);});
   q('#team-query').addEventListener('input',()=>{openId=null;render();});
   function update(data,ready,bundle=null) {
     const currentDay=dayOf(data?.generated_at), changed=data!==feed || bundle!==activeBundle;
