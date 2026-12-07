@@ -344,3 +344,11 @@ body.dossier-reading-active {
     display: block; font-size: .875rem; font-weight: 500; color: #c3cbd2;
   }
 }
+
+.edition-member [data-pro-brief] { overflow-wrap: anywhere; color: var(--ink); }
+.edition-member .brief-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; background:#153c32; color:#fff9e8; border-radius:9px; padding:.75rem; font-size:1.15rem; }
+.edition-member .brief-heading strong { color:#fff9e8; }
+.edition-member .brief-heading span { font-weight:700; color:#ffda85; font-size:1rem; }
+.edition-member .brief-risk { color:#733c18; }
+.edition-member .brief-warning { background:#ffe9b2; color:#633707; padding:.6rem; border-inline-start:3px solid #bb770d; }
+.edition-member [data-pro-brief] summary { font-weight:700; }

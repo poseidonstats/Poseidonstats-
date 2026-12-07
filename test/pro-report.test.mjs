@@ -469,3 +469,31 @@ test('main estimate is separate from an alternative, raw zero and missing differ
   }
  }
 });
+
+test('the member report shows the recorded contextual risk and falls back only when empty',()=>{
+ const item={match:{fixture_id:701,home:'A',away:'B'},provenance:{inputs:{
+  selection_mode:'contextual',picks:[{rol:'Principal',key:'btts',p:55}],
+  cifre:{gazda_acasa:{n:7},oaspeti_depl:{n:8}}
+ }}};
+ const edition={label:key=>key==='samples'?'N {home}/{away}':key,metric:()=>''};
+ for(const lang of ['ro','en','es','it','fr','id']){
+  const render=(risk,compact=false)=>report.dossierReport(
+   '📊 <strong>Context:</strong> A 6/7<br>👁️ <strong>Risk:</strong> '+risk,
+   item,null,'2026-12-07',lang,lang,false,{...edition,compact});
+  assert.match(render('B 0/8'),/limitations<\/h4><p>B 0\/8<\/p>/);
+  assert.match(render(''),/N 7\/8/);
+  assert.doesNotMatch(render('B 0/8',true),/B 0\/8|A 6\/7/);
+ }
+});
+
+test('compact private interpretation preserves both tails, exact market and review, never the public sample',()=>{
+ const item={match:{fixture_id:987,home:'A',away:'B'},provenance:{inputs:{selection_mode:'contextual',
+  picks:[{rol:'Principal',key:'total_goals_2_4',context:{gazda:{k:5,n:7},oaspete:{k:5,n:7},competitie:{k:68,n:122}}}],
+  cifre:{gazda_acasa:{n:7,peste15:5,marcate:1,primite:1},oaspeti_depl:{n:7,peste15:6,marcate:1,primite:1},
+   interpretare_v1:{key:'total_goals_2_4',paths:[null,[7,3,1,2,2,1,3]]}}}}};
+ const render=(pub=false)=>report.dossierReport('📊 <strong>Context:</strong> A 5/7',item,null,'2026-12-07','ro','ro',pub,{label:key=>key,metric:()=>''});
+ const x=render();assert.match(x,/data-pro-brief/);assert.match(x,/3\/6/);assert.match(x,/1\/6/);assert.match(x,/Sub 2/);assert.match(x,/Peste 4/);assert.match(x,/data-dossier-review-content/);
+ assert.doesNotMatch(render(true),/data-pro-brief|3\/6/);
+ item.provenance.inputs.cifre.interpretare_v1.key='btts';
+ assert.doesNotMatch(render(),/3\/6/);
+});

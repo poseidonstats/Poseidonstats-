@@ -1,8 +1,8 @@
 /* Public responses only. Keep the homepage and its versioned assets together. */
-const CACHE = "poseidon-v151";
-const RELEASE = "20261207-login";
-const PREVIOUS_CACHE = "poseidon-v150";
-const PREVIOUS_RELEASE = "20261206-desktop-list";
+const CACHE = "poseidon-v152";
+const RELEASE = "20261207-pro-risks";
+const PREVIOUS_CACHE = "poseidon-v151";
+const PREVIOUS_RELEASE = "20261207-login";
 // Update with RELEASE when these static files change. The daily dictionary is validated separately.
 const RELEASE_ASSET_SHA256 = {
   "assets/site-navigation.js": "93f3b74feef30a1125e28286f0feee0df70b6341380dd08d84c8f5b9246299d9",
@@ -10,12 +10,12 @@ const RELEASE_ASSET_SHA256 = {
   "assets/track-recent.js": "14dbafefe81b6f209beb67e7d18333b05dfa5a4f19f212add7a76575ab4e373e",
   "assets/home-fixtures.js": "9d728a07036cf5da491a257a0f3a449f7eb3409484ead2ccc51f50e0852087c8",
   "assets/home-fixtures.css": "05081acf40c59cb35519a50111d916c108a3e1c025a108350e0f8ec1a01680dd",
-  "assets/app.js": "fc2565f6005517301bd9ee23de17caa04e2fcb46e76e6522f7ea4d56cfc18597",
+  "assets/app.js": "7f796a20b9a8125881ded83172666582be4f051116576a9a4c6a08802a27cb0f",
   "assets/home-dashboard.js": "80d1aaf806261c360f3108eb6942d137d04e1e4285f98c0141fe4e5e985ebd2f",
   "assets/i18n-lite.js": "a9fd47489fe3ffb2ac5f57b889b81c1e56b53f25facca4c8a66449a65bf89995",
-  "assets/member-dossier.css": "b7627b9e0d2794b9047261b61ebdbac182dd697ef4a1330c06cdf278d7a7ef94",
+  "assets/member-dossier.css": "52cf82902b2790ee605e4d08e197db0504df3615e09da163fdd9d05e4e49ad78",
   "assets/member-dossier.js": "bb5a8c88e2d114b787b27a3115d5ed8f8fdaa5bef2acc74647fb3a1e80559a3f",
-  "assets/pro-report.js": "b82070e9027a70b3636ad5378605e2751560eced5a6f1fbf7f42948a9221611f",
+  "assets/pro-report.js": "78bb6fffda2238aac7cf918f0ec5fe00a8af03502084da426329d364728a38e2",
   "assets/pro-context.js": "85883d7956fd08c68addc2966880103308b678f902c92eb4a3c68d719c3c987c",
   "assets/home-modern.css": "c01eb31916b150d2d23bbbaefce418bb4aeb8cf01a506e34a9bd5b8a5336658e",
   "assets/members.js": "d16c6620879d2a4c3acc61e6247c2633488907a45bd559ecf2a11d118a6007e5",
@@ -38,17 +38,20 @@ const RELEASE_ASSET_SHA256 = {
   "assets/public-editorial-b.js": "b86ddf8a881833284c2252b1aa1188d9aba173a266dd2849c386185298150399"
 };
 const PREVIOUS_ASSET_SHA256 = {
-  "assets/home-fixtures.js": "4c6023bc0ebc73a6e6465dc4c51dc08a3ebe83a3d284396682e9d91d8d56615b",
-  "assets/home-fixtures.css": "2fc4155f7710fbe01f7502edd973fcffb4e45adc940a1e07ad5d75724ef66322",
-  "assets/app.js": "3c9463d87720cd8000345bb8df10561e29e7c79038756d486efffc3192fac729",
+  "assets/site-navigation.js": "93f3b74feef30a1125e28286f0feee0df70b6341380dd08d84c8f5b9246299d9",
+  "assets/site-navigation.css": "d7d3b8b5a0851d54af7566b497d88c8a1090369ca896b31785d954fc761f9498",
+  "assets/track-recent.js": "14dbafefe81b6f209beb67e7d18333b05dfa5a4f19f212add7a76575ab4e373e",
+  "assets/home-fixtures.js": "9d728a07036cf5da491a257a0f3a449f7eb3409484ead2ccc51f50e0852087c8",
+  "assets/home-fixtures.css": "05081acf40c59cb35519a50111d916c108a3e1c025a108350e0f8ec1a01680dd",
+  "assets/app.js": "fc2565f6005517301bd9ee23de17caa04e2fcb46e76e6522f7ea4d56cfc18597",
   "assets/home-dashboard.js": "80d1aaf806261c360f3108eb6942d137d04e1e4285f98c0141fe4e5e985ebd2f",
-  "assets/i18n-lite.js": "cd383b91d19b52bc3fcb77e8ac2e75d7f68b7a73197b8c06ea0bae62ee98b04c",
+  "assets/i18n-lite.js": "a9fd47489fe3ffb2ac5f57b889b81c1e56b53f25facca4c8a66449a65bf89995",
   "assets/member-dossier.css": "b7627b9e0d2794b9047261b61ebdbac182dd697ef4a1330c06cdf278d7a7ef94",
   "assets/member-dossier.js": "bb5a8c88e2d114b787b27a3115d5ed8f8fdaa5bef2acc74647fb3a1e80559a3f",
-  "assets/pro-report.js": "aa8fed44d4b3f4227f53992bd93662892af3fe4f6a9907286ea98383505fca47",
+  "assets/pro-report.js": "b82070e9027a70b3636ad5378605e2751560eced5a6f1fbf7f42948a9221611f",
   "assets/pro-context.js": "85883d7956fd08c68addc2966880103308b678f902c92eb4a3c68d719c3c987c",
   "assets/home-modern.css": "c01eb31916b150d2d23bbbaefce418bb4aeb8cf01a506e34a9bd5b8a5336658e",
-  "assets/members.js": "ac24b6028007d3b64ed4ec05e890a827faae94469780e907141a37d0e890b935",
+  "assets/members.js": "d16c6620879d2a4c3acc61e6247c2633488907a45bd559ecf2a11d118a6007e5",
   "assets/home-watchlist.js": "ab2473d038e3c2ac0f2d465dd35afd7ed616d38926a270c81ea9190465be35db",
   "assets/pro-report.css": "0354032afbda4e020f84c16c62960f6bf0d42256578e32b9843b76c3721b7939",
   "assets/conversion.js": "c69ee1b738e4fa4172342f618aa07cb7cbac4aa88a66b6794d4f49e4911e34da",

@@ -190,6 +190,105 @@
     fr:['Estimation brute de la simulation','Estimation indisponible pour la sélection principale.'],
     id:['Estimasi mentah simulasi','Estimasi untuk pilihan utama tidak tersedia.'],
   };
+  // Only the authenticated edition contains the two frozen profiles.
+  const briefCopy = {
+    ro:['Detalii','Risc','Sub','Peste','goluri marcate / meci','goluri primite / meci','cel mult un gol marcat','cel mult un gol primit','fără gol marcat','a marcat','a primit gol','a deschis scorul','a primit primul gol','al doilea gol înainte de pauză','încă un gol în meciurile recente cu același început','Frecvență sub estimarea modelului la ambele echipe.','La sau sub reperul ligii','Ambele echipe','Eșantion mic','Cronologie indisponibilă','Recent','în prima repriză','fără gol primit','gazdă acasă / oaspete în deplasare','terenuri combinate','goluri','restul competiției','meciuri cu cronologie verificată'],
+    en:['Details','Risk','Under','Over','goals scored per game','goals conceded per game','scored at most once','conceded at most once','failed to score','scored','conceded','scored first','conceded first','second goal before half-time','another goal in recent games with the same opener','Both historical rates are below the model estimate.','At or below the league reference','Both teams','Small sample','Timeline unavailable','Recent','in the first half','clean sheet','home / away','all venues','goals','rest of competition','matches with verified timelines'],
+    es:['Detalles','Riesgo','Menos de','Más de','goles marcados por partido','goles recibidos por partido','marcó como máximo un gol','recibió como máximo un gol','sin marcar','marcó','recibió gol','marcó primero','recibió el primer gol','segundo gol antes del descanso','otro gol en partidos recientes con el mismo inicio','Ambas frecuencias están por debajo de la estimación del modelo.','Igual o inferior a la referencia de la liga','Ambos equipos','Muestra pequeña','Cronología no disponible','Reciente','en la primera parte','portería a cero','local / visitante','todos los campos','goles','resto de la competición','partidos con cronología verificada'],
+    it:['Dettagli','Rischio','Meno di','Più di','gol segnati a partita','gol subiti a partita','al massimo un gol segnato','al massimo un gol subito','senza segnare','ha segnato','ha subito gol','ha segnato per prima','ha subito il primo gol','secondo gol prima dell’intervallo','altro gol nelle gare recenti con lo stesso inizio','Entrambe le frequenze sono inferiori alla stima del modello.','Pari o inferiore al riferimento del campionato','Entrambe le squadre','Campione ridotto','Cronologia non disponibile','Di recente','nel primo tempo','porta inviolata','casa / trasferta','tutti i campi','gol','resto del campionato','partite con cronologia verificata'],
+    fr:['Détails','Risque','Moins de','Plus de','buts marqués par match','buts encaissés par match','au plus un but marqué','au plus un but encaissé','sans marquer','a marqué','a encaissé','a ouvert le score','a encaissé le premier but','deuxième but avant la pause','autre but lors des matchs récents avec la même ouverture du score','Les deux fréquences sont sous l’estimation du modèle.','Au niveau ou en dessous de la référence du championnat','Les deux équipes','Petit échantillon','Chronologie indisponible','Récemment','en première période','sans encaisser','domicile / extérieur','tous terrains','buts','reste du championnat','matchs avec chronologie vérifiée'],
+    id:['Detail','Risiko','Kurang dari','Lebih dari','gol dicetak per laga','gol kebobolan per laga','mencetak maksimal satu gol','kebobolan maksimal satu gol','gagal mencetak gol','mencetak gol','kebobolan','mencetak gol pertama','kebobolan lebih dulu','gol kedua sebelum jeda','gol berikutnya dalam laga terbaru dengan awal serupa','Kedua frekuensi di bawah estimasi model.','Sama atau di bawah acuan liga','Kedua tim','Sampel kecil','Kronologi tidak tersedia','Terkini','di babak pertama','tanpa kebobolan','kandang / tandang','semua tempat','gol','sisa kompetisi','laga dengan kronologi terverifikasi']
+  };
+  function memberBrief(item,selection,lang) {
+    const {picks,cifre:cf}=item.provenance.inputs;
+    const p=picks.find(x=>x.rol==='Principal'), k=selection.key, c=p?.context;
+    if (!cf || !c || k!==p.key) return null;
+    const t=briefCopy[lang] || briefCopy.en, names=[item.match.home,item.match.away];
+    const q=[cf.gazda_acasa,cf.oaspeti_depl], rates=[c.gazda,c.oaspete], ref=c.competitie;
+    const nat=x=>Number.isSafeInteger(x)&&x>=0;
+    const valid=r=>nat(r?.k)&&nat(r.n)&&r.n>0&&r.k<=r.n;
+    const ht=k==='ht_over_0_5';
+    if(!rates.every(valid)||!rates.every((r,j)=>r.n===q[j]?.[ht?'n_pauza':'n']))return null;
+    const v=cf.interpretare_v1?.key===k ? cf.interpretare_v1 : null;
+    const frac=r=>r.k+'/'+r.n, n=rates.map(r=>r.n), missed=rates.map(r=>(r.n-r.k)+'/'+r.n);
+    const fmt=x=>new Intl.NumberFormat(lang,{maximumFractionDigits:2}).format(x);
+    const w=rates[0].k*n[1]<=rates[1].k*n[0]?0:1;
+    const weak=valid(ref)?names.filter((_,j)=>rates[j].k*ref.n<=ref.k*n[j]):[];
+    const warnings=[];
+    if(Number.isFinite(p.p)&&rates.every(r=>r.k*100<p.p*r.n)) warnings.push(t[15]);
+    if(weak.length) warnings.push(t[16]+' · '+(weak.length===2?t[17]:weak[0]));
+    const detail=[(cf.split_teren?t[23]:t[24])+' · '+rates.map((r,j)=>names[j]+' '+frac(r)).join(' / ')+(valid(ref)?' · '+t[26]+' '+frac(ref):'')];
+    let why='',risk='',best=0,route='',held=0;
+    const recent=v?.recent?.map?.(pair=>({k:pair?.[0],n:pair?.[1]}));
+    const team=k.startsWith('team_goals_'), j=Number(k.includes('away'));
+    if(recent?.length===2&&recent.every(valid))detail.push(t[20]+' · '+t[24]+' · '+recent.map((r,i)=>names[i]+(team?' '+t[j===i?9:10]+' 2+':'')+' '+frac(r)).join(' / '));
+    for (const side of [0,1]) {
+      const row=v?.paths?.[side];
+      if(ht||!Array.isArray(row)||row.length!==7||!row.every(nat))continue;
+      const [coverage,double,draw,single,early,again,last]=row, size=double+draw+single;
+      if(!size||size>coverage||coverage>n[side]||early>double+draw||again>last||last>size||again>double+draw)continue;
+      const line=lang==='ro'?'Când '+names[side]+' '+t[11+side]+', '+(side?'adversara a făcut':'a făcut')+' 2–0 în '+double+'/'+size+' cazuri. S-a ajuns la 1–1 în '+draw+'/'+size+'.':names[side]+' '+t[11+side]+' · 2–0 '+double+'/'+size+' · 1–1 '+draw+'/'+size;
+      detail.push(t[27]+' '+coverage+'/'+n[side]+' · '+line+' · 1–0 FT '+single+'/'+size+' · '+t[13]+' '+early+'/'+size+(last?' · '+t[14]+' '+again+'/'+last:''));
+      if(size>=best){best=size;route=line;held=single;}
+    }
+    if(!best&&!v?.segment)detail.push(t[19]);
+    const field=(i,key)=>nat(q[i][key])&&q[i][key]<=n[i];
+    const pair=(i,key)=>q[i][key]+'/'+n[i];
+    const avg=i=>lang==='ro'?names[i]+' marchează în medie '+fmt(q[i].marcate)+' goluri, iar '+names[1-i]+' primește '+fmt(q[1-i].primite)+' pe meci.':names[i]+' · '+fmt(q[i].marcate)+' '+t[4]+'. '+names[1-i]+' · '+fmt(q[1-i].primite)+' '+t[5]+'.';
+    const bounds=k.match(/^total_goals_(2|3)_(3|4|5)$/);
+    const total=k.match(/^(over|under)_([123])_5$/);
+    if(team||bounds||total){
+      if(!q.every(x=>[x.marcate,x.primite].every(y=>Number.isFinite(y)&&y>=0)))return null;
+      const attack=q.map((x,i)=>x.marcate+q[1-i].primite);
+      const leader=attack[0]>=attack[1]?0:1;
+      why=avg(team?j:total?.[1]==='under'?1-leader:leader);
+      if(team) risk=names[w]+' · '+t[w===j?6:7]+' '+missed[w];
+      if(team&&lang==='ro') risk=names[w]+' a '+(w===j?'marcat':'primit')+' cel mult un gol în '+missed[w]+' meciuri.';
+      if(bounds){
+        const [,lo,hi]=bounds, fieldName=lo==='2'?'peste15':'peste25';
+        if(!q.every((x,i)=>field(i,fieldName)&&x[fieldName]>=rates[i].k))return null;
+        const low=q.map((x,i)=>n[i]-x[fieldName]), high=q.map((x,i)=>x[fieldName]-rates[i].k);
+        const line=(prefix,values)=>{
+          const samples=values.map((x,i)=>x+'/'+n[i]);
+          return prefix+' '+t[25]+(lang==='ro'?' în '+(samples[0]===samples[1]?samples[0]+' la fiecare':samples.join(' și ')):' · '+samples.join(' / '));
+        };
+        const tails=[line(t[2]+' '+lo,low),line(t[3]+' '+hi,high)];
+        const peak=xs=>Math.max(...xs.map((x,i)=>x/n[i]));
+        if(peak(high)>peak(low))tails.reverse();
+        risk=tails.join('. ');
+      }
+      if(total)risk=names[w]+' · '+t[total[1]==='under'?3:2]+' '+fmt(Number(total[2])+.5)+' '+t[25]+' · '+missed[w];
+      if(lang==='ro' && best<3 && (bounds?.[1]==='2'||k==='over_1_5') && field(leader,'marcate2') && field(1-leader,'marcheaza')){
+        why=names[leader]+' a marcat cel puțin două goluri în '+pair(leader,'marcate2')+' meciuri. Cealaltă cale spre al doilea gol este replica echipei '+names[1-leader]+', care a înscris în '+pair(1-leader,'marcheaza')+'.';
+      }
+      if(best>=3&&(bounds?.[1]==='2'||k==='over_1_5')){
+        why=route;
+        if(held)risk=(lang==='ro'?'În '+held+'/'+best+' cazuri a rămas 1–0. ':'1–0 FT '+held+'/'+best+'. ')+risk;
+      }
+    } else if(ht||k==='ng'||k==='btts'){
+      const a=ht?'marcheaza_r1':'marcheaza',d=ht?'primeste_r1':'primeste';
+      if(!q.every((x,i)=>field(i,a)&&field(i,d)))return null;
+      const strength=q.map((x,i)=>Math.min(x[a]/n[i],q[1-i][d]/n[1-i]));
+      const s=Number(strength[1]>strength[0]),o=1-s;
+      if(ht){
+        why=lang==='ro'?'Înainte de pauză, '+names[s]+' a înscris în '+pair(s,a)+', iar '+names[o]+' a primit gol în '+pair(o,d)+'.':t[21]+' · '+names[s]+' '+t[9]+' '+pair(s,a)+' · '+names[o]+' '+t[10]+' '+pair(o,d);
+        risk=names[w]+' · 0–0 HT '+missed[w];
+      }else if(k==='ng'){
+        why=names[o]+' · '+t[8]+' '+(n[o]-q[o][a])+'/'+n[o]+' · '+names[s]+' '+t[22]+' '+(n[s]-q[s][d])+'/'+n[s];
+        risk=names[o]+' '+t[9]+' '+pair(o,a);
+      }else{
+        why=lang==='ro'?names[s]+' a înscris în '+pair(s,a)+' meciuri. '+names[o]+' a marcat în '+pair(o,a)+', iar '+names[s]+' a primit gol în '+pair(s,d)+'.':names.map((x,i)=>x+' '+t[9]+' '+pair(i,a)).join(' · ');
+        risk=names[o]+' · '+t[8]+' '+(n[o]-q[o][a])+'/'+n[o]+' · '+names[s]+' '+t[22]+' '+(n[s]-q[s][d])+'/'+n[s];
+      }
+    }else return null;
+    if(!team&&!bounds&&recent?.length===2&&recent.every(valid)){
+      const i=Number(recent[1].k*recent[0].n<recent[0].k*recent[1].n), r=recent[i],season=v.season?.[i];
+      if(r.n>=5&&r.k*n[w]<rates[w].k*r.n&&valid({k:season?.[0],n:season?.[1]})&&r.k*season[1]<season[0]*r.n)
+        risk=t[20]+' · '+names[i]+' · '+frac(r)+' / '+season[0]+'/'+season[1]+' ('+t[24]+')';
+    }
+    if(!bounds&&rates.every(r=>r.k===r.n)&&Math.min(...n)<6)risk=t[18]+' · '+n.join(' / ');
+    return {why,risk,warnings,detail,t};
+  }
   function dossierReport(html,item,dossier,day,lang,sourceLang=lang,publicSample=false,edition=null) {
     const data=presentationSections(sections(html),sourceLang);
     const inputs=item.provenance?.inputs;
@@ -241,7 +340,7 @@
       const home=counts?.gazda_acasa?.n, away=counts?.oaspeti_depl?.n;
       const sampleSize=[home,away].every(n=>Number.isSafeInteger(n) && n>=0)
         ? [`<p lang="${escapeText(lang)}">${escapeText(label('samples').replace('{home}',home).replace('{away}',away))}</p>`] : [];
-      const watch = publicSample ? data.watch.filter(block => plain(contentOnly(block))) : [];
+      const watch = publicSample || contextual ? data.watch.filter(block => plain(contentOnly(block))) : [];
       const limitation = watch.length ? watch : sampleSize;
       const verificationHeading = `<h4>${escapeText(label('verification'))}</h4>`;
       const reviewBlock=publicSample
@@ -256,6 +355,15 @@
       const alternatives=contextualPicks.slice(1).map((pick,i)=>({
         ...pick,argument:data.alternativeText.map(line=>contextualArgument(line,[sourcePicks[i+1]?.market,sourcePicks[i+1]?.sourceMarket])).find(Boolean)
       }));
+      const brief=!publicSample && contextual && selection && day>='2026-12-07' && memberBrief(item,selection,lang);
+      if(brief){
+        const {why,risk,warnings,detail,t}=brief;
+        const title=lang==='ro'?selection.market.replace(' în total după 90 de minute, inclusiv','').replace(' cel puțin 2 goluri în 90 de minute',' 2+ goluri'):selection.market;
+        return `<section data-pro-brief><div class="brief-heading"><strong>${escapeText(title)}</strong>${selection.probability?'<span>'+escapeText(label('probability'))+' '+escapeText(selection.probability)+'</span>':''}</div>${rawPct?estimateNote:''}<small>${escapeText(note)}</small><p>${escapeText(why)}</p><p class="brief-risk"><strong>${escapeText(t[1])}</strong> · ${escapeText(risk)}</p>`+
+          (warnings.length?'<p class="brief-warning">'+escapeText(warnings.join(' '))+'</p>':'')+
+          `<details class="edition-paragraph"><summary>${escapeText(t[0])}</summary>${rawPct?'':estimateNote}${detail.map(x=>'<p>'+escapeText(x)+'</p>').join('')}<div class="edition-metrics">${evidence}</div>`+
+          writing('arguments',[...(recordedArgument?[recordedArgument]:[]),...data.context])+alternativeMarkup(alternatives,lang)+writing('limitations',limitation)+'</details></section>'+reviewBlock;
+      }
       return `<div class="edition-metrics">${pick}${model}${estimateNote}${evidence}</div>` +
         writing('verdict',data.thesis.length ? data.thesis : data.other.slice(0,1)) +
         writing('arguments',[...(contextual && recordedArgument ? [recordedArgument] : []),...data.evidence,...data.context])
