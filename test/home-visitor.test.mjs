@@ -148,15 +148,15 @@ test('upcoming subscriber fixtures take priority, including on a search without 
 
 test('login returns to the selected member prediction once, only for a current paid fixture', async () => {
   const key = 'poseidon.basic.match', today = '2026-11-28';
-  const landing = readFileSync(new URL('../membru.html',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+  const landing = readFileSync(new URL('../membru-v2.html',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
   const match = {fixture_id:12,match_date:today+'T09:00:00Z',home_team:'A',away_team:'B'};
   const storage = () => {const values=new Map();return {getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};};
   class Clock extends Date { static now(){return Date.parse(today+'T08:00:00Z');} }
   async function login(pending,token='test') {
     const localStorage=storage(),sessionStorage=storage();
     localStorage.setItem(key,JSON.stringify(pending));
-    const location={search:token?'?members_token='+token:'',replace(url){this.url=url;}};
-    await runInNewContext(landing,{localStorage,sessionStorage,navigator:{language:'ro'},window:{},location,URLSearchParams,Date:Clock,
+    const location={search:'',hash:token?'#exchange=demo':'',replace(url){this.url=url;}};
+    await runInNewContext(landing,{localStorage,sessionStorage,history:{replaceState(){}},AbortSignal,fetch:async()=>({ok:true,json:async()=>({token})}),navigator:{language:'ro'},window:{},location,URLSearchParams,Date:Clock,
       document:{documentElement:{},querySelector:()=>({})}});
     return {location,localStorage,sessionStorage};
   }

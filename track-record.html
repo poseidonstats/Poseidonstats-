@@ -27,6 +27,23 @@
 <link rel="stylesheet" href="assets/style.css?v=20261118e">
 <link rel="stylesheet" href="assets/home-modern.css?release=20261202-remedieri-site">
 <link rel="stylesheet" href="assets/pages-modern.css?release=20261202-remedieri-site">
+<style>
+  #track-recent h1 { margin:0; font-size:clamp(1.35rem,3vw,1.85rem); line-height:1.25; color:var(--dash-text); }
+  #track-results > p { margin:8px 0 14px; color:var(--dash-muted); line-height:1.5; }
+  #track-results article { border-top:1px solid var(--dash-line); padding:14px 0; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  #track-results .track-score, #track-results [data-outcome] { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px; }
+  #track-results h2 { font-size:1.03rem; line-height:1.4; margin:0; color:var(--dash-text); }
+  #track-results .track-score > strong { font-size:1.1rem; color:var(--dash-gold); }
+  #track-results small { color:var(--dash-muted); display:block; margin:3px 0 7px; font-size:.8rem; }
+  #track-results [data-outcome] { padding:4px 0; font-size:.925rem; }
+  #track-results [data-outcome] strong { font-size:.85rem; color:#80e4b8; }
+  #track-results [data-outcome="LOSS"] strong { color:#ffabb1; }
+  #track-recent .track-links { display:flex; flex-wrap:wrap; column-gap:20px; border-top:1px solid var(--dash-line); }
+  #track-recent a { display:inline-flex; align-items:center; min-height:44px; color:var(--dash-gold); text-decoration:underline; text-underline-offset:4px; }
+  @media(min-width:800px) {
+    #track-results article { display:grid; grid-template-columns:1fr 1fr; gap:5%; }
+  }
+</style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1e3a8a">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -95,12 +112,22 @@ Statistici informative. Modelul poate greși. Verifică sursa. 18+.
       </div></details>
     </nav>
   </div>
+  <script src="assets/site-navigation.js" defer></script>
 </header>
 
 <main class="container">
 
+  <section id="track-recent" aria-labelledby="track-title">
+    <h1 id="track-title">Pronosticuri și rezultate</h1>
+    <div id="track-results" aria-live="polite"></div>
+    <div class="track-links">
+      <a href="istoric.html">Istoric complet</a>
+      <a href="analize/index.html">Arhiva Pro</a>
+    </div>
+  </section>
+
   <section class="intro">
-    <h1 data-i18n="tr.h2">Track record — calibrare verificabilă</h1>
+    <h2 data-i18n="tr.h2">Track record — calibrare verificabilă</h2>
     <p data-i18n="tr.p.sub">Două surse, etichetate explicit:</p>
     <ul>
       <li data-i18n="tr.li.backtest"><strong>Diagnostic istoric</strong> — splitul temporal declarat al ratingurilor se verifică separat de disponibilitatea calibrării și a intrărilor. Un backtest retrospectiv nu este o dovadă completă de performanță prospectivă.</li>
@@ -377,6 +404,7 @@ Statistici informative. Modelul poate greși. Verifică sursa. 18+.
 
 <script src="assets/country-label.js?release=20261202-remedieri-site"></script>
 <script src="assets/app.js?release=20261202-remedieri-site"></script>
+<script src="assets/track-recent.js?release=20261207-history"></script>
 <script>renderTrackRecord();</script>
 </body>
 </html>

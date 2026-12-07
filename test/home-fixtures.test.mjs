@@ -67,3 +67,42 @@ test('hourly source validates date and timestamp, falls back to local snapshot a
   assert.equal(calls,1);
   await assert.rejects(fetchResults(day,earliest+1,async()=>current));
 });
+
+const {smartMatch,primaryLine}=createRequire(import.meta.url)('../assets/home-fixtures.js');
+test('predictions ahead of unavailable rows even across leagues, within each stage',()=>{
+ const p={prob_home:.5,prob_draw:.3,prob_away:.2};
+ const rows=[make(1,'11'),make(2,'12',{league:'B',forecast:p}),make(3,'13',{forecast:p}),make(4,'14',{league:'B'})];
+ const groups=selections(rows,'',false,Date.parse(time('10')));
+ assert.deepEqual([...groups.next.values()].flat().map(r=>r.fixture_id),[2,3,1,4]);
+});
+test('combine minimums, league, kickoff and missing values, no locked fallback',()=>{
+ const m=make(9,'12',{forecast:{prob_home:.7,prob_draw:.2,prob_away:.1,locked:true,prob_btts:.85}});
+ const settings={league:JSON.stringify(['A','League']),future:true,prob_home:70,prob_btts:55};
+ assert.equal(smartMatch(m,settings,null,'next'),false);
+ assert.equal(smartMatch(m,settings,{prob_btts:.55},'next'),true);
+ assert.equal(smartMatch(m,settings,{prob_btts:.54},'next'),false);
+ assert.equal(smartMatch(m,settings,{prob_btts:.65},'elapsed'),false);
+ assert.equal(smartMatch(m,{prob_btts:0},null,'next'),false);
+ assert.equal(smartMatch(m,{prob_home:70},null,'next'),true);
+ assert.equal(smartMatch(m,{league:'other'},null,'next'),false);
+});
+test('Pro summary requires a single matching original, keeps missing separate from 0 and alternatives',()=>{
+ const row=make(9,'12'), picks=[{rol:'Principal',key:'total_goals_2_4'},{rol:'Alternativă',key:'over_1_5',p:87}];
+ const item={match:row,analysis:'Archived',provenance:{inputs:{selection_mode:'contextual',picks}}};
+ const report=createRequire(import.meta.url)('../assets/pro-report.js');
+ const summary=()=>primaryLine(item,row,report,'en');
+ assert.equal(summary().probability,'');
+ picks[0].p=0;assert.equal(summary().probability,'0%');
+ item.match={...row,match_date:time('13')};assert.equal(summary(),null);
+});
+test('raw estimate requires the original market, day, kickoff and counts',()=>{
+ const row=make(7,'12'), key='team_goals_home_2_plus';
+ const raw={version:'ft90-mc-v1',fixture_id:7,key,edition:day,kickoff:time('12'),generated_at:time('07'),exported_at:time('08'),numerator:7,denominator:10,probability:.7};
+ const pick={rol:'Principal',key,piata:'Köln 2+',raw_simulation:raw};
+ const item={match:{...row,home:'Köln'},provenance:{inputs:{selection_mode:'contextual',picks:[pick]}}};
+ const render=()=>primaryLine(item,row,createRequire(import.meta.url)('../assets/pro-report.js'),'en');
+ assert.equal(render().raw,'70%');assert.equal(render().probability,'');
+ for(const change of [{key:'team_goals_away_2_plus'},{exported_at:time('12')},{fixture_id:9},{denominator:0},{numerator:3}]){
+   pick.raw_simulation={...raw,...change};assert.equal(render().raw,undefined);
+ }
+});

@@ -180,6 +180,16 @@
     })[key]));
     return `<div class="dossier-reading"><h3>${title}</h3><p>${fill(comparison)} ${fill(concentration)}</p></div>`;
   }
+  // Only the main line can supply an uncalibrated estimate. The public article
+  // keeps this exact wording, without receiving the private simulation inputs.
+  const simulationCopy={
+    ro:['Estimare brută a simulării','Estimare indisponibilă pentru selecția principală.'],
+    en:['Raw simulation estimate','No estimate available for the main selection.'],
+    es:['Estimación bruta de la simulación','No hay estimación para la selección principal.'],
+    it:['Stima grezza della simulazione','Stima non disponibile per la selezione principale.'],
+    fr:['Estimation brute de la simulation','Estimation indisponible pour la sélection principale.'],
+    id:['Estimasi mentah simulasi','Estimasi untuk pilihan utama tidak tersedia.'],
+  };
   function dossierReport(html,item,dossier,day,lang,sourceLang=lang,publicSample=false,edition=null) {
     const data=presentationSections(sections(html),sourceLang);
     const inputs=item.provenance?.inputs;
@@ -191,6 +201,12 @@
     if (edition?.compact) {
       return `<div class="sample-preview-selection"><span>${escapeText(edition.label('pick'))}</span><strong>${escapeText(selection?.market || emptySelection)}</strong></div>`;
     }
+    const [rawLabel]=simulationCopy[sourceLang] || simulationCopy.en;
+    const [localizedRaw,missing]=simulationCopy[lang] || simulationCopy.en;
+    const rawLine=data.primaryText.split(rawLabel+' · ');
+    const rawPct=rawLine.length===2 && rawLine[1].match(/^(100|[1-9]?\d)%\./u)?.[1];
+    const estimateNote=contextual && selection && !selection.probability
+      ? '<p class="dossier-estimate">'+escapeText(rawPct ? localizedRaw+' · '+rawPct+'%' : missing)+'</p>' : '';
     const dossierApi=root.PoseidonProContext;
     const fixture=Number(item.match?.fixture_id);
     const key=selection?.key || (selection?.goals ? `over_${selection.goals-1}_5` : null);
@@ -236,11 +252,11 @@
       const sourcePick=sourcePicks[0];
       const argument=contextual ? contextualArgument(data.primaryText,
         sourcePick ? [sourcePick.market,sourcePick.sourceMarket] : [noSelection[sourceLang],noSelection.ro]) : data.selectionArgument;
-      const recordedArgument = argument ? `<p>${escapeText(argument)}</p>` : '';
+      const recordedArgument = argument ? `<p>${escapeText(rawPct ? argument.replace(rawLabel+' · '+rawPct+'%.','').trim() : argument)}</p>` : '';
       const alternatives=contextualPicks.slice(1).map((pick,i)=>({
         ...pick,argument:data.alternativeText.map(line=>contextualArgument(line,[sourcePicks[i+1]?.market,sourcePicks[i+1]?.sourceMarket])).find(Boolean)
       }));
-      return `<div class="edition-metrics">${pick}${model}${evidence}</div>` +
+      return `<div class="edition-metrics">${pick}${model}${estimateNote}${evidence}</div>` +
         writing('verdict',data.thesis.length ? data.thesis : data.other.slice(0,1)) +
         writing('arguments',[...(contextual && recordedArgument ? [recordedArgument] : []),...data.evidence,...data.context])
         + alternativeMarkup(alternatives,lang) + writing('limitations',limitation) + reviewBlock;
@@ -248,7 +264,7 @@
     const estimate=selection?.probability ? ' · '+escapeText(selection.probability) : '';
     const heading=selection ? `<span>${pickLabel}</span> · <strong>${escapeText(selection.market)}${estimate}</strong>`
       : contextual ? `<strong>${escapeText(emptySelection)}</strong>` : '';
-    return `${heading ? `<p class="dossier-published">${heading}</p>` : ''}${(!publicSample && reading) || `<div lang="${escapeText(sourceLang)}">${conclusion}</div>`}${evidence}<details class="dossier-review"${review?'':' data-review-lookup'}><summary>${w[2]}${reviewStatus}</summary><div data-dossier-review-content aria-live="polite">${review || `<p>${w[8]}</p>`}</div></details>`;
+    return `${heading ? `<p class="dossier-published">${heading}</p>` : ''}${estimateNote}${(!publicSample && reading) || `<div lang="${escapeText(sourceLang)}">${conclusion}</div>`}${evidence}<details class="dossier-review"${review?'':' data-review-lookup'}><summary>${w[2]}${reviewStatus}</summary><div data-dossier-review-content aria-live="polite">${review || `<p>${w[8]}</p>`}</div></details>`;
   }
   // Observed historical tier labels; anchored to the start, never narrative words.
   const tierNames = 'Base|Main pick|Main|Bold pick|Bold|Curajos|Arriesgado|Atrevido|Coraggioso|Bază|Baza|Principal|Principale|Principali|Audaz|Audace|Audacieux|Utama|Berani|Dasar|Siguranță|Safe pick|Safe|Safety|Seguridad|Sicurezza|Sécurité|Aman|Keamanan|Banker|Core|Foundation|Value pick|Risky pick|Audacios';

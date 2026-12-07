@@ -1,7 +1,6 @@
 /* POSEIDON — zona de membri pe site (28 sept 2026). Script clasic (fără module) ca să fie gata înaintea lui app.js.
    Basic ($5) = toate meciurile zilei cu probabilități + simulator; Pro ($20) = și analizele. Evidența cine plătește și
-   până când o ține PATREON: la login worker-ul întreabă Patreon și dă un token semnat pe 7 zile; când expiră, un click
-   „Intră cu Patreon” îl reînnoiește (Patreon ține sesiunea). Un abonament oprit se stinge deci în cel mult 7 zile. */
+   până când o ține Patreon. Sesiunile web noi sunt limitate la 24 ore și păstrate în fila curentă. */
 (function (root) {
   const MEMBERS_API = "https://poseidon-members.poseidonstats.workers.dev";                       // se completează după `wrangler deploy`: https://poseidon-members.<cont>.workers.dev
   const CHEIE = "poseidon_members_token";
@@ -26,16 +25,6 @@
     });
   }
 
-  function tokenDinUrl(search) {
-    try { return new URLSearchParams(search || "").get("members_token") || null; } catch { return null; }
-  }
-  // 29 sept 2026 — FIX cursă: app.js pornește renderIndex() la încărcarea scriptului (nu la DOMContentLoaded), deci tokenul din
-  // URL trebuie salvat SINCRON, aici, înainte să se execute app.js; altfel prima pagină după login vine cu lacăte.
-  function captureaza(search, storage) {
-    const t = tokenDinUrl(search);
-    if (t) { try { storage.setItem(CHEIE, t); } catch {} }
-    return t;
-  }
   function _unb64u(s) {
     s = s.replace(/-/g, "+").replace(/_/g, "/"); s += "=".repeat((4 - s.length % 4) % 4);
     return (typeof atob === "function") ? atob(s) : Buffer.from(s, "base64").toString("binary");
@@ -90,12 +79,23 @@
   }
 
   // ---- doar în browser
-  function token() { try { return localStorage.getItem(CHEIE); } catch { return null; } }
-  function sterge() { try { localStorage.removeItem(CHEIE); } catch {} }
-  if (typeof window !== "undefined") {
+  function token() {
     try {
-      if (captureaza(window.location.search, localStorage)) history.replaceState({}, "", window.location.pathname + window.location.hash);
-    } catch {}
+      const current = sessionStorage.getItem(CHEIE);
+      if (current) return current;
+      const legacy = localStorage.getItem(CHEIE);
+      if (legacy) {
+        sessionStorage.setItem(CHEIE, legacy);
+        localStorage.removeItem(CHEIE);
+      }
+      return legacy;
+    } catch {
+      try { return localStorage.getItem(CHEIE); } catch { return null; }
+    }
+  }
+  function sterge() {
+    try { sessionStorage.removeItem(CHEIE); } catch {}
+    try { localStorage.removeItem(CHEIE); } catch {}
   }
   let loginRequired = false;
   function refreshBar(relogin = loginRequired) {
@@ -122,7 +122,7 @@
     }
   }
   const api = {
-    MEMBERS_API, tokenDinUrl, captureaza, tierDinToken, incarcaPredictii, textBara, textNone, refreshBar,
+    MEMBERS_API, tierDinToken, incarcaPredictii, textBara, textNone, refreshBar,
     tier: () => tierDinToken(token()),
     webFreeDay, getWebFree, webFreeEnd: WEB_FREE_END,
     getProtected: (path, signal) => fetch(MEMBERS_API + path, {
@@ -147,5 +147,5 @@
     },
   };
   if (typeof window !== "undefined") { root.PoseidonMembers = api; document.addEventListener("DOMContentLoaded", () => refreshBar()); }
-  if (typeof module !== "undefined" && module.exports) module.exports = { tokenDinUrl, captureaza, tierDinToken, incarcaPredictii, textBara, textNone };
+  if (typeof module !== "undefined" && module.exports) module.exports = { tierDinToken, incarcaPredictii, textBara, textNone };
 })(typeof window !== "undefined" ? window : globalThis);

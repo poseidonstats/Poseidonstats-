@@ -55,7 +55,7 @@ function harness({ language = 'ro', tier = 'pro', now = '2026-10-30T04:00:00Z', 
   const context = createContext({ LANG: language, I18N: dictionary, Date: Clock, Intl,
     document: { getElementById: id => elements.get(id) || null, querySelector: () => null, createElement: node,
       addEventListener: (type,handler) => { documentEvents[type] = handler; } },
-    window: { addEventListener:(type,fn)=>{windowEvents[type]=fn;}, PoseidonDashboard: dashboard, PoseidonMembers: { MEMBERS_API: 'https://members.invalid', tier: () => context.memberTier },
+    window: { addEventListener:(type,fn)=>{windowEvents[type]=fn;}, PoseidonDashboard: dashboard, PoseidonMembers: { MEMBERS_API: 'https://members.invalid', getProtected: path => context.fetch('https://members.invalid'+path,{headers:{authorization:'Bearer TEST-TOKEN'},cache:'no-store'}), tier: () => context.memberTier },
       PoseidonDossier: { predictions: () => ({ matches: predictions }),
         copy: lang => ({ viewEditorial: 'VIEW-PRO-' + lang, open: 'STATS-' + lang, editorialMissing: 'NO-REPORT-' + lang }),
         openPredictionStats: (trigger, match, noEditorial) => {

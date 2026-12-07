@@ -390,3 +390,43 @@
   .today-board .tools .filters {flex:0 1 auto}
   .today-board button:focus-visible {outline:2px solid var(--gold);outline-offset:-3px}
 }
+
+/* Optional criteria stay collapsed until requested. */
+.today-board .smart-filters {margin-top:8px;color:var(--ink);min-width:0}
+.today-board .smart-filters summary {cursor:pointer;padding:11px 3px;min-height:44px;box-sizing:border-box;font-weight:600;color:var(--gold);overflow-wrap:anywhere}
+.today-board .smart-tools {display:grid;gap:12px;grid-template-columns:minmax(0,1fr);padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.today-board .smart-tools :is(input,select,button) {box-sizing:border-box;min-width:0;max-width:100%;min-height:44px;background:#0b1825;color:var(--ink);font:inherit;font-size:1rem;border:1px solid #49647b;border-radius:8px;padding:8px}
+.today-board .smart-tools :is(button,select,.smart-check) {cursor:pointer}
+.today-board .smart-tools .smart-check {display:flex;align-items:center;gap:10px;min-height:44px}
+.today-board .smart-check input {min-height:20px;width:20px;height:20px;accent-color:var(--gold)}
+.today-board .smart-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.today-board .smart-grid label {display:flex;flex-direction:column;justify-content:space-between;gap:6px;color:#cddce8;font-size:.93rem;overflow-wrap:anywhere}
+.today-board .smart-actions {display:flex;gap:8px}
+.today-board .smart-actions button:first-child {flex:1;color:var(--gold);border-color:#a48b56;overflow-wrap:anywhere}
+.today-board .smart-tools small {color:var(--muted);font-size:.9rem}
+.today-board .smart-saved {display:grid;gap:10px}
+.today-board .smart-tools :empty:is(.smart-saved,.smart-notice) {display:none}
+.today-board .smart-filters :focus-visible {outline:2px solid var(--gold);outline-offset:2px}
+.today-board .pro-verdict,.today-board .pro-direct {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;border-top:1px solid var(--line);padding-top:10px;margin-top:6px;font-size:.97rem;overflow-wrap:anywhere}
+.today-board .pro-verdict {grid-column:1/-1;color:var(--gold);font-weight:600}
+.today-board .pro-verdict b {color:var(--ink);font-variant-numeric:tabular-nums}
+.today-board .pro-direct poseidon-patreon-price {flex:1 1 14rem;color:var(--muted);font-size:.92rem}
+.today-board .pro-direct .pd-cta {box-sizing:border-box;margin:4px 0}
+@media (max-width:700px) {
+  .today-board .fixture-toggle:has(.pro-verdict) .disclosure {top:22px}
+  .today-board .smart-grid {gap:8px}
+}
+.today-board .smart-tools #smart-league {
+  appearance:none;height:46px;width:100%;padding-right:36px;text-overflow:ellipsis;
+  background-image:linear-gradient(45deg,transparent 50%,#e6bf77 50%),linear-gradient(135deg,#e6bf77 50%,transparent 50%);
+  background-position:calc(100% - 20px) center,calc(100% - 14px) center;
+  background-size:6px 6px;background-repeat:no-repeat
+}
+.today-board .pro-direct {padding:12px 10px}
+
+.today-board .smart-tally:not(:empty) {float:right;margin-left:.5em;color:var(--ink);font-variant-numeric:tabular-nums}
+.today-board .smart-filters summary::after {content:"";display:block;clear:both}
+.today-board .pro-first .pro-direct {border:1px solid #a48b56;border-radius:10px;margin:4px 0 12px}
+.today-board .pd-panel .pro-first ~ .visitor-unlock {background:transparent;border:1px solid #a48b56;color:var(--gold)}
+.today-board .smart-actions {flex-wrap:wrap}
+.today-board .smart-actions button {overflow-wrap:anywhere}

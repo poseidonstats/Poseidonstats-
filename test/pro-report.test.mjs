@@ -451,3 +451,21 @@ test('contextual full dossier keeps both alternatives independent of the public 
  assert.deepEqual(report.contextualSelections([picks[0],picks[0]],'en',item.match),[]);
  assert.deepEqual(report.contextualSelections(picks.slice(1),'en',item.match),[]);
 });
+
+test('main estimate is separate from an alternative, raw zero and missing differ',()=>{
+ const edition={label:key=>key,metric:(...args)=>args.join(' ')};
+ const market='2–3 total goals after 90 minutes, inclusive';
+ const picks=[{key:'total_goals_2_3',rol:'Principal',piata:market},{key:'over_1_5',rol:'Alternativă',p:81,piata:'Over 1.5'}];
+ const item={match:{fixture_id:701,home:'Home',away:'Away'},provenance:{inputs:{selection_mode:'contextual',picks}}};
+ const render=(note,lang,free)=>report.dossierReport('<p>🎯 <strong>Model selections</strong></p><ul><li>🎯 <strong>Main:</strong> '+market+'. '+note+' Reason.</li><li>↪️ <strong>Alternative:</strong> Over 1.5 — 81%. Other.</li></ul>',item,null,'2026-12-07',lang,'en',free,edition);
+ for(const free of [true,false]){
+  assert.match(render('','en',free),/No estimate available for the main selection/);
+  assert.match(render('','ro',free),/Estimare indisponibilă pentru selecția principală/);
+  for(const percent of [0,70,100]){
+   const html=render('Raw simulation estimate · '+percent+'%.','en',free);
+   assert.ok(html.includes('Raw simulation estimate · '+percent+'%'));
+   assert.doesNotMatch(html,/No estimate available/);
+   assert.equal(html.split('Raw simulation estimate').length,2);
+  }
+ }
+});

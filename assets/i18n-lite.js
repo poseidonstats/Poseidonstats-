@@ -158,6 +158,13 @@
   function traduceCandGata(I) {
     function reda() {
       normalizareVariabile(); aplica(I);
+      if (document.querySelector("nav[data-public-modern]") && !document.getElementById("site-navigation-script")) {
+        var script = document.createElement("script");
+        script.id = "site-navigation-script";
+        script.src = sus + "assets/site-navigation.js";
+        script.poseidonLabels = I[L];
+        document.head.appendChild(script);
+      }
       if (document.querySelector('.pro-card')) {
         if (window.PoseidonProReport) window.PoseidonProReport.scan();
         else if (!document.getElementById('pro-report-script')) {

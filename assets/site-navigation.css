@@ -1,0 +1,106 @@
+/* Keep the brand, account and navigation in distinct, intrinsically sized cells. */
+html body.home-modern > header.site-header > .container {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 10px;
+}
+html body.home-modern > header.site-header .brand {
+  flex: none;
+  margin: 0 auto 0 0;
+  min-height: 44px;
+}
+html body.home-modern > header.site-header .members-bar {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+  order: 0;
+}
+html body.home-modern > header.site-header .members-login {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html body.home-modern > header.site-header .members-hint:not(.members-none) { display: none; }
+html body.home-modern > header.site-header .home-nav-bar { order: 1; position: static; }
+html body.home-modern > header.site-header nav {
+  display: flex;
+  position: static;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  border: 0;
+}
+html body.home-modern > header.site-header nav .lang-select {
+  min-height: 44px;
+  max-width: min(144px, 32vw);
+}
+html body.home-modern > header.site-header nav .lang-switcher { margin: 0; overflow: clip; }
+html body.home-modern > header.site-header :is(nav, #home-nav) > details.nav-more {
+  display: block;
+  position: static;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+html body.home-modern > header.site-header :is(nav, #home-nav) .nav-more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 10px;
+  color: #edca80;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid #425760;
+  border-radius: 7px;
+  background: #142939;
+}
+html body.home-modern > header.site-header nav .nav-more[open] > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  width: min(24rem, 100vw - 32px);
+  max-width: none;
+  max-height: 60dvh;
+  z-index: 40;
+  top: calc(100% + 4px);
+  right: 16px;
+}
+html body.home-modern > header.site-header :is(nav, #home-nav) .nav-more > div > a:not([hidden]) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 1.35;
+  padding: 6px 10px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: #edf2f7;
+  border: 0;
+}
+html body.home-modern > header.site-header :is(nav, #home-nav) .nav-more > div > a:is(:hover,:focus-visible,[aria-current]) {
+  color: #edca80;
+  background: #153047;
+  outline-offset: -2px;
+}
+@media (max-width: 760px) {
+  html body.home-modern > header.site-header > .container { gap: 4px; padding-inline: 12px; }
+  html body.home-modern > header.site-header .brand-name { font-size: 14px; }
+  html body.home-modern > header.site-header .members-bar { order: 2; }
+  html body.home-modern > header.site-header .visitor-resources a:first-child { display: none; }
+  html body.home-modern > header.site-header nav .lang-switcher { width: auto; flex: none; }
+  html body.home-modern > header.site-header nav .lang-select { width: 76px; padding-inline: 5px; }
+  html body.home-modern > header.site-header :is(nav, #home-nav) .nav-more > summary { padding-inline: 7px; }
+}
+@media (max-width: 385px) {
+  html body.home-modern > header.site-header .brand-name > span { display: none; }
+  html body.home-modern > header.site-header nav .lang-select { width: 60px; }
+}

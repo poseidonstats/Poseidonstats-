@@ -3,16 +3,27 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
-import { tokenDinUrl, tierDinToken, incarcaPredictii, textBara, textNone } from "../assets/members.js";
+import { tierDinToken, incarcaPredictii, textBara, textNone } from "../assets/members.js";
 
 const b64u = (o) => Buffer.from(JSON.stringify(o)).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const tokBasic = b64u({ sub: "u1", tier: "basic", exp: 1_900_000_000 }) + ".sig";
 const tokExpirat = b64u({ sub: "u1", tier: "basic", exp: 1 }) + ".sig";
 
-test("tokenul din URL se extrage și se curăță", () => {
-  assert.equal(tokenDinUrl("?members_token=abc.def&x=1"), "abc.def");
-  assert.equal(tokenDinUrl("?x=1"), null);
-  assert.equal(tokenDinUrl("?members=none"), null);
+function tab(existing) {
+  const storage = () => {const m=new Map(); return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}};
+  const localStorage=storage(),sessionStorage=storage(),key="poseidon_members_token";
+  if(existing)localStorage.setItem(key,existing);
+  const window={location:{search:"?members_token="+tokBasic}};
+  runInNewContext(readFileSync(new URL("../assets/members.js",import.meta.url),"utf8"),{
+    window,localStorage,sessionStorage,document:{addEventListener(){}},URLSearchParams,atob
+  });
+  return {api:window.PoseidonMembers,localStorage,sessionStorage,key};
+}
+test("an unsigned URL cannot establish a member session",()=>{
+  const {api,localStorage,sessionStorage,key}=tab();
+  assert.equal(api.tier(),null);
+  assert.equal(localStorage.getItem(key),null);
+  assert.equal(sessionStorage.getItem(key),null);
 });
 
 test("tier-ul se citește din token pentru afișare; expirat sau stricat → null", () => {
@@ -100,13 +111,11 @@ test("bara de membri e traductibilă: chei data-i18n prezente în toate cele 4 l
   assert.match(i18n.en["members.login"], /Sign in with Patreon/);
 });
 
-test("tokenul din URL se salvează SINCRON, la încărcarea scriptului, nu la DOMContentLoaded (cursa cu renderIndex)", async () => {
-  const { captureaza } = await import("../assets/members.js");
-  const st = new Map(); const storage = { setItem: (k, v) => st.set(k, v), getItem: (k) => st.get(k) ?? null, removeItem: (k) => st.delete(k) };
-  assert.equal(captureaza("?members_token=" + tokBasic + "&x=1", storage), tokBasic);
-  assert.equal(storage.getItem("poseidon_members_token"), tokBasic);
-  assert.equal(captureaza("?x=1", storage), null);
-  assert.equal(storage.getItem("poseidon_members_token"), tokBasic);     // fără token în URL nu ștergem ce era
+test("legacy saved session migrates to this tab without using URL credentials",()=>{
+  const {api,localStorage,sessionStorage,key}=tab(tokBasic);
+  assert.equal(api.tier(),"basic");
+  assert.equal(localStorage.getItem(key),null);
+  assert.equal(sessionStorage.getItem(key),tokBasic);
 });
 
 test("după login fără abonament (?members=none) mesajul e traductibil în toate cele 6 limbi și spune ce e de făcut", async () => {
