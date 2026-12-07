@@ -430,3 +430,90 @@
 .today-board .pd-panel .pro-first ~ .visitor-unlock {background:transparent;border:1px solid #a48b56;color:var(--gold)}
 .today-board .smart-actions {flex-wrap:wrap}
 .today-board .smart-actions button {overflow-wrap:anywhere}
+
+/* Match list and public sample on the daily board only. */
+body.home-modern:has(#dashboard.today-board) {background:#07131f!important}
+.visitor-compact .home-modern>header {background:#07131f!important;border-color:#243442!important}
+.visitor-compact .home-modern>header .today-account{min-width:44px}
+.visitor-compact .home-modern>header .lang-select{min-height:44px}
+#dashboard.today-board{--gold:#e9c686;--ink:#f5f7fa;--muted:#b1c2cf;--line:#293e50;--panel:#101f30}
+#dashboard.today-board .intro{padding-block:17px 14px}
+#dashboard.today-board .intro:after{opacity:.85;mask-image:linear-gradient(90deg,transparent,#000 85%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 85%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='160' viewBox='0 0 260 160'%3E%3Cg transform='rotate(-22 130 80)' stroke='%23bca272' stroke-width='1.5' opacity='.48' fill='none'%3E%3Cpath d='M10 -20H230V200H10Z M10 78H230M62 -24V28H178V-24M96 -17V0H144V-17M62 188V128H178V188'/%3E%3Ccircle cx='120' cy='78' r='31'/%3E%3Cpath d='M100 28Q120 46 140 28M100 128Q120 110 140 128'/%3E%3Ccircle cx='120' cy='78' r='2' fill='%23e7c584'/%3E%3C/g%3E%3C/svg%3E") right center/contain no-repeat;width:37%}
+#dashboard.today-board .intro h1 {font-size:clamp(1.85rem,3.3vw,2.8rem);line-height:1.1;letter-spacing:-.035em;font-weight:700;margin:6px 0 5px}
+#dashboard.today-board .date-line{font-size:.69rem;letter-spacing:.13em}
+#dashboard.today-board .summary{font-size:.84rem;gap:6px;flex-wrap:wrap}
+#dashboard.today-board .tools{border:0;padding-bottom:0;gap:9px}
+#dashboard.today-board .team-search{height:46px;border-radius:12px;border-color:#40576b;background:#0d1d2c}
+#dashboard.today-board .team-search:focus-within{outline:2px solid var(--gold)}
+#dashboard.today-board .filters{gap:6px}
+#dashboard.today-board .filters button{background:#102132;border:1px solid #40566b;color:#e5ecf2;font-weight:550;min-height:44px;border-radius:11px;padding:7px 9px}
+#dashboard.today-board .filters button[aria-pressed=true]{background:#efd097;color:#101c29;font-weight:700;border-color:#efd097}
+#dashboard.today-board .smart-filters{margin:1px 0 0}
+#dashboard.today-board .smart-filters summary{color:#bacbda;font-size:.92rem;padding:11px 2px}
+#dashboard.today-board .smart-tally{color:#b5c6d4;font-weight:500;font-size:.88rem}
+#dashboard.today-board .section-heading{margin:0 0 4px;background:#07131f;box-shadow:none;border-top:1px solid #253647;gap:8px}
+#dashboard.today-board .section-heading h2{font-size:1.18rem;letter-spacing:-.025em}
+#dashboard.today-board .section-count{padding:1px 8px;border-radius:6px;background:#172c3f;color:#d3dfe9;font-weight:600}
+#dashboard.today-board .league-card{border:1px solid #273c50;border-radius:13px;background:#0e1e2e;margin-bottom:10px;overflow:clip}
+#dashboard.today-board .league-head{background:#162c3e;border:0;border-bottom:1px solid #294155;padding-block:8px}
+#dashboard.today-board .league-head h3{gap:6px;font-size:.92rem}
+#dashboard.today-board .country{color:#b6c7d7;font-weight:500}
+#dashboard.today-board .league-title{letter-spacing:-.01em}
+#dashboard.today-board .league-title:before{content:"";width:3px;height:3px;background:#8ba2b4;display:inline-block;border-radius:50%;margin-right:2px}
+#dashboard.today-board .fixture-toggle{background:#0e1e2e;padding-block:10px}
+#dashboard.today-board .fixture-toggle:hover,#dashboard.today-board .fixture-toggle[aria-expanded=true]{background:#162c40}
+#dashboard.today-board .fixture-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+#dashboard.today-board .match-time{color:#ebcb93;font-weight:600}
+#dashboard.today-board .team-names{font-weight:600;letter-spacing:-.01em}
+#dashboard.today-board .pct{border:0;background:transparent;color:#f5f8fb;border-radius:0;font-variant-numeric:tabular-nums}
+#dashboard.today-board .pct+.pct{border-left:1px solid #31475b}
+#dashboard.today-board .pct-value{font-weight:650}
+#dashboard.today-board .inline-outcome,#dashboard.today-board .column-key{color:#b1c6d8}
+#dashboard.today-board .visitor-unlock{background:#12283b;color:#f2f6fa;border:1px solid #678399}
+#dashboard.today-board .pd-cta{border-radius:10px}
+#dashboard.today-board .pro-direct .pd-cta{background:#efd097;color:#102031}
+#dashboard.today-board #public-pro-demo{background:#f7f3e8;padding:16px 18px;border-radius:14px;border:0;box-shadow:inset 0 3px 0 #e2be7a;color:#163e36}
+#dashboard.today-board #public-pro-demo small{letter-spacing:.1em;text-transform:uppercase;font-size:.73rem}
+#dashboard.today-board #public-pro-demo .visitor-sample-action{display:inline-flex;align-items:center;min-height:44px;background:#153e36;padding:0 14px;border-radius:9px;text-decoration:none;color:#fff;font-weight:650}
+#dashboard.today-board #public-pro-demo [hidden]{display:none!important}
+@media(max-width:700px){
+#dashboard.today-board .fixture-toggle{gap:6px;padding:9px 12px}
+#dashboard.today-board .pct{padding:4px 0 1px;font-size:1rem}
+#dashboard.today-board .team-names{font-size:1.055rem;gap:2px}
+#dashboard.today-board .league-head{padding:8px 12px}
+#dashboard.today-board .match-label{grid-template-columns:3.15rem minmax(0,1fr)}
+#dashboard.today-board .tools .filters button{font-size:.92rem}
+#dashboard.today-board .intro::after{width:31%}
+}
+@media(max-width:359px){#dashboard.today-board .intro::after{opacity:.4}#dashboard.today-board .filters button{padding-inline:4px}.visitor-compact .home-modern>header .today-account{min-width:36px}}
+@media(min-width:701px){#dashboard.today-board .intro{padding-block:26px 20px}#dashboard.today-board .section-heading{margin-top:8px}#dashboard.today-board .league-head{padding-block:11px}#dashboard.today-board .pct{font-size:1.08rem}#dashboard.today-board .fixture-toggle{min-height:60px}}
+
+#dashboard.today-board .intro{margin-bottom:0}
+#dashboard.today-board .intro:after{background-position:right top;mask-image:linear-gradient(to bottom,#000 55%,transparent);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);width:27%}
+#dashboard.today-board .summary{font-weight:450}
+#dashboard.today-board .intro .date-line{font-weight:650}
+#dashboard.today-board .league-head h3{gap:5px 10px}
+#dashboard.today-board .match-label .team-names {gap:2px}
+#dashboard.today-board .filters button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+@media(max-width:700px){#dashboard.today-board .intro{padding-block:17px 17px}#dashboard.today-board .league-head h3{gap:5px 8px}}
+
+@media (max-width:700px) {
+  #dashboard.today-board {container-type:inline-size;container-name:board}
+  #dashboard.today-board .filters button {overflow-wrap:anywhere}
+  @container board (max-width: 16rem) {
+    #dashboard.today-board .intro {padding-block:8px}
+    #dashboard.today-board .intro::after {display:none}
+    #dashboard.today-board .intro h1 {font-size:1.16rem;line-height:1.15}
+    #dashboard.today-board .intro .date-line {font-size:.65rem;letter-spacing:.03em}
+    #dashboard.today-board .summary {font-size:.73rem;gap:2px 6px}
+    #dashboard.today-board .filters {grid-auto-rows:auto}
+    #dashboard.today-board .tools .filters button {padding:5px 4px;font-size:.81rem}
+    #dashboard.today-board .smart-filters summary {font-size:.79rem;padding-block:6px}
+    #dashboard.today-board .smart-tally {font-size:.73rem}
+    #dashboard.today-board .section-heading {gap:3px}
+    #dashboard.today-board .section-heading h2 {font-size:.91rem}
+    #dashboard.today-board button.back-to-search {font-size:.78rem}
+    #dashboard.today-board .match-label {grid-template-columns:minmax(0,1fr);gap:3px}
+    #dashboard.today-board .pct {font-size:.81rem;overflow-wrap:anywhere;white-space:normal}
+  }
+}

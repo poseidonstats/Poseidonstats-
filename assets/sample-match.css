@@ -33,3 +33,41 @@ footer{padding:1.4rem 0 0;border-top:1px solid var(--line)}
 footer p,.footnote{margin:.5rem 0}
 .result{margin-bottom:1.25rem}
 a:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:4px}
+
+/* Compact public example. Archived pages retain their original layout. */
+body:has(.sample-page){background:#07131f;--gold:#edcb8c}
+body:has(.sample-page) .top{flex-wrap:wrap;gap:.35rem;padding-block:.3rem;min-height:56px}
+body:has(.sample-page) .top summary{min-height:44px;display:flex;align-items:center;padding-inline:.35rem}
+body:has(.sample-page) .top nav{right:0;max-width:85vw}
+body:has(.sample-page) .top nav a{padding-block:10px}
+.sample-page{overflow-wrap:anywhere}
+.sample-page .match{padding:clamp(1.2rem,4vw,2.4rem) 0 1rem}
+.sample-page .eyebrow,.sample-sheet h2,.sample-caption{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:750}
+.sample-page .match h1{font-size:clamp(1.75rem,5vw,2.75rem);margin:.35rem 0}
+.sample-page .league{font-size:.91rem;margin:0}
+.sample-sheet{background:#faf6ec;color:#173d33;border-radius:16px;overflow:hidden;line-height:1.45;margin-bottom:1.25rem;--line:#cdd9cf}
+.sample-sheet .pick{border:0;border-radius:0;border-top:3px solid var(--gold);padding:1rem 1.1rem;background:#153f35;color:#fffdf7}
+.sample-sheet .verdict{font-size:clamp(1.2rem,3vw,1.62rem);font-weight:720;letter-spacing:-.02em;line-height:1.22;margin:.35rem 0 0}
+.sample-sheet:has(.sample-caption) .verdict{font-size:2rem;letter-spacing:-.04em}
+.sample-sheet .published{font-size:.85rem;color:#d4e7df;margin:.25rem 0 0}
+.sample-copy{padding:1rem 1.1rem 0}
+.sample-copy h3,.sample-copy p{margin:0}
+.sample-copy h3:not(.sample-caption){font-size:1.04rem;margin-bottom:.2rem}
+.sample-risk{padding:.6rem .8rem;background:#f5ead5;border-left:3px solid #bc7623;border-radius:0 9px 9px 0;color:#68380e;font-size:.96rem;margin:.74rem 0}
+.sample-risk:first-child{margin-top:0}
+.sample-caption,.sample-detail{border-top:1px solid var(--line)}
+.sample-caption{padding-top:.8rem}
+.sample-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(30px,1fr) minmax(0,auto);gap:.65rem;align-items:center;margin:.68rem 0;font-size:.91rem;font-variant-numeric:tabular-nums}
+.sample-row meter{display:block;width:100%;height:7px;appearance:none;-webkit-appearance:none;border:none;border-radius:5px;background:#d8e0d6}
+.sample-row meter::-webkit-meter-bar{background:#d8e0d6;border:0;border-radius:5px;height:7px}
+.sample-row meter::-webkit-meter-optimum-value{background:#20755d;border-radius:5px}
+.sample-row meter::-moz-meter-bar{background:#20755d;border-radius:5px}
+.sample-detail{margin-top:.82rem}
+.sample-detail summary{padding:.85rem 0;cursor:pointer;font-weight:700}
+.sample-detail summary:focus-visible{outline:2px solid #175443;outline-offset:-2px}
+.sample-detail p{margin-bottom:1rem}
+.sample-detail .period{color:#46594f}
+.sample-detail section{padding:.85rem 0 0}
+.sample-detail h2{font-size:1rem;letter-spacing:normal;text-transform:none;margin-bottom:.35rem}
+@media(max-width:360px){body:has(.sample-page) .brand{font-size:.82rem}.sample-copy,.sample-sheet .pick{padding-inline:.85rem}}
+.sample-copy .sample-note{font-size:.85rem;color:#415a51}

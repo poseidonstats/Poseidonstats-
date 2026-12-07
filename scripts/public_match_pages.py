@@ -146,6 +146,82 @@ def local_day(value, lang):
     return f"{value.day} {MONTHS[lang].split()[value.month - 1]} {value.year}"
 
 
+# Only summarise recognised public text. A new template falls back to the original prose.
+SHEET = {
+    "ro": ("Detalii", "De ce acest interval?", "Riscul principal", "Restul ligii", "Frecvențe din sezonul curent",
+           "goluri", "din", "acasă", "în deplasare", "Sezonul curent",
+           "{h} marchează {x} goluri pe meci și adversara primește {y}; {a} marchează {z} și adversara primește {w}.",
+           "{h} înscrie în medie {x} goluri acasă, iar {a} primește {y} în deplasare.",
+           "{a} înscrie în medie {z} goluri în deplasare. Dacă {h} marchează o singură dată și {a} nu răspunde, 1–0 rămâne sub interval."),
+    "en": ("Details", "Why this range?", "Main risk", "Rest of the league", "This season’s frequencies",
+           "goals", "of", "at home", "away", "Current season",
+           "{h} score {x} goals per game and their opponent concede {y}; {a} score {z} and their opponent concede {w}.",
+           "{h} average {x} goals at home and {a} concede {y} away.",
+           "{a} average {z} goals away. If {h} score just once and {a} fail to reply, 1–0 falls below the range."),
+    "es": ("Detalles", "¿Por qué este intervalo?", "Riesgo principal", "Resto de la liga", "Frecuencias de esta temporada",
+           "goles", "de", "en casa", "fuera", "Temporada actual",
+           "{h} marca {x} goles por partido y su rival recibe {y}; {a} marca {z} y su rival recibe {w}.",
+           "{h} marca de media {x} goles en casa y {a} recibe {y} fuera.",
+           "{a} marca {z} goles de media fuera. Si {h} solo marca una vez y {a} no responde, el 1–0 queda por debajo del intervalo."),
+    "it": ("Dettagli", "Perché questo intervallo?", "Rischio principale", "Resto del campionato", "Frequenze stagionali",
+           "gol", "su", "in casa", "in trasferta", "Stagione in corso",
+           "{h} segna {x} gol a partita e l'avversaria ne subisce {y}; {a} segna {z} e l'avversaria ne subisce {w}.",
+           "{h} segna in media {x} gol in casa e {a} ne subisce {y} in trasferta.",
+           "{a} segna in media {z} gol in trasferta. Se {h} segna una sola volta e {a} non risponde, l’1–0 resta sotto l’intervallo."),
+    "fr": ("Détails", "Pourquoi cette fourchette ?", "Risque principal", "Reste du championnat", "Fréquences de la saison",
+           "buts", "sur", "à domicile", "à l'extérieur", "Saison en cours",
+           "{h} marque {x} but par match et son adversaire en encaisse {y} ; {a} en marque {z} et son adversaire en encaisse {w}.",
+           "{h} marque en moyenne {x} but à domicile et {a} en encaisse {y} à l’extérieur.",
+           "{a} marque en moyenne {z} but à l’extérieur. Si {h} ne marque qu’une fois et que {a} ne répond pas, le 1–0 reste sous la fourchette."),
+    "id": ("Detail", "Mengapa rentang ini?", "Risiko utama", "Laga lain di liga", "Frekuensi musim ini",
+           "gol", "dari", "di kandang", "di tandang", "Musim berjalan",
+           "{h} mencetak {x} gol per laga dan lawannya kebobolan {y}; {a} mencetak {z} dan lawannya kebobolan {w}.",
+           "{h} rata-rata mencetak {x} gol di kandang dan {a} kebobolan {y} di tandang.",
+           "{a} rata-rata mencetak {z} gol di tandang. Jika {h} hanya mencetak satu gol tanpa balasan, skor 1–0 berada di bawah rentang."),
+}
+
+
+def interval_summary(record, lang, sections, opening):
+    (_, why, risk, league, caption, unit, of, home, away, season, template, attack, limit) = SHEET[lang]
+    h, a = record["home_team"], record["away_team"]
+    first = next(iter(sections["picks"]), "")
+    if not opening.startswith(("2–3 ", "2–4 ")) or not first.startswith("🎯") or "%" in opening:
+        return None
+    count = rf"(\d{{1,6}}) {of} (\d{{1,6}})"
+    pair = re.fullmatch(
+        rf"🎯 \*\*[^*]+\*\* {re.escape(opening)} {re.escape(h)} *: {count} {home} *; "
+        rf"{re.escape(a)} *: {count} {away}\.", first)
+    rest = re.match(rf"{season} *: {count}\b", sections["model"])
+    if not pair or not rest:
+        return None
+    values = [pair.group(1, 2), pair.group(3, 4), rest.groups()]
+    if any(not int(n) or int(k) > int(n) for k, n in values):
+        return None
+    title = opening[:3] + " " + unit
+    rows = []
+    for name, (k, n) in zip((f"{h} {home}", f"{a} {away}", league), values):
+        rows.append(f'<div class="sample-row"><span>{html.escape(name)}</span>'
+                    f'<meter aria-hidden="true" min="0" max="{n}" value="{k}"></meter>'
+                    f'<b>{k} {of} {n}</b></div>')
+    prose = ""
+    rates = re.findall(r"\b\d+[,.]\d+\b", sections["context"])[:4]
+    if len(rates) == 4:
+        data = dict(h=h, a=a, **dict(zip("xyzw", rates)))
+        if (sections["context"].startswith(template.format(**data)) and
+                float(rates[2].replace(",", ".")) < 1 <= float(rates[0].replace(",", "."))):
+            prose = (f'<h3>{why}</h3><p>{html.escape(attack.format(**data))}</p>'
+                     f'<div class="sample-risk"><strong>{risk}</strong><p>{html.escape(limit.format(**data))}</p></div>')
+    note = ""
+    if min(int(n) for _, n in values[:2]) < 10:
+        caution = {
+            "ro": "Eșantioanele echipelor sunt mici.", "en": "The team samples are small.",
+            "es": "Las muestras de los equipos son pequeñas.", "it": "I campioni delle squadre sono piccoli.",
+            "fr": "Les échantillons des équipes sont réduits.", "id": "Sampel kedua tim terbatas.",
+        }
+        note = f'<p class="sample-note">{caution[lang]}</p>'
+    return title, f'{prose}<h3 class="sample-caption">{caption} · {title}</h3>{"".join(rows)}{note}'
+
+
 def render_page(record, lang, text, published, result="", cutoff=None):
     from gen_pro_sample import parseaza, _inline
     labels = COPY[lang]
@@ -174,9 +250,19 @@ def render_page(record, lang, text, published, result="", cutoff=None):
             cleaned = pick_body[len(verdict_opening):].strip()
         if cleaned:
             picks.append(f'<p>{para(cleaned)}</p>')
+    summary = interval_summary(record, lang, sections, verdict_opening)
+    headline = para(sections["verdict"])
+    overview = ""
+    if summary:
+        short, overview = summary
+        picks.insert(0, f'<p>{headline}</p>')
+        headline = escape(short)
     body = []
     for key, heading in (("context", labels[2]), ("model", labels[3]), ("urmarit", labels[4])):
         content = re.sub(r'\s*\n\*[^\n]*18\+\*?\s*$', '', sections[key]).strip()
+        if content and key == "urmarit" and not summary:
+            overview = f'<div class="sample-risk"><strong>{heading}</strong><p>{para(content)}</p></div>'
+            continue
         if content:
             period = ""
             if key == "model" and cutoff:
@@ -189,15 +275,17 @@ def render_page(record, lang, text, published, result="", cutoff=None):
 <link rel="canonical" href="{canonical}">{alternate}
 <meta property="og:type" content="article"><meta property="og:locale" content="{LOCALES[lang]}"><meta property="article:published_time" content="{escape(published)}"><meta property="og:url" content="{canonical}"><meta property="og:title" content="{escape(title)} · {labels[0]}">
 <meta property="og:description" content="{escape(description)}"><meta property="og:image" content="{BASE}/analize/meci/{fid}/social.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{escape(title)} · {escape(record['league'])}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../../assets/icon-192.png"><link rel="stylesheet" href="../../../assets/sample-match.css">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{escape(title)} · {escape(record['league'])}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../../assets/icon-192.png"><link rel="stylesheet" href="../../../assets/sample-match.css?v=20261207-vip">
 <script src="../../../assets/pro-membership-promo.js?v=20261202-patreon" defer></script>
 <script data-goatcounter="https://poseidonstats.goatcounter.com/count" data-goatcounter-settings='{{"no_onload":true,"no_events":true}}' async src="https://gc.zgo.at/count.js"></script>
 <script defer src="../../../assets/conversion.js"></script></head><body>
 <header><div class="top"><a class="brand" href="../../../index.html?lang={lang}"><img src="../../../assets/icon-192.png" width="32" height="32" alt=""> POSEIDON<b>STATS</b></a><details><summary>{LANG_NAMES[lang]}</summary><nav>{choices}</nav></details></div></header>
-<main><article><div class="match"><div class="eyebrow">{labels[0]}</div><h1>{escape(title)}</h1><p class="league">{escape(record['league'])} · <time datetime="{escape(record['match_date'])}">{kickoff_label}</time></p></div>
-<div class="pick"><h2>{labels[1]}</h2><p class="verdict">{para(sections['verdict'])}</p>{''.join(picks)}</div>
+<main><article class="sample-page"><div class="match"><div class="eyebrow">{labels[0]}</div><h1>{escape(title)}</h1><p class="league">{escape(record['league'])} · <time datetime="{escape(record['match_date'])}">{kickoff_label}</time></p></div>
+<div class="sample-sheet"><div class="pick"><h2>{labels[1]}{' · 90 min' if summary else ''}</h2><p class="verdict">{headline}</p>
 <p class="published">{labels[5]} <time datetime="{escape(published)}">{public_time:%d.%m.%Y · %H:%M %Z}</time></p>
-{''.join(body)}{result or ARCHIVE_SLOT}
+</div><div class="sample-copy">{overview}
+<details class="sample-detail"><summary>{SHEET[lang][0]}</summary>{''.join(picks)}{''.join(body)}</details>
+</div></div>{result or ARCHIVE_SLOT}
 </article><footer><a class="cta" data-conversion="plan-intent" data-conversion-source="sample" data-conversion-tier="pro" href="../../../meciuri.html?lang={lang}#abonament-pro">{labels[7]} →</a><p><poseidon-patreon-price>{labels[8]}</poseidon-patreon-price></p></footer>
 <p class="footnote">{labels[9]}</p></main></body></html>"""
 

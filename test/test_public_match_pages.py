@@ -122,3 +122,23 @@ def test_missing_translation_and_unverified_season_are_omitted(tmp_path):
     assert "en" not in entry["languages"]
     assert not (tmp_path / pages.sample_path(91, "en")).exists()
     assert "Perioada de referință" not in (tmp_path / pages.sample_path(91, "ro")).read_text()
+
+
+def test_short_sample_keeps_alternative_out_of_headline(tmp_path):
+    item = public_item()
+    item['analysis'] = """⚡ **Verdict:** 2–4 goluri în total după 90 de minute, inclusiv. Context.
+📊 **Context:** Everton marchează 1,1 goluri pe meci și adversara primește 1,7; Liverpool marchează 0,4 și adversara primește 1,1.
+🧮 **Model:** Sezonul curent: 68 din 122 în restul competiției.
+🎯 **Picks:**
+🎯 **Principal:** 2–4 goluri în total după 90 de minute, inclusiv. Everton: 5 din 7 acasă; Liverpool: 5 din 7 în deplasare.
+↪️ **Alternativă:** Sub 2,5 goluri — **39%**.
+👁️ **De urmărit:** Eșantion mic."""
+    pages.write_sample(tmp_path, '2026-11-29', item)
+    page = (tmp_path / pages.sample_path(91,'ro')).read_text()
+    top, rest = page.split('<details class="sample-detail">')
+    assert '39%' not in top and '39%' in rest
+    assert '1–0' in top and top.count('<meter') == 3 and '68 din 122' in top
+    assert 'paid-sentinel' not in page and page.count(pages.ARCHIVE_SLOT)==1
+    item['analysis'] = item['analysis'].replace('5 din 7 acasă','8 din 7 acasă')
+    pages.write_sample(tmp_path, '2026-11-29', item)
+    assert '<meter' not in (tmp_path/pages.sample_path(91,'ro')).read_text()
