@@ -1,20 +1,20 @@
 {
- "generated_at": "2026-12-07T04:10:05+00:00",
- "n_total": 69819,
- "n_resolved": 39365,
- "n_ht_eligible": 38592,
- "n_pending": 19444,
- "n_not_played": 796,
- "n_replayed_far": 731,
+ "generated_at": "2026-12-08T03:24:08+00:00",
+ "n_total": 69929,
+ "n_resolved": 55454,
+ "n_ht_eligible": 54438,
+ "n_pending": 2770,
+ "n_not_played": 912,
+ "n_replayed_far": 1306,
  "integritate": {
-  "total": 69819,
-  "pastrate": 39365,
-  "nerezolvate": 20971,
-  "inghetate_dupa_start": 344,
-  "reprogramate_peste_prag": 3,
-  "recalibrare_indisponibila": 8765,
-  "tinta90_neeligibila": 371,
-  "ht_eligibile": 38592
+  "total": 69929,
+  "pastrate": 55454,
+  "nerezolvate": 5459,
+  "inghetate_dupa_start": 339,
+  "reprogramate_peste_prag": 2,
+  "recalibrare_indisponibila": 8671,
+  "tinta90_neeligibila": 4,
+  "ht_eligibile": 54438
  },
  "calibration_note": "Evaluarea reconstruiește probabilitățile din snapshot-ul brut înghețat înaintea meciului și o versiune Platt disponibilă atunci. Rândurile fără o asemenea versiune sunt excluse; brutul original se păstrează. Reconstrucția nu certifică blobul efectiv publicat sau disponibilitatea tuturor datelor istorice. Intră doar rândurile nereprogramate la peste 10 zile.",
  "markets": [
@@ -23,42 +23,42 @@
    "buckets": [
     {
      "range": "50–60%",
-     "n": 510,
-     "hit_pct": 55.1,
-     "wlo_pct": 50.76,
-     "diff_pp": -2.1,
+     "n": 750,
+     "hit_pct": 55.6,
+     "wlo_pct": 52.02,
+     "diff_pp": -1.58,
      "low_sample": false
     },
     {
      "range": "60–70%",
-     "n": 5423,
-     "hit_pct": 66.38,
-     "wlo_pct": 65.12,
-     "diff_pp": -0.08,
+     "n": 7359,
+     "hit_pct": 66.04,
+     "wlo_pct": 64.95,
+     "diff_pp": -0.41,
      "low_sample": false
     },
     {
      "range": "70–80%",
-     "n": 17775,
-     "hit_pct": 76.25,
-     "wlo_pct": 75.62,
-     "diff_pp": 0.71,
+     "n": 24948,
+     "hit_pct": 75.87,
+     "wlo_pct": 75.34,
+     "diff_pp": 0.33,
      "low_sample": false
     },
     {
      "range": "80–90%",
-     "n": 14474,
-     "hit_pct": 84.94,
-     "wlo_pct": 84.35,
-     "diff_pp": 1.03,
+     "n": 20582,
+     "hit_pct": 84.48,
+     "wlo_pct": 83.98,
+     "diff_pp": 0.52,
      "low_sample": false
     },
     {
      "range": "90–100%",
-     "n": 1168,
-     "hit_pct": 93.49,
-     "wlo_pct": 91.93,
-     "diff_pp": 1.64,
+     "n": 1792,
+     "hit_pct": 93.53,
+     "wlo_pct": 92.29,
+     "diff_pp": 1.63,
      "low_sample": false
     }
    ]
@@ -68,42 +68,42 @@
    "buckets": [
     {
      "range": "50–60%",
-     "n": 14639,
-     "hit_pct": 55.97,
-     "wlo_pct": 55.17,
-     "diff_pp": 0.85,
+     "n": 20615,
+     "hit_pct": 55.4,
+     "wlo_pct": 54.72,
+     "diff_pp": 0.3,
      "low_sample": false
     },
     {
      "range": "60–70%",
-     "n": 10609,
-     "hit_pct": 65.95,
-     "wlo_pct": 65.05,
-     "diff_pp": 1.65,
+     "n": 14960,
+     "hit_pct": 65.48,
+     "wlo_pct": 64.72,
+     "diff_pp": 1.15,
      "low_sample": false
     },
     {
      "range": "70–80%",
-     "n": 3002,
-     "hit_pct": 76.02,
-     "wlo_pct": 74.46,
-     "diff_pp": 2.36,
+     "n": 4378,
+     "hit_pct": 75.99,
+     "wlo_pct": 74.71,
+     "diff_pp": 2.31,
      "low_sample": false
     },
     {
      "range": "80–90%",
-     "n": 323,
-     "hit_pct": 87.0,
-     "wlo_pct": 82.89,
+     "n": 491,
+     "hit_pct": 86.97,
+     "wlo_pct": 83.7,
      "diff_pp": 4.49,
      "low_sample": false
     },
     {
      "range": "90–100%",
-     "n": 14,
+     "n": 27,
      "hit_pct": 100.0,
-     "wlo_pct": 78.47,
-     "diff_pp": 7.76,
+     "wlo_pct": 87.54,
+     "diff_pp": 7.34,
      "low_sample": true
     }
    ]
@@ -113,42 +113,42 @@
    "buckets": [
     {
      "range": "50–60%",
-     "n": 2471,
-     "hit_pct": 56.25,
-     "wlo_pct": 54.29,
-     "diff_pp": 2.36,
+     "n": 3652,
+     "hit_pct": 55.56,
+     "wlo_pct": 53.94,
+     "diff_pp": 1.64,
      "low_sample": false
     },
     {
      "range": "60–70%",
-     "n": 498,
-     "hit_pct": 71.29,
-     "wlo_pct": 67.16,
-     "diff_pp": 7.84,
+     "n": 787,
+     "hit_pct": 70.14,
+     "wlo_pct": 66.85,
+     "diff_pp": 6.67,
      "low_sample": false
     },
     {
      "range": "70–80%",
-     "n": 48,
-     "hit_pct": 87.5,
-     "wlo_pct": 75.3,
-     "diff_pp": 13.95,
+     "n": 77,
+     "hit_pct": 84.42,
+     "wlo_pct": 74.71,
+     "diff_pp": 11.08,
      "low_sample": true
     },
     {
      "range": "80–90%",
-     "n": 7,
-     "hit_pct": 85.71,
-     "wlo_pct": 48.69,
-     "diff_pp": 3.52,
+     "n": 15,
+     "hit_pct": 93.33,
+     "wlo_pct": 70.18,
+     "diff_pp": 9.7,
      "low_sample": true
     },
     {
      "range": "90–100%",
-     "n": 2,
+     "n": 4,
      "hit_pct": 100.0,
-     "wlo_pct": 34.24,
-     "diff_pp": 4.97,
+     "wlo_pct": 51.01,
+     "diff_pp": 5.45,
      "low_sample": true
     }
    ]
@@ -158,26 +158,26 @@
    "buckets": [
     {
      "range": "50–60%",
-     "n": 23539,
-     "hit_pct": 55.58,
-     "wlo_pct": 54.95,
-     "diff_pp": 0.79,
+     "n": 33443,
+     "hit_pct": 55.2,
+     "wlo_pct": 54.66,
+     "diff_pp": 0.39,
      "low_sample": false
     },
     {
      "range": "60–70%",
-     "n": 6028,
-     "hit_pct": 64.47,
-     "wlo_pct": 63.25,
-     "diff_pp": 1.62,
+     "n": 8799,
+     "hit_pct": 64.01,
+     "wlo_pct": 63.0,
+     "diff_pp": 1.13,
      "low_sample": false
     },
     {
      "range": "70–80%",
-     "n": 130,
-     "hit_pct": 73.85,
-     "wlo_pct": 65.68,
-     "diff_pp": 2.36,
+     "n": 187,
+     "hit_pct": 71.66,
+     "wlo_pct": 64.81,
+     "diff_pp": 0.14,
      "low_sample": false
     },
     {
@@ -203,42 +203,42 @@
    "buckets": [
     {
      "range": "50–60%",
-     "n": 752,
-     "hit_pct": 55.05,
-     "wlo_pct": 51.48,
-     "diff_pp": -2.77,
+     "n": 1030,
+     "hit_pct": 56.02,
+     "wlo_pct": 52.97,
+     "diff_pp": -1.76,
      "low_sample": false
     },
     {
      "range": "60–70%",
-     "n": 12329,
-     "hit_pct": 66.36,
-     "wlo_pct": 65.52,
-     "diff_pp": -0.16,
+     "n": 16787,
+     "hit_pct": 66.21,
+     "wlo_pct": 65.49,
+     "diff_pp": -0.33,
      "low_sample": false
     },
     {
      "range": "70–80%",
-     "n": 22072,
-     "hit_pct": 75.28,
-     "wlo_pct": 74.71,
-     "diff_pp": 0.74,
+     "n": 30559,
+     "hit_pct": 75.01,
+     "wlo_pct": 74.52,
+     "diff_pp": 0.45,
      "low_sample": false
     },
     {
      "range": "80–90%",
-     "n": 3410,
-     "hit_pct": 83.4,
-     "wlo_pct": 82.12,
-     "diff_pp": 0.86,
+     "n": 4885,
+     "hit_pct": 83.13,
+     "wlo_pct": 82.06,
+     "diff_pp": 0.59,
      "low_sample": false
     },
     {
      "range": "90–100%",
-     "n": 29,
-     "hit_pct": 93.1,
-     "wlo_pct": 78.04,
-     "diff_pp": 1.4,
+     "n": 41,
+     "hit_pct": 95.12,
+     "wlo_pct": 83.86,
+     "diff_pp": 3.14,
      "low_sample": true
     }
    ]
@@ -248,34 +248,34 @@
    "buckets": [
     {
      "range": "50–60%",
-     "n": 2322,
-     "hit_pct": 55.64,
-     "wlo_pct": 53.61,
-     "diff_pp": 2.23,
+     "n": 3288,
+     "hit_pct": 55.23,
+     "wlo_pct": 53.53,
+     "diff_pp": 1.78,
      "low_sample": false
     },
     {
      "range": "60–70%",
-     "n": 218,
-     "hit_pct": 68.35,
-     "wlo_pct": 61.9,
-     "diff_pp": 5.58,
+     "n": 315,
+     "hit_pct": 67.62,
+     "wlo_pct": 62.27,
+     "diff_pp": 4.88,
      "low_sample": false
     },
     {
      "range": "70–80%",
-     "n": 13,
-     "hit_pct": 76.92,
-     "wlo_pct": 49.74,
-     "diff_pp": 4.14,
+     "n": 21,
+     "hit_pct": 80.95,
+     "wlo_pct": 60.0,
+     "diff_pp": 7.11,
      "low_sample": true
     },
     {
      "range": "80–90%",
-     "n": 2,
+     "n": 3,
      "hit_pct": 100.0,
-     "wlo_pct": 34.24,
-     "diff_pp": 13.25,
+     "wlo_pct": 43.85,
+     "diff_pp": 13.86,
      "low_sample": true
     },
     {
