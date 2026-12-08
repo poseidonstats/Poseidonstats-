@@ -1836,10 +1836,62 @@ function editorialText(text, lang) {
       return !leading || /[.!?(>—]$/.test(leading) ? upperFirst(label) : label;
     });
 }
+// Display-only erratum for the frozen Barcelona–Manchester City sample.
+// Match exact original sentences so a revised feed cannot be corrected twice.
+function correctedProCopy(item, lang, text) {
+  if (Number(item.match?.fixture_id) !== 1635626 ||
+      Date.parse(item.match?.match_date) !== Date.UTC(2026, 11, 8, 20)) return text;
+  const changes = {
+    ro: [
+      ["Piața aleasă apare mai des în ambele profiluri decât în restul competiției.", "În faza ligii, fiecare echipă a avut 4 din 5 meciuri cu cel puțin patru goluri."],
+      ["Sezonul curent: 68 din 167 în restul competiției, fără meciurile celor două echipe. Procentul afișat este estimarea modelului POSEIDON.", "Corecție editorială · 8 decembrie 2026. Reper la 90 de minute în faza ligii, etapele 1–5, fără meciurile celor două echipe. Cel puțin patru goluri în 41/80 de meciuri (51,25%). Estimarea afișată de 57% este cu 5,75 puncte procentuale peste reper."],
+      ["Sezonul curent: 91 din 167 în restul competiției, fără meciurile celor două echipe.", "În același lot, ambele echipe au marcat în 46/80 de meciuri (57,5%)."],
+      ["Sezonul curent: 154 din 334 observații echipă–meci în restul competiției.", "În cele 80 de meciuri de referință, o echipă a marcat de cel puțin două ori în 82/160 de observații echipă–meci."],
+      ["Media de referință pentru o echipă în competiție este 1,6 goluri.", "Media a fost de 1,81 goluri pe echipă."],
+    ],
+    en: [
+      ["The selected outcome occurred more often in both team profiles than across the rest of the competition.", "Each team saw four or more goals in 4 of its 5 league phase matches."],
+      ["Current season: 68 of 167 across the competition, excluding both teams' matches. The percentage is the POSEIDON model estimate.", "Editorial correction · 8 December 2026. League phase, matchdays 1–5, excluding both teams’ matches. At 90 minutes, 41/80 matches had at least four goals (51.25%). The displayed 57% estimate is 5.75 percentage points above this benchmark."],
+      ["Current season: 91 of 167 across the competition, excluding both teams' matches.", "Both teams scored in 46/80 matches in the same sample (57.5%)."],
+      ["Current season: 154 of 334 team-match observations in the rest of the competition.", "Across those 80 matches, a team scored twice or more in 82/160 team-match observations."],
+      ["The competition benchmark for a team is 1.6 goals on average.", "Teams averaged 1.81 goals per match."],
+    ],
+    es: [
+      ["El resultado elegido apareció más en los dos perfiles que en el resto de la competición.", "Hubo cuatro goles o más en 4 de los 5 partidos de cada equipo en la fase de liga."],
+      ["Temporada actual: 68 de 167 en el resto de la competición, sin partidos de estos equipos. El porcentaje es la estimación del modelo POSEIDON.", "Corrección editorial · 8 de diciembre de 2026. Fase de liga, jornadas 1–5, sin los partidos de ambos equipos. A los 90 minutos hubo al menos cuatro goles en 41/80 partidos (51,25%). La estimación del 57% supera esa referencia en 5,75 puntos porcentuales."],
+      ["Temporada actual: 91 de 167 en el resto de la competición, sin partidos de estos equipos.", "En la misma muestra, ambos equipos marcaron en 46/80 partidos (57,5%)."],
+      ["Temporada actual: 154 de 334 observaciones equipo-partido en el resto de la competición.", "En esos 80 partidos, un equipo marcó al menos dos goles en 82/160 observaciones por equipo y partido."],
+      ["La referencia en la competición para un equipo es de 1,6 goles de media.", "La media fue de 1,81 goles por equipo."],
+    ],
+    it: [
+      ["L'esito scelto è stato più frequente nei due profili che nel resto della competizione.", "In 4 delle 5 partite di ciascuna squadra nella fase campionato sono stati segnati almeno quattro gol."],
+      ["Stagione in corso: 68 su 167 nel resto della competizione, escluse le partite delle due squadre. La percentuale è la stima del modello POSEIDON.", "Rettifica editoriale · 8 dicembre 2026. Fase campionato, giornate 1–5, escluse le partite delle due squadre. Almeno quattro gol in 41/80 partite nei 90 minuti (51,25%). La stima del 57% supera il riferimento di 5,75 punti percentuali."],
+      ["Stagione in corso: 91 su 167 nel resto della competizione, escluse le partite delle due squadre.", "Nello stesso campione entrambe le squadre hanno segnato in 46/80 partite (57,5%)."],
+      ["Stagione in corso: 154 su 334 osservazioni squadra-partita nel resto della competizione.", "Nelle 80 partite di riferimento una squadra ha segnato almeno due gol in 82/160 osservazioni squadra-partita."],
+      ["Il riferimento medio per una squadra nella competizione è di 1,6 gol.", "La media è stata di 1,81 gol per squadra."],
+    ],
+    fr: [
+      ["L'issue retenue a été plus fréquente dans les deux profils que dans le reste de la compétition.", "Chacune des deux équipes a disputé 4 matches sur 5 avec au moins quatre buts en phase de ligue."],
+      ["Saison en cours : 68 sur 167 dans le reste de la compétition, hors matches des deux équipes. Le pourcentage indique l'estimation du modèle POSEIDON.", "Correction éditoriale · 8 décembre 2026. Phase de ligue, journées 1 à 5, hors matches des deux équipes. Au moins quatre buts en 90 minutes dans 41/80 matches (51,25%). L’estimation affichée de 57% dépasse ce repère de 5,75 points de pourcentage."],
+      ["Saison en cours : 91 sur 167 dans le reste de la compétition, hors matches des deux équipes.", "Sur ce même échantillon, les deux équipes ont marqué dans 46/80 matches (57,5%)."],
+      ["Saison en cours : 154 sur 334 observations équipe-match dans le reste de la compétition.", "Sur ces 80 matches, une équipe a marqué au moins deux buts dans 82/160 observations équipe-match."],
+      ["La référence moyenne pour une équipe dans la compétition est de 1,6 buts.", "La moyenne était de 1,81 but par équipe."],
+    ],
+    id: [
+      ["Hasil pilihan lebih sering terjadi pada profil kedua tim daripada di laga lain dalam kompetisi.", "Dalam 4 dari 5 laga masing-masing tim di fase liga, tercipta setidaknya empat gol."],
+      ["Musim berjalan: 68 dari 167 laga dalam kompetisi, di luar laga kedua tim. Persentase merupakan estimasi model POSEIDON.", "Koreksi editorial · 8 Desember 2026. Fase liga, pekan 1–5, tanpa laga kedua tim ini. Dalam 90 menit, 41/80 laga menghasilkan setidaknya empat gol (51,25%). Estimasi 57% lebih tinggi 5,75 poin persentase dari angka acuan."],
+      ["Musim berjalan: 91 dari 167 laga dalam kompetisi, di luar laga kedua tim.", "Pada sampel yang sama, kedua tim mencetak gol dalam 46/80 laga (57,5%)."],
+      ["Musim berjalan: 154 dari 334 pengamatan tim-laga dalam laga lain di kompetisi.", "Dalam 80 laga tersebut, satu tim mencetak minimal dua gol pada 82/160 pengamatan tim per laga."],
+      ["Acuan rata-rata per tim dalam kompetisi adalah 1,6 gol.", "Rata-rata gol per tim adalah 1,81."],
+    ],
+  }[lang];
+  if (!Array.isArray(changes) || !changes.every(([before]) => text.includes(before))) return text;
+  return changes.reduce((value, [before, after]) => value.replace(before, after), text);
+}
 function proAnalysisText(item, language) {
   for (const lang of [language, "en", "ro"]) {
     const text = lang === "ro" ? item.analysis : item["analysis_" + lang];
-    if (typeof text === "string" && text.trim()) return { text: editorialText(text, lang), lang };
+    if (typeof text === "string" && text.trim()) return { text: editorialText(correctedProCopy(item, lang, text), lang), lang };
   }
   return { text: "", lang: "ro" };
 }
