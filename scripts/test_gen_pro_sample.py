@@ -283,3 +283,43 @@ def test_daily_archive_can_refresh_the_locked_list_during_sample_confirmation_ou
     assert preview in updated
     assert "Analiza – Membrilor" in updated
     assert "Mostra – Publică" not in updated
+
+
+def test_public_editorial_projection_requires_every_public_field(tmp_path, monkeypatch):
+    import copy
+    import json
+
+    day = "2026-12-08"
+    match = dict(fixture_id=12, date=day, match_date=day + "T20:00:00Z",
+                 country="World", league="Cup", home="A", away="B")
+    pick = dict(rol="principal", key="over25", piata="Peste 2,5", p=0.56)
+    proof = dict(prediction_id="sample", generated_at_utc=day + "T04:30:00Z",
+                 inputs_captured_at_utc=day + "T04:00:00Z", original_kickoff_utc=match["match_date"])
+    public = dict(match=match, analysis=TEXT, provenance={
+        **proof, "inputs": {"selection_mode": "context", "picks": [pick]}})
+    original = copy.deepcopy(public)
+    original["match"]["xg_home"] = 1.55
+    original["provenance"]["inputs"]["picks"][0]["context"] = {"private": True}
+    archive = tmp_path / (day + ".json")
+    archive.write_text(json.dumps({"items": [original]}))
+    monkeypatch.setattr(G, "ARHIVA", tmp_path)
+    monkeypatch.setattr(G, "_public_sample", lambda _: public)
+    item, _ = G._incarca(day)
+    assert item is not None and item["_public_site_delivery"] is None
+    for key_path, value in [
+        (("match", "away"), "C"), (("match", "date"), None),
+        (("provenance", "prediction_id"), "another"),
+        (("provenance", "inputs", "picks", 0, "p"), 0.57),
+        (("provenance", "inputs", "picks"), []),
+        (("provenance", "inputs", "other"), "extra"), (("analysis",), "changed"),
+    ]:
+        bad = copy.deepcopy(public)
+        node = bad
+        for key in key_path[:-1]:
+            node = node[key]
+        if value is None:
+            del node[key_path[-1]]
+        else:
+            node[key_path[-1]] = value
+        monkeypatch.setattr(G, "_public_sample", lambda _: bad)
+        assert G._incarca(day) == (None, "")

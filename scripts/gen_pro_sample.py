@@ -840,6 +840,38 @@ def _site_delivery(item: dict, receipt: dict) -> str | None:
     ).isoformat()
 
 
+def _same_public_identity(item: dict, public: dict) -> bool:
+    """Compare either the legacy pair or the exact publicEditorial projection.
+
+    Never use a subset chosen by the response. Receipt and archive verification
+    still operate on the full original, including the private inputs.
+    """
+    match, proof = item.get("match"), item.get("provenance")
+    actual = (public.get("match"), public.get("provenance"))
+    if actual == (match, proof):
+        return True
+    if not isinstance(match, dict) or not isinstance(proof, dict):
+        return False
+
+    def scalars(source, keys):
+        return {key: source[key] for key in keys if type(source.get(key)) in (str, int, float, bool)}
+
+    expected_match = scalars(match, ("fixture_id", "match_date", "date", "country", "league", "home", "away"))
+    expected_proof = scalars(proof, ("prediction_id", "generated_at_utc", "inputs_captured_at_utc", "original_kickoff_utc"))
+    if len(expected_match) != 7 or len(expected_proof) != 4:
+        return False
+    inputs = proof.get("inputs")
+    if isinstance(inputs, dict):
+        exposed = scalars(inputs, ("selection_mode",))
+        if isinstance(inputs.get("picks"), list):
+            picks = inputs["picks"][:3]
+            if not all(isinstance(pick, dict) for pick in picks):
+                return False
+            exposed["picks"] = [scalars(pick, ("rol", "key", "piata", "p")) for pick in picks]
+        expected_proof["inputs"] = exposed
+    return actual == (expected_match, expected_proof)
+
+
 def _incarca(zi: str):
     f = ARHIVA / f"{zi}.json"
     if not f.exists():
@@ -855,7 +887,7 @@ def _incarca(zi: str):
     item = matching[0]
     # Worker-ul poate serializa 2.0 ca 2 și poate publica proiecția editorială.
     # Verificăm identitatea și proveniența exact, inclusiv pentru copia publică proiectată.
-    if not public or any(item.get(key) != public.get(key) for key in ("match", "provenance")):
+    if not public or not _same_public_identity(item, public):
         return None, ""
     text_keys = {lang: "analysis" if lang == "ro" else f"analysis_{lang}" for lang in TOTAL_MARKET}
     canonical_text = {lang: item.get(key) for lang, key in text_keys.items()}
