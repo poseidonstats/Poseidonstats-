@@ -20,7 +20,7 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from editorial_copy import editorial_text, public_analysis_text
+from editorial_copy import corrected_sample_text, editorial_text, public_analysis_text
 import public_match_pages as public_pages
 import provenienta_pro as PP  # noqa: E402
 
@@ -441,7 +441,11 @@ def html_card(
 ) -> str:
     """Arată selecția și analiza publică a aceluiași meci, inclusiv în mostra statică."""
     m = item["match"]
-    p = parseaza(item["analysis"])
+
+    def sections_for(lang, text):
+        return parseaza(corrected_sample_text(m.get("fixture_id"), m.get("match_date"), lang, text))
+
+    p = sections_for("ro", item["analysis"])
     principal = _principal(item, p["picks"])
     contextual = contextual_pro(item)
     published = bool(item.get("_public_site_delivery"))
@@ -595,7 +599,7 @@ def html_card(
         "id",
     ):  # 14 oct 2026: + fr, + id (traduce_analize.py)
         text = item.get(f"analysis_{cod}") or ""
-        pt = parseaza(text)
+        pt = sections_for(cod, text)
         if pt["verdict"] and (contextual or pt["picks"]):
             variante.append(f'<div data-lang="{cod}" hidden>\n{_corp(pt, cod)}\n</div>')
     corp = (
@@ -896,7 +900,14 @@ def _incarca(zi: str):
         lang: public_analysis_text(text, lang) if isinstance(text, str) else text
         for lang, text in canonical_text.items()
     }
-    if public_text != canonical_text and public_text != projected_text:
+    from featured_pro import corrected_public_item
+
+    corrected_item = corrected_public_item(item)
+    corrected_projection = {
+        lang: public_analysis_text(corrected_item[key], lang) if isinstance(corrected_item.get(key), str) else None
+        for lang, key in text_keys.items()
+    }
+    if public_text not in (canonical_text, projected_text, corrected_projection):
         return None, ""
     try:
         receipt = PP.citeste_livrari(f)

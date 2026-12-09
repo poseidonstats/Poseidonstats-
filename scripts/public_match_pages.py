@@ -10,7 +10,7 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from editorial_copy import editorial_text, public_analysis_text
+from editorial_copy import corrected_sample_text, editorial_text, public_analysis_text
 
 BASE = "https://poseidonstats.com"
 REGISTRY = "data/public-pro-samples.json"
@@ -226,7 +226,8 @@ def render_page(record, lang, text, published, result="", cutoff=None):
     from gen_pro_sample import parseaza, _inline
     labels = COPY[lang]
     # All prose is the public editorial projection. Never serialize the member payload.
-    sections = parseaza(public_analysis_text(text, lang))
+    projected = public_analysis_text(text, lang)
+    sections = parseaza(corrected_sample_text(record["fixture_id"], record["match_date"], lang, projected))
     escape = html.escape
     title = f"{record['home_team']} – {record['away_team']}"
     fid = record["fixture_id"]
@@ -267,6 +268,8 @@ def render_page(record, lang, text, published, result="", cutoff=None):
             period = ""
             if key == "model" and cutoff:
                 label = SEASON_CUTOFF[lang].format(day=local_day(cutoff.astimezone(zone), lang))
+                if record["fixture_id"] == 1635610 and "43/89" in content:
+                    label = f"{local_day(date(2026, 9, 8), lang)} – {local_day(date(2026, 12, 8), lang)}"
                 period = f'<p class="period">{label}</p>'
             body.append(f"<section><h2>{heading}</h2><p>{para(content)}</p>{period}</section>")
     return f"""<!doctype html>

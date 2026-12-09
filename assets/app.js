@@ -5,7 +5,7 @@ const CALIB_URL = "data/calibration.json";
 const FORWARD_URL = "data/forward.json";
 const HISTORY_URL = "data/history.json";
 const SCORECARD_URL = "data/scorecard.json";
-const I18N_URL = "assets/i18n.json?release=20261207-vip";
+const I18N_URL = "assets/i18n.json?release=20261209-ucl";
 
 // Scorecard skill per piață (din backtest OOS), folosit pentru contextul piețelor.
 let SCORECARD = {};                       // key -> card (label, tier, threshold, skill_stars, lift_pp, hit)
@@ -1764,11 +1764,11 @@ let PRO_REPORT_LOAD;
 function loadProReport() {
   if (window.PoseidonProReport) return Promise.resolve(window.PoseidonProReport);
   if (PRO_REPORT_LOAD) return PRO_REPORT_LOAD;
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "assets/pro-report.css?release=20261207-vip"; document.head.appendChild(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "assets/pro-report.css?release=20261209-ucl"; document.head.appendChild(css);
   PRO_REPORT_LOAD = new Promise((resolve,reject) => {
-    const script = document.createElement("script"); script.id = "pro-report-script"; script.src = "assets/pro-context.js?release=20261207-vip";
+    const script = document.createElement("script"); script.id = "pro-report-script"; script.src = "assets/pro-context.js?release=20261209-ucl";
     script.onload = script.onerror = () => {
-      const report = document.createElement("script"); report.src = "assets/pro-report.js?release=20261207-vip";
+      const report = document.createElement("script"); report.src = "assets/pro-report.js?release=20261209-ucl";
       report.onload = () => resolve(window.PoseidonProReport);
       report.onerror = () => { PRO_REPORT_LOAD = null; css.remove(); script.remove(); report.remove(); reject(new Error("Pro report unavailable")); };
       document.head.appendChild(report);
@@ -1836,9 +1836,24 @@ function editorialText(text, lang) {
       return !leading || /[.!?(>—]$/.test(leading) ? upperFirst(label) : label;
     });
 }
-// Display-only erratum for the frozen Barcelona–Manchester City sample.
-// Match exact original sentences so a revised feed cannot be corrected twice.
+// Editorial errata apply only to the original wording of the specified fixture.
 function correctedProCopy(item, lang, text) {
+  if (Number(item.match?.fixture_id) === 1635610 &&
+      Date.parse(item.match?.match_date) === Date.UTC(2026, 11, 9, 20)) {
+    const words = typeof I18N === "undefined" ? null : I18N?.[lang];
+    const get = key => words?.["sampleCorrection.1635610." + key];
+    if (get("oldVerdict") && get("oldBenchmark") &&
+        text.includes(get("oldVerdict")) && text.includes(get("oldBenchmark"))) {
+      return text.replace(get("oldVerdict"), get("verdict")).replace(get("oldBenchmark"), get("benchmark"));
+    }
+    // A cached private report can outlive the language dictionary. In this case
+    // show the verified numerical reference only for the original benchmark line.
+    if (!get("oldBenchmark")) {
+      return text.replace(/^(🧮 [^\n]+?\*\* )[^\n]*?\b84 (?:din|of|de|su|sur|dari) 176\b[^\n]*$/mu,
+        "$1UEFA Champions League · 43/89");
+    }
+    return text;
+  }
   if (Number(item.match?.fixture_id) !== 1635626 ||
       Date.parse(item.match?.match_date) !== Date.UTC(2026, 11, 8, 20)) return text;
   const changes = {

@@ -116,6 +116,22 @@ def on_day(match, day):
         return False
 
 
+def corrected_public_item(item):
+    """Apply the approved editorial correction to a copy of the selected sample."""
+    from editorial_copy import corrected_sample_text
+
+    match = item["match"]
+    changes = {}
+    for lang in ("ro", "en", "es", "it", "fr", "id"):
+        field = "analysis" if lang == "ro" else f"analysis_{lang}"
+        original = item.get(field)
+        if isinstance(original, str):
+            corrected = corrected_sample_text(match.get("fixture_id"), match.get("match_date"), lang, original)
+            if corrected != original:
+                changes[field] = corrected
+    return {**item, **changes} if changes else item
+
+
 def edition_for(day):
     """Select one documented pre-match report; other reports contribute only match identities."""
     import json
@@ -171,7 +187,7 @@ def edition_for(day):
                 candidates.append((priority(match, row[0] if row else ""), item))
     if candidates:
         _, selected = max(candidates, key=lambda candidate: candidate[0])
-        data["item"] = selected
+        data["item"] = corrected_public_item(selected)
         fields = ("fixture_id", "home", "away", "country", "league", "date")
         data["altele"] = [
             {field: item["match"][field] for field in fields if field in item["match"]}
