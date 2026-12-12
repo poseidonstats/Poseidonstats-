@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T04:10:05+00:00",
+ "generated_at": "2026-12-12T06:15:11+00:00",
  "days": [
   {
    "date": "2026-12-12",
@@ -13,16 +13,16 @@
      "home": "1. FC Köln",
      "away": "RB Leipzig",
      "calibrated_lg": true,
-     "snapshot": "prima",
+     "snapshot": "dayof",
      "picks": [
       {
        "market": "Over 1.5",
-       "prob": 88,
+       "prob": 87,
        "outcome": "PENDING"
       },
       {
        "market": "Over 2.5",
-       "prob": 71,
+       "prob": 70,
        "outcome": "PENDING"
       }
      ],
@@ -39,7 +39,7 @@
      "home": "FC Zurich",
      "away": "Grasshoppers",
      "calibrated_lg": true,
-     "snapshot": "prima",
+     "snapshot": "dayof",
      "picks": [
       {
        "market": "Over 1.5",
@@ -65,11 +65,11 @@
      "home": "Borussia Monchengladbach",
      "away": "Eintracht Frankfurt",
      "calibrated_lg": true,
-     "snapshot": "prima",
+     "snapshot": "dayof",
      "picks": [
       {
        "market": "Over 1.5",
-       "prob": 88,
+       "prob": 87,
        "outcome": "PENDING"
       },
       {
@@ -91,11 +91,11 @@
      "home": "Rapid Vienna",
      "away": "Ried",
      "calibrated_lg": true,
-     "snapshot": "prima",
+     "snapshot": "dayof",
      "picks": [
       {
        "market": "Over 1.5",
-       "prob": 85,
+       "prob": 86,
        "outcome": "PENDING"
       },
       {
@@ -105,7 +105,7 @@
       },
       {
        "market": "Over 2.5",
-       "prob": 66,
+       "prob": 67,
        "outcome": "PENDING"
       }
      ],
@@ -122,7 +122,7 @@
      "home": "BSC Young Boys",
      "away": "Lausanne",
      "calibrated_lg": true,
-     "snapshot": "prima",
+     "snapshot": "dayof",
      "picks": [
       {
        "market": "Over 1.5",
@@ -131,7 +131,7 @@
       },
       {
        "market": "Over 2.5",
-       "prob": 69,
+       "prob": 70,
        "outcome": "PENDING"
       }
      ],
@@ -146,7 +146,7 @@
     "wins": 0,
     "losses": 0,
     "pending": 11,
-    "locked_pending": 1098
+    "locked_pending": 1113
    }
   },
   {
@@ -1638,98 +1638,98 @@
    "key": "1x2_home",
    "name": "1 (Home)",
    "threshold": 0.65,
-   "n": 3226,
-   "wins": 2367,
-   "losses": 859,
+   "n": 3229,
+   "wins": 2369,
+   "losses": 860,
    "hit_pct": 73.4,
    "wlo_pct": 71.8,
    "tier": "ROBUST",
    "base_rate_pct": 44.2,
-   "base_n": 49023,
+   "base_n": 49089,
    "lift_pp": 29.2
   },
   {
    "key": "dc_1x",
    "name": "1X",
    "threshold": 0.8,
-   "n": 7061,
-   "wins": 6010,
-   "losses": 1051,
+   "n": 7068,
+   "wins": 6016,
+   "losses": 1052,
    "hit_pct": 85.1,
    "wlo_pct": 84.3,
    "tier": "STRONG ROBUST",
    "base_rate_pct": 67.7,
-   "base_n": 49023,
+   "base_n": 49089,
    "lift_pp": 17.4
   },
   {
    "key": "dc_x2",
    "name": "X2",
    "threshold": 0.8,
-   "n": 1287,
-   "wins": 1109,
+   "n": 1289,
+   "wins": 1111,
    "losses": 178,
    "hit_pct": 86.2,
    "wlo_pct": 84.2,
    "tier": "STRONG ROBUST",
    "base_rate_pct": 55.8,
-   "base_n": 49023,
-   "lift_pp": 30.3
+   "base_n": 49089,
+   "lift_pp": 30.4
   },
   {
    "key": "over_1_5",
    "name": "Over 1.5",
    "threshold": 0.75,
-   "n": 31450,
-   "wins": 25778,
-   "losses": 5672,
+   "n": 31499,
+   "wins": 25821,
+   "losses": 5678,
    "hit_pct": 82.0,
    "wlo_pct": 81.5,
    "tier": "STRONG ROBUST",
    "base_rate_pct": 77.5,
-   "base_n": 49023,
+   "base_n": 49089,
    "lift_pp": 4.5
   },
   {
    "key": "over_2_5",
    "name": "Over 2.5",
    "threshold": 0.65,
-   "n": 8561,
-   "wins": 6160,
-   "losses": 2401,
+   "n": 8581,
+   "wins": 6178,
+   "losses": 2403,
    "hit_pct": 72.0,
    "wlo_pct": 71.0,
    "tier": "ROBUST",
    "base_rate_pct": 55.9,
-   "base_n": 49023,
-   "lift_pp": 16.0
+   "base_n": 49089,
+   "lift_pp": 16.1
   },
   {
    "key": "under_3_5",
    "name": "Under 3.5",
    "threshold": 0.7,
-   "n": 17890,
-   "wins": 13555,
-   "losses": 4335,
-   "hit_pct": 75.8,
+   "n": 17907,
+   "wins": 13564,
+   "losses": 4343,
+   "hit_pct": 75.7,
    "wlo_pct": 75.1,
    "tier": "STRONG ROBUST",
    "base_rate_pct": 65.4,
-   "base_n": 49023,
+   "base_n": 49089,
    "lift_pp": 10.4
   }
  ],
  "integritate": {
-  "total": 70293,
-  "pastrate": 56062,
-  "nerezolvate": 5202,
+  "total": 70467,
+  "pastrate": 56138,
+  "nerezolvate": 5305,
   "inghetate_dupa_start": 353,
   "reprogramate_peste_prag": 0,
   "recalibrare_indisponibila": 8671,
-  "tinta90_neeligibila": 5,
-  "ht_eligibile": 55107
+  "tinta90_neeligibila": 0,
+  "ht_eligibile": 55181
  },
- "note": "Cohortă calibrată eligibilă N=49023. Probabilitatea este reconstruită din snapshot-ul brut înghețat și versiunea Platt arhivată disponibilă la acel moment; cazurile cu disponibilitate necunoscută sunt excluse. Aceasta nu certifică blobul efectiv servit sau toate intrările istorice. Regulile de selecție sunt cele din scorecard; FT folosește ținta90 verificată; HT are eligibilitate și N separate. Baza este frecvența evenimentului în cohorta evaluată, iar lift = hit − bază.",
+ "note": "Cohortă calibrată eligibilă N=49089. Probabilitatea este reconstruită din snapshot-ul brut înghețat și versiunea Platt arhivată disponibilă la acel moment; cazurile cu disponibilitate necunoscută sunt excluse. Aceasta nu certifică blobul efectiv servit sau toate intrările istorice. Regulile de selecție sunt cele din scorecard; FT folosește ținta90 verificată; HT are eligibilitate și N separate. Baza este frecvența evenimentului în cohorta evaluată, iar lift = hit − bază.",
  "recent_journal": {
   "schema": 1,
   "from": "2026-12-02",
