@@ -126,7 +126,7 @@ test("both promotions start hidden, link to the existing Pro checkout and provid
   assert.doesNotMatch(catalogue.match(/<article class="conversion-plan conversion-plan-basic"[\s\S]*?<\/article>/)[0], /data-pro-membership-promo/);
   for (const locale of ["ro", "en", "es", "it", "fr", "id"]) {
     assert.equal(home.split(`data-promo-locale="${locale}"`).length - 1, 2);
-    for (const key of ["price", "code", "dec85End"]) assert.ok(dictionary[locale][`proPromo.${key}`]);
+    for (const key of ["price", "code", "dec85End", "autoRenew"]) assert.ok(dictionary[locale][`proPromo.${key}`]);
   }
 });
 
@@ -151,6 +151,7 @@ test("standalone and dynamically added price labels change language and return t
   for (const lang of locales) {
     page.setLanguage(lang);
     assert.match(price.textContent, /PRODEC85/);
+    assert.ok(price.textContent.includes(JSON.parse(readFileSync(new URL("../assets/i18n.json",import.meta.url),"utf8"))[lang]["proPromo.autoRenew"]));
     assert.match(price.textContent, /3/);
     assert.match(price.textContent, /20/);
     sale.add(price.textContent);

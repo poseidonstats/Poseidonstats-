@@ -295,7 +295,7 @@ def render_page(record, lang, text, published, result="", cutoff=None):
 <meta property="og:type" content="article"><meta property="og:locale" content="{LOCALES[lang]}"><meta property="article:published_time" content="{escape(published)}"><meta property="og:url" content="{canonical}"><meta property="og:title" content="{escape(title)} · {labels[0]}">
 <meta property="og:description" content="{escape(description)}"><meta property="og:image" content="{BASE}/analize/meci/{fid}/social.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{escape(title)} · {escape(record['league'])}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../../assets/icon-192.png"><link rel="stylesheet" href="../../../assets/sample-match.css?v=20261207-vip">
-<script src="../../../assets/pro-membership-promo.js?v=20261215-pro" defer></script>
+<script src="../../../assets/pro-membership-promo.js?v=20261215-renew" defer></script>
 <script data-goatcounter="https://poseidonstats.goatcounter.com/count" data-goatcounter-settings='{{"no_onload":true,"no_events":true}}' async src="https://gc.zgo.at/count.js"></script>
 <script defer src="../../../assets/conversion.js"></script></head><body>
 <header><div class="top"><a class="brand" href="../../../index.html?lang={lang}"><img src="../../../assets/icon-192.png" width="32" height="32" alt=""> POSEIDON<b>STATS</b></a><details><summary>{LANG_NAMES[lang]}</summary><nav>{choices}</nav></details></div></header>
