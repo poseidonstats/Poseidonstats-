@@ -19,12 +19,12 @@ LOCALES = {"ro": "ro_RO", "en": "en_GB", "es": "es_ES", "it": "it_IT", "fr": "fr
 LANG_NAMES = {"ro": "Română", "en": "English", "es": "Español", "it": "Italiano", "fr": "Français", "id": "Indonesia"}
 # Page title, selection, context, comparison, caveats, publication, archive, CTA, terms.
 COPY = {
-    "ro": ("Analiză Pro gratuită", "Selecția editorială", "Contextul meciului", "Comparația cu restul ligii", "Ce merită urmărit", "Publicată", "Vezi meciul în arhivă", "Vezi abonamentul Pro", "20 USD/lună pe site · plată prin Patreon", "Informativ · 18+"),
-    "en": ("Free Pro match analysis", "Editorial selection", "Match context", "Comparison with the rest of the league", "What to watch", "Published", "View the match in the archive", "Explore Pro membership", "US$20/month on the website · payment via Patreon", "For information · 18+"),
-    "es": ("Análisis Pro gratuito", "Selección editorial", "Contexto del partido", "Comparación con el resto de la liga", "Qué observar", "Publicado", "Ver el partido en el archivo", "Ver la suscripción Pro", "20 USD/mes en la web · pago a través de Patreon", "Informativo · 18+"),
-    "it": ("Analisi Pro gratuita", "Scelta editoriale", "Contesto della partita", "Confronto con il resto del campionato", "Da osservare", "Pubblicata", "Vedi la partita in archivio", "Scopri l’abbonamento Pro", "20 USD/mese sul sito · pagamento tramite Patreon", "A scopo informativo · 18+"),
-    "fr": ("Analyse Pro gratuite", "Sélection éditoriale", "Contexte du match", "Comparaison avec le reste du championnat", "Points à surveiller", "Publiée", "Voir le match dans les archives", "Découvrir l’abonnement Pro", "20 USD/mois sur le site · paiement via Patreon", "À titre informatif · 18+"),
-    "id": ("Analisis Pro gratis", "Pilihan editorial", "Konteks pertandingan", "Perbandingan dengan tim lain di liga", "Hal yang perlu diperhatikan", "Diterbitkan", "Lihat pertandingan di arsip", "Lihat langganan Pro", "20 USD/bulan di situs · pembayaran melalui Patreon", "Untuk informasi · 18+"),
+    "ro": ("Analiză Pro gratuită", "Selecția editorială", "Contextul meciului", "Comparația cu restul ligii", "Ce merită urmărit", "Publicată", "Vezi meciul în arhivă", "Abonează-te la Pro", "20 USD/lună pe site · plată prin Patreon", "Informativ · 18+"),
+    "en": ("Free Pro match analysis", "Editorial selection", "Match context", "Comparison with the rest of the league", "What to watch", "Published", "View the match in the archive", "Subscribe to Pro", "US$20/month on the website · payment via Patreon", "For information · 18+"),
+    "es": ("Análisis Pro gratuito", "Selección editorial", "Contexto del partido", "Comparación con el resto de la liga", "Qué observar", "Publicado", "Ver el partido en el archivo", "Suscríbete a Pro", "20 USD/mes en la web · pago a través de Patreon", "Informativo · 18+"),
+    "it": ("Analisi Pro gratuita", "Scelta editoriale", "Contesto della partita", "Confronto con il resto del campionato", "Da osservare", "Pubblicata", "Vedi la partita in archivio", "Abbonati a Pro", "20 USD/mese sul sito · pagamento tramite Patreon", "A scopo informativo · 18+"),
+    "fr": ("Analyse Pro gratuite", "Sélection éditoriale", "Contexte du match", "Comparaison avec le reste du championnat", "Points à surveiller", "Publiée", "Voir le match dans les archives", "S’abonner à Pro", "20 USD/mois sur le site · paiement via Patreon", "À titre informatif · 18+"),
+    "id": ("Analisis Pro gratis", "Pilihan editorial", "Konteks pertandingan", "Perbandingan dengan tim lain di liga", "Hal yang perlu diperhatikan", "Diterbitkan", "Lihat pertandingan di arsip", "Berlangganan Pro", "20 USD/bulan di situs · pembayaran melalui Patreon", "Untuk informasi · 18+"),
 }
 MONTHS = {
     "ro": "ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie",
@@ -287,7 +287,7 @@ def render_page(record, lang, text, published, result="", cutoff=None):
 <div class="sample-sheet"><div class="pick"><h2>{labels[1]}{' · 90 min' if summary else ''}</h2><p class="verdict">{headline}</p>
 <p class="published">{labels[5]} <time datetime="{escape(published)}">{public_time:%d.%m.%Y · %H:%M %Z}</time></p>
 </div><div class="sample-copy">{overview}
-<details class="sample-detail"><summary>{SHEET[lang][0]}</summary>{''.join(picks)}{''.join(body)}</details>
+<details class="sample-detail" open><summary>{SHEET[lang][0]}</summary>{''.join(picks)}{''.join(body)}</details>
 </div></div>{result or ARCHIVE_SLOT}
 </article><footer><a class="cta" data-conversion="plan-intent" data-conversion-source="sample" data-conversion-tier="pro" href="../../../meciuri.html?lang={lang}#abonament-pro">{labels[7]} →</a><p><poseidon-patreon-price>{labels[8]}</poseidon-patreon-price></p></footer>
 <p class="footnote">{labels[9]}</p></main></body></html>"""

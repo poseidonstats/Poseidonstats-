@@ -135,7 +135,7 @@ def test_short_sample_keeps_alternative_out_of_headline(tmp_path):
 👁️ **De urmărit:** Eșantion mic."""
     pages.write_sample(tmp_path, '2026-11-29', item)
     page = (tmp_path / pages.sample_path(91,'ro')).read_text()
-    top, rest = page.split('<details class="sample-detail">')
+    top, rest = page.split('<details class="sample-detail" open>')
     assert '39%' not in top and '39%' in rest
     assert '1–0' in top and top.count('<meter') == 3 and '68 din 122' in top
     assert 'paid-sentinel' not in page and page.count(pages.ARCHIVE_SLOT)==1

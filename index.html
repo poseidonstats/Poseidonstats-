@@ -102,6 +102,16 @@
 })();
 </script>
 <style>
+#free-pro-example {margin:12px 0;padding:14px 16px;border:1px solid #495569;border-left:3px solid #e8c88e;border-radius:12px;background:#102234;color:#f5f8fb;overflow-wrap:anywhere}
+#free-pro-example small {color:#ebcb93;font-weight:650;font-size:.81rem}
+#free-pro-example strong {display:block;margin:5px 0;font-size:1.12rem;line-height:1.25}
+#free-pro-example p {margin:0 0 10px;color:#c5d5e4;font-size:.9rem;line-height:1.4}
+#free-pro-example a {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 14px;background:#efd097;color:#102031;font-weight:700;border-radius:9px;text-decoration:none}
+#free-pro-example[hidden],body:has([data-account-state="pro"]) #free-pro-example,
+#dashboard:has(#pro-filter-sample:not([hidden]) > #public-pro-demo:not([hidden])) #free-pro-example,
+#dashboard:has(#team-query:not(:placeholder-shown)) #free-pro-example,
+#dashboard:has(#free-fixtures[aria-pressed=true],#elapsed-fixtures[aria-pressed=true]) #free-pro-example {display:none}
+
 .visitor-home .home-download-row {
   display: flex;
   flex-wrap: wrap;
@@ -158,6 +168,12 @@
       </label>
       <div class="filters"><button id="all-fixtures" type="button" aria-pressed="true" data-i18n="today.all">Toate</button><button id="free-fixtures" type="button" aria-pressed="false" data-i18n="matchlist.free">Gratuit</button><button id="pro-fixtures" type="button" aria-pressed="false" aria-controls="pro-filter-sample day-fixtures">Analize Pro</button><button id="elapsed-fixtures" type="button" aria-pressed="false" aria-controls="day-fixtures">Începute / Terminate</button></div>
     </div>
+    <aside id="free-pro-example" data-conversion-view="sample" data-conversion-source="dashboard" hidden>
+      <small></small>
+      <strong></strong>
+      <p></p>
+      <a data-conversion="sample" data-conversion-source="dashboard"></a>
+    </aside>
     <p data-edition-status role="status" data-i18n="loading">Se încarcă…</p>
     <div id="pro-filter-sample" hidden>
       <section id="public-pro-demo" class="visitor-sample" data-visitor-sample data-conversion-view="sample" data-conversion-source="dashboard" hidden>
@@ -363,5 +379,6 @@
 <script src="assets/app.js?release=20261209-ucl"></script>
 <script src="assets/public-editorial-b.js?release=20261209-ucl"></script>
 <script src="assets/home-fixtures.js?release=20261209-ucl"></script>
+<script src="assets/free-pro-example.js?v=20261215"></script>
 </body>
 </html>
