@@ -6,8 +6,12 @@ import subprocess
 import sys
 import tempfile
 from datetime import date, datetime
+from hashlib import sha256
 from pathlib import Path
 
+from featured_pro import COMPETITIONS, on_day
+from gen_pro_sample import ARHIVA, PP, _site_delivery
+from home_prematch import EXCLUDED
 from make_public_predictions import FREE_KEYS, LOCKED_KEYS, N_FREE, OUTCOMES, local_day
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,6 +32,30 @@ def ids(rows):
     require(all(type(v) is int and v > 0 for v in values), "Invalid fixture ID")
     require(len(values) == len(set(values)), "Duplicate fixture ID")
     return set(values)
+
+
+def verify_no_featured_competition(day, published, schedule):
+    """Allow a sample-less Pro edition only when every delivered fixture is outside the showcase."""
+    path = ARHIVA / f"{day}.json"
+    raw = path.read_bytes()
+    archive = json.loads(raw)
+    require(archive["date"] == day.isoformat() and archive.get("reteta") == "fisa" and
+            not any(archive.get(flag) for flag in EXCLUDED),
+            "Unverified original Pro edition")
+    items = archive["items"]
+    require(ids([item["match"] for item in items]) == set(published) and archive["count"] == len(items),
+            "Original Pro index mismatch")
+    receipt = PP.citeste_livrari(path)
+    require(receipt.get("archive_sha256") == sha256(raw).hexdigest(), "Missing original Pro delivery receipt")
+    by_id = {row["fixture_id"]: row for row in schedule}
+    for item in items:
+        match = item["match"]
+        fixture = by_id[match["fixture_id"]]
+        competition = (match["country"], match["league"])
+        require(on_day(match, day) and all(isinstance(s, str) and s.strip() for s in competition)
+                and competition == (fixture["country"], fixture["league"]), "Unverified Pro competition")
+        require(competition not in COMPETITIONS, "Public example missing for a featured competition")
+        require(_site_delivery(item, receipt), "Missing verified site delivery")
 
 
 def build(root, day):
@@ -55,7 +83,9 @@ def build(root, day):
     published = index["pro_fixtures"]
     require(index["day"] == day and len(published) == len(set(published)) and set(published) <= scheduled, "Editorial index incomplete or from another edition")
     samples = [s for s in read(data / "public-pro-samples.json")["samples"] if s["day"] == day]
-    require(len(samples) == (1 if published else 0), "Public example unavailable or ambiguous")
+    require(len(samples) <= (1 if published else 0), "Public example unavailable or ambiguous")
+    if published and not samples:
+        verify_no_featured_competition(edition, published, schedule)
     for sample in samples:
         require(sample["fixture_id"] in published and set(sample) <= {"day", "fixture_id", "home_team", "away_team", "country", "league", "match_date", "languages"}, "Sample is not in this edition")
         require(set(sample["languages"]) == {"ro", "en", "es", "fr", "it", "id"}, "Missing sample translations")
@@ -78,6 +108,9 @@ def build(root, day):
 
 def promote(root, day, verifier):
     bundle = build(root, day)
+    if bundle["prematch"]["pro_fixtures"] and not bundle["samples"]["samples"]:
+        subprocess.run([sys.executable, str(Path.home() / "football_predictor/scripts/poseidon/freeze_predictions.py"),
+                        "--check-frozen"], check=True)
     dest = root / "data/home-edition.json"
     if dest.exists():
         previous = read(dest)
