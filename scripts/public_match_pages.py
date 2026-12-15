@@ -222,6 +222,22 @@ def interval_summary(record, lang, sections, opening):
     return title, f'{prose}<h3 class="sample-caption">{caption} · {title}</h3>{"".join(rows)}{note}'
 
 
+def download_links(lang):
+    note = {
+        "ro": "Abonamentele din aplicații se cumpără separat de cel de pe site.",
+        "en": "App subscriptions are separate from website membership.",
+        "es": "Las suscripciones de las aplicaciones se compran por separado.",
+        "it": "Gli abbonamenti nelle app si acquistano separatamente.",
+        "fr": "Les abonnements aux applications sont vendus séparément.",
+        "id": "Langganan aplikasi dibeli terpisah dari langganan web."
+    }[lang]
+    return (f'<div class="report-downloads"><p>{note}</p>'
+            '<a href="https://apps.apple.com/app/poseidon-stats/id6824537161">'
+            f'<img src="../../../assets/app-store/{lang}.svg" height="40" alt="App Store"></a> '
+            '<a href="https://play.google.com/store/apps/details?id=com.poseidonstats.app">'
+            f'<img src="../../../assets/google-play/{lang}.svg" height="40" alt="Google Play"></a></div>')
+
+
 def render_page(record, lang, text, published, result="", cutoff=None):
     from gen_pro_sample import parseaza, _inline
     labels = COPY[lang]
@@ -279,17 +295,17 @@ def render_page(record, lang, text, published, result="", cutoff=None):
 <meta property="og:type" content="article"><meta property="og:locale" content="{LOCALES[lang]}"><meta property="article:published_time" content="{escape(published)}"><meta property="og:url" content="{canonical}"><meta property="og:title" content="{escape(title)} · {labels[0]}">
 <meta property="og:description" content="{escape(description)}"><meta property="og:image" content="{BASE}/analize/meci/{fid}/social.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{escape(title)} · {escape(record['league'])}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../../assets/icon-192.png"><link rel="stylesheet" href="../../../assets/sample-match.css?v=20261207-vip">
-<script src="../../../assets/pro-membership-promo.js?v=20261202-patreon" defer></script>
+<script src="../../../assets/pro-membership-promo.js?v=20261215-pro" defer></script>
 <script data-goatcounter="https://poseidonstats.goatcounter.com/count" data-goatcounter-settings='{{"no_onload":true,"no_events":true}}' async src="https://gc.zgo.at/count.js"></script>
 <script defer src="../../../assets/conversion.js"></script></head><body>
 <header><div class="top"><a class="brand" href="../../../index.html?lang={lang}"><img src="../../../assets/icon-192.png" width="32" height="32" alt=""> POSEIDON<b>STATS</b></a><details><summary>{LANG_NAMES[lang]}</summary><nav>{choices}</nav></details></div></header>
-<main><article class="sample-page"><div class="match"><div class="eyebrow">{labels[0]}</div><h1>{escape(title)}</h1><p class="league">{escape(record['league'])} · <time datetime="{escape(record['match_date'])}">{kickoff_label}</time></p></div>
+<main><article class="sample-page"><div class="match"><div class="eyebrow" data-conversion-view="report" data-conversion-source="sample">{labels[0]}</div><h1>{escape(title)}</h1><p class="league">{escape(record['league'])} · <time datetime="{escape(record['match_date'])}">{kickoff_label}</time></p></div>
 <div class="sample-sheet"><div class="pick"><h2>{labels[1]}{' · 90 min' if summary else ''}</h2><p class="verdict">{headline}</p>
 <p class="published">{labels[5]} <time datetime="{escape(published)}">{public_time:%d.%m.%Y · %H:%M %Z}</time></p>
 </div><div class="sample-copy">{overview}
 <details class="sample-detail" open><summary>{SHEET[lang][0]}</summary>{''.join(picks)}{''.join(body)}</details>
 </div></div>{result or ARCHIVE_SLOT}
-</article><footer><a class="cta" data-conversion="plan-intent" data-conversion-source="sample" data-conversion-tier="pro" href="../../../meciuri.html?lang={lang}#abonament-pro">{labels[7]} →</a><p><poseidon-patreon-price>{labels[8]}</poseidon-patreon-price></p></footer>
+</article><footer><a class="cta" data-conversion="plan-intent" data-conversion-source="sample" data-conversion-tier="pro" href="../../../meciuri.html?lang={lang}#abonament-pro">{labels[7]} →</a><p><poseidon-patreon-price>{labels[8]}</poseidon-patreon-price></p>{download_links(lang)}</footer>
 <p class="footnote">{labels[9]}</p></main></body></html>"""
 
 

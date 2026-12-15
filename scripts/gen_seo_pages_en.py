@@ -76,7 +76,8 @@ def hreflang(ro: str, en: str) -> str:
 
 
 def shell_en(*, title: str, description: str, canonical: str, body: str, jsonld: str = "",
-             alternate_ro: str | None = None, premier_league: bool = False) -> str:
+             alternate_ro: str | None = None, premier_league: bool = False, count_views: bool = True) -> str:
+    counter = '<script data-goatcounter="https://poseidonstats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>' if count_views else ""
     up = "../../"
     alt = hreflang(alternate_ro, canonical) if alternate_ro else ""
     i18n_release = G.I18N_PAIRED_RELEASE if alternate_ro else "v=20261119-functions"
@@ -101,7 +102,7 @@ def shell_en(*, title: str, description: str, canonical: str, body: str, jsonld:
 {alt}<link rel="stylesheet" href="{up}assets/style.css?v=20261118e">
 <meta name="theme-color" content="#1e3a8a">
 <link rel="apple-touch-icon" href="{up}assets/icon-192.png">
-<script data-goatcounter="https://poseidonstats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+{counter}
 {jsonld}</head>
 <body>
 
@@ -313,6 +314,43 @@ def journal_england(archive_dir: Path, through: date) -> str:
     return note + table + links
 
 
+REPORT_URL = f"{BASE}/en/predictions/match-analysis.html"
+REPORT_NAV = '<p><a href="match-analysis.html">Free football match analysis</a> · <a href="../../track-record.html?lang=en">Check past results</a></p>'
+
+
+def report_links(country=None, league=None):
+    rows = sorted(G.samples.registry(G.SITE), key=lambda r:r["day"], reverse=True)
+    links = []
+    for r in rows:
+        if country and (r["country"], r["league"]) != (country, league):
+            continue
+        path = G.samples.sample_path(r["fixture_id"], "en")
+        if "en" not in r["languages"] or not (G.SITE / path).is_file():
+            continue
+        names = e(r["home_team"]) + " vs " + e(r["away_team"])
+        links.append(f'<li><a href="../../{path}">{names}</a> · {e(r["league"])} · <time>{e(r["day"])}</time></li>')
+    if country:
+        links = links[:3]
+    return "<ul>" + "".join(links) + "</ul>" if links else ""
+
+
+def report_hub():
+    body = f"""<section class="intro"><h1>Football match analysis</h1>
+    <p>Read the pre-match reasoning behind each selection. Compare the teams’ numbers with their league and see which risks could change the outlook.</p>
+    <p>These are public examples from Pro. Dates refer to the fixtures. The full record includes both hits and misses.</p>
+    <p><a href="index.html">Browse predictions by league</a> · <a href="../../analize/index.html?lang=en">Check the full Pro record</a></p></section>
+    <section><h2>Free match reports</h2>{report_links()}</section>"""
+    return shell_en(title="Football Match Analysis | Free Pro Reports | PoseidonStats",
+                    description="Read free football match reports with pre-match analysis, league comparisons and risks. Check earlier selections against the results.",
+                    canonical=REPORT_URL, body=body, count_views=False)
+
+
+def report_section(country, league, name):
+    links = report_links(country, league)
+    heading = f"<h2>{e(name)} match analysis</h2>" if links else ""
+    return f'<section class="match-reports">{heading}{links}{REPORT_NAV}</section>'
+
+
 def pagina_liga_en(country: str, league: str, slug: str, nume: str, *, meciuri: list[dict], cal: dict | None, zile: list[dict],
                    archive_dir: Path | None = None, as_of: datetime | None = None) -> str:
     name = nume_en(nume)
@@ -352,6 +390,7 @@ def pagina_liga_en(country: str, league: str, slug: str, nume: str, *, meciuri: 
     <p>{summary}</p>
   </section>
 
+  {report_section(country, league, name)}
   <section>
     <h2>Upcoming {e(name)} fixtures</h2>
 {content if content else '    <p class="muted">No fixture in the current window. See <a href="../../index.html">today&#39;s free predictions</a>.</p>'}
@@ -397,6 +436,7 @@ def pagina_hub_en(rows: list[dict]) -> str:
     body = f"""  <section class="intro">
     <div class="hero">
       <h1 class="hero-title">Football predictions by league</h1>
+      {REPORT_NAV}
       <p class="hero-sub">One page per closely tracked competition: upcoming fixtures with calibrated probabilities, the league's calibration profile and what came true from the resolved predictions.</p>
       <p><a lang="ro" hreflang="ro" href="../../predictii/index.html">Română</a></p>
       <p class="hero-free">5 complete predictions free every day · no account · no ads · zero bookmaker links</p>
@@ -427,7 +467,8 @@ def pagina_hub_en(rows: list[dict]) -> str:
 def genereaza(per_liga: dict, cal_map: dict, zile: list[dict]) -> list[tuple[str, str, str]]:
     """Scrie toate paginile EN; întoarce (loc, changefreq, priority) pentru sitemap."""
     OUT_EN.mkdir(parents=True, exist_ok=True)
-    pagini = []
+    (OUT_EN / "match-analysis.html").write_text(report_hub(), encoding="utf-8")
+    pagini = [(REPORT_URL, "daily", "0.8")]
     rows = []
     as_of = G.azi()
     for country, league, slug, nume in G.LEAGUES:

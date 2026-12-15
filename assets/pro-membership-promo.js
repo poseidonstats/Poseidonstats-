@@ -2,25 +2,26 @@
   const offers = document.querySelectorAll("[data-pro-membership-promo]");
 
   // Existing Patreon pages, including cached copies, have no explicit deadline.
-  const patreonDeadline = "2026-12-07T12:34:00+02:00";
+  const patreonDeadline = "2027-01-14T07:31:00+02:00";
   const campaigns = Array.from(offers, offer => ({
     offer,
-    expiresAt: Date.parse(offer.dataset.offerUntil ?? patreonDeadline)
+    expiresAt: Date.parse(offer.dataset.offerUntil ?? "2026-12-07T12:34:00+02:00")
   }));
+  const patreonStarts = Date.parse("2026-12-15T07:31:00+02:00");
   const patreonExpires = Date.parse(patreonDeadline);
   const prices = {
-    ro: ["Pe Patreon: 3 USD prima lună pentru abonații noi eligibili, apoi 20 USD/lună, înainte de taxe. Cod PROFIRST85 până pe 7 decembrie, ora 12:34 a României.", "20 USD/lună pe site · plată prin Patreon"],
-    en: ["On Patreon: US$3 for the first month for eligible new subscribers, then US$20/month before tax. Use PROFIRST85 by December 7 at 12:34 EET.", "US$20/month on the website · payment via Patreon"],
-    es: ["En Patreon: 3 USD el primer mes para nuevos suscriptores que cumplan los requisitos y después 20 USD al mes, antes de impuestos. Usa PROFIRST85 hasta el 7 de diciembre a las 12:34 EET.", "20 USD/mes en la web · pago a través de Patreon"],
-    it: ["Su Patreon: 3 USD il primo mese per i nuovi abbonati idonei, poi 20 USD al mese prima delle imposte. Usa PROFIRST85 entro il 7 dicembre alle 12:34 EET.", "20 USD/mese sul sito · pagamento tramite Patreon"],
-    fr: ["Sur Patreon : 3 USD le premier mois pour les nouveaux abonnés éligibles, puis 20 USD par mois hors taxes. Utilisez PROFIRST85 avant le 7 décembre à 12 h 34 EET.", "20 USD/mois sur le site · paiement via Patreon"],
-    id: ["Di Patreon: 3 USD untuk bulan pertama bagi pelanggan baru yang memenuhi syarat, lalu 20 USD per bulan sebelum pajak. Gunakan PROFIRST85 sebelum 7 Desember pukul 12.34 EET.", "20 USD/bulan di situs · pembayaran melalui Patreon"]
+    ro: ["Pe Patreon: 3 USD prima lună pentru abonații noi eligibili, apoi 20 USD/lună, înainte de taxe. Cod PRODEC85 până pe 14 ianuarie 2027, ora 07:31 a României.", "20 USD/lună pe site · plată prin Patreon"],
+    en: ["On Patreon: US$3 for the first month for eligible new subscribers, then US$20/month before tax. Use PRODEC85 by January 14, 2027 at 07:31 EET.", "US$20/month on the website · payment via Patreon"],
+    es: ["En Patreon: 3 USD el primer mes para nuevos suscriptores que cumplan los requisitos y después 20 USD al mes, antes de impuestos. Usa PRODEC85 hasta el 14 de enero de 2027 a las 07:31 EET.", "20 USD/mes en la web · pago a través de Patreon"],
+    it: ["Su Patreon: 3 USD il primo mese per i nuovi abbonati idonei, poi 20 USD al mese prima delle imposte. Usa PRODEC85 entro il 14 gennaio 2027 alle 07:31 EET.", "20 USD/mese sul sito · pagamento tramite Patreon"],
+    fr: ["Sur Patreon : 3 USD le premier mois pour les nouveaux abonnés éligibles, puis 20 USD par mois hors taxes. Utilisez PRODEC85 avant le 14 janvier 2027 à 07 h 31 EET.", "20 USD/mois sur le site · paiement via Patreon"],
+    id: ["Di Patreon: 3 USD untuk bulan pertama bagi pelanggan baru yang memenuhi syarat, lalu 20 USD per bulan sebelum pajak. Gunakan PRODEC85 sebelum 14 Januari 2027 pukul 07.31 EET.", "20 USD/bulan di situs · pembayaran melalui Patreon"]
   };
   const labels = new Set();
   let timer;
   function updateLabel(node) {
     const lang = document.documentElement.lang;
-    const label = (prices[lang] || prices.en)[Date.now() < patreonExpires ? 0 : 1];
+    const label = (prices[lang] || prices.en)[Date.now() >= patreonStarts && Date.now() < patreonExpires ? 0 : 1];
     if (node.textContent !== label) node.textContent = label;
   }
   if (window.customElements) {
@@ -40,8 +41,9 @@
     const now = Date.now();
     labels.forEach(updateLabel);
     let nextExpiry = labels.size && now < patreonExpires ? patreonExpires : Infinity;
+    if (now < patreonStarts && (labels.size || campaigns.some(c => c.expiresAt === patreonExpires))) nextExpiry = patreonStarts;
     for (const { offer, expiresAt } of campaigns) {
-      offer.hidden = !(expiresAt > now);
+      offer.hidden = !(expiresAt > now) || (expiresAt === patreonExpires && now < patreonStarts);
       if (!offer.hidden) nextExpiry = Math.min(nextExpiry, expiresAt);
     }
     if (Number.isFinite(nextExpiry)) {

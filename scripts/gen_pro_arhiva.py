@@ -23,7 +23,7 @@ import unicodedata
 import sqlite3
 import sys
 from collections import Counter
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -858,6 +858,22 @@ def bilant(zile: list[dict], rez: dict) -> tuple[dict, list[dict]]:
     return tot, pe_zi
 
 
+def rolling_primary(rows, today):
+    """Use the archive's globally deduplicated cohort and completed calendar days."""
+    end = date.fromisoformat(today) - timedelta(days=1)
+    result = []
+    for days in (7, 30):
+        start = end - timedelta(days=days - 1)
+        window = [r for r in rows if start <= date.fromisoformat(r["zi"]) <= end]
+        hits = sum(r["princ"][0] for r in window)
+        n = sum(r["princ"][1] for r in window)
+        result.append(dict(days=days, start=start.isoformat(), end=end.isoformat(),
+                           covered=len({r["zi"] for r in window}), n=n, hits=hits,
+                           misses=n-hits, rate=hits/n if n else None,
+                           lower=wilson_lo(hits,n) if n else None))
+    return result
+
+
 def html_index(zile: list[dict], tot: dict, pe_zi: list[dict], azi: str) -> str:
     rows = ""
     for t, d in tot.items():
@@ -1106,6 +1122,7 @@ def main() -> None:
             registry,
         )
     write_changed(OUT / "index.html", html_index(zile, tot, pe_zi, zile[-1]["zi"]))
+    PP.atomic_json(SITE / "data" / "pro-windows.json", rolling_primary(pe_zi, azi))
     PP.atomic_json(SITE / "data" / "home-last-result.json", latest_verified_selection(zile, rez))
     print(f"[gen_pro_arhiva] scris {len(zile)} pagini + index în {OUT}")
 

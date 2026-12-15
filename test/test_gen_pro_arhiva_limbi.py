@@ -118,14 +118,16 @@ def test_varianta_romana_ramane_cum_era():
 def test_lectia_se_traduce_pe_fraze_si_textul_romanesc_ramane_acelasi():
     v = A.verifica(ITEM, REZ)
     assert v["lectie"] == (
-        "Modelul a supraestimat golurile: aștepta 3.7, au fost 1. Rezultatului care s-a produs (2) modelul îi dădea 15% "
+        "Toate selecțiile evaluate au fost ratate. Rezultatului care s-a produs (2) modelul îi dădea 15% "
         "înainte de meci. Probabilitățile nu se modifică retroactiv."
     )
     en = A.html_analiza({**ITEM, "analysis": EN}, v, GENERAT, "en")
-    assert _vars(en, "arhiva.lectie.supra") == {"a": "3.7", "b": "1"}
+    assert 'data-i18n="arhiva.lectie.allMiss"' in en
+    assert DICTIONAR["en"]["arhiva.lectie.allMiss"] == "All settled selections were incorrect."
     assert _vars(en, "arhiva.lectie.rezultat") == {"s": "2", "p": "15"}
     assert 'data-i18n="arhiva.lectie.retro"' in en
     for cheie in (
+        "allMiss",
         "confirmat",
         "principal",
         "principal0",

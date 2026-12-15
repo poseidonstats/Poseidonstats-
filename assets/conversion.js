@@ -15,12 +15,12 @@
   });
   const SOURCES = ['promo', 'hero', 'header', 'planstrip', 'legacy', 'dashboard', 'locked-match', 'sample'];
   const ACTIONS = ['plan-intent', 'plan-outbound', 'login', 'predictions', 'sample', 'track-record', 'methodology', 'analyses', 'market-select', 'watch-toggle', 'dossier-open'];
-  const VIEWS = ['pricing', 'planstrip', 'sample', 'dashboard'];
+  const VIEWS = ['report', 'pricing', 'planstrip', 'sample', 'dashboard'];
   const CAMPAIGNS = {
-    utm_source: ['instagram', 'facebook', 'tiktok', 'youtube', 'discord', 'telegram', 'newsletter', 'patreon', 'google', 'bing', 'direct'],
+    utm_source: ['reddit', 'x', 'meta', 'instagram', 'facebook', 'tiktok', 'youtube', 'discord', 'telegram', 'newsletter', 'patreon', 'google', 'bing', 'direct'],
     utm_medium: ['social', 'organic', 'email', 'referral', 'cpc', 'community'],
-    utm_campaign: ['homepage', 'basic', 'pro', 'launch', 'poseidonstats', 'site-conversion-20261024'],
-    utm_content: ['hero', 'header', 'planstrip', 'legacy', 'dashboard', 'basic', 'pro']
+    utm_campaign: ['pro-example', 'uk', 'homepage', 'basic', 'pro', 'launch', 'poseidonstats', 'site-conversion-20261024'],
+    utm_content: ['bio', 'short', 'reel', 'post', 'hero', 'header', 'planstrip', 'legacy', 'dashboard', 'basic', 'pro']
   };
   function campaignQuery(search) {
     const input = new URLSearchParams(search || ''), safe = new URLSearchParams();
@@ -32,6 +32,23 @@
     });
     const query = safe.toString();
     return query ? '?' + query : '';
+  }
+  // Carry only named public campaign labels along the internal report -> plan path.
+  // Never append parameters to checkouts or store URLs.
+  function campaignLink(href, base, search) {
+    const query = campaignQuery(search);
+    if (!query || !href) return href;
+    try {
+      const url = new URL(href, base);
+      if (url.origin !== new URL(base).origin || url.username || url.password ||
+          !/^\/(?:meciuri\.html|analize\/meci\/\d+\/(?:en|ro|es|fr|it|id)\.html)$/.test(url.pathname)) return href;
+      for (const key of url.searchParams.keys()) {
+        if (key !== 'lang' && !Object.hasOwn(CAMPAIGNS,key)) return href;
+      }
+      if (url.searchParams.has('utm_source')) return href;
+      new URLSearchParams(query).forEach((value,key)=>url.searchParams.set(key,value));
+      return url.href;
+    } catch { return href; }
   }
   function referralOrigin(referrer) {
     try {
@@ -205,6 +222,11 @@
         if (middle && ev.button !== 1) return;
         const element = ev.target && ev.target.closest && ev.target.closest('a,button');
         if (!element) return;
+        if (query && !ev.defaultPrevented && ev.isTrusted) {
+          const href = element.getAttribute('href');
+          const tagged = campaignLink(href, root.location.href, query);
+          if (tagged !== href) element.setAttribute('href', tagged);
+        }
         const store = downloadStore(element.getAttribute('href'));
         if (store) {
           // Count each navigation even when the same visitor clicks twice in a session.
@@ -253,5 +275,5 @@
     }
     return {mount, track, flush, access, observeLockedOffers};
   }
-  return {create, campaignQuery};
+  return {create, campaignQuery, campaignLink};
 });

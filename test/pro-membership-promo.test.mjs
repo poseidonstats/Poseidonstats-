@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
 
-function simulatePromo(now, deadlines = [undefined, undefined]) {
+function simulatePromo(now, deadlines = [deadline, deadline]) {
   const script = readFileSync(new URL("../assets/pro-membership-promo.js", import.meta.url), "utf8");
   const blocks = deadlines.map(offerUntil => ({ hidden: true, dataset: { offerUntil } }));
   const timers = new Map();
@@ -46,28 +46,25 @@ function simulatePromo(now, deadlines = [undefined, undefined]) {
   };
 }
 
-const expires = Date.parse("2026-12-07T12:34:00+02:00");
+const deadline = "2027-01-14T07:31:00+02:00";
+const expires = Date.parse(deadline);
 const appDeadline = "2026-12-29T00:00:00+02:00";
 
 test("the mobile and Patreon campaigns each end at their own deadline", () => {
   const appExpires = Date.parse(appDeadline);
-  const promo = simulatePromo(expires - 1000, [undefined, appDeadline]);
-  function verify(now, hidden, expectedDelay) {
-    promo.advance(now);
-    promo.handlers.get("pageshow")();
-    assert.deepEqual(promo.blocks.map(block => block.hidden), hidden);
-    assert.deepEqual([...promo.timers.values()].map(timer => timer.delay), expectedDelay);
-  }
-  verify(expires - 1000, [false, false], [1000]);
-  promo.advance(expires);
-  [...promo.timers.values()][0].handler();
-  assert.deepEqual(promo.blocks.map(block => block.hidden), [true, false]);
-  verify(appExpires - 1, [true, false], [1]);
+  const promo = simulatePromo(appExpires - 1000, [deadline, appDeadline, undefined]);
+  assert.deepEqual(promo.blocks.map(b=>b.hidden), [false,false,true]);
+  assert.equal([...promo.timers.values()][0].delay,1000);
   promo.advance(appExpires);
   [...promo.timers.values()][0].handler();
-  assert.deepEqual(promo.blocks.map(block => block.hidden), [true, true]);
+  assert.deepEqual(promo.blocks.map(b=>b.hidden), [false,true,true]);
+  promo.advance(expires);
+  promo.handlers.get("pageshow")();
+  assert.ok(promo.blocks.every(b=>b.hidden));
   assert.equal(promo.timers.size, 0);
-  verify(appExpires + 1, [true, true], []);
+  promo.advance(expires + 1);
+  promo.handlers.get("pageshow")();
+  assert.ok(promo.blocks.every(b=>b.hidden));
 });
 
 test("a long mobile offer waits in safe timer intervals and fails closed on an invalid deadline", () => {
@@ -124,12 +121,12 @@ test("both promotions start hidden, link to the existing Pro checkout and provid
   }
   assert.match(home, /href="meciuri\.html#abonament-pro" data-visitor-language/);
   const pro = catalogue.match(/<article class="conversion-plan conversion-plan-pro"[\s\S]*?<\/article>/)[0];
-  assert.match(pro, /<code>PROFIRST85<\/code>/);
+  assert.match(pro, /<code>PRODEC85<\/code>/);
   assert.match(pro, /href="https:\/\/www\.patreon\.com\/checkout\/PoseidonPredictions\?rid=28975836"/);
   assert.doesNotMatch(catalogue.match(/<article class="conversion-plan conversion-plan-basic"[\s\S]*?<\/article>/)[0], /data-pro-membership-promo/);
   for (const locale of ["ro", "en", "es", "it", "fr", "id"]) {
     assert.equal(home.split(`data-promo-locale="${locale}"`).length - 1, 2);
-    for (const key of ["price", "code", "end"]) assert.ok(dictionary[locale][`proPromo.${key}`]);
+    for (const key of ["price", "code", "dec85End"]) assert.ok(dictionary[locale][`proPromo.${key}`]);
   }
 });
 
@@ -153,7 +150,7 @@ test("standalone and dynamically added price labels change language and return t
   const sale = new Set(), regular = new Set();
   for (const lang of locales) {
     page.setLanguage(lang);
-    assert.match(price.textContent, /PROFIRST85/);
+    assert.match(price.textContent, /PRODEC85/);
     assert.match(price.textContent, /3/);
     assert.match(price.textContent, /20/);
     sale.add(price.textContent);
@@ -166,7 +163,7 @@ test("standalone and dynamically added price labels change language and return t
   for (const lang of locales) {
     page.setLanguage(lang);
     assert.match(price.textContent, /20/);
-    assert.doesNotMatch(price.textContent, /PROFIRST85/);
+    assert.doesNotMatch(price.textContent, /PRODEC85/);
     regular.add(price.textContent);
   }
   assert.equal(regular.size, locales.length);
@@ -179,10 +176,10 @@ test("the two actual Pro price headings lead with the offer during the campaign 
   const css = readFileSync(new URL("../assets/pro-membership-promo.css", import.meta.url), "utf8");
   assert.match(css, /\[data-pro-membership-promo\]:not\(\[hidden\]\)\s*\+\s*\.patreon-standard-price\s*\{\s*display:\s*none;/);
   for (const [, heading] of headings) {
-    const offer = heading.match(/<div data-pro-membership-promo hidden>([^<]+) <span data-i18n="proPromo.firstMonth">([^<]+)<\/span><\/div>/);
+    const offer = heading.match(/<div data-pro-membership-promo hidden data-offer-until="2027-01-14T07:31:00\+02:00">([^<]+) <span data-i18n="proPromo.firstMonth">([^<]+)<\/span><\/div>/);
     const standard = heading.match(/<div class="patreon-standard-price">([^<]+) <span data-i18n="plans.per">([^<]+)<\/span><\/div>/);
     assert.ok(offer && standard);
-    const page = simulatePromo(expires - 1, [undefined]);
+    const page = simulatePromo(expires - 1, [deadline]);
     const headingText = () => (page.blocks[0].hidden ? standard : offer).slice(1).join(' ');
     assert.equal(headingText(), '3 USD prima lună');
     page.advance(expires);

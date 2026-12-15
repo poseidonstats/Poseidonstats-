@@ -374,3 +374,16 @@ test('the Patreon offer and promotional store links identify their placement jus
   const home=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   assert.match(home, /<a[^>]*data-conversion-source="promo"[^>]*>/);
 });
+
+test('campaign tags follow the public report and plans, never the checkout',()=>{
+  const base='https://poseidonstats.com/';
+  for(const src of ['reddit','x','facebook','youtube','tiktok','meta']){
+    const search='?utm_source='+src+'&utm_campaign=pro-example&utm_content=post&email=private';
+    const report=conversion.campaignLink('analize/meci/1550231/en.html',base,search);
+    const plan=conversion.campaignLink('../../../meciuri.html?lang=en#abonament-pro',report,new URL(report).search);
+    assert.equal(plan,base+'meciuri.html?lang=en&utm_source='+src+'&utm_campaign=pro-example&utm_content=post#abonament-pro');
+    const checkout='https://www.patreon.com/checkout/PoseidonPredictions?rid=28975836';
+    assert.equal(conversion.campaignLink(checkout,plan,search),checkout);
+    assert.equal(conversion.campaignLink('meciuri.html',base,'?utm_source=x&utm_source=reddit'),'meciuri.html');
+  }
+});

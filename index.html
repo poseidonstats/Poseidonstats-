@@ -15,20 +15,20 @@
 <link rel="preload" as="image" href="assets/prematch-stadium.webp">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/style.css?v=20261119-native-pro-anchor">
-<link rel="stylesheet" href="assets/home-modern.css?release=20261209-ucl">
-<link rel="stylesheet" href="assets/member-dossier.css?release=20261209-ucl">
-<link rel="stylesheet" href="assets/home-visitor.css?release=20261209-ucl">
-<link rel="stylesheet" href="assets/home-prematch.css?release=20261209-ucl">
-<script src="assets/home-visitor.js?release=20261209-ucl"></script>
-<link rel="stylesheet" href="assets/pro-membership-promo.css?release=20261209-ucl">
-<link rel="stylesheet" href="assets/app-offer.css?release=20261209-ucl">
-<script src="assets/pro-membership-promo.js?release=20261209-ucl" defer></script>
-<link rel="stylesheet" href="assets/home-fixtures.css?release=20261209-ucl">
+<link rel="stylesheet" href="assets/home-modern.css?release=20261215-pro">
+<link rel="stylesheet" href="assets/member-dossier.css?release=20261215-pro">
+<link rel="stylesheet" href="assets/home-visitor.css?release=20261215-pro">
+<link rel="stylesheet" href="assets/home-prematch.css?release=20261215-pro">
+<script src="assets/home-visitor.js?release=20261215-pro"></script>
+<link rel="stylesheet" href="assets/pro-membership-promo.css?release=20261215-pro">
+<link rel="stylesheet" href="assets/app-offer.css?release=20261215-pro">
+<script src="assets/pro-membership-promo.js?release=20261215-pro" defer></script>
+<link rel="stylesheet" href="assets/home-fixtures.css?release=20261215-pro">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1e3a8a">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
-<script src="assets/conversion.js?release=20261209-ucl"></script>
+<script src="assets/conversion.js?release=20261215-pro"></script>
 <script data-goatcounter="https://poseidonstats.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true,"no_events":true}' async src="//gc.zgo.at/count.js"></script>
 <script type="application/ld+json">
 {
@@ -131,6 +131,8 @@
   max-width: 100%;
 }
 </style>
+<link rel="stylesheet" href="assets/pro-guide.css?v=20261215">
+<script defer src="assets/pro-guide.js?v=20261215"></script>
 </head>
 <body class="home-modern">
 <header>
@@ -174,6 +176,7 @@
       <p></p>
       <a data-conversion="sample" data-conversion-source="dashboard"></a>
     </aside>
+    <div data-pro-guide="home"></div>
     <p data-edition-status role="status" data-i18n="loading">Se încarcă…</p>
     <div id="pro-filter-sample" hidden>
       <section id="public-pro-demo" class="visitor-sample" data-visitor-sample data-conversion-view="sample" data-conversion-source="dashboard" hidden>
@@ -308,7 +311,7 @@
       <span lang="id">Aktifkan paling lambat 28 Desember. Toko aplikasi menampilkan harga lokal sebelum pembayaran.</span>
     </p>
   </section>
-  <div class="pro-membership-promo pro-membership-promo-home" data-pro-membership-promo hidden data-offer-until="2026-12-07T12:34:00+02:00">
+  <div class="pro-membership-promo pro-membership-promo-home" data-pro-membership-promo hidden data-offer-until="2027-01-14T07:31:00+02:00">
     <strong>
       <span data-promo-locale="ro">Pro pe Patreon · 3 USD în prima lună</span>
       <span data-promo-locale="en">Pro on Patreon · US$3 for the first month</span>
@@ -329,7 +332,8 @@
   <script>
     // Establish the active offers before the match is laid out. The deferred script handles expiry in open tabs.
     for (const offer of document.querySelectorAll("main > [data-offer-until]")) {
-      offer.hidden = !(Date.parse(offer.dataset.offerUntil) > Date.now());
+      offer.hidden = !(Date.parse(offer.dataset.offerUntil) > Date.now()) ||
+        (offer.classList.contains("pro-membership-promo-home") && Date.now() < Date.parse("2026-12-15T07:31:00+02:00"));
     }
   </script>
     <p class="home-download-row">
@@ -371,14 +375,14 @@
   <div class="dossier-body" data-dossier-body></div>
 </dialog>
 <script>window.PoseidonVisitor?.bootstrapLanguage()</script>
-<script src="assets/members.js?release=20261209-ucl"></script>
-<script src="assets/member-dossier.js?release=20261209-ucl"></script>
-<script src="assets/country-label.js?release=20261209-ucl"></script>
-<script src="assets/home-watchlist.js?release=20261209-ucl"></script>
-<script src="assets/home-dashboard.js?release=20261209-ucl"></script>
-<script src="assets/app.js?release=20261209-ucl"></script>
-<script src="assets/public-editorial-b.js?release=20261209-ucl"></script>
-<script src="assets/home-fixtures.js?release=20261209-ucl"></script>
+<script src="assets/members.js?release=20261215-pro"></script>
+<script src="assets/member-dossier.js?release=20261215-pro"></script>
+<script src="assets/country-label.js?release=20261215-pro"></script>
+<script src="assets/home-watchlist.js?release=20261215-pro"></script>
+<script src="assets/home-dashboard.js?release=20261215-pro"></script>
+<script src="assets/app.js?release=20261215-pro"></script>
+<script src="assets/public-editorial-b.js?release=20261215-pro"></script>
+<script src="assets/home-fixtures.js?release=20261215-pro"></script>
 <script src="assets/free-pro-example.js?v=20261215"></script>
 </body>
 </html>
