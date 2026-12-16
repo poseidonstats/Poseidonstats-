@@ -1,23 +1,23 @@
 {
- "generated_at": "2026-12-15T05:22:57+02:00",
+ "generated_at": "2026-12-16T09:14:38+02:00",
  "zile": [
-  "2026-12-15"
+  "2026-12-16"
  ],
  "meciuri": {
-  "1603110": {
+  "1603108": {
    "echipe": [
-    "Al-Hazm",
-    "Al-Qadisiyah FC"
+    "Al-Fateh",
+    "Al Kholood"
    ],
    "familia": [
-    "1-2",
-    "0-2"
+    "1-1",
+    "1-2"
    ],
    "directia": "2",
    "p1x2": [
-    17,
-    19,
-    64
+    34,
+    23,
+    43
    ],
    "goluri": {
     "interval": [
@@ -29,34 +29,34 @@
    },
    "deschide": {
     "echipa": null,
-    "p": 36
+    "p": 52
    },
-   "p00_pauza": 17,
+   "p00_pauza": 16,
    "n": [
     20,
     20
    ],
    "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-12-15T14:50:00Z",
-   "zi_ro": "2026-12-15",
+   "ko_utc": "2026-12-16T14:30:00Z",
+   "zi_ro": "2026-12-16",
    "liga": "Pro League",
    "tara": "Saudi-Arabia",
-   "lam": 3.36
+   "lam": 3.3
   },
-  "1603107": {
+  "1603109": {
    "echipe": [
-    "Al-Ahli Jeddah",
-    "Al-Ettifaq"
+    "Al-Fayha",
+    "Al-Nassr"
    ],
    "familia": [
-    "2-1",
-    "1-1"
+    "1-1",
+    "1-2"
    ],
-   "directia": "1",
+   "directia": "2",
    "p1x2": [
-    60,
-    21,
-    19
+    24,
+    22,
+    54
    ],
    "goluri": {
     "interval": [
@@ -68,19 +68,136 @@
    },
    "deschide": {
     "echipa": null,
-    "p": 53
+    "p": 47
    },
-   "p00_pauza": 26,
+   "p00_pauza": 24,
    "n": [
     20,
     20
    ],
    "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-12-15T17:30:00Z",
-   "zi_ro": "2026-12-15",
+   "ko_utc": "2026-12-16T16:00:00Z",
+   "zi_ro": "2026-12-16",
    "liga": "Pro League",
    "tara": "Saudi-Arabia",
-   "lam": 3.15
+   "lam": 3.24
+  },
+  "1593331": {
+   "echipe": [
+    "Atromitos",
+    "AEK Athens FC"
+   ],
+   "familia": [
+    "1-1",
+    "0-1"
+   ],
+   "directia": "2",
+   "p1x2": [
+    32,
+    26,
+    43
+   ],
+   "goluri": {
+    "interval": [
+     1,
+     3
+    ],
+    "cel_mai_probabil": 2,
+    "p_interval": 65
+   },
+   "deschide": {
+    "echipa": null,
+    "p": 45
+   },
+   "p00_pauza": 27,
+   "n": [
+    20,
+    20
+   ],
+   "versiune": "formule_psg 24 oct 2026",
+   "ko_utc": "2026-12-16T17:00:00Z",
+   "zi_ro": "2026-12-16",
+   "liga": "Super League 1",
+   "tara": "Greece",
+   "lam": 2.67
+  },
+  "1553130": {
+   "echipe": [
+    "Jagiellonia",
+    "Pogon Szczecin"
+   ],
+   "familia": [
+    "1-1",
+    "1-0"
+   ],
+   "directia": "1",
+   "p1x2": [
+    39,
+    27,
+    34
+   ],
+   "goluri": {
+    "interval": [
+     1,
+     3
+    ],
+    "cel_mai_probabil": 2,
+    "p_interval": 67
+   },
+   "deschide": {
+    "echipa": null,
+    "p": 38
+   },
+   "p00_pauza": 29,
+   "n": [
+    20,
+    20
+   ],
+   "versiune": "formule_psg 24 oct 2026",
+   "ko_utc": "2026-12-16T19:00:00Z",
+   "zi_ro": "2026-12-16",
+   "liga": "Ekstraklasa",
+   "tara": "Poland",
+   "lam": 2.56
+  },
+  "1559212": {
+   "echipe": [
+    "Beerschot VA",
+    "Club Brugge II"
+   ],
+   "familia": [
+    "2-0",
+    "2-1"
+   ],
+   "directia": "1",
+   "p1x2": [
+    73,
+    15,
+    11
+   ],
+   "goluri": {
+    "interval": [
+     2,
+     4
+    ],
+    "cel_mai_probabil": 3,
+    "p_interval": 57
+   },
+   "deschide": {
+    "echipa": null,
+    "p": 59
+   },
+   "p00_pauza": 17,
+   "n": [
+    20,
+    20
+   ],
+   "versiune": "formule_psg 24 oct 2026",
+   "ko_utc": "2026-12-16T19:00:00Z",
+   "zi_ro": "2026-12-16",
+   "liga": "Challenger Pro League",
+   "tara": "Belgium",
+   "lam": 3.7
   }
  },
  "test": {
@@ -155,10 +272,10 @@
  },
  "nota": "Citire din echipe (forțe ajustate, profilurile pe 20 de meciuri pe teren, xG; sezonul soccerstats doar la cine deschide), nu din preț. Numerele de test sunt pe o variantă simplificată a formulei (λ doar din profiluri), split temporal, fiecare cu N-ul ei; formula completă are deocamdată doar un diagnostic descriptiv pe un eșantion de 3.189 meciuri din test (backtest_formula_psg_2026-10-23.md), nu o validare finală. Fiecare citire intră în bilanțul de a doua zi, cu rezultatele confirmate.",
  "free_fixture_ids": [
-  "1596007",
-  "1597007",
-  "1597011",
-  "1603107",
-  "1603110"
+  "1553130",
+  "1559212",
+  "1593331",
+  "1603108",
+  "1603109"
  ]
 }
