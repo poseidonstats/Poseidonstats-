@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Dinamo București – Rapid · Poseidon Stats Pro</title>
+<style>
+:root{color-scheme:dark;--bg:#070f1c;--panel:#0f1d30;--muted:#acbcd1;--ink:#f4f7fb;--gold:#ffda88;--green:#73e0c3;--line:#273951;--soft:#172940;--warm:#ffb59e;--pad:clamp(17px,2.1vw,28px)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 68% 0%,#132640,transparent 58%),var(--bg);font:15px/1.49 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;min-height:100vh}
+main,header,footer{width:min(1080px,93%);margin:auto}header,.row,.num,.lock,nav,footer,.versus,.scoreline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:74px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;font-size:17px;font-weight:840;letter-spacing:1.55px;gap:10px}
+.brand b,.gold{color:var(--gold)}.brand small,.eyebrow,dt{font-weight:730;font-size:11px;letter-spacing:1.35px;text-transform:uppercase}
+.brand small{color:var(--gold);border:1px solid #6a5842;border-radius:5px;padding:2px 6px}
+nav{gap:4px}button,a,summary{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;font-weight:650}
+nav button{padding:7px 12px;color:var(--muted);font-size:13px;border-color:transparent}
+nav [aria-pressed=true]{color:var(--gold);background:#ffd68110;border-color:#857045}
+button:hover,a:hover,summary:hover{filter:brightness(1.18)}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+h1,h2,h3,p,dl,dd{margin:0}
+.hero{padding:30px 0 26px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}
+h1{font-size:clamp(32px,3.8vw,48px);font-weight:740;letter-spacing:-1.85px;line-height:1.14;margin:9px 0}
+h1 i{font-style:normal;color:#7486a0;font-weight:400}
+.hero p,.muted,dt{color:var(--muted)}
+.verdict{padding:14px 22px 15px;border-left:2px solid var(--gold);min-width:290px;background:linear-gradient(100deg,#ffda8810,transparent);border-radius:0 10px 10px 0}
+.verdict strong{font-size:24px;letter-spacing:-.7px;font-weight:720;display:block;margin:4px 0}
+.verdict p{font-size:14px}.verdict b{color:var(--gold);font-size:16px}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
+.panel,details{border:1px solid var(--line);border-radius:17px;background:var(--panel);overflow:hidden}
+.panel{padding:var(--pad)}.panel h2{font-size:clamp(21px,2.2vw,26px);font-weight:710;line-height:1.2;letter-spacing:-.74px}
+.intro{color:var(--muted);margin:8px 0 17px}
+.num{font-size:14px;justify-content:start;flex-wrap:wrap;gap:6px;padding:9px 12px;border:1px solid #41506a;border-radius:8px;color:#d6e0ef}
+.num b{margin-left:auto;color:var(--gold)}
+.team{padding:19px 0 16px}
+.team+.team{border-top:1px solid var(--line)}
+.team h3{line-height:1.2;font-size:18px;font-weight:660;letter-spacing:-.35px}
+.freq{display:flex;align-items:baseline;gap:9px;color:var(--muted)}
+.rate{font-weight:720;font-size:23px;letter-spacing:-.7px;color:var(--ink)}
+.bar{height:11px;background:#23374f;border-radius:5px;margin:9px 0;position:relative}
+.bar::after{content:"";position:absolute;inset:-4px auto -4px 68.06722689%;background:var(--gold);width:2px;border-radius:2px;box-shadow:0 0 0 1px #0003}
+.fill{display:block;height:100%;border-radius:5px;background:var(--green);transition:width .24s ease}
+.below .fill{background:#92b7ff}.below .delta{color:#b7ceff}.delta{color:var(--green);font-size:13px}
+.toggle{font-size:13px;min-height:44px;flex-shrink:0;padding:9px 12px;color:var(--gold);border-color:#756244;background:#ffd57407}
+.toggle[aria-pressed=true]{color:#111d2a;background:var(--gold);border-color:var(--gold)}
+.game{font-size:13px;color:var(--muted);line-height:1.36}.game b{font-weight:600;display:block;color:#e3eaf3;margin-top:3px}
+.op{margin-top:11px}.impact{padding:14px 16px;border-radius:10px;background:#172a42;color:#e4ecfc;font-size:14px}
+.aside{display:grid;gap:18px}.aside h2{margin:10px 0;font-size:22px;letter-spacing:-.45px}
+.aside p{color:#cfdaea}
+.negative{color:var(--warm)}
+.tiles{display:flex;gap:5px;margin:18px 0 8px}.tiles span{flex:1;background:#33475e;color:#bdd2ec;border-radius:5px;text-align:center;padding:5px 0;font-size:14px;font-weight:660}
+.tiles span.high{color:var(--warm);background:#482f31}
+.tiles span.excluded{outline:1px dashed #fdde9b;opacity:.65;text-decoration:line-through}
+.caption{color:var(--muted);font-size:12px}.result{position:relative;background:linear-gradient(122deg,#132935,#0e2031)}
+.result .eyebrow{color:var(--green)}.result button{width:100%;margin-top:17px;background:var(--gold);color:#182130;border:0;font-size:15px}
+.result button[aria-expanded=true]{background:transparent;color:var(--muted);border:1px solid var(--line);margin-top:11px}
+.scoreline{font-size:16px;font-weight:600;justify-content:space-evenly;margin:10px 0}
+.scoreline strong{font-size:32px;letter-spacing:2px;color:var(--green)}
+#resultText{font-size:14px;margin-top:8px}
+details{margin-top:18px;padding:0 var(--pad)}
+summary{padding:16px 0;font-weight:600;color:#d4dfef}
+details p{color:var(--muted);font-size:14px;margin:0 0 12px}
+.history{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-bottom:18px}
+.history h3{font-size:17px;margin:6px 0}.histrow{display:grid;grid-template-columns:44px 1fr 42px 1fr;gap:6px;align-items:center;border-top:1px solid var(--line);padding:7px 0;font-size:13px}
+.histrow span:nth-child(2){text-align:right}.histrow b{text-align:center}.histrow.excluded{color:#f5dc9a;text-decoration:line-through}
+footer{padding:20px 0 32px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+footer a{color:#deccaa}
+[hidden]{display:none!important}
+@media (max-width:870px){.grid{grid-template-columns:1fr}.aside{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr;gap:17px}.verdict{min-width:0}.verdict strong{font-size:22px}.history{grid-template-columns:1fr}main,header,footer{width:min(640px,92%)}}
+@media (max-width:570px){header{height:61px}.brand{font-size:13px;letter-spacing:1.1px;gap:6px}.brand svg{width:21px}.brand small{font-size:10px}nav button{padding:7px 8px}.hero{padding:20px 0 16px;gap:12px}.eyebrow{font-size:10px;letter-spacing:1px}h1{font-size:clamp(23px,6.8vw,33px);letter-spacing:-1px;margin:6px 0}.hero p{font-size:13px}.verdict{padding:10px 12px}.verdict strong{font-size:20px;margin:2px 0}.aside{grid-template-columns:1fr}.grid,.aside{gap:12px}.panel{border-radius:13px}.panel h2{font-size:21px}.intro{font-size:14px;margin:6px 0 13px}.num{font-size:12px;padding:9px 8px;gap:4px}.num b{font-size:13px}.team h3{font-size:16px}.rate{font-size:20px}.team{padding:14px 0}.game{font-size:12px}.toggle{padding:8px;font-size:12px}.row{gap:7px}.freq{font-size:13px}.delta{font-size:12px}.histrow{grid-template-columns:36px 1fr 33px 1fr;font-size:12px}.impact{padding:12px}.caption{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="26" height="32" viewBox="0 0 28 34" fill="none" stroke="#ffda88" stroke-linecap="round" stroke-width="2.1" aria-hidden="true"><path d="M14 3v28M4 6c0 12 1 15 10 15s10-3 10-15M2 9l2-4 3 4m4-3 3-4 3 4m4 3 3-4 2 4M11 30h6"/></svg><span>POSEIDON<b>STATS</b></span><small>PRO</small></div>
+<nav aria-label="Language"><button id="ro" lang="ro" aria-pressed="true">RO</button><button id="en" lang="en" aria-pressed="false">EN</button></nav>
+</header>
+<main>
+<section class="hero">
+<div><div class="eyebrow gold" data-t="edition"></div>
+<h1>Dinamo București <i>–</i> Rapid</h1>
+<p data-t="time"></p></div>
+<div class="verdict"><span class="eyebrow gold" data-t="frozen"></span><strong data-t="pick"></strong><p><b>74%</b> <span data-t="model"></span></p></div>
+</section>
+<div class="grid">
+<section class="panel">
+<h2 data-t="question"></h2>
+<p class="intro" data-t="instructions"></p>
+<div class="num"><span class="gold">┃</span><span data-t="rest"></span><b id="baseline"></b></div>
+<div id="clubs"></div>
+<p class="impact" id="impact" role="status"></p>
+</section>
+<div class="aside">
+<section class="panel">
+<div class="eyebrow negative" data-t="counter"></div>
+<h2 data-t="warn"></h2>
+<p data-t="why"></p><div class="tiles" id="tiles" aria-hidden="true"></div>
+<div class="caption" data-t="legend"></div>
+</section>
+<section class="panel result">
+<div class="eyebrow" data-t="audit"></div>
+<div id="hiddenScore"><h2 data-t="question2"></h2><p data-t="compare"></p></div>
+<div id="result" hidden><div class="scoreline"><span>Dinamo</span><strong>1–2</strong><span>Rapid</span></div>
+<div class="caption" data-t="half"></div><p id="resultText" data-t="note"></p></div>
+<button id="reveal" aria-controls="result" aria-expanded="false"></button>
+</section>
+</div></div>
+<details id="data"><summary data-t="list"></summary><p data-t="rule"></p><p id="limits"></p>
+<div class="history" id="history"></div><p data-t="origin"></p></details>
+</main>
+<footer><a id="source" rel="noopener noreferrer" target="_blank" data-t="source"></a><a id="archive" rel="noopener noreferrer" target="_blank" data-t="archive"></a><span data-t="responsible"></span></footer>
+<script>
+'use strict';
+const data=[[["13.12", "FC Voluntari", 0, 2, "Dinamo Bucuresti"], ["07.12", "Dinamo Bucuresti", 3, 0, "Oţelul"], ["30.11", "CS Universitatea Craiova", 3, 1, "Dinamo Bucuresti"], ["21.11", "Dinamo Bucuresti", 0, 1, "Petrolul Ploiesti"], ["06.11", "Arges Pitesti", 2, 1, "Dinamo Bucuresti"], ["01.11", "Dinamo Bucuresti", 2, 0, "Uta Arad"], ["25.10", "CFR 1907 Cluj", 2, 2, "Dinamo Bucuresti"], ["16.10", "Dinamo Bucuresti", 2, 0, "FC Botosani"], ["09.10", "Sepsi OSK Sfantu Gheorghe", 0, 2, "Dinamo Bucuresti"], ["20.09", "Dinamo Bucuresti", 4, 0, "Farul Constanta"]], [["13.12", "Rapid", 2, 2, "Uta Arad"], ["05.12", "CFR 1907 Cluj", 0, 1, "Rapid"], ["29.11", "Rapid", 5, 0, "FC Botosani"], ["23.11", "Sepsi OSK Sfantu Gheorghe", 1, 3, "Rapid"], ["07.11", "Farul Constanta", 1, 1, "Rapid"], ["30.10", "Rapid", 2, 0, "Csikszereda"], ["24.10", "FCSB", 4, 1, "Rapid"], ["17.10", "Rapid", 2, 0, "Corvinul Hunedoara"], ["12.10", "Universitatea Cluj", 3, 4, "Rapid"], ["18.09", "Rapid", 3, 1, "Arges Pitesti"]]];
+const translations={
+ro:{
+ edition:'Exemplu Pro  /  Liga I  ·  România',time:'20 decembrie 2026  ·  Publicat la 05:32  ·  Start la 20:00 EET',
+ frozen:'Alegerea publicată',pick:'Sub 3,5 goluri',model:'estimarea inițială a modelului',
+ question:'Cât contează un singur meci?', instructions:'Verifică în câte partide au fost cel mult 3 goluri. Scoate pe rând câte un rezultat favorabil și compară cu restul ligii.',
+ rest:'Restul ligii · 81 din 119',of:'din',gap:'față de ligă',remove:'Scoate meciul',restore:'Pune la loc',last:'Ultimul rezultat favorabil',
+ initial:'Dinamo e puțin peste reper, Rapid e sub el. Aceste frecvențe descriu ultimele 10 meciuri ale fiecărei echipe. Estimarea inițială rămâne 74%.',
+ one:'Fără victoria de la Voluntari, Dinamo trece de la 70% la 66,7%, sub reperul ligii. Un singur meci schimbă comparația. Estimarea publicată rămâne 74%.',
+ two:'Fără victoria cu CFR Cluj, Rapid trece de la 40% la 33,3%. Seria era deja sub reperul ligii. Estimarea publicată rămâne 74%.',
+ counter:'Contraargument',warn:'În 6 din 10 meciuri ale Rapidului s-au marcat cel puțin 4 goluri',why:'Cu UTA a fost 2–2. Cu Botoșani, Rapid a câștigat cu 5–0. Pragul putea fi depășit și dacă o singură echipă marca.',
+ legend:'Totalul golurilor în fiecare meci al Rapidului, de la cel mai recent. Cu portocaliu apar meciurile cu 4 sau mai multe goluri.',
+ audit:'După meci',question2:'Cum s-a încheiat derby-ul?',compare:'Compară alegerea publicată cu scorul la pauză și la final.',show:'Arată rezultatul',hide:'Ascunde rezultatul',
+ half:'Pauză 0–1  ·  Final la 90 de minute plus timp adițional',note:'Au fost 3 goluri. Alegerea a ieșit la limită. Un gol în plus ar fi schimbat verdictul. Un singur rezultat nu validează estimarea de 74%.',
+ list:'Verifică cele 20 de rezultate și metoda',rule:'Liga I, sezonul 2026/27. Am luat ultimele 10 partide pentru fiecare echipă, acasă și în deplasare, fără meciurile directe. Reperul exclude ambele echipe. Poți elimina temporar cel mai recent meci cu maximum 3 goluri dintr-o singură serie.',
+ limit:'Limita inferioară Wilson 95% pentru frecvențele afișate',league:'restul ligii',small:'Seriile sunt mici și incerte. Diferențele sunt exprimate în puncte procentuale (pp).',
+ origin:'Fișa premeci păstrează reperul de 81/119. Același total se poate recalcula azi, dar 4 rânduri din restul ligii au fost actualizate după publicare. Pentru aceste rânduri avem doar totalul inițial și datele actuale.',
+ source:'Deschide fișa originală ↗',archive:'Vezi arhiva zilei ↗',responsible:'Exemplu din arhivă · Informativ · 18+'},
+en:{
+ edition:'Pro example  /  Liga I  ·  Romania',time:'20 December 2026  ·  Published at 03:32  ·  Kick-off at 18:00 GMT',
+ frozen:'Published pick',pick:'Under 3.5 goals',model:'original model estimate',
+ question:'How much does one match matter?',instructions:'See how often a game finished with three goals or fewer. Take out one supporting result at a time and compare each team with the rest of the league.',
+ rest:'Rest of the league · 81 of 119',of:'of',gap:'vs league',remove:'Remove match',restore:'Restore match',last:'Latest supporting result',
+ initial:'Dinamo sit just above the benchmark and Rapid below it. The frequencies describe each club’s last 10 matches. The original model estimate stays at 74%.',
+ one:'Without the win at Voluntari, Dinamo drop from 70% to 66.7%, below the league benchmark. One match changes the comparison. The published estimate stays at 74%.',
+ two:'Without the win at CFR Cluj, Rapid drop from 40% to 33.3%, further below the league benchmark. The published estimate stays at 74%.',
+ counter:'Counterargument',warn:'Six of Rapid’s ten games had at least four goals',why:'Rapid drew 2–2 with UTA and beat Botoșani 5–0. Both sides could contribute to a high total, or one team could clear the line on its own.',
+ legend:'Total goals in each Rapid game, most recent first. Orange marks games with four or more goals.',
+ audit:'After the match',question2:'How did the derby finish?',compare:'Compare the original pick with the half-time and full-time scores.',show:'Reveal result',hide:'Hide result',
+ half:'Half-time 0–1  ·  Full-time including stoppage time',note:'Three goals meant the pick was correct. One more would have changed the outcome. A single result cannot validate the 74% estimate.',
+ list:'Check all 20 results and the method',rule:'Liga I, 2026/27. The last 10 games for each club include home and away fixtures, excluding head-to-heads. The benchmark excludes both clubs. Remove the most recent game with three goals or fewer from one series at a time.',
+ limit:'95% Wilson lower bounds for the displayed frequencies',league:'rest of the league',small:'The samples are small and uncertain. Gaps are in percentage points (pp).',
+ origin:'The archived preview records 81/119. The current data give the same total, but four other league records were updated after publication. Only the original aggregate and current records are available for those four games.',
+ source:'Open original preview ↗',archive:'View daily archive ↗',responsible:'Archive example · For information only · 18+'}
+};
+const el=id=>document.getElementById(id);
+const names=['Dinamo','Rapid'];
+const displayName=s=>({'Dinamo Bucuresti':'Dinamo București','CFR 1907 Cluj':'CFR Cluj','Uta Arad':'UTA Arad','FC Botosani':'FC Botoșani','Petrolul Ploiesti':'Petrolul Ploiești','Arges Pitesti':'Argeș Pitești','Sepsi OSK Sfantu Gheorghe':'Sepsi OSK'}[s]||s);
+const goals=r=>r[2]+r[3], hit=r=>goals(r)<=3;
+const candidates=data.map(rows=>rows.findIndex(hit));
+let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'ro', omit=-1;
+const pct=v=>(100*v).toLocaleString(lang==='ro'?'ro-RO':'en-GB',{maximumFractionDigits:1})+'%';
+function wilson(k,n){const p=k/n,z=1.95996398454,b=z*z;return (p+b/(2*n)-z*Math.sqrt((p*(1-p)+b/(4*n))/n))/(1+b/n)}
+function add(box,tag,name,text){
+ const node=document.createElement(tag);node.className=name||'';if(text!=null)node.textContent=text;box.append(node);return node;
+}
+for(const [id,team] of names.entries()){
+ const box=add(el('clubs'),'div','team');box.id='club'+id;
+ const top=add(box,'div','row');add(top,'h3','',team);
+ const num=add(top,'div','freq');add(num,'span','fraction');add(num,'b','rate');
+ const bar=add(box,'div','bar');bar.setAttribute('aria-hidden','true');add(bar,'span','fill');
+ add(box,'div','delta');
+ const operation=add(box,'div','row op'), game=add(operation,'div','game');add(game,'span','last');
+ const r=data[id][candidates[id]];
+ add(game,'b','',r[0]+' · '+displayName(r[1])+' '+r[2]+'–'+r[3]+' '+displayName(r[4]));
+ const button=add(operation,'button','toggle');button.id='remove'+id;
+ button.addEventListener('click',()=>{omit=omit===id?-1:id;paint()});
+ const table=add(el('history'),'section','');add(table,'h3','',team);
+ for(const [j,g] of data[id].entries()){
+   const row=add(table,'div','histrow');row.id='g'+id+'-'+j;
+   add(row,'span','muted',g[0]);add(row,'span','',displayName(g[1]));add(row,'b',hit(g)?'':'negative',g[2]+'–'+g[3]);add(row,'span','',displayName(g[4]));
+   if(id===1)add(el('tiles'),'span',hit(g)?'':'high',goals(g));
+ }
+}
+function paint(){
+ const t=translations[lang];document.documentElement.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(n=>{n.textContent=t[n.dataset.t]});
+ for(const l of ['ro','en'])el(l).setAttribute('aria-pressed',String(l===lang));
+ el('baseline').textContent=pct(81/119);
+ const limits=[];
+ for(const [i,rows] of data.entries()){
+   const active=omit===i, group=rows.filter((g,j)=>!active||j!==candidates[i]);
+   const k=group.filter(hit).length,n=group.length,diff=100*(k/n-81/119);
+   const box=el('club'+i), q=s=>box.querySelector(s);
+   q('.fraction').textContent=k+' '+t.of+' '+n;q('.rate').textContent=pct(k/n);
+   q('.fill').style.width=(100*k/n)+'%';box.classList.toggle('below',diff<0);
+   q('.delta').textContent=(diff>0?'+':'−')+Math.abs(diff).toLocaleString(lang,{maximumFractionDigits:1})+' pp '+t.gap;
+   q('.last').textContent=t.last;const btn=q('button');
+   btn.textContent=active?t.restore:t.remove;btn.setAttribute('aria-label',btn.textContent+' · '+names[i]);
+   btn.setAttribute('aria-pressed',String(active));el('g'+i+'-'+candidates[i]).classList.toggle('excluded',active);
+   limits.push(names[i]+' '+pct(wilson(k,n)));
+ }
+ el('tiles').children[candidates[1]].classList.toggle('excluded',omit===1);
+ el('limits').textContent=t.limit+' · '+limits.concat([t.league+' '+pct(wilson(81,119))]).join(' · ')+'. '+t.small;
+ el('impact').textContent=[t.initial,t.one,t.two][omit+1];
+ el('source').href='https://poseidonstats.com/analize/meci/1565336/'+lang+'.html';
+ el('archive').href='https://poseidonstats.com/analize/2026-12-20.html?lang='+lang+'#m1565336';
+ el('reveal').textContent=el('result').hidden?t.show:t.hide;
+}
+el('ro').onclick=()=>{lang='ro';paint()};el('en').onclick=()=>{lang='en';paint()};
+el('reveal').onclick=()=>{
+ const hidden=el('result').hidden;el('result').hidden=!hidden;el('hiddenScore').hidden=hidden;
+ el('reveal').setAttribute('aria-expanded',String(hidden));paint();
+};
+paint();
+</script>
+</body></html>
