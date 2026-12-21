@@ -468,6 +468,7 @@
           offer.append(cta,price);
         } else offer.append(price,cta);
         panel.append(offer);
+        root.PoseidonConversion?.observeLockedOffers?.(panel,edition);
       }
       return;
     }
@@ -581,6 +582,7 @@
     if (!panel || !row || panel.hidden) return;
     panel.replaceChildren();
     details(panel,row);
+    root.PoseidonConversion?.observeLockedOffers?.(panel,edition);
   }
   function updateProButton() {
     q('#pro-fixtures').textContent=labels()[0]+(filterProIds ? ' · '+filterProIds.size : '');

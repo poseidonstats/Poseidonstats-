@@ -1,10 +1,43 @@
 /* Public responses only. Keep the homepage and its versioned assets together. */
-const CACHE = "poseidon-v156";
-const RELEASE = "20261215-renew";
-const PREVIOUS_CACHE = "poseidon-v155";
-const PREVIOUS_RELEASE = "20261215-pro";
+const CACHE = "poseidon-v157";
+const RELEASE = "20261221-path";
+const PREVIOUS_CACHE = "poseidon-v156";
+const PREVIOUS_RELEASE = "20261215-renew";
 // Update with RELEASE when these static files change. The daily dictionary is validated separately.
 const RELEASE_ASSET_SHA256 = {
+  "assets/site-navigation.js": "93f3b74feef30a1125e28286f0feee0df70b6341380dd08d84c8f5b9246299d9",
+  "assets/site-navigation.css": "d7d3b8b5a0851d54af7566b497d88c8a1090369ca896b31785d954fc761f9498",
+  "assets/track-recent.js": "14dbafefe81b6f209beb67e7d18333b05dfa5a4f19f212add7a76575ab4e373e",
+  "assets/home-fixtures.js": "9b3e49b24794e85a890efd7633c271894b0c606c9cb3d879fcea2bbd3e49b4e7",
+  "assets/home-fixtures.css": "e80fa1f658faeb437d5b14c21208f63a4be3e77ddfa799b1bf3e55d626734ac0",
+  "assets/app.js": "33af6ad0da4efb9a19f3a912247ac40d48e521172beb5c570a21fae17cfe7a2f",
+  "assets/home-dashboard.js": "80d1aaf806261c360f3108eb6942d137d04e1e4285f98c0141fe4e5e985ebd2f",
+  "assets/i18n-lite.js": "a9fd47489fe3ffb2ac5f57b889b81c1e56b53f25facca4c8a66449a65bf89995",
+  "assets/member-dossier.css": "52cf82902b2790ee605e4d08e197db0504df3615e09da163fdd9d05e4e49ad78",
+  "assets/member-dossier.js": "bb5a8c88e2d114b787b27a3115d5ed8f8fdaa5bef2acc74647fb3a1e80559a3f",
+  "assets/pro-report.js": "78bb6fffda2238aac7cf918f0ec5fe00a8af03502084da426329d364728a38e2",
+  "assets/pro-context.js": "85883d7956fd08c68addc2966880103308b678f902c92eb4a3c68d719c3c987c",
+  "assets/home-modern.css": "c01eb31916b150d2d23bbbaefce418bb4aeb8cf01a506e34a9bd5b8a5336658e",
+  "assets/members.js": "d16c6620879d2a4c3acc61e6247c2633488907a45bd559ecf2a11d118a6007e5",
+  "assets/home-watchlist.js": "ab2473d038e3c2ac0f2d465dd35afd7ed616d38926a270c81ea9190465be35db",
+  "assets/pro-report.css": "0354032afbda4e020f84c16c62960f6bf0d42256578e32b9843b76c3721b7939",
+  "assets/conversion.js": "5acd35633ae6673de5b4c24f9d356a135c6bef2786cc893a236c06efeb9b9028",
+  "assets/country-label.js": "8d2bc3956ddfab93f81fb7341b677a12ecb8525bdb603e05ca93b4401c8d34bd",
+  "assets/home-visitor.css": "4341c7977758bfd139e532e916a7f841bafbfd4ed0ffbd6ec3ce5b37cdcf7bc6",
+  "assets/home-visitor.js": "b4aa88f66b0c4cadabdcefb2d95595be21d1b192bbfcb57688a36fa0a42882a3",
+  "assets/home-prematch.css": "649d9314ae304b56328c8dc25eee217128e1475f4e5770ed2d6ef41f2613fb38",
+  "assets/home-prematch.js": "463709ac817683543915fc3a36c1feef039982151a5405538b9b2c47b6d369ad",
+  "assets/home-ticket-search.js": "886a9cb3bc4d99f266b26f794cf08f235c5aa80e0738011557b39f4fcb085e3c",
+  "assets/home-last-result.js": "5b305adaee6d0505a375eac3118207a0aa4d9a65217d92a50cf79c5d9fd42ff0",
+  "assets/citire.js": "c04076fc22bc2e93904cba4d98c780302ba8d80b9d30798cb67c2e0e06a82f10",
+  "assets/pages-modern.css": "d7235a941fc1ae9b47cd53e0df447dbddeb6164f36814f3f99ffedcf2c0e8983",
+  "assets/archive-pages.js": "299a3be996c34901240b235b5e1a57e4a8e5b2219add24da44879e2d1a0ba58b",
+  "assets/pro-membership-promo.js": "f2e9b6073f58cbb7bd872d82b8e156a05f3f5a23021d9a646ae0f3fd498d1454",
+  "assets/pro-membership-promo.css": "a8c49ea1f8c7d15beef0cba82ff5384f74675305fe543bb36c6929c899e18c3a",
+  "assets/app-offer.css": "3298fd3db4873bc7f5d04fb95ac7b399aa3beaeb69dab3af90ff42ddb176fc15",
+  "assets/public-editorial-b.js": "b86ddf8a881833284c2252b1aa1188d9aba173a266dd2849c386185298150399"
+};
+const PREVIOUS_ASSET_SHA256 = {
   "assets/site-navigation.js": "93f3b74feef30a1125e28286f0feee0df70b6341380dd08d84c8f5b9246299d9",
   "assets/site-navigation.css": "d7d3b8b5a0851d54af7566b497d88c8a1090369ca896b31785d954fc761f9498",
   "assets/track-recent.js": "14dbafefe81b6f209beb67e7d18333b05dfa5a4f19f212add7a76575ab4e373e",
@@ -33,39 +66,6 @@ const RELEASE_ASSET_SHA256 = {
   "assets/pages-modern.css": "d7235a941fc1ae9b47cd53e0df447dbddeb6164f36814f3f99ffedcf2c0e8983",
   "assets/archive-pages.js": "299a3be996c34901240b235b5e1a57e4a8e5b2219add24da44879e2d1a0ba58b",
   "assets/pro-membership-promo.js": "f2e9b6073f58cbb7bd872d82b8e156a05f3f5a23021d9a646ae0f3fd498d1454",
-  "assets/pro-membership-promo.css": "a8c49ea1f8c7d15beef0cba82ff5384f74675305fe543bb36c6929c899e18c3a",
-  "assets/app-offer.css": "3298fd3db4873bc7f5d04fb95ac7b399aa3beaeb69dab3af90ff42ddb176fc15",
-  "assets/public-editorial-b.js": "b86ddf8a881833284c2252b1aa1188d9aba173a266dd2849c386185298150399"
-};
-const PREVIOUS_ASSET_SHA256 = {
-  "assets/site-navigation.js": "93f3b74feef30a1125e28286f0feee0df70b6341380dd08d84c8f5b9246299d9",
-  "assets/site-navigation.css": "d7d3b8b5a0851d54af7566b497d88c8a1090369ca896b31785d954fc761f9498",
-  "assets/track-recent.js": "14dbafefe81b6f209beb67e7d18333b05dfa5a4f19f212add7a76575ab4e373e",
-  "assets/home-fixtures.js": "9d728a07036cf5da491a257a0f3a449f7eb3409484ead2ccc51f50e0852087c8",
-  "assets/home-fixtures.css": "e80fa1f658faeb437d5b14c21208f63a4be3e77ddfa799b1bf3e55d626734ac0",
-  "assets/app.js": "5574f81e63950a0b547b0631cf4dd40b97451f20912496208b8bd7633a57a3b1",
-  "assets/home-dashboard.js": "80d1aaf806261c360f3108eb6942d137d04e1e4285f98c0141fe4e5e985ebd2f",
-  "assets/i18n-lite.js": "a9fd47489fe3ffb2ac5f57b889b81c1e56b53f25facca4c8a66449a65bf89995",
-  "assets/member-dossier.css": "52cf82902b2790ee605e4d08e197db0504df3615e09da163fdd9d05e4e49ad78",
-  "assets/member-dossier.js": "bb5a8c88e2d114b787b27a3115d5ed8f8fdaa5bef2acc74647fb3a1e80559a3f",
-  "assets/pro-report.js": "78bb6fffda2238aac7cf918f0ec5fe00a8af03502084da426329d364728a38e2",
-  "assets/pro-context.js": "85883d7956fd08c68addc2966880103308b678f902c92eb4a3c68d719c3c987c",
-  "assets/home-modern.css": "c01eb31916b150d2d23bbbaefce418bb4aeb8cf01a506e34a9bd5b8a5336658e",
-  "assets/members.js": "d16c6620879d2a4c3acc61e6247c2633488907a45bd559ecf2a11d118a6007e5",
-  "assets/home-watchlist.js": "ab2473d038e3c2ac0f2d465dd35afd7ed616d38926a270c81ea9190465be35db",
-  "assets/pro-report.css": "0354032afbda4e020f84c16c62960f6bf0d42256578e32b9843b76c3721b7939",
-  "assets/conversion.js": "20cf1e7efe947cb52ef95df03c95d2f44f4d019c18546828ffcc13f3ccb2b7b1",
-  "assets/country-label.js": "8d2bc3956ddfab93f81fb7341b677a12ecb8525bdb603e05ca93b4401c8d34bd",
-  "assets/home-visitor.css": "4341c7977758bfd139e532e916a7f841bafbfd4ed0ffbd6ec3ce5b37cdcf7bc6",
-  "assets/home-visitor.js": "b4aa88f66b0c4cadabdcefb2d95595be21d1b192bbfcb57688a36fa0a42882a3",
-  "assets/home-prematch.css": "649d9314ae304b56328c8dc25eee217128e1475f4e5770ed2d6ef41f2613fb38",
-  "assets/home-prematch.js": "463709ac817683543915fc3a36c1feef039982151a5405538b9b2c47b6d369ad",
-  "assets/home-ticket-search.js": "886a9cb3bc4d99f266b26f794cf08f235c5aa80e0738011557b39f4fcb085e3c",
-  "assets/home-last-result.js": "5b305adaee6d0505a375eac3118207a0aa4d9a65217d92a50cf79c5d9fd42ff0",
-  "assets/citire.js": "c04076fc22bc2e93904cba4d98c780302ba8d80b9d30798cb67c2e0e06a82f10",
-  "assets/pages-modern.css": "d7235a941fc1ae9b47cd53e0df447dbddeb6164f36814f3f99ffedcf2c0e8983",
-  "assets/archive-pages.js": "299a3be996c34901240b235b5e1a57e4a8e5b2219add24da44879e2d1a0ba58b",
-  "assets/pro-membership-promo.js": "6e21540ee3087eeae188a6e3bd7705bd1acf5827d2d32ef8f85174044b2a0de3",
   "assets/pro-membership-promo.css": "a8c49ea1f8c7d15beef0cba82ff5384f74675305fe543bb36c6929c899e18c3a",
   "assets/app-offer.css": "3298fd3db4873bc7f5d04fb95ac7b399aa3beaeb69dab3af90ff42ddb176fc15",
   "assets/public-editorial-b.js": "b86ddf8a881833284c2252b1aa1188d9aba173a266dd2849c386185298150399"

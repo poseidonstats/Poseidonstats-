@@ -14,7 +14,7 @@ function environment(search='',storage=new Map()) {
   const document={readyState:'complete',querySelectorAll:()=>[],querySelector:()=>null,getElementById:()=>null,
     addEventListener:(type,callback)=>{(listeners[type] ||= []).push(callback);}};
   const root={document,location:{pathname:'/',search,origin:'https://poseidonstats.com'},
-    sessionStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value)},
+    sessionStorage:{getItem:key=>storage.get(key)||null,removeItem:key=>storage.delete(key),setItem:(key,value)=>storage.set(key,value)},
     setTimeout:callback=>{timers.set(++timerId,callback);return timerId;},clearTimeout:id=>timers.delete(id),
     addEventListener:(type,callback)=>{(listeners[type] ||= []).push(callback);},
     IntersectionObserver:class {constructor(callback){this.callback=callback;observers.push(this);}observe(){}unobserve(){}disconnect(){}}};
@@ -84,7 +84,7 @@ test('an eligible locked-match offer is counted once when visible, and its check
   env.listeners.auxclick[0]({type:'auxclick',button:2,target:button});
   env.listeners.auxclick[0]({type:'auxclick',button:1,target:button});
   const viewPath = 'funnel/view/locked-offer/locked-match';
-  assert.deepEqual(env.calls.map(call=>call.p),['/',viewPath,viewPath,'funnel/plan-outbound/locked-match/basic']);
+  assert.deepEqual(env.calls.map(call=>call.p),['/',viewPath,'funnel/plan-outbound/locked-match/basic']);
   assert(env.calls.every(call=>!call.ns),'GoatCounter applies the same session deduplication to views and checkouts');
   funnel.observeLockedOffers({querySelectorAll:() => [button]},'next edition');
   observer.callback([{target:button,isIntersecting:true,intersectionRatio:0.7}]);
@@ -387,3 +387,43 @@ test('campaign tags follow the public report and plans, never the checkout',()=>
     assert.equal(conversion.campaignLink('meciuri.html',base,'?utm_source=x&utm_source=reddit'),'meciuri.html');
   }
 });
+
+function twoPages({hash='#abonament-basic',referrer='https://poseidonstats.com/',expired=false,
+                   blocked=false,prevented=false}={}) {
+  const storage=new Map(), first=environment('',storage);
+  first.root.location.href='https://poseidonstats.com/';
+  if (blocked) first.root.sessionStorage.setItem=()=>{throw Error('disabled');};
+  const from=tracker(first);first.ready();from.mount();
+  const intent=link({href:'meciuri.html?lang=en#abonament-basic','data-conversion':'plan-intent',
+    'data-conversion-source':'locked-match','data-conversion-tier':'basic','data-fixture':'private-marker'});
+  first.listeners.click[0]({target:intent,defaultPrevented:prevented});
+  const key='poseidon_plan_handoff_v1';
+  if(expired) storage.set(key,JSON.stringify({tier:'basic',source:'locked-match',expires:1}));
+  assert(!JSON.stringify([...storage]).includes('private-marker'));
+  const second=environment('?lang=en',storage);
+  Object.assign(second.root.location,{href:'https://poseidonstats.com/meciuri.html'+hash,hash,pathname:'/meciuri.html'});
+  second.root.document.referrer=referrer;
+  const to=tracker(second);second.ready();to.mount();
+  assert(!storage.has(key));
+  const click=tier=>second.listeners.click[0]({target:link({href:'https://www.patreon.com/checkout/PoseidonPredictions',
+    'data-conversion':'plan-outbound','data-conversion-source':'planstrip','data-conversion-tier':tier})});
+  return {click,paths:()=>second.calls.filter(call=>call.e).map(call=>call.p)};
+}
+
+test('one origin for an outbound click, direct attribution on the next',()=>{
+  const journey=twoPages();
+  journey.click('basic');journey.click('basic');
+  assert.deepEqual(journey.paths(),['funnel/plan-outbound/locked-match/basic','funnel/plan-outbound/planstrip/basic']);
+});
+test('a different plan never inherits the Basic lock',()=>{
+  const journey=twoPages();
+  journey.click('pro');journey.click('basic');
+  assert.deepEqual(journey.paths(),['funnel/plan-outbound/planstrip/pro','funnel/plan-outbound/planstrip/basic']);
+});
+for (const options of [{expired:true},{blocked:true},{prevented:true},{referrer:'https://unrelated.test/'},{hash:'#abonament-pro'}]) {
+  test('no invented origin '+JSON.stringify(options),()=>{
+    const journey=twoPages(options);
+    journey.click('basic');
+    assert.deepEqual(journey.paths(),['funnel/plan-outbound/planstrip/basic']);
+  });
+}

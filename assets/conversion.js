@@ -15,7 +15,7 @@
   });
   const SOURCES = ['promo', 'hero', 'header', 'planstrip', 'legacy', 'dashboard', 'locked-match', 'sample'];
   const ACTIONS = ['plan-intent', 'plan-outbound', 'login', 'predictions', 'sample', 'track-record', 'methodology', 'analyses', 'market-select', 'watch-toggle', 'dossier-open'];
-  const VIEWS = ['report', 'pricing', 'planstrip', 'sample', 'dashboard'];
+  const VIEWS = ['promo', 'report', 'pricing', 'planstrip', 'sample', 'dashboard'];
   const CAMPAIGNS = {
     utm_source: ['reddit', 'x', 'meta', 'instagram', 'facebook', 'tiktok', 'youtube', 'discord', 'telegram', 'newsletter', 'patreon', 'google', 'bing', 'direct'],
     utm_medium: ['social', 'organic', 'email', 'referral', 'cpc', 'community'],
@@ -194,28 +194,94 @@
         if (once('access-failure-' + status)) event('funnel/access-failure/' + status);
       }
     }
-    const offerView = 'funnel/view/locked-offer/locked-match';
-    let offerObserver, offerEdition, offerSeen = false;
+    // One hop in the same tab. No visitor ID, fixture, URL, campaign or member data.
+    const handoffKey = 'poseidon_plan_handoff_v1', ttl = 15 * 60 * 1000;
+    const planSources = ['locked-match','promo','sample','dashboard'];
+    let journey = null;
+    function clearHandoff() {
+      try { root.sessionStorage.removeItem(handoffKey); } catch (_) {}
+    }
+    function receivePlan() {
+      try {
+        const raw = root.sessionStorage.getItem(handoffKey);
+        clearHandoff();
+        if (!raw || page !== '/meciuri.html') return;
+        const item = JSON.parse(raw);
+        if (!planSources.includes(item.source) || !['basic','pro'].includes(item.tier)) return;
+        if (!Number.isSafeInteger(item.expires) || item.expires <= Date.now() || item.expires > Date.now()+ttl) return;
+        if (new URL(doc.referrer).origin !== root.location.origin ||
+            root.location.hash !== '#abonament-' + item.tier) return;
+        journey = item;
+      } catch (_) { /* Private mode or unknown origin: keep the actual button source. */ }
+    }
+    function beginPlan(link, target, ev) {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.shiftKey || link.getAttribute('target') === '_blank') return;
+      clearHandoff();
+      if (target.source === 'planstrip' && link.getAttribute('href') === '#abonament-detalii') return;
+      journey = null;
+      if (!planSources.includes(target.source) || !target.tier) return;
+      try {
+        const url = new URL(link.getAttribute('href'), root.location.href);
+        if (url.origin !== root.location.origin || !['/meciuri','/meciuri.html'].includes(url.pathname)
+            || url.hash !== '#abonament-' + target.tier) return;
+        const item = {source:target.source,tier:target.tier,expires:Date.now()+ttl};
+        if (page === '/meciuri.html' && url.pathname === pathname && url.search === root.location.search) {
+          journey = item;
+          observePlan();
+        } else root.sessionStorage.setItem(handoffKey,JSON.stringify(item));
+      } catch (_) { /* Storage is optional. */ }
+    }
+    function observePlan() {
+      const current = journey;
+      if (!current || typeof root.IntersectionObserver !== 'function') return;
+      const card = doc.getElementById('abonament-' + current.tier);
+      if (!card) return;
+      const observer = new root.IntersectionObserver(entries => {
+        if (current !== journey || current.expires <= Date.now()) { observer.disconnect(); return; }
+        if (!entries.some(e => e.isIntersecting && e.intersectionRatio >= 0.3)) return;
+        // A deep link can reveal a plan card while its section heading is offscreen.
+        if (once('view-planstrip')) event('funnel/view/planstrip/planstrip');
+        event('funnel/plan-visible/' + current.source + '/' + current.tier);
+        observer.disconnect();
+      }, {threshold:0.3});
+      observer.observe(card);
+    }
+    const seenOffers = new Set();
+    let offerObserver, offerEdition;
+    function expose(tier) {
+      if (!['basic','pro'].includes(tier) || seenOffers.has(tier)) return;
+      seenOffers.add(tier);
+      event('funnel/view/locked-offer/locked-match' + (tier === 'pro' ? '/pro' : ''));
+    }
     function observeLockedOffers(section, edition) {
       if (offerEdition !== edition) {
         offerEdition = edition;
-        offerSeen = false;
+        seenOffers.clear();
+        offerObserver?.disconnect();
       }
-      if (!section || typeof root.IntersectionObserver !== 'function' || offerSeen) return;
+      if (!section || typeof root.IntersectionObserver !== 'function' || seenOffers.size === 2) return;
       if (!offerObserver) {
         offerObserver = new root.IntersectionObserver(entries => {
-          if (offerSeen || !entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.3)) return;
-          offerSeen = true;
-          event(offerView);
-          offerObserver.disconnect();
-        }, {threshold: 0.3});
+          for (const e of entries) {
+            if (e.target.isConnected === false || !e.isIntersecting || e.intersectionRatio < 0.3) continue;
+            expose(planTier(e.target));
+            offerObserver.unobserve?.(e.target);
+          }
+        }, {threshold:0.3});
       }
+      // Search results and the expandable panel coexist. Reconnect current controls only.
       offerObserver.disconnect();
-      section.querySelectorAll('a.visitor-unlock').forEach(link => offerObserver.observe(link));
+      const scope = section.ownerDocument || section;
+      scope.querySelectorAll('a[data-conversion-source="locked-match"][data-conversion-tier]').forEach(link => {
+        if (!seenOffers.has(planTier(link))) offerObserver.observe(link);
+      });
     }
     function mount() {
       if (mounted) { flush(); return; }
       mounted = true;
+      receivePlan();
+      observePlan();
+      root.addEventListener?.('pagehide', () => { journey = null; });
       doc.querySelectorAll('a.plan-btn-basic,a.plan-btn-pro,a.pro-cta').forEach(decoratePlan);
       function onClick(ev) {
         const middle = ev.type === 'auxclick';
@@ -239,13 +305,16 @@
         decoratePlan(element);
         const target = classify(element);
         if (!target || (middle && target.action !== 'plan-outbound')) return;
-        if (target.action === 'plan-outbound' && ev.defaultPrevented) return;
-        if (target.source === 'locked-match' && target.action === 'plan-outbound') {
-          // A checkout also proves exposure, including in a long-open tab or before the observer fires.
-          // GoatCounter deduplicates both paths independently within the same visitor session.
-          event(offerView);
-          offerSeen = true;
-          offerObserver?.disconnect();
+        if (target.action.startsWith('plan-') && ev.defaultPrevented) return;
+        if (target.source === 'locked-match' && target.action.startsWith('plan-')) expose(target.tier);
+        if (target.action === 'plan-intent') beginPlan(element,target,ev);
+        if (target.action === 'plan-outbound' && journey) {
+          const prior = journey;
+          journey = null;
+          if (prior.expires > Date.now() && prior.tier === target.tier &&
+              (target.source === 'planstrip' || (target.source === 'legacy' && element.closest('#abonament-detalii')))) {
+            target.source = prior.source;
+          }
         }
         track(target.action, target.source, target.tier);
       }
