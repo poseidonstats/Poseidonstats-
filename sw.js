@@ -1,5 +1,5 @@
 /* Public responses only. Keep the homepage and its versioned assets together. */
-const CACHE = "poseidon-v158";
+const CACHE = "poseidon-v159";
 const RELEASE = "20261222-derby";
 const PREVIOUS_CACHE = "poseidon-v157";
 const PREVIOUS_RELEASE = "20261221-path";
@@ -31,7 +31,7 @@ const RELEASE_ASSET_SHA256 = {
   "assets/home-last-result.js": "5b305adaee6d0505a375eac3118207a0aa4d9a65217d92a50cf79c5d9fd42ff0",
   "assets/citire.js": "c04076fc22bc2e93904cba4d98c780302ba8d80b9d30798cb67c2e0e06a82f10",
   "assets/pages-modern.css": "d7235a941fc1ae9b47cd53e0df447dbddeb6164f36814f3f99ffedcf2c0e8983",
-  "assets/archive-pages.js": "b759e6998daeec4b03532eee9c835cc24f1d28c83b168ff951fa14e00b5d69dc",
+  "assets/archive-pages.js": "ec2af7d1c92ed9205423709c800bebca4bbb0b6c98a254e6835b3e37f611563b",
   "assets/pro-membership-promo.js": "f2e9b6073f58cbb7bd872d82b8e156a05f3f5a23021d9a646ae0f3fd498d1454",
   "assets/pro-membership-promo.css": "a8c49ea1f8c7d15beef0cba82ff5384f74675305fe543bb36c6929c899e18c3a",
   "assets/app-offer.css": "3298fd3db4873bc7f5d04fb95ac7b399aa3beaeb69dab3af90ff42ddb176fc15",

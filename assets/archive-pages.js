@@ -87,22 +87,28 @@
       match.scrollIntoView();
       // The translated Pro panels can shrink the cards above a deep link.
       // Keep the heading visible during initial layout only, never after user input.
-      if (typeof ResizeObserver === "undefined" || match.querySelector("[data-pro-enhanced]")) return;
+      if (typeof MutationObserver === "undefined" || match.querySelector("[data-pro-enhanced]")) return;
       const events = ["wheel", "touchstart", "pointerdown", "keydown"];
-      const observer = new ResizeObserver(() => {
+      let frame = 0;
+      const observer = new MutationObserver(() => {
+        if (!frame) frame = requestAnimationFrame(alignAfterRender);
+      });
+      const timeout = setTimeout(stop, 8000);
+      function alignAfterRender() {
+        frame = 0;
         if (request !== sequence || !match.isConnected) return stop();
         const top = match.getBoundingClientRect().top;
         if (top < -1 || top >= innerHeight) match.scrollIntoView();
         if (match.querySelector("[data-pro-enhanced]")) stop();
-      });
-      const timeout = setTimeout(stop, 8000);
+      }
       function stop() {
         clearTimeout(timeout);
+        cancelAnimationFrame(frame);
         observer.disconnect();
         for (const name of events) window.removeEventListener(name, stop, true);
       }
       for (const name of events) window.addEventListener(name, stop, {capture:true, passive:true});
-      observer.observe(cards);
+      observer.observe(cards, {subtree: true, childList: true, attributeFilter: ["data-pro-enhanced"]});
     });
   }
   window.addEventListener("popstate",render);
