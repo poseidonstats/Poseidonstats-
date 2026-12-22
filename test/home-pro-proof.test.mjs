@@ -19,8 +19,12 @@ test('today’s match search and free filter precede the proof and both promotio
   for (const [a, b] of [['comparison.basic"', 'comparison.pro"'], ['comparison.pro"', 'comparison.resultTitle"']]) {
     assert.ok(evidence.indexOf(a) >= 0 && evidence.indexOf(a) < evidence.indexOf(b));
   }
-  assert.match(evidence, /1–1[\s\S]*1X s-a confirmat[\s\S]*s-au marcat două[\s\S]*07:34/);
-  assert.match(evidence, /href="analize\/2026-11-20.html#m1575221"[^>]+data-conversion="sample"[^>]+data-conversion-source="sample"/);
+  assert.match(evidence, /Schalke 04 – Borussia Dortmund[\s\S]*2026-12-06[\s\S]*54%[\s\S]*46%[\s\S]*sub 2,5 goluri/);
+  assert.match(evidence, /Schalke 0–1 Dortmund[\s\S]*06:18[\s\S]*16:30/);
+  assert.doesNotMatch(evidence, /Bayern|Köln|1575221|2026-11-20|07:34/);
+  const scores = evidence.match(/class="comparison-scores"[^>]*>(.*?)<\/p>/)[1];
+  assert.deepEqual([...scores.matchAll(/<span>([^<]+)<\/span>/g)].map(m=>m[1]),['0–0','0–0','0–1','0–2','0–0']);
+  assert.match(evidence, /href="analize\/2026-12-06.html#m1575246"[^>]+data-conversion="sample"[^>]+data-conversion-source="sample"/);
   assert.match(evidence, /href="meciuri.html#abonament-pro"[^>]+data-conversion="plan-intent"[^>]+data-conversion-source="sample"[^>]+data-conversion-tier="pro"/);
 });
 
@@ -41,6 +45,25 @@ test('each supported language has the proof headings and the new actions', () =>
     for (const key of ['visitor.home.proofTitle', 'visitor.home.proofLink', 'comparison.basic', 'comparison.pro',
       'comparison.resultTitle', 'comparison.membership', 'comparison.archive', 'comparison.webCheckout']) {
       assert.ok(dictionary[lang][key], lang + ' ' + key);
+    }
+  }
+});
+
+test('the derby card is consistent in the initial document, first English paint and all six languages', () => {
+  const dictionary=JSON.parse(read('assets/i18n.json'));
+  const early=read('assets/home-visitor.js');
+  const report=home.slice(home.indexOf('id="comparatie-basic-pro"'),home.indexOf('id="oferta-aplicatii"'));
+  for (const field of ['basicText','pick','homeText','awayText','result','timing']) {
+    const key='comparison.s04bvb.'+field;
+    assert.ok(report.includes('data-i18n="'+key+'">'+dictionary.ro[key]),key);
+    assert.ok(early.includes('"'+key+'": '+JSON.stringify(dictionary.en[key])),key);
+    for(const lang of ['ro','en','es','it','fr','id']) {
+      const t=dictionary[lang][key];
+      assert.ok(t && !/Bayern|Köln|Cologne|Neuer|Díaz|07:34|21:30/.test(t),lang+' '+key);
+      if(field==='basicText') assert.match(t,/54.*46/);
+      if(field==='pick') assert.match(t,/2[.,]5/);
+      if(field==='result') assert.match(t,/Schalke 0–1 Dortmund/);
+      if(field==='timing') assert.match(t,/06(?:[.:]| h )18.*16(?:[.:]| h )30/);
     }
   }
 });

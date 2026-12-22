@@ -239,14 +239,24 @@ test('the public Basic and Pro comparison works without the daily sample and lin
   assert(section, 'the comparison is present in the initial HTML');
   assert.doesNotMatch(section[1], /\bhidden\b|data-visitor-sample/);
   const content = section[2];
-  for (const key of ['basic','basicText','pro','proText','result','archive']) {
-    assert.match(content,new RegExp('data-i18n="comparison\\.' + key + '"[^>]*>[^<]+<'));
+  for (const key of ['basic','pro','resultTitle','archive','s04bvb.basicText','s04bvb.pick','s04bvb.homeText',
+    's04bvb.awayText','s04bvb.result','s04bvb.timing']) {
+    assert.ok(content.split('data-i18n="comparison.'+key+'"')[1]?.match(/^[^>]*>[^<]+</), key);
   }
   const archiveLink = content.match(/href="(analize\/(\d{4}-\d{2}-\d{2})\.html)#(m\d+)"/);
   assert(archiveLink,'the reader can jump directly to the match in its original edition');
   assert(content.includes('datetime="' + archiveLink[2] + '"'));
   const archive = readFileSync(new URL('../' + archiveLink[1],import.meta.url),'utf8');
-  assert(archive.includes('id="' + archiveLink[3] + '"'),'the fixture is in the linked archive');
+  const target=archive.match(new RegExp('<option value="'+archiveLink[3]+'" data-page="([0-9]+)">'));
+  assert.ok(target,'the archive selector maps the fixture to a page');
+  for(const lang of ['ro','en','es','it','fr','id']) {
+    const file='../analize/pagini/'+archiveLink[2]+'/'+lang+'-'+target[1]+'.json';
+    const page=JSON.parse(readFileSync(new URL(file,import.meta.url),'utf8'));
+    const card=page.split('id="'+archiveLink[3]+'"')[1]?.split('class="pro-archive-match"')[0];
+    assert.ok(card && card.includes('Schalke 04') && card.includes('Borussia Dortmund'),lang);
+    assert.match(card,/data-pro-contextual-key="under_2_5"[^>]+data-pro-contextual-role="principal"/);
+    assert.match(card,/data-pro-contextual-key="ng"[^>]+data-pro-contextual-role="alternative"/);
+  }
 });
 
 test('the Pro selection follows the last chosen language while a previous report is loading', async () => {

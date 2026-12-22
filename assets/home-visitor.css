@@ -95,6 +95,16 @@ html:is(:lang(ro), :lang(en)) .league-language { display: none; }
 .visitor-comparison-grid article:nth-child(2) { background: #ebeada; }
 .visitor-comparison .visitor-comparison-grid h3 { font-size: 16px; letter-spacing: 0; }
 .visitor-comparison-grid p { margin: 0; font-size: 16px; line-height: 1.38; }
+.comparison-evidence { display: grid; gap: 6px; min-width: 0; }
+.comparison-evidence .comparison-scores { display: flex; gap: 6px; flex-wrap: wrap; }
+.comparison-scores span {
+  padding: 3px 9px;
+  background: #f9f7ee;
+  border: 1px solid #d5d4bd;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
 .visitor-comparison-foot { border-top: 1px solid #dcd7c6; padding-block: 10px 2px; }
 .visitor-home .visitor-comparison-foot .visitor-link { color: #21554c; font-weight: 650; }
 .visitor-proof-next { margin-bottom: 12px; }
