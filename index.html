@@ -102,6 +102,12 @@
 })();
 </script>
 <style>
+html:not(:lang(ro)) .visitor-odds > a[lang="ro"],
+html:not(:lang(en)) .visitor-odds > a[lang="en"],
+html:not(:lang(es)) .visitor-odds > a[lang="es"],
+html:not(:lang(it)) .visitor-odds > a[lang="it"],
+html:not(:lang(fr)) .visitor-odds > a[lang="fr"],
+html:not(:lang(id)) .visitor-odds > a[lang="id"] { display: none; }
 #free-pro-example {margin:12px 0;padding:14px 16px;border:1px solid #495569;border-left:3px solid #e8c88e;border-radius:12px;background:#102234;color:#f5f8fb;overflow-wrap:anywhere}
 #free-pro-example small {color:#ebcb93;font-weight:650;font-size:.81rem}
 #free-pro-example strong {display:block;margin:5px 0;font-size:1.12rem;line-height:1.25}
@@ -349,6 +355,14 @@
       <a href="https://play.google.com/store/apps/details?id=com.poseidonstats.app" class="google-play-badge"><img src="assets/google-play/ro.svg" alt="Descarcă de pe Google Play · Android" data-i18n-attr="alt:app.google.download,src:app.google.badge"></a>
       <!-- GOOGLE_PLAY_FOOTER_END -->
     </p>
+  <p class="visitor-proof-next visitor-odds">
+    <a class="visitor-link" href="statistici-pariuri.html" hreflang="ro" lang="ro">Cât de des câștigă favorita? Vezi statisticile pe cote</a>
+    <a class="visitor-link" href="en/betting-odds-statistics.html" hreflang="en" lang="en">How often do favourites win? See the odds statistics</a>
+    <a class="visitor-link" href="en/betting-odds-statistics.html" hreflang="en" lang="es">¿Con qué frecuencia ganan los favoritos? Estadísticas en inglés</a>
+    <a class="visitor-link" href="en/betting-odds-statistics.html" hreflang="en" lang="it">Quanto spesso vincono le favorite? Statistiche in inglese</a>
+    <a class="visitor-link" href="en/betting-odds-statistics.html" hreflang="en" lang="fr">À quelle fréquence les favoris gagnent-ils ? Statistiques en anglais</a>
+    <a class="visitor-link" href="en/betting-odds-statistics.html" hreflang="en" lang="id">Seberapa sering tim unggulan menang? Statistik dalam bahasa Inggris</a>
+  </p>
   <nav class="visitor-footer" aria-label="Navigare" data-i18n-attr="aria-label:dashboard.nav.label">
     <a href="meciuri.html#dashboard" data-visitor-catalog data-visitor-language data-i18n="dashboard.predictions.all" data-conversion="predictions" data-conversion-source="dashboard">Vezi toate predicțiile</a>
     <a href="meciuri.html#pro-analize" data-visitor-member-pro data-visitor-language data-i18n="pro.analize.h2" hidden>Analizele tale Pro</a>

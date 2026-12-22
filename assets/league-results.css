@@ -1,0 +1,43 @@
+/* Shared by the two static league editions. The same content works without JS. */
+main .league-archive { --line: #d3dde2; --ink: #153946; --hit: #087354; --miss: #ad3535; }
+.secondary-modern main .league-archive {
+  --line: #294453;
+  --ink: #e6f0f6;
+  --hit: #78dfb1;
+  --miss: #ffaba4;
+}
+main section.league-archive ol { list-style: none; padding: 0; margin: 12px 0 0; }
+main .league-archive ol > li {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: 11em minmax(0, 1fr) max-content;
+  gap: 5px 16px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+main .league-archive ol > li:last-child { padding-bottom: 0; }
+main .league-archive time { font-size: .92em; }
+main .league-archive a { text-decoration: underline; text-underline-offset: 3px; }
+main .league-archive li > b { font-size: 1.24em; line-height: 1.25; color: var(--ink); }
+main .league-archive li > div {
+  display: flex;
+  grid-column: 2 / -1;
+  gap: 5px 22px;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+main .league-pick { font-size: .94em; }
+main .league-hit, main .league-miss { margin-left: .3em; font-weight: 650; }
+main .league-hit { color: var(--hit); }
+main .league-miss { color: var(--miss); }
+main .league-related { display: flex; flex-wrap: wrap; column-gap: 18px; padding-top: 12px; }
+main .league-related h3 { flex-basis: 100%; }
+main .league-related a { display: inline-block; padding-block: 6px; }
+@media (max-width: 720px) {
+  main .league-archive ol > li { grid-template-columns: minmax(0, 1fr) max-content; }
+  main .league-archive li > a, main .league-archive li > div { grid-column: 1 / -1; }
+  main .league-archive li > a { padding-block: 5px; }
+  main .league-archive li > div { flex-direction: column; gap: 3px; }
+}

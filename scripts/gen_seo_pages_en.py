@@ -14,6 +14,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import gen_seo_pages as G
+import league_results as results
 from gen_seo_pages import BASE, FEREASTRA_ZILE, PRAG_TIER_MIN, TZ, blocat, e, wilson_lo
 
 OUT_EN = G.SITE / "en" / "predictions"
@@ -76,9 +77,11 @@ def hreflang(ro: str, en: str) -> str:
 
 
 def shell_en(*, title: str, description: str, canonical: str, body: str, jsonld: str = "",
-             alternate_ro: str | None = None, premier_league: bool = False, count_views: bool = True) -> str:
+             alternate_ro: str | None = None, premier_league: bool = False, count_views: bool = True,
+             league_page: bool = False) -> str:
     counter = '<script data-goatcounter="https://poseidonstats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>' if count_views else ""
     up = "../../"
+    results_css = f'<link rel="stylesheet" href="{up}assets/league-results.css?v=20261222">\n' if league_page else ""
     alt = hreflang(alternate_ro, canonical) if alternate_ro else ""
     i18n_release = G.I18N_PAIRED_RELEASE if alternate_ro else "v=20261119-functions"
     if premier_league:
@@ -99,7 +102,7 @@ def shell_en(*, title: str, description: str, canonical: str, body: str, jsonld:
 <meta property="og:url" content="{e(canonical)}">
 <meta property="og:type" content="website">
 <link rel="canonical" href="{e(canonical)}">
-{alt}<link rel="stylesheet" href="{up}assets/style.css?v=20261118e">
+{alt}{results_css}<link rel="stylesheet" href="{up}assets/style.css?v=20261118e">
 <meta name="theme-color" content="#1e3a8a">
 <link rel="apple-touch-icon" href="{up}assets/icon-192.png">
 {counter}
@@ -150,21 +153,25 @@ def kickoff(match: dict) -> datetime:
     return datetime.fromisoformat(match["match_date"].replace("Z", "+00:00"))
 
 
-def calendar_england(matches: list[dict], as_of: datetime | None) -> list[dict]:
+def competition_calendar(matches: list[dict], as_of: datetime | None, key: tuple[str, str]) -> list[dict]:
     boundary = as_of.astimezone(UTC) + timedelta(days=FEREASTRA_ZILE) if as_of else None
     fixtures = []
     for match in matches:
-        if (match.get("country"), match.get("league")) != PREMIER_LEAGUE_EN or G.echipa_exclusa(match):
+        if (match.get("country"), match.get("league")) != key or G.echipa_exclusa(match):
             continue
         try:
             dt = kickoff(match)
-        except (KeyError, ValueError):
+        except (KeyError, ValueError, TypeError, AttributeError):
             continue
         if dt.tzinfo is None or (as_of and not (as_of < dt <= boundary)):
             continue
         fixtures.append((dt, match))
     fixtures.sort(key=lambda item: item[0])
     return [match for _, match in fixtures]
+
+
+def calendar_england(matches: list[dict], as_of: datetime | None) -> list[dict]:
+    return competition_calendar(matches, as_of, PREMIER_LEAGUE_EN)
 
 
 def match_table_en(matches: list[dict], *, premier_league: bool = False) -> str:
@@ -248,12 +255,14 @@ def journal_en(days: list[dict], country: str, league: str) -> str:
                     per[p["market"]][1] += 1
     n = wins + losses
     if n == 0:
-        return '<p class="muted">No resolved predictions for this league yet in the forward journal (started 2 June 2026). As matches are played they appear here — hits and misses alike.</p>'
+        if not days:
+            return '<p class="muted">The recent summary is unavailable.</p>'
+        return '<p class="muted">No settled selections for this competition in this period.</p>'
     rows = "".join(f"<tr><td>{e(k)}</td><td>{v[0] + v[1]}</td><td class=\"num-win\">{v[0]}</td><td class=\"num-loss\">{v[1]}</td></tr>"
                    for k, v in sorted(per.items(), key=lambda x: -(x[1][0] + x[1][1])))
     table = f'<table class="cumulat-table"><thead><tr><th>Market</th><th>N</th><th>WIN</th><th>LOSS</th></tr></thead><tbody>{rows}</tbody></table>'
     if n < PRAG_TIER_MIN:
-        note = (f"<p><strong>{n}</strong> resolved predictions so far ({wins} hit, {losses} missed). <strong>Too few for a verdict</strong>: under {PRAG_TIER_MIN} results the percentage is noise, "
+        note = (f"<p><strong>{n}</strong> resolved predictions in this period ({wins} hit, {losses} missed). <strong>Too few for a verdict</strong>: under {PRAG_TIER_MIN} results the percentage is noise, "
                 f'not performance, so we do not present it as such. The number that matters now is the global one on the <a href="../../track-record.html">track record</a>.</p>')
     else:
         note = (f"<p><strong>{n}</strong> resolved predictions: {wins} hit, {losses} missed — <strong>{wins / n * 100:.1f}%</strong>, with a statistical floor (Wilson 95%) of "
@@ -351,21 +360,69 @@ def report_section(country, league, name):
     return f'<section class="match-reports">{heading}{links}{REPORT_NAV}</section>'
 
 
+# Pages selected from the 23 November – 20 December search report.
+SEARCH_PAGES = {
+    "uefa-europa-league": "UEFA Europa League",
+    "olanda-eredivisie": "Dutch Eredivisie",
+    "ucraina-premier-league": "Ukraine Premier League",
+    "germania-bundesliga": "German Bundesliga",
+}
+
+
+def search_preview(slug: str, fixtures: list[dict], examples: list[results.Example]) -> tuple[str, str, str]:
+    """The search snippet and the visible lead describe the same public fixture."""
+    name = SEARCH_PAGES[slug]
+    title = f"{name} Predictions | Fixtures & Results"
+    generic = f"Explore {name} fixtures and compare pre-match predictions with final scores."
+    if fixtures:
+        fixture = min(fixtures, key=kickoff)
+        teams = f"{fixture['home_team']} vs {fixture['away_team']}"
+        when = kickoff(fixture).astimezone(TZ)
+        detail = f"{teams} on {when:%d %b %Y}"
+        lead = f"Next in our {name} schedule: {detail} at {when:%H:%M} (Bucharest time)."
+        description = f"{name} predictions and fixtures. {detail}. Check earlier predictions against final scores."
+    elif examples:
+        row = examples[0]
+        result = f"{row.home} {row.score} {row.away}"
+        lead = f"{result} · {row.day:%d %b %Y}."
+        market, pct, hit = row.picks[0]
+        reader = "Our Europa League predictor" if slug == "uefa-europa-league" else "Our model"
+        label = results.MARKETS.get(market, (None, None, market))[2]
+        lead += f" {reader} put “{label}” at {pct}% before kick-off."
+        other = next((p for p in row.picks if p[2] != hit), None)
+        if not hit:
+            lead += " That prediction missed."
+        if other:
+            second, chance, correct = other
+            other_label = results.MARKETS.get(second, (None, None, second))[2]
+            outcome = "was correct" if correct else "missed"
+            lead += f" “{other_label}” ({chance}%) {outcome}."
+        description = f"{name} predictions compared with final scores. {result} ({row.day:%d %b %Y}). See the original probabilities and results."
+    else:
+        return title, f"{name} fixture coverage and the method behind our football predictions.", (
+            f"Check the {name} schedule and see how we calculate match probabilities."
+        )
+    return title, description if len(description) <= 160 else generic, lead
+
+
 def pagina_liga_en(country: str, league: str, slug: str, nume: str, *, meciuri: list[dict], cal: dict | None, zile: list[dict],
-                   archive_dir: Path | None = None, as_of: datetime | None = None) -> str:
+                   archive_dir: Path | None = None, as_of: datetime | None = None,
+                   examples: list[results.Example] | None = None) -> str:
     name = nume_en(nume)
     canonical = url_en(slug)
     snapshot_time = as_of or G.azi()
     year = snapshot_time.year
     premier_league = (country, league) == PREMIER_LEAGUE_EN
     membership_href = MEMBERSHIP_EN if premier_league else MEMBERSHIP_DEFAULT
-    journal_heading = f"What came true so far in {e(name)}"
+    journal_heading = "Recent prediction results"
     if premier_league:
         meciuri = calendar_england(meciuri, as_of)
         journal = journal_england(archive_dir or G.ARH, snapshot_time.astimezone(TZ).date())
         journal_heading = "Premier League model prediction results"
     else:
-        journal = journal_en(zile, country, league)
+        journal = results.window_label(zile, True) + journal_en(zile, country, league)
+    if slug in SEARCH_PAGES:
+        meciuri = competition_calendar(meciuri, snapshot_time, (country, league))
     n = len(meciuri)
     if meciuri:
         first = min(kickoff(m) for m in meciuri).astimezone(UK_TIME if premier_league else TZ)
@@ -373,38 +430,45 @@ def pagina_liga_en(country: str, league: str, slug: str, nume: str, *, meciuri: 
         content = match_table_en(meciuri, premier_league=premier_league)
         description = f"{n} {'match' if n == 1 else 'matches'} in {name}: fixtures, calibration profile and the verified prediction journal. 5 complete predictions free every day."
     else:
-        summary = (f"The current model snapshot has no {e(name)} fixtures in the next {FEREASTRA_ZILE} days." if premier_league else
-                   f"No {e(name)} match is scheduled in the next {FEREASTRA_ZILE} days in our data — most likely a break or the off-season. The page stays: the calibration profile below holds, and fixtures reappear automatically.")
+        summary = f"Our schedule lists no {e(name)} fixtures in the next {FEREASTRA_ZILE} days."
         content = ""
         description = f"{name} predictions from the POSEIDON model: the league's calibration profile and the verified prediction journal. Free access."
     title = f"{name} Predictions {year} | Match Probabilities"
     if len(title) > 62:
         title = f"{name} Predictions {year} | Probabilities"
+    lead = (f"Probabilities for {nume_long(nume)} matches, computed by a Poisson + Dixon-Coles model "
+            "and calibrated on real results — published and frozen before kick-off, verifiable after.")
+    if slug in SEARCH_PAGES:
+        title, description, lead = search_preview(slug, meciuri, examples or [])
+        if meciuri:
+            summary = "The schedule below covers the next seven days. Match times are shown in Bucharest time."
+    fixtures = f"""  <section>
+    <h2>Upcoming {e(name)} fixtures</h2>
+{content}
+  </section>""" if content else ""
     body = f"""  <section class="intro">
     <div class="hero">
       <h1 class="hero-title">{e(name)} Predictions</h1>
-      <p class="hero-sub">Probabilities for {e(nume_long(nume))} matches, computed by a Poisson + Dixon-Coles model and calibrated on real results — published and frozen before kick-off, verifiable after.</p>
+      <p class="hero-sub">{e(lead)}</p>
       <p><a lang="ro" hreflang="ro" href="../../predictii/{e(slug)}.html">Română</a></p>
       <p class="hero-free">5 complete predictions free every day · no account · no ads · zero bookmaker links</p>
     </div>
     <p>{summary}</p>
   </section>
 
+{fixtures}
+{results.archive_panel(examples or [], True)}
   {report_section(country, league, name)}
   <section>
-    <h2>Upcoming {e(name)} fixtures</h2>
-{content if content else '    <p class="muted">No fixture in the current window. See <a href="../../index.html">today&#39;s free predictions</a>.</p>'}
+    <h2>{journal_heading}</h2>
+{journal}
   </section>
 
   <section>
     <h2>How well the model knows this league</h2>
 {calibration_en(cal, name)}
     <p class="muted">The full method, with what we correct and what we don't, is on the <a href="../../metodologie.html">methodology</a> page.</p>
-  </section>
-
-  <section>
-    <h2>{journal_heading}</h2>
-{journal}
+{G.related_leagues(slug, english=True)}
   </section>
 
   <section class="plans-free" style="margin-top:26px">
@@ -417,7 +481,7 @@ def pagina_liga_en(country: str, league: str, slug: str, nume: str, *, meciuri: 
 """
     ld = G.breadcrumb([("POSEIDON", f"{BASE}/"), ("Predictions by league", f"{BASE}/en/predictions/index.html"), (f"{name} predictions", canonical)])
     return shell_en(title=title, description=description, canonical=canonical, body=body, jsonld=ld, alternate_ro=url_ro(slug),
-                    premier_league=premier_league)
+                    premier_league=premier_league, league_page=True)
 
 
 def nume_long(nume: str) -> str:
@@ -464,19 +528,25 @@ def pagina_hub_en(rows: list[dict]) -> str:
                     canonical=canonical, body=body, jsonld=ld, alternate_ro=f"{BASE}/predictii/index.html")
 
 
-def genereaza(per_liga: dict, cal_map: dict, zile: list[dict]) -> list[tuple[str, str, str]]:
+def genereaza(per_liga: dict, cal_map: dict, zile: list[dict], *,
+              examples: dict | None = None, as_of: datetime | None = None) -> list[tuple[str, str, str]]:
     """Scrie toate paginile EN; întoarce (loc, changefreq, priority) pentru sitemap."""
     OUT_EN.mkdir(parents=True, exist_ok=True)
     (OUT_EN / "match-analysis.html").write_text(report_hub(), encoding="utf-8")
     pagini = [(REPORT_URL, "daily", "0.8")]
     rows = []
-    as_of = G.azi()
+    as_of = as_of or G.azi()
+    if examples is None:
+        examples = results.examples(G.ARH, as_of.astimezone(TZ).date())
     for country, league, slug, nume in G.LEAGUES:
         lst = per_liga.get((country, league), [])
         entry = cal_map.get((country, league))
-        html = pagina_liga_en(country, league, slug, nume, meciuri=lst, cal=entry, zile=zile, as_of=as_of)
+        html = pagina_liga_en(country, league, slug, nume, meciuri=lst, cal=entry, zile=zile, as_of=as_of,
+                              examples=examples.get((country, league)))
         (OUT_EN / f"{slug_en(slug)}.html").write_text(html, encoding="utf-8")
-        n = len(calendar_england(lst, as_of)) if (country, league) == PREMIER_LEAGUE_EN else len(lst)
+        if (country, league) == PREMIER_LEAGUE_EN or slug in SEARCH_PAGES:
+            lst = competition_calendar(lst, as_of, (country, league))
+        n = len(lst)
         rows.append({"slug": slug, "nume": nume, "n": n, "cal_ok": entry["calibrated"] if entry else None})
         pagini.append((url_en(slug), "daily", "0.7"))
     (OUT_EN / "index.html").write_text(pagina_hub_en(rows), encoding="utf-8")
@@ -496,7 +566,9 @@ def main() -> int:
     entry = next((entry for entry in calibration.get("leagues", [])
                   if (entry["country"], entry["league"]) == PREMIER_LEAGUE_EN), None)
     as_of = datetime.fromisoformat(predictions["generated_at"].replace("Z", "+00:00"))
-    html = pagina_liga_en(*league, meciuri=predictions["matches"], cal=entry, zile=[], as_of=as_of)
+    examples = results.examples(G.ARH, as_of.astimezone(TZ).date())
+    html = pagina_liga_en(*league, meciuri=predictions["matches"], cal=entry, zile=[], as_of=as_of,
+                          examples=examples.get(PREMIER_LEAGUE_EN))
     OUT_EN.mkdir(parents=True, exist_ok=True)
     (OUT_EN / f"{args.league}.html").write_text(html, encoding="utf-8")
     return 0

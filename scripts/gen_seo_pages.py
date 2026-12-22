@@ -50,6 +50,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _leagues_public import is_public_league
 import public_match_pages as samples
+import league_results as results
 
 try:
     from zoneinfo import ZoneInfo
@@ -235,10 +236,11 @@ def wilson_lo(wins: int, n: int) -> float:
 
 def shell(*, titlu: str, descriere: str, canonical: str, corp: str,
           adancime: int, jsonld: str = "", alternate_en: str | None = None,
-          etichete_tari: bool = False) -> str:
+          etichete_tari: bool = False, league_page: bool = False) -> str:
     """Shell identic ca stil cu restul site-ului. Fără app.js: paginile sunt
     100% statice (nimic de randat din JS) — mai rapide și indexabile integral."""
     sus = "../" * adancime
+    results_css = f'<link rel="stylesheet" href="{sus}assets/league-results.css?v=20261222">\n' if league_page else ""
     script_tari = f'    <script src="{sus}assets/country-label.js?v=20261118e"></script>\n' if etichete_tari else ""
     i18n_release = I18N_PAIRED_RELEASE if alternate_en else "v=20261119-functions"
     if len(titlu) > 62 or len(descriere) > 160:
@@ -259,7 +261,7 @@ def shell(*, titlu: str, descriere: str, canonical: str, corp: str,
 <meta property="og:url" content="{e(canonical)}">
 <meta property="og:type" content="website">
 <link rel="canonical" href="{e(canonical)}">
-{_hreflang(canonical, alternate_en)}<link rel="stylesheet" href="{sus}assets/style.css?v=20261118e">
+{_hreflang(canonical, alternate_en)}{results_css}<link rel="stylesheet" href="{sus}assets/style.css?v=20261118e">
 <meta name="theme-color" content="#1e3a8a">
 <link rel="apple-touch-icon" href="{sus}assets/icon-192.png">
 <script data-goatcounter="https://poseidonstats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -446,9 +448,10 @@ def jurnal_liga(zile: list[dict], tara: str, liga: str) -> str:
                     per_piata[p["market"]][1] += 1
     n = wins + losses
     if n == 0:
-        return ('<p class="muted" data-i18n="ligi.jurnal.gol" data-i18n-vars=\'{"data":"<span data-date=\\"2026-06-02\\">2 iunie 2026</span>"}\'>Încă nu avem predicții rezolvate pe această ligă în jurnalul '
-                'forward (pornit pe <span data-date="2026-06-02">2 iunie 2026</span>). Cum se joacă meciurile, apar aici — și cele '
-                'nimerite, și cele ratate.</p>')
+        if not zile:
+            return '<p class="muted" data-i18n="league.unavailable">Bilanțul recent nu este disponibil.</p>'
+        return ('<p class="muted" data-i18n="league.empty">'
+                'În acest interval nu apar predicții verificate pentru competiție.</p>')
     hit = wins / n * 100
     wlo = wilson_lo(wins, n)
     randuri = "".join(
@@ -461,7 +464,7 @@ def jurnal_liga(zile: list[dict], tara: str, liga: str) -> str:
     if n < PRAG_TIER_MIN:
         _vj = _v({"n": str(n), "w": str(wins), "l": str(losses), "prag": str(PRAG_TIER_MIN)})
         nota = (f'<p data-i18n="ligi.jur.putine" data-i18n-vars=\'{_vj}\'><strong>{n}</strong> {plural(n, "predicție rezolvată", "predicții rezolvate")} '
-                f'până acum ({wins} {plural(wins, "nimerită", "nimerite")}, '
+                f'în acest interval ({wins} {plural(wins, "nimerită", "nimerite")}, '
                 f'{losses} {plural(losses, "ratată", "ratate")}). '
                 f"<strong>Prea puține pentru un verdict</strong>: sub "
                 f"{PRAG_TIER_MIN} de rezultate, procentul e zgomot, nu performanță, așa că nu "
@@ -510,8 +513,41 @@ def nume_liga_i18n(nume: str, tara_sursa: str, *, scurt: bool = False) -> str:
     return f"{e(liga)} {eticheta}" if scurt else f"{e(liga)} ({eticheta})"
 
 
+# Pairs of public editions, between divisions or nearby competitions.
+# Resolve slugs against LEAGUES first, so retired pages cannot leave a dangling link.
+RELATED = (
+    ("romania-liga-1", "romania-liga-2"),
+    ("anglia-championship", "anglia-league-one"),
+    ("anglia-league-one", "anglia-league-two"),
+    ("austria-bundesliga", "elvetia-super-league"),
+    ("germania-bundesliga", "elvetia-super-league"),
+    ("brazilia-serie-a", "argentina-liga-profesional"),
+    ("uefa-champions-league", "uefa-europa-league"),
+    ("polonia-ekstraklasa", "ucraina-premier-league"),
+    ("germania-bundesliga", "germania-2-bundesliga"),
+    ("belgia-jupiler-pro-league", "olanda-eredivisie"),
+)
+
+
+def related_leagues(slug: str, *, english: bool) -> str:
+    import gen_seo_pages_en as EN
+
+    related = {other for pair in RELATED if slug in pair for other in pair if other != slug}
+    links = []
+    for _, _, target, name in LEAGUES:
+        if target in related:
+            path = EN.slug_en(target) if english else target
+            text = EN.nume_en(name) if english else nume_scurt(name)
+            links.append(f'<a href="{e(path)}.html">{e(text)}</a>')
+    if not links:
+        return ""
+    title = results.label("league.more", "Alte competiții", "Related competitions", english)
+    return f'<div class="league-related"><h3>{title}</h3>{"".join(links)}</div>'
+
+
 def pagina_liga(tara: str, liga: str, slug: str, nume: str, *,
-                meciuri: list[dict], cal: dict | None, zile: list[dict]) -> str:
+                meciuri: list[dict], cal: dict | None, zile: list[dict],
+                examples: list[results.Example] | None = None) -> str:
     import gen_seo_pages_en as EN
 
     canonical = f"{BASE}/predictii/{slug}.html"
@@ -542,13 +578,17 @@ def pagina_liga(tara: str, liga: str, slug: str, nume: str, *,
                      f"calibrare și jurnalul predicțiilor verificate. 5 predicții complete "
                      f"gratuit zilnic.")
     else:
-        rezumat = (f'<span data-i18n="ligi.rezumat0" data-i18n-vars=\'{_v({"z": str(FEREASTRA_ZILE), "liga": nume_i18n})}\'{vars_en}>În următoarele {FEREASTRA_ZILE} zile nu e programat niciun meci din '
-                   f"{e(nume)} în datele noastre — probabil pauză competițională sau "
-                   f"intersezon. Pagina rămâne aici: profilul de calibrare de mai jos e "
-                   f"valabil oricum, iar meciurile reapar automat la reluare.</span>")
+        rezumat = ('<span data-i18n="league.noFixtures" '
+                   f'data-i18n-vars=\'{{"z":"{FEREASTRA_ZILE}"}}\'>'
+                   f'În programul nostru nu apar meciuri în următoarele {FEREASTRA_ZILE} zile.</span>')
         continut = ""
         descriere = (f"Predicții {nume} de la modelul POSEIDON: profilul de calibrare al ligii "
                      f"și jurnalul predicțiilor verificate. Acces gratuit.")
+
+    program = f"""  <section>
+    <h2 data-i18n="ligi.urmatoare" data-i18n-vars='{vars_liga}'{vars_en}>Meciurile următoare din {e(nume)}</h2>
+{continut}
+  </section>""" if continut else ""
 
     corp = f"""  <section class="intro">
     <div class="hero">
@@ -560,20 +600,19 @@ def pagina_liga(tara: str, liga: str, slug: str, nume: str, *,
     <p>{rezumat}</p>
   </section>
 
+{program}
+{results.archive_panel(examples or [], False)}
   <section>
-    <h2 data-i18n="ligi.urmatoare" data-i18n-vars='{vars_liga}'{vars_en}>Meciurile următoare din {e(nume)}</h2>
-{continut if continut else '    <p class="muted" data-i18n="ligi.niciun">Niciun meci programat în fereastra curentă. Vezi <a href="../index.html">predicțiile gratuite ale zilei</a>.</p>'}
+    <h2 data-i18n="league.recent">Bilanțul recent al predicțiilor</h2>
+{results.window_label(zile, False)}
+{jurnal_liga(zile, tara, liga)}
   </section>
 
   <section>
     <h2 data-i18n="ligi.cunoaste">Cât de bine cunoaște modelul această ligă</h2>
 {profil_calibrare(cal, nume, sum(1 for m in meciuri if not m.get("calibrated")), n_meci, nume_i18n=nume_i18n, vars_en=vars_en)}
     <p class="muted" data-i18n="ligi.metoda">Metoda completă, cu ce corectăm și ce nu, e pe pagina de <a href="../metodologie.html">metodologie</a>.</p>
-  </section>
-
-  <section>
-    <h2 data-i18n="ligi.iesit" data-i18n-vars='{vars_liga}'{vars_en}>Ce a ieșit până acum în {e(nume)}</h2>
-{jurnal_liga(zile, tara, liga)}
+{related_leagues(slug, english=False)}
   </section>
 
   <section class="plans-free" style="margin-top:26px" data-i18n="ligi.plans">
@@ -594,7 +633,7 @@ def pagina_liga(tara: str, liga: str, slug: str, nume: str, *,
         titlu = f"Predicții {nume_scurt(nume)} {datetime.now().year} | Probabilități"
     return shell(titlu=titlu,
                  descriere=descriere, canonical=canonical, corp=corp, adancime=1,
-                 jsonld=ld, alternate_en=EN.url_en(slug), etichete_tari=tara != "World")
+                 jsonld=ld, alternate_en=EN.url_en(slug), etichete_tari=tara != "World", league_page=True)
 
 
 def pagina_hub(randuri: list[dict]) -> str:
@@ -897,9 +936,9 @@ def main() -> int:
             continue
         try:
             dt = datetime.fromisoformat(m["match_date"].replace("Z", "+00:00"))
-        except (KeyError, ValueError):
+        except (KeyError, ValueError, TypeError, AttributeError):
             continue
-        if not (acum - timedelta(hours=3) <= dt <= limita):
+        if dt.tzinfo is None or not (acum - timedelta(hours=3) <= dt <= limita):
             continue
         per_liga[(m["country"], m["league"])].append(m)
     for v in per_liga.values():
@@ -925,24 +964,7 @@ def main() -> int:
         for zi in reversed(zile_publicate(SITE / "analize"))
     )
 
-    randuri_hub = []
-    for tara, liga, slug, nume in LEAGUES:
-        lst = per_liga.get((tara, liga), [])
-        intrare = cal_map.get((tara, liga))
-        (OUT / f"{slug}.html").write_text(
-            pagina_liga(tara, liga, slug, nume, meciuri=lst, cal=intrare, zile=zile))
-        randuri_hub.append({"slug": slug, "nume": nume, "n": len(lst),
-                            "cal_ok": intrare["calibrated"] if intrare else None})
-        pagini.append((f"{BASE}/predictii/{slug}.html", "daily", "0.7"))
-
-    (OUT / "index.html").write_text(pagina_hub(randuri_hub))
-    scrie_legaturi_index(randuri_hub)
-    try:                                         # 1 oct 2026 — paginile în engleză (best-effort: nu blochează publicarea RO)
-        import gen_seo_pages_en as EN
-        pagini.extend(EN.genereaza(per_liga, cal_map, zile))
-    except Exception as ex:  # noqa: BLE001
-        print(f"[gen_seo_pages] paginile EN au eșuat: {ex}", file=sys.stderr)
-
+    # Refresh the public daily tables first so the two languages see identical results.
     zile_scrise = 0
     for zi in sorted(zile, key=lambda z: z["date"], reverse=True):
         if zi["date"] > acum.date().isoformat():
@@ -954,6 +976,27 @@ def main() -> int:
             continue
         (ARH / f'{zi["date"]}.html').write_text(pag)
         zile_scrise += 1
+
+    recent = results.recent_days(hist or {}, acum.date())
+    examples = results.examples(ARH, acum.date())
+    randuri_hub = []
+    for tara, liga, slug, nume in LEAGUES:
+        lst = per_liga.get((tara, liga), [])
+        intrare = cal_map.get((tara, liga))
+        (OUT / f"{slug}.html").write_text(
+            pagina_liga(tara, liga, slug, nume, meciuri=lst, cal=intrare, zile=recent,
+                        examples=examples.get((tara, liga))))
+        randuri_hub.append({"slug": slug, "nume": nume, "n": len(lst),
+                            "cal_ok": intrare["calibrated"] if intrare else None})
+        pagini.append((f"{BASE}/predictii/{slug}.html", "daily", "0.7"))
+
+    (OUT / "index.html").write_text(pagina_hub(randuri_hub))
+    scrie_legaturi_index(randuri_hub)
+    try:                                         # 1 oct 2026 — paginile în engleză (best-effort: nu blochează publicarea RO)
+        import gen_seo_pages_en as EN
+        pagini.extend(EN.genereaza(per_liga, cal_map, recent, examples=examples, as_of=acum))
+    except Exception as ex:  # noqa: BLE001
+        print(f"[gen_seo_pages] paginile EN au eșuat: {ex}", file=sys.stderr)
 
     zile_arhiva = zile_publicate(ARH)
     (ARH / "index.html").write_text(pagina_arhiva(zile_arhiva), encoding="utf-8")
