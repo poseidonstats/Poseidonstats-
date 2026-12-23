@@ -1,62 +1,23 @@
 {
- "generated_at": "2026-12-22T05:50:03+02:00",
+ "generated_at": "2026-12-23T05:19:45+02:00",
  "zile": [
-  "2026-12-22"
+  "2026-12-23"
  ],
  "meciuri": {
-  "1576568": {
+  "1593376": {
    "echipe": [
-    "FC Porto B",
-    "Sporting CP B"
+    "Olympiakos Piraeus",
+    "AEK Athens FC"
    ],
    "familia": [
-    "1-1",
-    "1-2"
-   ],
-   "directia": "2",
-   "p1x2": [
-    25,
-    23,
-    52
-   ],
-   "goluri": {
-    "interval": [
-     2,
-     4
-    ],
-    "cel_mai_probabil": 3,
-    "p_interval": 62
-   },
-   "deschide": {
-    "echipa": null,
-    "p": 49
-   },
-   "p00_pauza": 23,
-   "n": [
-    20,
-    20
-   ],
-   "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-12-22T18:00:00Z",
-   "zi_ro": "2026-12-22",
-   "liga": "Segunda Liga",
-   "tara": "Portugal",
-   "lam": 3.05
-  },
-  "1575574": {
-   "echipe": [
-    "SC Braga",
-    "Academico Viseu"
-   ],
-   "familia": [
-    "1-1",
-    "1-0"
+    "1-0",
+    "1-1"
    ],
    "directia": "1",
    "p1x2": [
-    48,
-    25,
-    27
+    51,
+    26,
+    23
    ],
    "goluri": {
     "interval": [
@@ -64,62 +25,23 @@
      3
     ],
     "cel_mai_probabil": 2,
-    "p_interval": 65
+    "p_interval": 68
    },
    "deschide": {
     "echipa": null,
-    "p": 60
+    "p": 50
    },
-   "p00_pauza": 35,
+   "p00_pauza": 39,
    "n": [
     20,
     20
    ],
    "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-12-22T18:45:00Z",
-   "zi_ro": "2026-12-22",
-   "liga": "Primeira Liga",
-   "tara": "Portugal",
-   "lam": 2.68
-  },
-  "1575580": {
-   "echipe": [
-    "Sporting CP",
-    "Estoril"
-   ],
-   "familia": [
-    "2-1",
-    "2-0"
-   ],
-   "directia": "1",
-   "p1x2": [
-    64,
-    19,
-    17
-   ],
-   "goluri": {
-    "interval": [
-     2,
-     4
-    ],
-    "cel_mai_probabil": 3,
-    "p_interval": 61
-   },
-   "deschide": {
-    "echipa": "gazda",
-    "p": 73
-   },
-   "p00_pauza": 40,
-   "n": [
-    20,
-    20
-   ],
-   "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-12-22T20:45:00Z",
-   "zi_ro": "2026-12-22",
-   "liga": "Primeira Liga",
-   "tara": "Portugal",
-   "lam": 3.26
+   "ko_utc": "2026-12-23T18:00:00Z",
+   "zi_ro": "2026-12-23",
+   "liga": "Super League 1",
+   "tara": "Greece",
+   "lam": 2.43
   }
  },
  "test": {
@@ -194,10 +116,10 @@
  },
  "nota": "Citire din echipe (forțe ajustate, profilurile pe 20 de meciuri pe teren, xG; sezonul soccerstats doar la cine deschide), nu din preț. Numerele de test sunt pe o variantă simplificată a formulei (λ doar din profiluri), split temporal, fiecare cu N-ul ei; formula completă are deocamdată doar un diagnostic descriptiv pe un eșantion de 3.189 meciuri din test (backtest_formula_psg_2026-10-23.md), nu o validare finală. Fiecare citire intră în bilanțul de a doua zi, cu rezultatele confirmate.",
  "free_fixture_ids": [
-  "1575574",
-  "1575580",
-  "1576568",
-  "1597429",
-  "1633976"
+  "1556922",
+  "1557101",
+  "1557105",
+  "1593376",
+  "1635381"
  ]
 }

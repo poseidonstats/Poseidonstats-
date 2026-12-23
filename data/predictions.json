@@ -1,831 +1,7 @@
 {
- "generated_at": "2026-12-22T04:19:49+00:00",
- "n_matches": 622,
+ "generated_at": "2026-12-23T03:19:21+00:00",
+ "n_matches": 657,
  "matches": [
-  {
-   "fixture_id": 1640244,
-   "match_date": "2026-12-22T08:30:00Z",
-   "country": "Bangladesh",
-   "league": "Federation Cup",
-   "home_team": "Abahani",
-   "away_team": "Rahmatgonj MFS",
-   "calibrated": false,
-   "prob_home": 0.568,
-   "prob_draw": 0.217,
-   "prob_away": 0.214,
-   "locked": true
-  },
-  {
-   "fixture_id": 1640245,
-   "match_date": "2026-12-22T08:30:00Z",
-   "country": "Bangladesh",
-   "league": "Federation Cup",
-   "home_team": "Fakirerpool",
-   "away_team": "Chattogram",
-   "calibrated": false,
-   "prob_home": 0.25,
-   "prob_draw": 0.217,
-   "prob_away": 0.533,
-   "locked": true
-  },
-  {
-   "fixture_id": 1640246,
-   "match_date": "2026-12-22T08:30:00Z",
-   "country": "Bangladesh",
-   "league": "Federation Cup",
-   "home_team": "Brothers Union",
-   "away_team": "Fortis",
-   "calibrated": false,
-   "prob_home": 0.112,
-   "prob_draw": 0.136,
-   "prob_away": 0.752,
-   "locked": true
-  },
-  {
-   "fixture_id": 1633975,
-   "match_date": "2026-12-22T10:00:00Z",
-   "country": "Vietnam",
-   "league": "V.League 1",
-   "home_team": "Hoang Anh Gia Lai",
-   "away_team": "Hồng Lĩnh Hà Tĩnh",
-   "calibrated": true,
-   "prob_home": 0.379,
-   "prob_draw": 0.263,
-   "prob_away": 0.358,
-   "locked": true
-  },
-  {
-   "fixture_id": 1651175,
-   "match_date": "2026-12-22T10:30:00Z",
-   "country": "Iran",
-   "league": "Azadegan League",
-   "home_team": "Mes Kerman",
-   "away_team": "Pars Jonoubi JAM",
-   "calibrated": false,
-   "prob_home": 0.199,
-   "prob_draw": 0.319,
-   "prob_away": 0.482,
-   "locked": true
-  },
-  {
-   "fixture_id": 1651176,
-   "match_date": "2026-12-22T10:30:00Z",
-   "country": "Iran",
-   "league": "Azadegan League",
-   "home_team": "Saipa",
-   "away_team": "Fard Alborz",
-   "calibrated": false,
-   "prob_home": 0.373,
-   "prob_draw": 0.332,
-   "prob_away": 0.295,
-   "locked": true
-  },
-  {
-   "fixture_id": 1598116,
-   "match_date": "2026-12-22T11:00:00Z",
-   "country": "Thailand",
-   "league": "Thai League 1",
-   "home_team": "Rayong FC",
-   "away_team": "Sisaket United",
-   "calibrated": false,
-   "prob_home": 0.313,
-   "prob_draw": 0.236,
-   "prob_away": 0.451,
-   "locked": true
-  },
-  {
-   "fixture_id": 1633976,
-   "match_date": "2026-12-22T11:00:00Z",
-   "country": "Vietnam",
-   "league": "V.League 1",
-   "home_team": "Phu Dong",
-   "away_team": "Viettel",
-   "xg_home": 1.88,
-   "xg_away": 0.84,
-   "prob_home": 0.612,
-   "prob_draw": 0.218,
-   "prob_away": 0.17,
-   "prob_1x": 0.83,
-   "prob_x2": 0.388,
-   "prob_12": 0.782,
-   "prob_over_1_5": 0.769,
-   "prob_over_2_5": 0.543,
-   "prob_over_3_5": 0.323,
-   "prob_btts": 0.508,
-   "prob_ht_over_0_5": 0.715,
-   "prob_ht_over_1_5": 0.351,
-   "prob_ht_btts": 0.181,
-   "ht_prob_home": 0.452,
-   "ht_prob_draw": 0.389,
-   "ht_prob_away": 0.159,
-   "ht_top_score_h": 0,
-   "ht_top_score_a": 0,
-   "ht_top_score_prob": 0.285,
-   "prob_ht_over_0_5_raw": 0.697,
-   "prob_ht_over_1_5_raw": 0.342,
-   "prob_ht_btts_raw": 0.177,
-   "ht_prob_home_raw": 0.441,
-   "ht_prob_draw_raw": 0.404,
-   "ht_prob_away_raw": 0.155,
-   "ht_top_score_h_raw": 0,
-   "ht_top_score_a_raw": 0,
-   "ht_top_score_prob_raw": 0.303,
-   "prob_ht_btts_calibrated": false,
-   "xg_home_ht": 0.83,
-   "xg_away_ht": 0.37,
-   "prob_over_2_5_raw": 0.507,
-   "prob_btts_raw": 0.477,
-   "prob_home_raw": 0.613,
-   "prob_draw_raw": 0.223,
-   "prob_away_raw": 0.163,
-   "top_score_h": 1,
-   "top_score_a": 0,
-   "top_score_prob": 0.123,
-   "calibrated": true,
-   "free": true
-  },
-  {
-   "fixture_id": 1642228,
-   "match_date": "2026-12-22T11:30:00Z",
-   "country": "India",
-   "league": "Indian Super League",
-   "home_team": "Bengaluru",
-   "away_team": "Minerva Punjab",
-   "calibrated": false,
-   "prob_home": 0.45,
-   "prob_draw": 0.264,
-   "prob_away": 0.285,
-   "locked": true
-  },
-  {
-   "fixture_id": 1654408,
-   "match_date": "2026-12-22T11:30:00Z",
-   "country": "Turkey",
-   "league": "Türkiye Kupası",
-   "home_team": "Konyaspor",
-   "away_team": "Ümraniyespor",
-   "calibrated": false,
-   "prob_home": 0.329,
-   "prob_draw": 0.251,
-   "prob_away": 0.42,
-   "locked": true
-  },
-  {
-   "fixture_id": 1598117,
-   "match_date": "2026-12-22T12:00:00Z",
-   "country": "Thailand",
-   "league": "Thai League 1",
-   "home_team": "Bangkok United",
-   "away_team": "Chiangrai United",
-   "calibrated": false,
-   "prob_home": 0.522,
-   "prob_draw": 0.24,
-   "prob_away": 0.239,
-   "locked": true
-  },
-  {
-   "fixture_id": 1654475,
-   "match_date": "2026-12-22T12:45:00Z",
-   "country": "Oman",
-   "league": "Professional League",
-   "home_team": "Smail",
-   "away_team": "Oman Club",
-   "calibrated": true,
-   "prob_home": 0.258,
-   "prob_draw": 0.252,
-   "prob_away": 0.49,
-   "locked": true
-  },
-  {
-   "fixture_id": 1607492,
-   "match_date": "2026-12-22T13:00:00Z",
-   "country": "Tunisia",
-   "league": "Ligue 1",
-   "home_team": "Esperance Tunis",
-   "away_team": "ES Zarzis",
-   "calibrated": false,
-   "prob_home": 0.636,
-   "prob_draw": 0.229,
-   "prob_away": 0.134,
-   "locked": true
-  },
-  {
-   "fixture_id": 1619216,
-   "match_date": "2026-12-22T13:00:00Z",
-   "country": "England",
-   "league": "Professional Development League",
-   "home_team": "Bolton Wanderers Res.",
-   "away_team": "Wigan Athletic U21",
-   "calibrated": false,
-   "prob_home": 0.45,
-   "prob_draw": 0.177,
-   "prob_away": 0.373,
-   "locked": true
-  },
-  {
-   "fixture_id": 1619217,
-   "match_date": "2026-12-22T13:00:00Z",
-   "country": "England",
-   "league": "Professional Development League",
-   "home_team": "Hull City U21",
-   "away_team": "Huddersfield Town U21",
-   "calibrated": false,
-   "prob_home": 0.301,
-   "prob_draw": 0.208,
-   "prob_away": 0.49,
-   "locked": true
-  },
-  {
-   "fixture_id": 1619218,
-   "match_date": "2026-12-22T13:00:00Z",
-   "country": "England",
-   "league": "Professional Development League",
-   "home_team": "Sheffield Wednesday U21",
-   "away_team": "Peterborough United U21",
-   "calibrated": false,
-   "prob_home": 0.444,
-   "prob_draw": 0.199,
-   "prob_away": 0.357,
-   "locked": true
-  },
-  {
-   "fixture_id": 1635377,
-   "match_date": "2026-12-22T13:00:00Z",
-   "country": "Uganda",
-   "league": "Premier League",
-   "home_team": "Maroons",
-   "away_team": "Express",
-   "calibrated": true,
-   "prob_home": 0.392,
-   "prob_draw": 0.304,
-   "prob_away": 0.304,
-   "locked": true
-  },
-  {
-   "fixture_id": 1635378,
-   "match_date": "2026-12-22T13:00:00Z",
-   "country": "Uganda",
-   "league": "Premier League",
-   "home_team": "Mbarara City",
-   "away_team": "BUL",
-   "calibrated": true,
-   "prob_home": 0.19,
-   "prob_draw": 0.276,
-   "prob_away": 0.534,
-   "locked": true
-  },
-  {
-   "fixture_id": 1635379,
-   "match_date": "2026-12-22T13:00:00Z",
-   "country": "Uganda",
-   "league": "Premier League",
-   "home_team": "Police",
-   "away_team": "URA",
-   "calibrated": true,
-   "prob_home": 0.337,
-   "prob_draw": 0.269,
-   "prob_away": 0.394,
-   "locked": true
-  },
-  {
-   "fixture_id": 1645675,
-   "match_date": "2026-12-22T13:00:00Z",
-   "country": "Syria",
-   "league": "Premier League",
-   "home_team": "Al Ittihad",
-   "away_team": "Tishreen",
-   "calibrated": false,
-   "prob_home": 0.731,
-   "prob_draw": 0.172,
-   "prob_away": 0.097,
-   "locked": true
-  },
-  {
-   "fixture_id": 1645740,
-   "match_date": "2026-12-22T13:00:00Z",
-   "country": "Syria",
-   "league": "Premier League",
-   "home_team": "Al Nawaeir",
-   "away_team": "Qamishli",
-   "calibrated": false,
-   "prob_home": 0.34,
-   "prob_draw": 0.289,
-   "prob_away": 0.371,
-   "locked": true
-  },
-  {
-   "fixture_id": 1645741,
-   "match_date": "2026-12-22T13:00:00Z",
-   "country": "Syria",
-   "league": "Premier League",
-   "home_team": "Damascus Al-Ahli",
-   "away_team": "Hottin",
-   "calibrated": false,
-   "prob_home": 0.421,
-   "prob_draw": 0.277,
-   "prob_away": 0.302,
-   "locked": true
-  },
-  {
-   "fixture_id": 1645742,
-   "match_date": "2026-12-22T13:00:00Z",
-   "country": "Syria",
-   "league": "Premier League",
-   "home_team": "Tishreen",
-   "away_team": "Al Wahda",
-   "calibrated": false,
-   "prob_home": 0.357,
-   "prob_draw": 0.287,
-   "prob_away": 0.355,
-   "locked": true
-  },
-  {
-   "fixture_id": 1654476,
-   "match_date": "2026-12-22T13:10:00Z",
-   "country": "Oman",
-   "league": "Professional League",
-   "home_team": "Dhofar",
-   "away_team": "Bahla",
-   "calibrated": true,
-   "prob_home": 0.349,
-   "prob_draw": 0.27,
-   "prob_away": 0.381,
-   "locked": true
-  },
-  {
-   "fixture_id": 1654406,
-   "match_date": "2026-12-22T13:30:00Z",
-   "country": "Turkey",
-   "league": "Türkiye Kupası",
-   "home_team": "Kasımpaşa",
-   "away_team": "Yeşilyurt Belediyespor",
-   "calibrated": false,
-   "prob_home": 0.279,
-   "prob_draw": 0.226,
-   "prob_away": 0.494,
-   "locked": true
-  },
-  {
-   "fixture_id": 1642229,
-   "match_date": "2026-12-22T14:00:00Z",
-   "country": "India",
-   "league": "Indian Super League",
-   "home_team": "Goa",
-   "away_team": "ATK Mohun Bagan",
-   "calibrated": false,
-   "prob_home": 0.269,
-   "prob_draw": 0.253,
-   "prob_away": 0.478,
-   "locked": true
-  },
-  {
-   "fixture_id": 1660705,
-   "match_date": "2026-12-22T14:00:00Z",
-   "country": "World",
-   "league": "Friendlies Clubs",
-   "home_team": "Tigres UANL",
-   "away_team": "FC Juarez",
-   "calibrated": false,
-   "prob_home": 0.548,
-   "prob_draw": 0.213,
-   "prob_away": 0.239,
-   "locked": true
-  },
-  {
-   "fixture_id": 1601961,
-   "match_date": "2026-12-22T15:00:00Z",
-   "country": "Azerbaijan",
-   "league": "Premyer Liqa",
-   "home_team": "Sumqayıt",
-   "away_team": "Kapaz",
-   "calibrated": false,
-   "prob_home": 0.472,
-   "prob_draw": 0.248,
-   "prob_away": 0.28,
-   "locked": true
-  },
-  {
-   "fixture_id": 1654395,
-   "match_date": "2026-12-22T15:00:00Z",
-   "country": "Turkey",
-   "league": "Türkiye Kupası",
-   "home_team": "Adana 1954 FK",
-   "away_team": "Amed",
-   "calibrated": false,
-   "prob_home": 0.351,
-   "prob_draw": 0.234,
-   "prob_away": 0.416,
-   "locked": true
-  },
-  {
-   "fixture_id": 1654398,
-   "match_date": "2026-12-22T15:30:00Z",
-   "country": "Turkey",
-   "league": "Türkiye Kupası",
-   "home_team": "Başakşehir",
-   "away_team": "Bursaspor",
-   "calibrated": false,
-   "prob_home": 0.201,
-   "prob_draw": 0.196,
-   "prob_away": 0.603,
-   "locked": true
-  },
-  {
-   "fixture_id": 1654477,
-   "match_date": "2026-12-22T15:30:00Z",
-   "country": "Oman",
-   "league": "Professional League",
-   "home_team": "Al Musannah",
-   "away_team": "Al Seeb",
-   "calibrated": true,
-   "prob_home": 0.206,
-   "prob_draw": 0.258,
-   "prob_away": 0.535,
-   "locked": true
-  },
-  {
-   "fixture_id": 1660232,
-   "match_date": "2026-12-22T16:00:00Z",
-   "country": "Mauritania",
-   "league": "Premier League",
-   "home_team": "Armée",
-   "away_team": "AS Douanes",
-   "calibrated": false,
-   "prob_home": 0.281,
-   "prob_draw": 0.25,
-   "prob_away": 0.469,
-   "locked": true
-  },
-  {
-   "fixture_id": 1600405,
-   "match_date": "2026-12-22T17:30:00Z",
-   "country": "South-Africa",
-   "league": "Premier Soccer League",
-   "home_team": "Orlando Pirates",
-   "away_team": "Polokwane City",
-   "calibrated": false,
-   "prob_home": 0.731,
-   "prob_draw": 0.197,
-   "prob_away": 0.072,
-   "locked": true
-  },
-  {
-   "fixture_id": 1654401,
-   "match_date": "2026-12-22T17:30:00Z",
-   "country": "Turkey",
-   "league": "Türkiye Kupası",
-   "home_team": "Fenerbahçe",
-   "away_team": "24 Erzincanspor",
-   "calibrated": false,
-   "prob_home": 0.497,
-   "prob_draw": 0.223,
-   "prob_away": 0.28,
-   "locked": true
-  },
-  {
-   "fixture_id": 1576568,
-   "match_date": "2026-12-22T18:00:00Z",
-   "country": "Portugal",
-   "league": "Segunda Liga",
-   "home_team": "FC Porto B",
-   "away_team": "Sporting CP B",
-   "xg_home": 1.19,
-   "xg_away": 1.55,
-   "prob_home": 0.3,
-   "prob_draw": 0.249,
-   "prob_away": 0.451,
-   "prob_1x": 0.549,
-   "prob_x2": 0.7,
-   "prob_12": 0.751,
-   "prob_over_1_5": 0.776,
-   "prob_over_2_5": 0.55,
-   "prob_over_3_5": 0.328,
-   "prob_btts": 0.552,
-   "prob_ht_over_0_5": 0.722,
-   "prob_ht_over_1_5": 0.36,
-   "prob_ht_btts": 0.216,
-   "ht_prob_home": 0.257,
-   "ht_prob_draw": 0.402,
-   "ht_prob_away": 0.341,
-   "ht_top_score_h": 0,
-   "ht_top_score_a": 0,
-   "ht_top_score_prob": 0.278,
-   "prob_ht_over_0_5_raw": 0.705,
-   "prob_ht_over_1_5_raw": 0.352,
-   "prob_ht_btts_raw": 0.211,
-   "ht_prob_home_raw": 0.25,
-   "ht_prob_draw_raw": 0.416,
-   "ht_prob_away_raw": 0.333,
-   "ht_top_score_h_raw": 0,
-   "ht_top_score_a_raw": 0,
-   "ht_top_score_prob_raw": 0.295,
-   "prob_ht_btts_calibrated": false,
-   "xg_home_ht": 0.55,
-   "xg_away_ht": 0.68,
-   "prob_over_2_5_raw": 0.515,
-   "prob_btts_raw": 0.547,
-   "prob_home_raw": 0.292,
-   "prob_draw_raw": 0.255,
-   "prob_away_raw": 0.453,
-   "top_score_h": 1,
-   "top_score_a": 1,
-   "top_score_prob": 0.12,
-   "calibrated": true,
-   "free": true
-  },
-  {
-   "fixture_id": 1575574,
-   "match_date": "2026-12-22T18:45:00Z",
-   "country": "Portugal",
-   "league": "Primeira Liga",
-   "home_team": "SC Braga",
-   "away_team": "Academico Viseu",
-   "xg_home": 1.56,
-   "xg_away": 0.92,
-   "prob_home": 0.519,
-   "prob_draw": 0.255,
-   "prob_away": 0.227,
-   "prob_1x": 0.773,
-   "prob_x2": 0.481,
-   "prob_12": 0.745,
-   "prob_over_1_5": 0.733,
-   "prob_over_2_5": 0.495,
-   "prob_over_3_5": 0.275,
-   "prob_btts": 0.505,
-   "prob_ht_over_0_5": 0.673,
-   "prob_ht_over_1_5": 0.297,
-   "prob_ht_btts": 0.165,
-   "ht_prob_home": 0.375,
-   "ht_prob_draw": 0.428,
-   "ht_prob_away": 0.197,
-   "ht_top_score_h": 0,
-   "ht_top_score_a": 0,
-   "ht_top_score_prob": 0.327,
-   "prob_ht_over_0_5_raw": 0.649,
-   "prob_ht_over_1_5_raw": 0.287,
-   "prob_ht_btts_raw": 0.159,
-   "ht_prob_home_raw": 0.362,
-   "ht_prob_draw_raw": 0.448,
-   "ht_prob_away_raw": 0.19,
-   "ht_top_score_h_raw": 0,
-   "ht_top_score_a_raw": 0,
-   "ht_top_score_prob_raw": 0.351,
-   "prob_ht_btts_calibrated": false,
-   "xg_home_ht": 0.66,
-   "xg_away_ht": 0.4,
-   "prob_over_2_5_raw": 0.451,
-   "prob_btts_raw": 0.473,
-   "prob_home_raw": 0.521,
-   "prob_draw_raw": 0.258,
-   "prob_away_raw": 0.222,
-   "top_score_h": 1,
-   "top_score_a": 0,
-   "top_score_prob": 0.129,
-   "calibrated": true,
-   "free": true
-  },
-  {
-   "fixture_id": 1627137,
-   "match_date": "2026-12-22T19:00:00Z",
-   "country": "England",
-   "league": "Premier League Cup",
-   "home_team": "Charlton Athletic U21",
-   "away_team": "Stoke City U21",
-   "calibrated": false,
-   "prob_home": 0.668,
-   "prob_draw": 0.163,
-   "prob_away": 0.169,
-   "locked": true
-  },
-  {
-   "fixture_id": 1627143,
-   "match_date": "2026-12-22T19:00:00Z",
-   "country": "England",
-   "league": "Premier League Cup",
-   "home_team": "West Ham United U21",
-   "away_team": "Millwall U21",
-   "calibrated": false,
-   "prob_home": 0.545,
-   "prob_draw": 0.207,
-   "prob_away": 0.247,
-   "locked": true
-  },
-  {
-   "fixture_id": 1652069,
-   "match_date": "2026-12-22T19:00:00Z",
-   "country": "England",
-   "league": "EFL Trophy",
-   "home_team": "Barnet",
-   "away_team": "Leicester",
-   "calibrated": false,
-   "prob_home": 0.563,
-   "prob_draw": 0.203,
-   "prob_away": 0.235,
-   "locked": true
-  },
-  {
-   "fixture_id": 1652075,
-   "match_date": "2026-12-22T19:00:00Z",
-   "country": "England",
-   "league": "EFL Trophy",
-   "home_team": "Luton",
-   "away_team": "Crystal Palace U21",
-   "calibrated": false,
-   "prob_home": 0.668,
-   "prob_draw": 0.165,
-   "prob_away": 0.166,
-   "locked": true
-  },
-  {
-   "fixture_id": 1652077,
-   "match_date": "2026-12-22T19:00:00Z",
-   "country": "England",
-   "league": "EFL Trophy",
-   "home_team": "Notts County",
-   "away_team": "Blackpool",
-   "calibrated": false,
-   "prob_home": 0.663,
-   "prob_draw": 0.18,
-   "prob_away": 0.157,
-   "locked": true
-  },
-  {
-   "fixture_id": 1652083,
-   "match_date": "2026-12-22T19:00:00Z",
-   "country": "England",
-   "league": "EFL Trophy",
-   "home_team": "Wycombe",
-   "away_team": "Arsenal U21",
-   "calibrated": false,
-   "prob_home": 0.601,
-   "prob_draw": 0.187,
-   "prob_away": 0.212,
-   "locked": true
-  },
-  {
-   "fixture_id": 1564324,
-   "match_date": "2026-12-22T19:45:00Z",
-   "country": "England",
-   "league": "League One",
-   "home_team": "Mansfield Town",
-   "away_team": "Leyton Orient",
-   "calibrated": false,
-   "prob_home": 0.365,
-   "prob_draw": 0.254,
-   "prob_away": 0.381,
-   "locked": true
-  },
-  {
-   "fixture_id": 1576031,
-   "match_date": "2026-12-22T19:45:00Z",
-   "country": "Wales",
-   "league": "Premier League",
-   "home_team": "Caernarfon Town",
-   "away_team": "Haverfordwest County AFC",
-   "calibrated": false,
-   "prob_home": 0.576,
-   "prob_draw": 0.217,
-   "prob_away": 0.207,
-   "locked": true
-  },
-  {
-   "fixture_id": 1578845,
-   "match_date": "2026-12-22T19:45:00Z",
-   "country": "Scotland",
-   "league": "Football League - Lowland League",
-   "home_team": "Celtic II",
-   "away_team": "Gretna 2008",
-   "calibrated": false,
-   "prob_home": 0.749,
-   "prob_draw": 0.124,
-   "prob_away": 0.126,
-   "locked": true
-  },
-  {
-   "fixture_id": 1597429,
-   "match_date": "2026-12-22T19:45:00Z",
-   "country": "England",
-   "league": "Non League Premier - Southern South",
-   "home_team": "Taunton Town",
-   "away_team": "Frome Town",
-   "xg_home": 1.8,
-   "xg_away": 1.55,
-   "prob_home": 0.44,
-   "prob_draw": 0.222,
-   "prob_away": 0.338,
-   "prob_1x": 0.662,
-   "prob_x2": 0.56,
-   "prob_12": 0.778,
-   "prob_over_1_5": 0.85,
-   "prob_over_2_5": 0.661,
-   "prob_over_3_5": 0.45,
-   "prob_btts": 0.62,
-   "prob_ht_over_0_5": 0.779,
-   "prob_ht_over_1_5": 0.445,
-   "prob_ht_btts": 0.278,
-   "ht_prob_home": 0.338,
-   "ht_prob_draw": 0.366,
-   "ht_prob_away": 0.296,
-   "ht_top_score_h": 0,
-   "ht_top_score_a": 0,
-   "ht_top_score_prob": 0.221,
-   "prob_ht_over_0_5_raw": 0.769,
-   "prob_ht_over_1_5_raw": 0.44,
-   "prob_ht_btts_raw": 0.275,
-   "ht_prob_home_raw": 0.334,
-   "ht_prob_draw_raw": 0.374,
-   "ht_prob_away_raw": 0.292,
-   "ht_top_score_h_raw": 0,
-   "ht_top_score_a_raw": 0,
-   "ht_top_score_prob_raw": 0.231,
-   "prob_ht_btts_calibrated": false,
-   "xg_home_ht": 0.78,
-   "xg_away_ht": 0.71,
-   "prob_over_2_5_raw": 0.647,
-   "prob_btts_raw": 0.653,
-   "prob_home_raw": 0.437,
-   "prob_draw_raw": 0.229,
-   "prob_away_raw": 0.334,
-   "top_score_h": 1,
-   "top_score_a": 1,
-   "top_score_prob": 0.099,
-   "calibrated": true,
-   "free": true
-  },
-  {
-   "fixture_id": 1643514,
-   "match_date": "2026-12-22T20:00:00Z",
-   "country": "Italy",
-   "league": "Super Cup",
-   "home_team": "Inter",
-   "away_team": "Lazio",
-   "calibrated": false,
-   "prob_home": 0.473,
-   "prob_draw": 0.221,
-   "prob_away": 0.305,
-   "locked": true
-  },
-  {
-   "fixture_id": 1575580,
-   "match_date": "2026-12-22T20:45:00Z",
-   "country": "Portugal",
-   "league": "Primeira Liga",
-   "home_team": "Sporting CP",
-   "away_team": "Estoril",
-   "xg_home": 2.57,
-   "xg_away": 0.7,
-   "prob_home": 0.777,
-   "prob_draw": 0.138,
-   "prob_away": 0.086,
-   "prob_1x": 0.914,
-   "prob_x2": 0.223,
-   "prob_12": 0.862,
-   "prob_over_1_5": 0.841,
-   "prob_over_2_5": 0.648,
-   "prob_over_3_5": 0.433,
-   "prob_btts": 0.499,
-   "prob_ht_over_0_5": 0.759,
-   "prob_ht_over_1_5": 0.411,
-   "prob_ht_btts": 0.176,
-   "ht_prob_home": 0.565,
-   "ht_prob_draw": 0.332,
-   "ht_prob_away": 0.103,
-   "ht_top_score_h": 1,
-   "ht_top_score_a": 0,
-   "ht_top_score_prob": 0.273,
-   "prob_ht_over_0_5_raw": 0.747,
-   "prob_ht_over_1_5_raw": 0.404,
-   "prob_ht_btts_raw": 0.173,
-   "ht_prob_home_raw": 0.556,
-   "ht_prob_draw_raw": 0.342,
-   "ht_prob_away_raw": 0.102,
-   "ht_top_score_h_raw": 1,
-   "ht_top_score_a_raw": 0,
-   "ht_top_score_prob_raw": 0.268,
-   "prob_ht_btts_calibrated": false,
-   "xg_home_ht": 1.08,
-   "xg_away_ht": 0.3,
-   "prob_over_2_5_raw": 0.631,
-   "prob_btts_raw": 0.462,
-   "prob_home_raw": 0.772,
-   "prob_draw_raw": 0.149,
-   "prob_away_raw": 0.08,
-   "top_score_h": 2,
-   "top_score_a": 0,
-   "top_score_prob": 0.125,
-   "calibrated": true,
-   "free": true
-  },
-  {
-   "fixture_id": 1657653,
-   "match_date": "2026-12-23T02:00:00Z",
-   "country": "Mexico",
-   "league": "Liga MX Femenil",
-   "home_team": "América W",
-   "away_team": "Monterrey W",
-   "calibrated": false,
-   "locked": true
-  },
   {
    "fixture_id": 1655916,
    "match_date": "2026-12-23T09:30:00Z",
@@ -834,6 +10,9 @@
    "home_team": "Machida Zelvia",
    "away_team": "Kashiwa Reysol",
    "calibrated": false,
+   "prob_home": 0.551,
+   "prob_draw": 0.236,
+   "prob_away": 0.214,
    "locked": true
   },
   {
@@ -844,6 +23,9 @@
    "home_team": "Sanfrecce Hiroshima",
    "away_team": "Gamba Osaka",
    "calibrated": false,
+   "prob_home": 0.634,
+   "prob_draw": 0.198,
+   "prob_away": 0.168,
    "locked": true
   },
   {
@@ -854,6 +36,9 @@
    "home_team": "Mingəçevir",
    "away_team": "MOIK",
    "calibrated": false,
+   "prob_home": 0.456,
+   "prob_draw": 0.244,
+   "prob_away": 0.3,
    "locked": true
   },
   {
@@ -864,6 +49,9 @@
    "home_team": "Bandırmaspor",
    "away_team": "Genclerbirligi",
    "calibrated": false,
+   "prob_home": 0.392,
+   "prob_draw": 0.237,
+   "prob_away": 0.371,
    "locked": true
   },
   {
@@ -874,6 +62,9 @@
    "home_team": "Shimizu S-pulse",
    "away_team": "Kashima",
    "calibrated": false,
+   "prob_home": 0.314,
+   "prob_draw": 0.247,
+   "prob_away": 0.439,
    "locked": true
   },
   {
@@ -884,6 +75,9 @@
    "home_team": "Yokohama FC",
    "away_team": "Yokohama F. Marinos",
    "calibrated": false,
+   "prob_home": 0.505,
+   "prob_draw": 0.226,
+   "prob_away": 0.269,
    "locked": true
   },
   {
@@ -894,6 +88,9 @@
    "home_team": "Mes Soongoun",
    "away_team": "Novin Ahvaz",
    "calibrated": false,
+   "prob_home": 0.379,
+   "prob_draw": 0.353,
+   "prob_away": 0.268,
    "locked": true
   },
   {
@@ -904,6 +101,9 @@
    "home_team": "Niroye Zamini",
    "away_team": "Naft Bandar Abbas",
    "calibrated": false,
+   "prob_home": 0.326,
+   "prob_draw": 0.371,
+   "prob_away": 0.304,
    "locked": true
   },
   {
@@ -914,6 +114,9 @@
    "home_team": "Rasi Salai United",
    "away_team": "Prachuap",
    "calibrated": false,
+   "prob_home": 0.143,
+   "prob_draw": 0.164,
+   "prob_away": 0.693,
    "locked": true
   },
   {
@@ -924,6 +127,9 @@
    "home_team": "Fenerbahce U19",
    "away_team": "Goztepe U19",
    "calibrated": false,
+   "prob_home": 0.372,
+   "prob_draw": 0.234,
+   "prob_away": 0.394,
    "locked": true
   },
   {
@@ -934,6 +140,9 @@
    "home_team": "Sukhothai FC",
    "away_team": "Bangkok Glass",
    "calibrated": false,
+   "prob_home": 0.262,
+   "prob_draw": 0.248,
+   "prob_away": 0.49,
    "locked": true
   },
   {
@@ -944,16 +153,9 @@
    "home_team": "Mes Shahr-e Babak",
    "away_team": "Esteghlal Khuzestan",
    "calibrated": false,
-   "locked": true
-  },
-  {
-   "fixture_id": 1649621,
-   "match_date": "2026-12-23T11:30:00Z",
-   "country": "Iran",
-   "league": "Persian Gulf Pro League",
-   "home_team": "Aluminium Arak",
-   "away_team": "Tractor Sazi",
-   "calibrated": false,
+   "prob_home": 0.474,
+   "prob_draw": 0.277,
+   "prob_away": 0.249,
    "locked": true
   },
   {
@@ -964,6 +166,9 @@
    "home_team": "Naft Gachsaran",
    "away_team": "Mes Rafsanjan",
    "calibrated": false,
+   "prob_home": 0.352,
+   "prob_draw": 0.325,
+   "prob_away": 0.323,
    "locked": true
   },
   {
@@ -974,6 +179,9 @@
    "home_team": "Naft Masjed Soleyman",
    "away_team": "Havadar",
    "calibrated": false,
+   "prob_home": 0.463,
+   "prob_draw": 0.295,
+   "prob_away": 0.242,
    "locked": true
   },
   {
@@ -984,6 +192,9 @@
    "home_team": "Malavan",
    "away_team": "Esteghlal FC",
    "calibrated": false,
+   "prob_home": 0.215,
+   "prob_draw": 0.286,
+   "prob_away": 0.499,
    "locked": true
   },
   {
@@ -994,6 +205,9 @@
    "home_team": "Shenavarsazi Qeshm",
    "away_team": "Ario Eslamshahr ",
    "calibrated": false,
+   "prob_home": 0.364,
+   "prob_draw": 0.349,
+   "prob_away": 0.287,
    "locked": true
   },
   {
@@ -1004,16 +218,9 @@
    "home_team": "Uthai Thani",
    "away_team": "Buriram United",
    "calibrated": false,
-   "locked": true
-  },
-  {
-   "fixture_id": 1619560,
-   "match_date": "2026-12-23T12:00:00Z",
-   "country": "Burundi",
-   "league": "Ligue A",
-   "home_team": "Inter Star",
-   "away_team": "Le Messager Ngozi",
-   "calibrated": false,
+   "prob_home": 0.217,
+   "prob_draw": 0.225,
+   "prob_away": 0.557,
    "locked": true
   },
   {
@@ -1024,6 +231,9 @@
    "home_team": "Shahin Bandar Ameri",
    "away_team": "Be'sat Kermanshah",
    "calibrated": false,
+   "prob_home": 0.434,
+   "prob_draw": 0.311,
+   "prob_away": 0.255,
    "locked": true
   },
   {
@@ -1034,6 +244,9 @@
    "home_team": "Sivasspor",
    "away_team": "Samsunspor",
    "calibrated": false,
+   "prob_home": 0.348,
+   "prob_draw": 0.234,
+   "prob_away": 0.419,
    "locked": true
   },
   {
@@ -1044,6 +257,9 @@
    "home_team": "Retrô",
    "away_team": "ABC",
    "calibrated": false,
+   "prob_home": 0.291,
+   "prob_draw": 0.232,
+   "prob_away": 0.478,
    "locked": true
   },
   {
@@ -1054,6 +270,9 @@
    "home_team": "Johor Darul Takzim FC",
    "away_team": "Selangor",
    "calibrated": false,
+   "prob_home": 0.661,
+   "prob_draw": 0.18,
+   "prob_away": 0.159,
    "locked": true
   },
   {
@@ -1064,6 +283,9 @@
    "home_team": "Reyady Abaseya",
    "away_team": "Al Ansar",
    "calibrated": false,
+   "prob_home": 0.204,
+   "prob_draw": 0.223,
+   "prob_away": 0.574,
    "locked": true
   },
   {
@@ -1074,6 +296,9 @@
    "home_team": "Korabi Peshkopi",
    "away_team": "FK Kukesi",
    "calibrated": false,
+   "prob_home": 0.379,
+   "prob_draw": 0.286,
+   "prob_away": 0.335,
    "locked": true
   },
   {
@@ -1084,6 +309,9 @@
    "home_team": "Hatta SC",
    "away_team": "Dubai United",
    "calibrated": false,
+   "prob_home": 0.424,
+   "prob_draw": 0.234,
+   "prob_away": 0.342,
    "locked": true
   },
   {
@@ -1094,6 +322,9 @@
    "home_team": "Al-Ittihad Kalba",
    "away_team": "Baniyas SC",
    "calibrated": false,
+   "prob_home": 0.394,
+   "prob_draw": 0.252,
+   "prob_away": 0.353,
    "locked": true
   },
   {
@@ -1104,6 +335,9 @@
    "home_team": "Terengganu",
    "away_team": "Kuching FA",
    "calibrated": false,
+   "prob_home": 0.285,
+   "prob_draw": 0.242,
+   "prob_away": 0.473,
    "locked": true
   },
   {
@@ -1114,6 +348,22 @@
    "home_team": "AS Marsa",
    "away_team": "Club Africain",
    "calibrated": false,
+   "prob_home": 0.286,
+   "prob_draw": 0.331,
+   "prob_away": 0.384,
+   "locked": true
+  },
+  {
+   "fixture_id": 1619560,
+   "match_date": "2026-12-23T13:00:00Z",
+   "country": "Burundi",
+   "league": "Ligue A",
+   "home_team": "Inter Star",
+   "away_team": "Le Messager Ngozi",
+   "calibrated": false,
+   "prob_home": 0.436,
+   "prob_draw": 0.266,
+   "prob_away": 0.297,
    "locked": true
   },
   {
@@ -1123,8 +373,49 @@
    "league": "Premier League",
    "home_team": "Kigezi HomeBoyz",
    "away_team": "Blacks Power",
+   "xg_home": 1.44,
+   "xg_away": 1.33,
+   "prob_home": 0.399,
+   "prob_draw": 0.252,
+   "prob_away": 0.349,
+   "prob_1x": 0.651,
+   "prob_x2": 0.601,
+   "prob_12": 0.748,
+   "prob_over_1_5": 0.776,
+   "prob_over_2_5": 0.553,
+   "prob_over_3_5": 0.334,
+   "prob_btts": 0.555,
+   "prob_ht_over_0_5": 0.754,
+   "prob_ht_over_1_5": 0.408,
+   "prob_ht_btts": 0.248,
+   "ht_prob_home": 0.35,
+   "ht_prob_draw": 0.381,
+   "ht_prob_away": 0.269,
+   "ht_top_score_h": 0,
+   "ht_top_score_a": 0,
+   "ht_top_score_prob": 0.246,
+   "prob_ht_over_0_5_raw": 0.741,
+   "prob_ht_over_1_5_raw": 0.401,
+   "prob_ht_btts_raw": 0.244,
+   "ht_prob_home_raw": 0.344,
+   "ht_prob_draw_raw": 0.391,
+   "ht_prob_away_raw": 0.265,
+   "ht_top_score_h_raw": 0,
+   "ht_top_score_a_raw": 0,
+   "ht_top_score_prob_raw": 0.259,
+   "prob_ht_btts_calibrated": false,
+   "xg_home_ht": 0.75,
+   "xg_away_ht": 0.62,
+   "prob_over_2_5_raw": 0.519,
+   "prob_btts_raw": 0.552,
+   "prob_home_raw": 0.396,
+   "prob_draw_raw": 0.257,
+   "prob_away_raw": 0.347,
+   "top_score_h": 1,
+   "top_score_a": 1,
+   "top_score_prob": 0.119,
    "calibrated": true,
-   "locked": true
+   "free": true
   },
   {
    "fixture_id": 1635382,
@@ -1134,6 +425,9 @@
    "home_team": "Lugazi",
    "away_team": "Kataka",
    "calibrated": true,
+   "prob_home": 0.406,
+   "prob_draw": 0.282,
+   "prob_away": 0.312,
    "locked": true
   },
   {
@@ -1144,46 +438,22 @@
    "home_team": "Ntugasaze",
    "away_team": "UPDF",
    "calibrated": true,
+   "prob_home": 0.334,
+   "prob_draw": 0.273,
+   "prob_away": 0.393,
    "locked": true
   },
   {
-   "fixture_id": 1645743,
+   "fixture_id": 1652103,
    "match_date": "2026-12-23T13:00:00Z",
-   "country": "Syria",
-   "league": "Premier League",
-   "home_team": "Shorta",
-   "away_team": "Al Ittihad",
+   "country": "Gabon",
+   "league": "Championnat D1",
+   "home_team": "Pélican",
+   "away_team": "Mounana",
    "calibrated": false,
-   "locked": true
-  },
-  {
-   "fixture_id": 1645744,
-   "match_date": "2026-12-23T13:00:00Z",
-   "country": "Syria",
-   "league": "Premier League",
-   "home_team": "Foutoua",
-   "away_team": "Al Taliya",
-   "calibrated": false,
-   "locked": true
-  },
-  {
-   "fixture_id": 1645745,
-   "match_date": "2026-12-23T13:00:00Z",
-   "country": "Syria",
-   "league": "Premier League",
-   "home_team": "Wathba",
-   "away_team": "Al Karama",
-   "calibrated": false,
-   "locked": true
-  },
-  {
-   "fixture_id": 1645746,
-   "match_date": "2026-12-23T13:00:00Z",
-   "country": "Syria",
-   "league": "Premier League",
-   "home_team": "Horriya",
-   "away_team": "Jaish",
-   "calibrated": false,
+   "prob_home": 0.466,
+   "prob_draw": 0.245,
+   "prob_away": 0.29,
    "locked": true
   },
   {
@@ -1194,6 +464,9 @@
    "home_team": "Aris Thessalonikis",
    "away_team": "Niki Volos",
    "calibrated": false,
+   "prob_home": 0.338,
+   "prob_draw": 0.272,
+   "prob_away": 0.39,
    "locked": true
   },
   {
@@ -1204,6 +477,9 @@
    "home_team": "Erzurum BB",
    "away_team": "Antalyaspor",
    "calibrated": false,
+   "prob_home": 0.468,
+   "prob_draw": 0.239,
+   "prob_away": 0.293,
    "locked": true
   },
   {
@@ -1214,6 +490,22 @@
    "home_team": "Maringá",
    "away_team": "Grêmio Prudente",
    "calibrated": false,
+   "prob_home": 0.507,
+   "prob_draw": 0.224,
+   "prob_away": 0.269,
+   "locked": true
+  },
+  {
+   "fixture_id": 1649621,
+   "match_date": "2026-12-23T13:30:00Z",
+   "country": "Iran",
+   "league": "Persian Gulf Pro League",
+   "home_team": "Aluminium Arak",
+   "away_team": "Tractor Sazi",
+   "calibrated": false,
+   "prob_home": 0.35,
+   "prob_draw": 0.344,
+   "prob_away": 0.305,
    "locked": true
   },
   {
@@ -1224,6 +516,9 @@
    "home_team": "Al Taqadom",
    "away_team": "Al Hilal Port Sudan",
    "calibrated": false,
+   "prob_home": 0.273,
+   "prob_draw": 0.29,
+   "prob_away": 0.437,
    "locked": true
   },
   {
@@ -1234,6 +529,9 @@
    "home_team": "Fatih Karagümrük",
    "away_team": "Rizespor",
    "calibrated": false,
+   "prob_home": 0.433,
+   "prob_draw": 0.238,
+   "prob_away": 0.329,
    "locked": true
   },
   {
@@ -1244,6 +542,9 @@
    "home_team": "Bitam",
    "away_team": "Mangasport",
    "calibrated": false,
+   "prob_home": 0.209,
+   "prob_draw": 0.227,
+   "prob_away": 0.564,
    "locked": true
   },
   {
@@ -1254,36 +555,9 @@
    "home_team": "FC 105",
    "away_team": "US Oyem",
    "calibrated": false,
-   "locked": true
-  },
-  {
-   "fixture_id": 1652101,
-   "match_date": "2026-12-23T14:30:00Z",
-   "country": "Gabon",
-   "league": "Championnat D1",
-   "home_team": "Cercle Mbéri",
-   "away_team": "Lozo",
-   "calibrated": false,
-   "locked": true
-  },
-  {
-   "fixture_id": 1652103,
-   "match_date": "2026-12-23T14:30:00Z",
-   "country": "Gabon",
-   "league": "Championnat D1",
-   "home_team": "Pélican",
-   "away_team": "Mounana",
-   "calibrated": false,
-   "locked": true
-  },
-  {
-   "fixture_id": 1652104,
-   "match_date": "2026-12-23T14:30:00Z",
-   "country": "Gabon",
-   "league": "Championnat D1",
-   "home_team": "Stade Migoveen",
-   "away_team": "Ogooue FC",
-   "calibrated": false,
+   "prob_home": 0.398,
+   "prob_draw": 0.269,
+   "prob_away": 0.333,
    "locked": true
   },
   {
@@ -1294,6 +568,22 @@
    "home_team": "Vautour Club",
    "away_team": "Stade Mandji",
    "calibrated": false,
+   "prob_home": 0.33,
+   "prob_draw": 0.31,
+   "prob_away": 0.36,
+   "locked": true
+  },
+  {
+   "fixture_id": 1652104,
+   "match_date": "2026-12-23T15:00:00Z",
+   "country": "Gabon",
+   "league": "Championnat D1",
+   "home_team": "Stade Migoveen",
+   "away_team": "Ogooue FC",
+   "calibrated": false,
+   "prob_home": 0.281,
+   "prob_draw": 0.29,
+   "prob_away": 0.429,
    "locked": true
   },
   {
@@ -1304,6 +594,9 @@
    "home_team": "Kifisia",
    "away_team": "Kalamata",
    "calibrated": false,
+   "prob_home": 0.372,
+   "prob_draw": 0.235,
+   "prob_away": 0.393,
    "locked": true
   },
   {
@@ -1314,6 +607,9 @@
    "home_team": "OFI",
    "away_team": "Asteras Tripolis",
    "calibrated": false,
+   "prob_home": 0.549,
+   "prob_draw": 0.244,
+   "prob_away": 0.207,
    "locked": true
   },
   {
@@ -1324,6 +620,9 @@
    "home_team": "Ajman",
    "away_team": "Al-Wasl FC",
    "calibrated": false,
+   "prob_home": 0.28,
+   "prob_draw": 0.203,
+   "prob_away": 0.517,
    "locked": true
   },
   {
@@ -1334,6 +633,9 @@
    "home_team": "Alanyaspor",
    "away_team": "Hekimoğlu Trabzon",
    "calibrated": false,
+   "prob_home": 0.338,
+   "prob_draw": 0.243,
+   "prob_away": 0.419,
    "locked": true
   },
   {
@@ -1344,6 +646,9 @@
    "home_team": "Renaissance Berkane",
    "away_team": "Widad Témara",
    "calibrated": false,
+   "prob_home": 0.565,
+   "prob_draw": 0.257,
+   "prob_away": 0.178,
    "locked": true
   },
   {
@@ -1354,6 +659,9 @@
    "home_team": "USFAS Bamako",
    "away_team": "Réal Bamako",
    "calibrated": false,
+   "prob_home": 0.319,
+   "prob_draw": 0.276,
+   "prob_away": 0.405,
    "locked": true
   },
   {
@@ -1361,9 +669,12 @@
    "match_date": "2026-12-23T16:00:00Z",
    "country": "Saudi-Arabia",
    "league": "Super Cup",
-   "home_team": "Al-Nassr",
-   "away_team": "Al-Ahli Jeddah",
+   "home_team": "Al-Ahli Jeddah",
+   "away_team": "Al-Nassr",
    "calibrated": false,
+   "prob_home": 0.381,
+   "prob_draw": 0.233,
+   "prob_away": 0.386,
    "locked": true
   },
   {
@@ -1374,6 +685,9 @@
    "home_team": "PAOK",
    "away_team": "Larisa",
    "calibrated": false,
+   "prob_home": 0.514,
+   "prob_draw": 0.238,
+   "prob_away": 0.248,
    "locked": true
   },
   {
@@ -1384,6 +698,9 @@
    "home_team": "Durban City",
    "away_team": "Chippa United",
    "calibrated": false,
+   "prob_home": 0.424,
+   "prob_draw": 0.308,
+   "prob_away": 0.267,
    "locked": true
   },
   {
@@ -1394,6 +711,9 @@
    "home_team": "Galatasaray",
    "away_team": "Muş Menderesspor",
    "calibrated": false,
+   "prob_home": 0.307,
+   "prob_draw": 0.204,
+   "prob_away": 0.489,
    "locked": true
   },
   {
@@ -1404,6 +724,9 @@
    "home_team": "Portimonense",
    "away_team": "Lusitânia Lourosa",
    "calibrated": true,
+   "prob_home": 0.304,
+   "prob_draw": 0.291,
+   "prob_away": 0.405,
    "locked": true
   },
   {
@@ -1413,8 +736,49 @@
    "league": "Super League 1",
    "home_team": "Olympiakos Piraeus",
    "away_team": "AEK Athens FC",
+   "xg_home": 1.4,
+   "xg_away": 0.97,
+   "prob_home": 0.464,
+   "prob_draw": 0.272,
+   "prob_away": 0.264,
+   "prob_1x": 0.736,
+   "prob_x2": 0.536,
+   "prob_12": 0.728,
+   "prob_over_1_5": 0.713,
+   "prob_over_2_5": 0.47,
+   "prob_over_3_5": 0.254,
+   "prob_btts": 0.5,
+   "prob_ht_over_0_5": 0.665,
+   "prob_ht_over_1_5": 0.289,
+   "prob_ht_btts": 0.16,
+   "ht_prob_home": 0.368,
+   "ht_prob_draw": 0.435,
+   "ht_prob_away": 0.197,
+   "ht_top_score_h": 0,
+   "ht_top_score_a": 0,
+   "ht_top_score_prob": 0.335,
+   "prob_ht_over_0_5_raw": 0.64,
+   "prob_ht_over_1_5_raw": 0.278,
+   "prob_ht_btts_raw": 0.154,
+   "ht_prob_home_raw": 0.355,
+   "ht_prob_draw_raw": 0.456,
+   "ht_prob_away_raw": 0.19,
+   "ht_top_score_h_raw": 0,
+   "ht_top_score_a_raw": 0,
+   "ht_top_score_prob_raw": 0.36,
+   "prob_ht_btts_calibrated": false,
+   "xg_home_ht": 0.64,
+   "xg_away_ht": 0.39,
+   "prob_over_2_5_raw": 0.422,
+   "prob_btts_raw": 0.464,
+   "prob_home_raw": 0.465,
+   "prob_draw_raw": 0.274,
+   "prob_away_raw": 0.26,
+   "top_score_h": 1,
+   "top_score_a": 0,
+   "top_score_prob": 0.128,
    "calibrated": true,
-   "locked": true
+   "free": true
   },
   {
    "fixture_id": 1657499,
@@ -1424,6 +788,9 @@
    "home_team": "Maghreb Fès",
    "away_team": "Moghreb Tetouan",
    "calibrated": false,
+   "prob_home": 0.516,
+   "prob_draw": 0.292,
+   "prob_away": 0.192,
    "locked": true
   },
   {
@@ -1434,6 +801,9 @@
    "home_team": "Botafogo PB",
    "away_team": "QFC",
    "calibrated": false,
+   "prob_home": 0.344,
+   "prob_draw": 0.243,
+   "prob_away": 0.413,
    "locked": true
   },
   {
@@ -1444,6 +814,9 @@
    "home_team": "Arbroath",
    "away_team": "Inverness CT",
    "calibrated": true,
+   "prob_home": 0.293,
+   "prob_draw": 0.266,
+   "prob_away": 0.441,
    "locked": true
   },
   {
@@ -1453,8 +826,49 @@
    "league": "Championship",
    "home_team": "Ayr Utd",
    "away_team": "Morton",
+   "xg_home": 1.73,
+   "xg_away": 0.83,
+   "prob_home": 0.582,
+   "prob_draw": 0.235,
+   "prob_away": 0.183,
+   "prob_1x": 0.817,
+   "prob_x2": 0.418,
+   "prob_12": 0.765,
+   "prob_over_1_5": 0.746,
+   "prob_over_2_5": 0.511,
+   "prob_over_3_5": 0.291,
+   "prob_btts": 0.497,
+   "prob_ht_over_0_5": 0.73,
+   "prob_ht_over_1_5": 0.371,
+   "prob_ht_btts": 0.195,
+   "ht_prob_home": 0.461,
+   "ht_prob_draw": 0.378,
+   "ht_prob_away": 0.16,
+   "ht_top_score_h": 0,
+   "ht_top_score_a": 0,
+   "ht_top_score_prob": 0.27,
+   "prob_ht_over_0_5_raw": 0.714,
+   "prob_ht_over_1_5_raw": 0.363,
+   "prob_ht_btts_raw": 0.19,
+   "ht_prob_home_raw": 0.451,
+   "ht_prob_draw_raw": 0.392,
+   "ht_prob_away_raw": 0.157,
+   "ht_top_score_h_raw": 0,
+   "ht_top_score_a_raw": 0,
+   "ht_top_score_prob_raw": 0.286,
+   "prob_ht_btts_calibrated": false,
+   "xg_home_ht": 0.87,
+   "xg_away_ht": 0.39,
+   "prob_over_2_5_raw": 0.469,
+   "prob_btts_raw": 0.46,
+   "prob_home_raw": 0.584,
+   "prob_draw_raw": 0.239,
+   "prob_away_raw": 0.177,
+   "top_score_h": 1,
+   "top_score_a": 0,
+   "top_score_prob": 0.133,
    "calibrated": true,
-   "locked": true
+   "free": true
   },
   {
    "fixture_id": 1557101,
@@ -1463,8 +877,49 @@
    "league": "League One",
    "home_team": "Alloa Athletic",
    "away_team": "East Fife",
+   "xg_home": 1.62,
+   "xg_away": 1.08,
+   "prob_home": 0.493,
+   "prob_draw": 0.247,
+   "prob_away": 0.259,
+   "prob_1x": 0.741,
+   "prob_x2": 0.507,
+   "prob_12": 0.753,
+   "prob_over_1_5": 0.769,
+   "prob_over_2_5": 0.541,
+   "prob_over_3_5": 0.32,
+   "prob_btts": 0.54,
+   "prob_ht_over_0_5": 0.703,
+   "prob_ht_over_1_5": 0.335,
+   "prob_ht_btts": 0.193,
+   "ht_prob_home": 0.37,
+   "ht_prob_draw": 0.411,
+   "ht_prob_away": 0.219,
+   "ht_top_score_h": 0,
+   "ht_top_score_a": 0,
+   "ht_top_score_prob": 0.297,
+   "prob_ht_over_0_5_raw": 0.683,
+   "prob_ht_over_1_5_raw": 0.325,
+   "prob_ht_btts_raw": 0.188,
+   "ht_prob_home_raw": 0.359,
+   "ht_prob_draw_raw": 0.428,
+   "ht_prob_away_raw": 0.213,
+   "ht_top_score_h_raw": 0,
+   "ht_top_score_a_raw": 0,
+   "ht_top_score_prob_raw": 0.317,
+   "prob_ht_btts_calibrated": false,
+   "xg_home_ht": 0.69,
+   "xg_away_ht": 0.47,
+   "prob_over_2_5_raw": 0.505,
+   "prob_btts_raw": 0.527,
+   "prob_home_raw": 0.494,
+   "prob_draw_raw": 0.251,
+   "prob_away_raw": 0.255,
+   "top_score_h": 1,
+   "top_score_a": 1,
+   "top_score_prob": 0.118,
    "calibrated": true,
-   "locked": true
+   "free": true
   },
   {
    "fixture_id": 1557105,
@@ -1473,8 +928,49 @@
    "league": "League One",
    "home_team": "Ross County",
    "away_team": "Montrose",
+   "xg_home": 2.79,
+   "xg_away": 0.85,
+   "prob_home": 0.774,
+   "prob_draw": 0.13,
+   "prob_away": 0.096,
+   "prob_1x": 0.904,
+   "prob_x2": 0.226,
+   "prob_12": 0.87,
+   "prob_over_1_5": 0.875,
+   "prob_over_2_5": 0.705,
+   "prob_over_3_5": 0.505,
+   "prob_btts": 0.544,
+   "prob_ht_over_0_5": 0.794,
+   "prob_ht_over_1_5": 0.469,
+   "prob_ht_btts": 0.216,
+   "ht_prob_home": 0.578,
+   "ht_prob_draw": 0.309,
+   "ht_prob_away": 0.113,
+   "ht_top_score_h": 1,
+   "ht_top_score_a": 0,
+   "ht_top_score_prob": 0.249,
+   "prob_ht_over_0_5_raw": 0.787,
+   "prob_ht_over_1_5_raw": 0.465,
+   "prob_ht_btts_raw": 0.214,
+   "ht_prob_home_raw": 0.572,
+   "ht_prob_draw_raw": 0.316,
+   "ht_prob_away_raw": 0.112,
+   "ht_top_score_h_raw": 1,
+   "ht_top_score_a_raw": 0,
+   "ht_top_score_prob_raw": 0.247,
+   "prob_ht_btts_calibrated": false,
+   "xg_home_ht": 1.2,
+   "xg_away_ht": 0.37,
+   "prob_over_2_5_raw": 0.699,
+   "prob_btts_raw": 0.535,
+   "prob_home_raw": 0.769,
+   "prob_draw_raw": 0.141,
+   "prob_away_raw": 0.089,
+   "top_score_h": 2,
+   "top_score_a": 0,
+   "top_score_prob": 0.101,
    "calibrated": true,
-   "locked": true
+   "free": true
   },
   {
    "fixture_id": 1557840,
@@ -1484,6 +980,9 @@
    "home_team": "Elgin City",
    "away_team": "Forfar Athletic",
    "calibrated": false,
+   "prob_home": 0.565,
+   "prob_draw": 0.214,
+   "prob_away": 0.221,
    "locked": true
   },
   {
@@ -1494,6 +993,9 @@
    "home_team": "Stranraer",
    "away_team": "Annan Athletic",
    "calibrated": false,
+   "prob_home": 0.639,
+   "prob_draw": 0.196,
+   "prob_away": 0.165,
    "locked": true
   },
   {
@@ -1504,6 +1006,9 @@
    "home_team": "Gala Fairydean Rovers",
    "away_team": "Tranent Juniors",
    "calibrated": false,
+   "prob_home": 0.168,
+   "prob_draw": 0.188,
+   "prob_away": 0.644,
    "locked": true
   },
   {
@@ -1514,6 +1019,9 @@
    "home_team": " Johnstone Burgh",
    "away_team": "Largs Thistle",
    "calibrated": false,
+   "prob_home": 0.371,
+   "prob_draw": 0.243,
+   "prob_away": 0.386,
    "locked": true
   },
   {
@@ -1524,6 +1032,9 @@
    "home_team": "Musselburgh Athletic",
    "away_team": "Berwick Rangers",
    "calibrated": false,
+   "prob_home": 0.526,
+   "prob_draw": 0.226,
+   "prob_away": 0.248,
    "locked": true
   },
   {
@@ -1534,6 +1045,9 @@
    "home_team": "Huntly",
    "away_team": "Formartine United",
    "calibrated": false,
+   "prob_home": 0.383,
+   "prob_draw": 0.246,
+   "prob_away": 0.371,
    "locked": true
   },
   {
@@ -1544,6 +1058,9 @@
    "home_team": "Strathspey Thistle",
    "away_team": "Banks O' Dee",
    "calibrated": false,
+   "prob_home": 0.388,
+   "prob_draw": 0.219,
+   "prob_away": 0.393,
    "locked": true
   },
   {
@@ -1554,6 +1071,9 @@
    "home_team": "FAR Rabat",
    "away_team": "Amal Tiznit",
    "calibrated": false,
+   "prob_home": 0.545,
+   "prob_draw": 0.262,
+   "prob_away": 0.193,
    "locked": true
   },
   {
@@ -1564,6 +1084,9 @@
    "home_team": "Portmore United",
    "away_team": "Cavalier",
    "calibrated": false,
+   "prob_home": 0.457,
+   "prob_draw": 0.266,
+   "prob_away": 0.277,
    "locked": true
   },
   {
@@ -1574,6 +1097,22 @@
    "home_team": "Tivoli Gardens",
    "away_team": "Treasure Beach",
    "calibrated": false,
+   "prob_home": 0.585,
+   "prob_draw": 0.211,
+   "prob_away": 0.203,
+   "locked": true
+  },
+  {
+   "fixture_id": 1660990,
+   "match_date": "2026-12-23T20:00:00Z",
+   "country": "World",
+   "league": "Friendlies Clubs",
+   "home_team": "Goiatuba EC",
+   "away_team": "Anapolina",
+   "calibrated": false,
+   "prob_home": 0.451,
+   "prob_draw": 0.247,
+   "prob_away": 0.302,
    "locked": true
   },
   {
@@ -1584,6 +1123,9 @@
    "home_team": "Tondela",
    "away_team": "Benfica B",
    "calibrated": true,
+   "prob_home": 0.308,
+   "prob_draw": 0.277,
+   "prob_away": 0.415,
    "locked": true
   },
   {
@@ -1594,6 +1136,9 @@
    "home_team": "Atletico San Luis",
    "away_team": "CDS Tampico Madero",
    "calibrated": false,
+   "prob_home": 0.427,
+   "prob_draw": 0.246,
+   "prob_away": 0.326,
    "locked": true
   },
   {
@@ -1604,6 +1149,9 @@
    "home_team": "Puebla",
    "away_team": "Necaxa",
    "calibrated": false,
+   "prob_home": 0.439,
+   "prob_draw": 0.233,
+   "prob_away": 0.328,
    "locked": true
   },
   {
@@ -1614,6 +1162,9 @@
    "home_team": "Club Queretaro",
    "away_team": "Atlante FC",
    "calibrated": false,
+   "prob_home": 0.348,
+   "prob_draw": 0.249,
+   "prob_away": 0.403,
    "locked": true
   },
   {
@@ -1624,6 +1175,9 @@
    "home_team": "Caxias",
    "away_team": "Monsoon",
    "calibrated": false,
+   "prob_home": 0.466,
+   "prob_draw": 0.252,
+   "prob_away": 0.282,
    "locked": true
   },
   {
@@ -1634,6 +1188,9 @@
    "home_team": "Santos Laguna",
    "away_team": "Cruz Azul Hidalgo",
    "calibrated": false,
+   "prob_home": 0.474,
+   "prob_draw": 0.238,
+   "prob_away": 0.288,
    "locked": true
   },
   {
@@ -1847,16 +1404,6 @@
    "locked": true
   },
   {
-   "fixture_id": 1653359,
-   "match_date": "2026-12-24T13:15:00Z",
-   "country": "Kuwait",
-   "league": "Emir Cup",
-   "home_team": "Khaitan",
-   "away_team": "Al Tadhamon",
-   "calibrated": false,
-   "locked": true
-  },
-  {
    "fixture_id": 1649312,
    "match_date": "2026-12-24T13:30:00Z",
    "country": "Libya",
@@ -1864,6 +1411,16 @@
    "home_team": "Al Ahli Tripoli",
    "away_team": "Al-Madina",
    "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1621727,
+   "match_date": "2026-12-24T14:00:00Z",
+   "country": "Israel",
+   "league": "Liga Alef",
+   "home_team": "Hapoel Ramat HaSharon",
+   "away_team": "Hapoel Hadera",
+   "calibrated": true,
    "locked": true
   },
   {
@@ -1903,6 +1460,16 @@
    "league": "Türkiye Kupası",
    "home_team": "Göztepe",
    "away_team": "Yeni Çorumspor",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1653359,
+   "match_date": "2026-12-24T14:25:00Z",
+   "country": "Kuwait",
+   "league": "Emir Cup",
+   "home_team": "Khaitan",
+   "away_team": "Al Tadhamon",
    "calibrated": false,
    "locked": true
   },
@@ -1947,16 +1514,6 @@
    "locked": true
   },
   {
-   "fixture_id": 1621727,
-   "match_date": "2026-12-24T16:00:00Z",
-   "country": "Israel",
-   "league": "Liga Alef",
-   "home_team": "Hapoel Ramat HaSharon",
-   "away_team": "Hapoel Hadera",
-   "calibrated": true,
-   "locked": true
-  },
-  {
    "fixture_id": 1654410,
    "match_date": "2026-12-24T16:00:00Z",
    "country": "Turkey",
@@ -1968,7 +1525,7 @@
   },
   {
    "fixture_id": 1653358,
-   "match_date": "2026-12-24T16:05:00Z",
+   "match_date": "2026-12-24T16:45:00Z",
    "country": "Kuwait",
    "league": "Emir Cup",
    "home_team": "Al Kuwait",
@@ -2167,6 +1724,16 @@
    "locked": true
   },
   {
+   "fixture_id": 1628081,
+   "match_date": "2026-12-25T11:00:00Z",
+   "country": "Iraq",
+   "league": "Iraqi League",
+   "home_team": "Al Shorta",
+   "away_team": "Al Quwa Al Jawiya",
+   "calibrated": false,
+   "locked": true
+  },
+  {
    "fixture_id": 1649626,
    "match_date": "2026-12-25T11:30:00Z",
    "country": "Iran",
@@ -2217,6 +1784,76 @@
    "locked": true
   },
   {
+   "fixture_id": 1648063,
+   "match_date": "2026-12-25T12:00:00Z",
+   "country": "Israel",
+   "league": "State Cup",
+   "home_team": "Hapoel Katamon",
+   "away_team": "Hapoel Haifa",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1648064,
+   "match_date": "2026-12-25T12:00:00Z",
+   "country": "Israel",
+   "league": "State Cup",
+   "home_team": "Hapoel Kfar Shalem",
+   "away_team": "Hapoel Afula",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1648066,
+   "match_date": "2026-12-25T12:00:00Z",
+   "country": "Israel",
+   "league": "State Cup",
+   "home_team": "Hapoel Rishon LeZion",
+   "away_team": "Hapoel Petah Tikva",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1648067,
+   "match_date": "2026-12-25T12:00:00Z",
+   "country": "Israel",
+   "league": "State Cup",
+   "home_team": "Ironi Modi'in",
+   "away_team": "Hapoel Ramat Gan",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1648069,
+   "match_date": "2026-12-25T12:00:00Z",
+   "country": "Israel",
+   "league": "State Cup",
+   "home_team": "Kiryat Yam SC",
+   "away_team": "Ironi Kiryat Shmona",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1648073,
+   "match_date": "2026-12-25T12:00:00Z",
+   "country": "Israel",
+   "league": "State Cup",
+   "home_team": "Kafr Qasim",
+   "away_team": "Maccabi Petah Tikva",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1648074,
+   "match_date": "2026-12-25T12:00:00Z",
+   "country": "Israel",
+   "league": "State Cup",
+   "home_team": "Maccabi Netanya",
+   "away_team": "Hapoel Kfar Saba",
+   "calibrated": false,
+   "locked": true
+  },
+  {
    "fixture_id": 1634518,
    "match_date": "2026-12-25T12:10:00Z",
    "country": "Saudi-Arabia",
@@ -2237,6 +1874,16 @@
    "locked": true
   },
   {
+   "fixture_id": 1628084,
+   "match_date": "2026-12-25T12:30:00Z",
+   "country": "Iraq",
+   "league": "Iraqi League",
+   "home_team": "Ghaz Al Shamal",
+   "away_team": "Naft",
+   "calibrated": false,
+   "locked": true
+  },
+  {
    "fixture_id": 1634521,
    "match_date": "2026-12-25T12:35:00Z",
    "country": "Saudi-Arabia",
@@ -2253,16 +1900,6 @@
    "league": "Division 2",
    "home_team": "Al-Ain",
    "away_team": "Al-Wajj",
-   "calibrated": false,
-   "locked": true
-  },
-  {
-   "fixture_id": 1634520,
-   "match_date": "2026-12-25T12:40:00Z",
-   "country": "Saudi-Arabia",
-   "league": "Division 2",
-   "home_team": "Baish",
-   "away_team": "Al Safa",
    "calibrated": false,
    "locked": true
   },
@@ -2387,6 +2024,16 @@
    "locked": true
   },
   {
+   "fixture_id": 1628083,
+   "match_date": "2026-12-25T13:30:00Z",
+   "country": "Iraq",
+   "league": "Iraqi League",
+   "home_team": "Al Zawra'a",
+   "away_team": "Al-Karma",
+   "calibrated": false,
+   "locked": true
+  },
+  {
    "fixture_id": 1649327,
    "match_date": "2026-12-25T13:30:00Z",
    "country": "Libya",
@@ -2403,6 +2050,16 @@
    "league": "Persian Gulf Pro League",
    "home_team": "Foolad FC",
    "away_team": "Gol Gohar",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1628080,
+   "match_date": "2026-12-25T15:00:00Z",
+   "country": "Iraq",
+   "league": "Iraqi League",
+   "home_team": "Al Minaa Basra",
+   "away_team": "Al-Jolan SC",
    "calibrated": false,
    "locked": true
   },
@@ -2457,46 +2114,6 @@
    "locked": true
   },
   {
-   "fixture_id": 1628080,
-   "match_date": "2026-12-25T16:00:00Z",
-   "country": "Iraq",
-   "league": "Iraqi League",
-   "home_team": "Al Minaa Basra",
-   "away_team": "Al-Jolan SC",
-   "calibrated": false,
-   "locked": true
-  },
-  {
-   "fixture_id": 1628081,
-   "match_date": "2026-12-25T16:00:00Z",
-   "country": "Iraq",
-   "league": "Iraqi League",
-   "home_team": "Al Shorta",
-   "away_team": "Al Quwa Al Jawiya",
-   "calibrated": false,
-   "locked": true
-  },
-  {
-   "fixture_id": 1628083,
-   "match_date": "2026-12-25T16:00:00Z",
-   "country": "Iraq",
-   "league": "Iraqi League",
-   "home_team": "Al Zawra'a",
-   "away_team": "Al-Karma",
-   "calibrated": false,
-   "locked": true
-  },
-  {
-   "fixture_id": 1628084,
-   "match_date": "2026-12-25T16:00:00Z",
-   "country": "Iraq",
-   "league": "Iraqi League",
-   "home_team": "Ghaz Al Shamal",
-   "away_team": "Naft",
-   "calibrated": false,
-   "locked": true
-  },
-  {
    "fixture_id": 1628086,
    "match_date": "2026-12-25T16:00:00Z",
    "country": "Iraq",
@@ -2537,26 +2154,6 @@
    "locked": true
   },
   {
-   "fixture_id": 1648063,
-   "match_date": "2026-12-25T16:00:00Z",
-   "country": "Israel",
-   "league": "State Cup",
-   "home_team": "Hapoel Katamon",
-   "away_team": "Hapoel Haifa",
-   "calibrated": false,
-   "locked": true
-  },
-  {
-   "fixture_id": 1648064,
-   "match_date": "2026-12-25T16:00:00Z",
-   "country": "Israel",
-   "league": "State Cup",
-   "home_team": "Hapoel Kfar Shalem",
-   "away_team": "Hapoel Afula",
-   "calibrated": false,
-   "locked": true
-  },
-  {
    "fixture_id": 1648065,
    "match_date": "2026-12-25T16:00:00Z",
    "country": "Israel",
@@ -2567,62 +2164,12 @@
    "locked": true
   },
   {
-   "fixture_id": 1648066,
-   "match_date": "2026-12-25T16:00:00Z",
-   "country": "Israel",
-   "league": "State Cup",
-   "home_team": "Hapoel Rishon LeZion",
-   "away_team": "Hapoel Petah Tikva",
-   "calibrated": false,
-   "locked": true
-  },
-  {
-   "fixture_id": 1648067,
-   "match_date": "2026-12-25T16:00:00Z",
-   "country": "Israel",
-   "league": "State Cup",
-   "home_team": "Ironi Modi'in",
-   "away_team": "Hapoel Ramat Gan",
-   "calibrated": false,
-   "locked": true
-  },
-  {
-   "fixture_id": 1648069,
-   "match_date": "2026-12-25T16:00:00Z",
-   "country": "Israel",
-   "league": "State Cup",
-   "home_team": "Kiryat Yam SC",
-   "away_team": "Ironi Kiryat Shmona",
-   "calibrated": false,
-   "locked": true
-  },
-  {
    "fixture_id": 1648070,
    "match_date": "2026-12-25T16:00:00Z",
    "country": "Israel",
    "league": "State Cup",
    "home_team": "Maccabi Haifa",
    "away_team": "Hapoel Ra'anana",
-   "calibrated": false,
-   "locked": true
-  },
-  {
-   "fixture_id": 1648073,
-   "match_date": "2026-12-25T16:00:00Z",
-   "country": "Israel",
-   "league": "State Cup",
-   "home_team": "Kafr Qasim",
-   "away_team": "Maccabi Petah Tikva",
-   "calibrated": false,
-   "locked": true
-  },
-  {
-   "fixture_id": 1648074,
-   "match_date": "2026-12-25T16:00:00Z",
-   "country": "Israel",
-   "league": "State Cup",
-   "home_team": "Maccabi Netanya",
-   "away_team": "Hapoel Kfar Saba",
    "calibrated": false,
    "locked": true
   },
@@ -2643,6 +2190,16 @@
    "league": "Premier League",
    "home_team": "Al Ahli Benghazi",
    "away_team": "Al Sadaqa",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1634520,
+   "match_date": "2026-12-25T16:20:00Z",
+   "country": "Saudi-Arabia",
+   "league": "Division 2",
+   "home_team": "Baish",
+   "away_team": "Al Safa",
    "calibrated": false,
    "locked": true
   },
@@ -3257,16 +2814,6 @@
    "locked": true
   },
   {
-   "fixture_id": 1621435,
-   "match_date": "2026-12-26T13:00:00Z",
-   "country": "Israel",
-   "league": "Liga Alef",
-   "home_team": "Hapoel Umm al-Fahm",
-   "away_team": "Hapoel Tirat HaCarmel",
-   "calibrated": true,
-   "locked": true
-  },
-  {
    "fixture_id": 1621436,
    "match_date": "2026-12-26T13:00:00Z",
    "country": "Israel",
@@ -3283,16 +2830,6 @@
    "league": "Liga Alef",
    "home_team": "Ironi Nesher",
    "away_team": "Hapoel Beit Shean",
-   "calibrated": true,
-   "locked": true
-  },
-  {
-   "fixture_id": 1621438,
-   "match_date": "2026-12-26T13:00:00Z",
-   "country": "Israel",
-   "league": "Liga Alef",
-   "home_team": "Maccabi Neve Sha'anan",
-   "away_team": "Hapoel Nazareth Illit",
    "calibrated": true,
    "locked": true
   },
@@ -3627,16 +3164,6 @@
    "locked": true
   },
   {
-   "fixture_id": 1652107,
-   "match_date": "2026-12-26T14:30:00Z",
-   "country": "Gabon",
-   "league": "Championnat D1",
-   "home_team": "Lozo",
-   "away_team": "Stade Migoveen",
-   "calibrated": false,
-   "locked": true
-  },
-  {
    "fixture_id": 1652108,
    "match_date": "2026-12-26T14:30:00Z",
    "country": "Gabon",
@@ -3653,16 +3180,6 @@
    "league": "Championnat D1",
    "home_team": "Stade Mandji",
    "away_team": "Ogooue FC",
-   "calibrated": false,
-   "locked": true
-  },
-  {
-   "fixture_id": 1652111,
-   "match_date": "2026-12-26T14:30:00Z",
-   "country": "Gabon",
-   "league": "Championnat D1",
-   "home_team": "US Oyem",
-   "away_team": "Cercle Mbéri",
    "calibrated": false,
    "locked": true
   },
@@ -4997,6 +4514,26 @@
    "locked": true
   },
   {
+   "fixture_id": 1652107,
+   "match_date": "2026-12-26T15:00:00Z",
+   "country": "Gabon",
+   "league": "Championnat D1",
+   "home_team": "Lozo",
+   "away_team": "Stade Migoveen",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1652111,
+   "match_date": "2026-12-26T15:00:00Z",
+   "country": "Gabon",
+   "league": "Championnat D1",
+   "home_team": "US Oyem",
+   "away_team": "Cercle Mbéri",
+   "calibrated": false,
+   "locked": true
+  },
+  {
    "fixture_id": 1597074,
    "match_date": "2026-12-26T15:30:00Z",
    "country": "England",
@@ -5117,6 +4654,16 @@
    "locked": true
   },
   {
+   "fixture_id": 1621438,
+   "match_date": "2026-12-26T17:45:00Z",
+   "country": "Israel",
+   "league": "Liga Alef",
+   "home_team": "Maccabi Neve Sha'anan",
+   "away_team": "Hapoel Nazareth Illit",
+   "calibrated": true,
+   "locked": true
+  },
+  {
    "fixture_id": 1657504,
    "match_date": "2026-12-26T18:00:00Z",
    "country": "Morocco",
@@ -5124,6 +4671,16 @@
    "home_team": "Moghreb Tetouan",
    "away_team": "FAR Rabat",
    "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1621435,
+   "match_date": "2026-12-26T18:30:00Z",
+   "country": "Israel",
+   "league": "Liga Alef",
+   "home_team": "Hapoel Umm al-Fahm",
+   "away_team": "Hapoel Tirat HaCarmel",
+   "calibrated": true,
    "locked": true
   },
   {
@@ -5414,6 +4971,16 @@
    "home_team": "Gulf United",
    "away_team": "Dubai City",
    "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1601179,
+   "match_date": "2026-12-27T13:00:00Z",
+   "country": "Malaysia",
+   "league": "Super League",
+   "home_team": "Kelantan Red Warrior FC",
+   "away_team": "Melaka",
+   "calibrated": false,
    "locked": true
   },
   {
@@ -5814,6 +5381,56 @@
    "home_team": "Farense",
    "away_team": "Portimonense",
    "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1660852,
+   "match_date": "2026-12-27T22:00:00Z",
+   "country": "Trinidad-And-Tobago",
+   "league": "Pro League",
+   "home_team": "Central",
+   "away_team": "La Horquetta Rangers",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1660853,
+   "match_date": "2026-12-27T22:00:00Z",
+   "country": "Trinidad-And-Tobago",
+   "league": "Pro League",
+   "home_team": "Morvant Caledonia United",
+   "away_team": "San Juan Jabloteh",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1660854,
+   "match_date": "2026-12-27T22:00:00Z",
+   "country": "Trinidad-And-Tobago",
+   "league": "Pro League",
+   "home_team": "Point Fortin",
+   "away_team": "Cunupia",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1660856,
+   "match_date": "2026-12-28T00:00:00Z",
+   "country": "Trinidad-And-Tobago",
+   "league": "Pro League",
+   "home_team": "Defence Force",
+   "away_team": "Police",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1660857,
+   "match_date": "2026-12-28T00:00:00Z",
+   "country": "Trinidad-And-Tobago",
+   "league": "Pro League",
+   "home_team": "Club Sando",
+   "away_team": "Queen's Park",
+   "calibrated": false,
    "locked": true
   },
   {
@@ -6555,562 +6172,1490 @@
    "away_team": "Puebla",
    "calibrated": false,
    "locked": true
-  }
- ],
- "schedule_as_of": "2026-12-22T04:20:05.593384+00:00",
- "schedule": [
-  {
-   "fixture_id": 1659615,
-   "match_date": "2026-12-21T22:05:00+00:00",
-   "status": "FT",
-   "country": "Jamaica",
-   "league": "Premier League",
-   "home_team": "Chapelton",
-   "away_team": "Montego Bay United"
   },
   {
-   "fixture_id": 1650035,
-   "match_date": "2026-12-21T23:00:00+00:00",
-   "status": "NS",
-   "country": "Antigua-And-Barbuda",
-   "league": "Premier Division",
-   "home_team": "Aston Villa",
-   "away_team": "Freemansville"
+   "fixture_id": 1632145,
+   "match_date": "2026-12-29T05:50:00Z",
+   "country": "Australia",
+   "league": "A-League Women",
+   "home_team": "Melbourne Victory W",
+   "away_team": "Wellington Phoenix W",
+   "calibrated": false,
+   "locked": true
   },
   {
-   "fixture_id": 1647152,
-   "match_date": "2026-12-22T00:30:00+00:00",
-   "status": "NS",
-   "country": "Aruba",
-   "league": "Division di Honor",
-   "home_team": "Estrella",
-   "away_team": "RCA"
+   "fixture_id": 1593730,
+   "match_date": "2026-12-29T08:00:00Z",
+   "country": "Australia",
+   "league": "A-League",
+   "home_team": "Melbourne Victory",
+   "away_team": "Wellington Phoenix",
+   "calibrated": false,
+   "locked": true
   },
   {
-   "fixture_id": 1659616,
-   "match_date": "2026-12-22T01:00:00+00:00",
-   "status": "FT",
-   "country": "Jamaica",
-   "league": "Premier League",
-   "home_team": "Arnett Gardens",
-   "away_team": "Racing United"
-  },
-  {
-   "fixture_id": 1622890,
-   "match_date": "2026-12-22T08:30:00+00:00",
-   "status": "NS",
-   "country": "Indonesia",
-   "league": "Liga 1",
-   "home_team": "Dewa United",
-   "away_team": "Bali United"
-  },
-  {
-   "fixture_id": 1622891,
-   "match_date": "2026-12-22T08:30:00+00:00",
-   "status": "NS",
-   "country": "Indonesia",
-   "league": "Liga 1",
-   "home_team": "Malut United",
-   "away_team": "PSS Sleman"
-  },
-  {
-   "fixture_id": 1622892,
-   "match_date": "2026-12-22T08:30:00+00:00",
-   "status": "NS",
-   "country": "Indonesia",
-   "league": "Liga 1",
-   "home_team": "PSIM Yogyakarta",
-   "away_team": "Garudayaksa"
-  },
-  {
-   "fixture_id": 1640244,
-   "match_date": "2026-12-22T08:30:00+00:00",
-   "status": "NS",
+   "fixture_id": 1640247,
+   "match_date": "2026-12-29T08:30:00Z",
    "country": "Bangladesh",
    "league": "Federation Cup",
-   "home_team": "Abahani",
-   "away_team": "Rahmatgonj MFS"
+   "home_team": "Bangladesh Police",
+   "away_team": "Arambagh",
+   "calibrated": false,
+   "locked": true
   },
   {
-   "fixture_id": 1640245,
-   "match_date": "2026-12-22T08:30:00+00:00",
-   "status": "NS",
+   "fixture_id": 1640248,
+   "match_date": "2026-12-29T08:30:00Z",
    "country": "Bangladesh",
    "league": "Federation Cup",
-   "home_team": "Fakirerpool",
-   "away_team": "Chattogram"
+   "home_team": "Bashundhara Kings",
+   "away_team": "PWD Sports Club",
+   "calibrated": false,
+   "locked": true
   },
   {
-   "fixture_id": 1640246,
-   "match_date": "2026-12-22T08:30:00+00:00",
-   "status": "NS",
+   "fixture_id": 1640249,
+   "match_date": "2026-12-29T08:30:00Z",
    "country": "Bangladesh",
    "league": "Federation Cup",
-   "home_team": "Brothers Union",
-   "away_team": "Fortis"
+   "home_team": "City Club",
+   "away_team": "Dhaka Wanderers",
+   "calibrated": false,
+   "locked": true
   },
   {
-   "fixture_id": 1633975,
-   "match_date": "2026-12-22T10:00:00+00:00",
-   "status": "NS",
-   "country": "Vietnam",
-   "league": "V.League 1",
-   "home_team": "Hoang Anh Gia Lai",
-   "away_team": "Hồng Lĩnh Hà Tĩnh"
-  },
-  {
-   "fixture_id": 1651175,
-   "match_date": "2026-12-22T10:30:00+00:00",
-   "status": "NS",
+   "fixture_id": 1649584,
+   "match_date": "2026-12-29T12:00:00Z",
    "country": "Iran",
-   "league": "Azadegan League",
-   "home_team": "Mes Kerman",
-   "away_team": "Pars Jonoubi JAM"
+   "league": "Persian Gulf Pro League",
+   "home_team": "Kheybar Khorramabad",
+   "away_team": "Esteghlal FC",
+   "calibrated": false,
+   "locked": true
   },
   {
-   "fixture_id": 1651176,
-   "match_date": "2026-12-22T10:30:00+00:00",
-   "status": "NS",
+   "fixture_id": 1634380,
+   "match_date": "2026-12-29T12:15:00Z",
+   "country": "Saudi-Arabia",
+   "league": "Division 2",
+   "home_team": "Al-Kawkab",
+   "away_team": "Jerash",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1634407,
+   "match_date": "2026-12-29T12:30:00Z",
+   "country": "Saudi-Arabia",
+   "league": "Division 2",
+   "home_team": "Hetten FC",
+   "away_team": "Mudhar Club",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1649586,
+   "match_date": "2026-12-29T12:45:00Z",
    "country": "Iran",
-   "league": "Azadegan League",
-   "home_team": "Saipa",
-   "away_team": "Fard Alborz"
+   "league": "Persian Gulf Pro League",
+   "home_team": "Mes Shahr-e Babak",
+   "away_team": "Tractor Sazi",
+   "calibrated": false,
+   "locked": true
   },
   {
-   "fixture_id": 1598116,
-   "match_date": "2026-12-22T11:00:00+00:00",
-   "status": "NS",
-   "country": "Thailand",
-   "league": "Thai League 1",
-   "home_team": "Rayong FC",
-   "away_team": "Sisaket United"
+   "fixture_id": 1643050,
+   "match_date": "2026-12-29T12:55:00Z",
+   "country": "United-Arab-Emirates",
+   "league": "Pro League",
+   "home_team": "Dubai United",
+   "away_team": "Khorfakkan",
+   "calibrated": false,
+   "locked": true
   },
   {
-   "fixture_id": 1598783,
-   "match_date": "2026-12-22T11:00:00+00:00",
-   "status": "NS",
-   "country": "Portugal",
-   "league": "Liga Revelação U23",
-   "home_team": "Sporting Braga U23",
-   "away_team": "Estrela U23"
+   "fixture_id": 1643054,
+   "match_date": "2026-12-29T12:55:00Z",
+   "country": "United-Arab-Emirates",
+   "league": "Pro League",
+   "home_team": "Sharjah FC",
+   "away_team": "Al Nasr",
+   "calibrated": false,
+   "locked": true
   },
   {
-   "fixture_id": 1598789,
-   "match_date": "2026-12-22T11:00:00+00:00",
-   "status": "NS",
-   "country": "Portugal",
-   "league": "Liga Revelação U23",
-   "home_team": "Portimonense U23",
-   "away_team": "Leixões U23"
-  },
-  {
-   "fixture_id": 1598791,
-   "match_date": "2026-12-22T11:00:00+00:00",
-   "status": "NS",
-   "country": "Portugal",
-   "league": "Liga Revelação U23",
-   "home_team": "Farense U23",
-   "away_team": "Penafiel U23"
-  },
-  {
-   "fixture_id": 1633976,
-   "match_date": "2026-12-22T11:00:00+00:00",
-   "status": "NS",
-   "country": "Vietnam",
-   "league": "V.League 1",
-   "home_team": "Phu Dong",
-   "away_team": "Viettel"
-  },
-  {
-   "fixture_id": 1644987,
-   "match_date": "2026-12-22T11:00:00+00:00",
-   "status": "NS",
-   "country": "Congo-DR",
+   "fixture_id": 1607507,
+   "match_date": "2026-12-29T13:00:00Z",
+   "country": "Tunisia",
    "league": "Ligue 1",
-   "home_team": "Malole",
-   "away_team": "Saint Eloi Lupopo"
+   "home_team": "AS Marsa",
+   "away_team": "Stade Tunisien",
+   "calibrated": false,
+   "locked": true
   },
   {
-   "fixture_id": 1642228,
-   "match_date": "2026-12-22T11:30:00+00:00",
-   "status": "NS",
-   "country": "India",
-   "league": "Indian Super League",
-   "home_team": "Bengaluru",
-   "away_team": "Minerva Punjab"
-  },
-  {
-   "fixture_id": 1654408,
-   "match_date": "2026-12-22T11:30:00+00:00",
-   "status": "NS",
-   "country": "Turkey",
-   "league": "Türkiye Kupası",
-   "home_team": "Konyaspor",
-   "away_team": "Ümraniyespor"
-  },
-  {
-   "fixture_id": 1598117,
-   "match_date": "2026-12-22T12:00:00+00:00",
-   "status": "NS",
-   "country": "Thailand",
-   "league": "Thai League 1",
-   "home_team": "Bangkok United",
-   "away_team": "Chiangrai United"
-  },
-  {
-   "fixture_id": 1622893,
-   "match_date": "2026-12-22T12:00:00+00:00",
-   "status": "NS",
-   "country": "Indonesia",
-   "league": "Liga 1",
-   "home_team": "Persebaya Surabaya",
-   "away_team": "Persik Kediri"
-  },
-  {
-   "fixture_id": 1622894,
-   "match_date": "2026-12-22T12:00:00+00:00",
-   "status": "NS",
-   "country": "Indonesia",
-   "league": "Liga 1",
-   "home_team": "Persijap",
-   "away_team": "Persija"
-  },
-  {
-   "fixture_id": 1604099,
-   "match_date": "2026-12-22T12:15:00+00:00",
-   "status": "NS",
-   "country": "Saudi-Arabia",
-   "league": "Division 1",
-   "home_team": "Al-Raed",
-   "away_team": "Al Jandal"
-  },
-  {
-   "fixture_id": 1604103,
-   "match_date": "2026-12-22T12:15:00+00:00",
-   "status": "NS",
-   "country": "Saudi-Arabia",
-   "league": "Division 1",
-   "home_team": " Al Zulfi",
-   "away_team": "Al Okhdood"
-  },
-  {
-   "fixture_id": 1654475,
-   "match_date": "2026-12-22T12:45:00+00:00",
-   "status": "NS",
-   "country": "Oman",
-   "league": "Professional League",
-   "home_team": "Smail",
-   "away_team": "Oman Club"
-  },
-  {
-   "fixture_id": 1607492,
-   "match_date": "2026-12-22T13:00:00+00:00",
-   "status": "NS",
+   "fixture_id": 1607509,
+   "match_date": "2026-12-29T13:00:00Z",
    "country": "Tunisia",
    "league": "Ligue 1",
    "home_team": "Esperance Tunis",
-   "away_team": "ES Zarzis"
+   "away_team": "CA Bizertin",
+   "calibrated": false,
+   "locked": true
   },
   {
-   "fixture_id": 1619216,
-   "match_date": "2026-12-22T13:00:00+00:00",
-   "status": "NS",
-   "country": "England",
-   "league": "Professional Development League",
-   "home_team": "Bolton Wanderers Res.",
-   "away_team": "Wigan Athletic U21"
+   "fixture_id": 1607510,
+   "match_date": "2026-12-29T13:00:00Z",
+   "country": "Tunisia",
+   "league": "Ligue 1",
+   "home_team": "Etoile DU Sahel",
+   "away_team": "US BEN Guerdane",
+   "calibrated": false,
+   "locked": true
   },
   {
-   "fixture_id": 1619217,
-   "match_date": "2026-12-22T13:00:00+00:00",
-   "status": "NS",
-   "country": "England",
-   "league": "Professional Development League",
-   "home_team": "Hull City U21",
-   "away_team": "Huddersfield Town U21"
+   "fixture_id": 1607512,
+   "match_date": "2026-12-29T13:00:00Z",
+   "country": "Tunisia",
+   "league": "Ligue 1",
+   "home_team": "Jeunesse Sportive Omrane",
+   "away_team": "ES Zarzis",
+   "calibrated": false,
+   "locked": true
   },
   {
-   "fixture_id": 1619218,
-   "match_date": "2026-12-22T13:00:00+00:00",
-   "status": "NS",
-   "country": "England",
-   "league": "Professional Development League",
-   "home_team": "Sheffield Wednesday U21",
-   "away_team": "Peterborough United U21"
-  },
-  {
-   "fixture_id": 1635377,
-   "match_date": "2026-12-22T13:00:00+00:00",
-   "status": "NS",
+   "fixture_id": 1635380,
+   "match_date": "2026-12-29T13:00:00Z",
    "country": "Uganda",
    "league": "Premier League",
-   "home_team": "Maroons",
-   "away_team": "Express"
+   "home_team": "KCCA",
+   "away_team": "Kitara",
+   "calibrated": true,
+   "locked": true
   },
   {
-   "fixture_id": 1635378,
-   "match_date": "2026-12-22T13:00:00+00:00",
-   "status": "NS",
-   "country": "Uganda",
-   "league": "Premier League",
-   "home_team": "Mbarara City",
-   "away_team": "BUL"
-  },
-  {
-   "fixture_id": 1635379,
-   "match_date": "2026-12-22T13:00:00+00:00",
-   "status": "NS",
-   "country": "Uganda",
-   "league": "Premier League",
-   "home_team": "Police",
-   "away_team": "URA"
-  },
-  {
-   "fixture_id": 1645675,
-   "match_date": "2026-12-22T13:00:00+00:00",
-   "status": "NS",
-   "country": "Syria",
-   "league": "Premier League",
-   "home_team": "Al Ittihad",
-   "away_team": "Tishreen"
-  },
-  {
-   "fixture_id": 1645740,
-   "match_date": "2026-12-22T13:00:00+00:00",
-   "status": "NS",
-   "country": "Syria",
-   "league": "Premier League",
-   "home_team": "Al Nawaeir",
-   "away_team": "Qamishli"
-  },
-  {
-   "fixture_id": 1645741,
-   "match_date": "2026-12-22T13:00:00+00:00",
-   "status": "NS",
-   "country": "Syria",
-   "league": "Premier League",
-   "home_team": "Damascus Al-Ahli",
-   "away_team": "Hottin"
-  },
-  {
-   "fixture_id": 1645742,
-   "match_date": "2026-12-22T13:00:00+00:00",
-   "status": "NS",
-   "country": "Syria",
-   "league": "Premier League",
-   "home_team": "Tishreen",
-   "away_team": "Al Wahda"
-  },
-  {
-   "fixture_id": 1646503,
-   "match_date": "2026-12-22T13:00:00+00:00",
-   "status": "NS",
-   "country": "Cameroon",
-   "league": "Elite Two",
-   "home_team": "Tonnerre",
-   "away_team": "Atlantic"
-  },
-  {
-   "fixture_id": 1653310,
-   "match_date": "2026-12-22T13:00:00+00:00",
-   "status": "NS",
+   "fixture_id": 1653324,
+   "match_date": "2026-12-29T14:00:00Z",
    "country": "Sudan",
    "league": "Sudani Premier League",
-   "home_team": "Dabrosa Halfa",
-   "away_team": "Al-Mergheni"
+   "home_team": "Al Shorta",
+   "away_team": "Al Hilal Port Sudan",
+   "calibrated": false,
+   "locked": true
   },
   {
-   "fixture_id": 1657935,
-   "match_date": "2026-12-22T13:00:00+00:00",
-   "status": "NS",
-   "country": "Tunisia",
-   "league": "Ligue 2",
-   "home_team": "Jendouba Sport",
-   "away_team": "CO Medenine"
-  },
-  {
-   "fixture_id": 1657936,
-   "match_date": "2026-12-22T13:00:00+00:00",
-   "status": "NS",
-   "country": "Tunisia",
-   "league": "Ligue 2",
-   "home_team": "Kalaâ Sport",
-   "away_team": "Olympique du Kef"
-  },
-  {
-   "fixture_id": 1657937,
-   "match_date": "2026-12-22T13:00:00+00:00",
-   "status": "NS",
-   "country": "Tunisia",
-   "league": "Ligue 2",
-   "home_team": "Korba",
-   "away_team": "Kasserine"
-  },
-  {
-   "fixture_id": 1657938,
-   "match_date": "2026-12-22T13:00:00+00:00",
-   "status": "NS",
-   "country": "Tunisia",
-   "league": "Ligue 2",
-   "home_team": "Ksour Essef",
-   "away_team": "EGS Gafsa"
-  },
-  {
-   "fixture_id": 1657939,
-   "match_date": "2026-12-22T13:00:00+00:00",
-   "status": "NS",
-   "country": "Tunisia",
-   "league": "Ligue 2",
-   "home_team": "Redeyef",
-   "away_team": "Ariana"
-  },
-  {
-   "fixture_id": 1657940,
-   "match_date": "2026-12-22T13:00:00+00:00",
-   "status": "NS",
-   "country": "Tunisia",
-   "league": "Ligue 2",
-   "home_team": "Stade Gabesien",
-   "away_team": "JS Kairouanaise"
-  },
-  {
-   "fixture_id": 1654476,
-   "match_date": "2026-12-22T13:10:00+00:00",
-   "status": "NS",
+   "fixture_id": 1649662,
+   "match_date": "2026-12-29T14:05:00Z",
    "country": "Oman",
-   "league": "Professional League",
-   "home_team": "Dhofar",
-   "away_team": "Bahla"
+   "league": "FA Cup",
+   "home_team": "Al Musannah",
+   "away_team": "Al Seeb",
+   "calibrated": false,
+   "locked": true
   },
   {
-   "fixture_id": 1654406,
-   "match_date": "2026-12-22T13:30:00+00:00",
+   "fixture_id": 1649663,
+   "match_date": "2026-12-29T14:05:00Z",
+   "country": "Oman",
+   "league": "FA Cup",
+   "home_team": "Al-Shabab",
+   "away_team": "Sohar",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1649664,
+   "match_date": "2026-12-29T14:10:00Z",
+   "country": "Oman",
+   "league": "FA Cup",
+   "home_team": "Saham",
+   "away_team": "Ibri",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1600853,
+   "match_date": "2026-12-29T15:30:00Z",
+   "country": "Tanzania",
+   "league": "Ligi kuu Bara",
+   "home_team": "Kagera Sugar",
+   "away_team": "Pamba Jiji",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1643048,
+   "match_date": "2026-12-29T15:45:00Z",
+   "country": "United-Arab-Emirates",
+   "league": "Pro League",
+   "home_team": "Al Ain",
+   "away_team": "Ajman",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1555588,
+   "match_date": "2026-12-29T17:30:00Z",
+   "country": "Israel",
+   "league": "Ligat Ha'al",
+   "home_team": "Ironi Tiberias",
+   "away_team": "Maccabi Petah Tikva",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1555589,
+   "match_date": "2026-12-29T17:30:00Z",
+   "country": "Israel",
+   "league": "Ligat Ha'al",
+   "home_team": "Ironi Kiryat Shmona",
+   "away_team": "Hapoel Katamon",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1555586,
+   "match_date": "2026-12-29T17:45:00Z",
+   "country": "Israel",
+   "league": "Ligat Ha'al",
+   "home_team": "Hapoel Petah Tikva",
+   "away_team": "Maccabi Haifa",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1555584,
+   "match_date": "2026-12-29T18:00:00Z",
+   "country": "Israel",
+   "league": "Ligat Ha'al",
+   "home_team": "Beitar Jerusalem",
+   "away_team": "Bnei Sakhnin",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1555585,
+   "match_date": "2026-12-29T18:00:00Z",
+   "country": "Israel",
+   "league": "Ligat Ha'al",
+   "home_team": "Hapoel Haifa",
+   "away_team": "Maccabi Netanya",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1555587,
+   "match_date": "2026-12-29T18:00:00Z",
+   "country": "Israel",
+   "league": "Ligat Ha'al",
+   "home_team": "Hapoel Ramat Gan",
+   "away_team": "Hapoel Tel Aviv",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1555590,
+   "match_date": "2026-12-29T18:00:00Z",
+   "country": "Israel",
+   "league": "Ligat Ha'al",
+   "home_team": "Maccabi Tel Aviv",
+   "away_team": "Hapoel Beer Sheva",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563370,
+   "match_date": "2026-12-29T18:00:00Z",
+   "country": "England",
+   "league": "Championship",
+   "home_team": "Wrexham",
+   "away_team": "Blackburn",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1576581,
+   "match_date": "2026-12-29T18:00:00Z",
+   "country": "Portugal",
+   "league": "Segunda Liga",
+   "home_team": "Penafiel",
+   "away_team": "Amarante",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1575582,
+   "match_date": "2026-12-29T18:45:00Z",
+   "country": "Portugal",
+   "league": "Primeira Liga",
+   "home_team": "Casa Pia",
+   "away_team": "Famalicao",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1585430,
+   "match_date": "2026-12-29T19:00:00Z",
+   "country": "England",
+   "league": "National League",
+   "home_team": "Forest Green",
+   "away_team": "Solihull Moors",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1557542,
+   "match_date": "2026-12-29T19:30:00Z",
+   "country": "England",
+   "league": "Premier League",
+   "home_team": "Hull City",
+   "away_team": "Leeds",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1557546,
+   "match_date": "2026-12-29T19:30:00Z",
+   "country": "England",
+   "league": "Premier League",
+   "home_team": "Tottenham",
+   "away_team": "Brighton",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1562158,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "Northern-Ireland",
+   "league": "Premiership",
+   "home_team": "Ballymena United",
+   "away_team": "Bangor",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1562160,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "Northern-Ireland",
+   "league": "Premiership",
+   "home_team": "Cliftonville FC",
+   "away_team": "Dungannon Swifts",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1562161,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "Northern-Ireland",
+   "league": "Premiership",
+   "home_team": "Limavady United",
+   "away_team": "Crusaders FC",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1562162,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "Northern-Ireland",
+   "league": "Premiership",
+   "home_team": "Linfield",
+   "away_team": "Coleraine FC",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1562163,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "Northern-Ireland",
+   "league": "Premiership",
+   "home_team": "Portadown",
+   "away_team": "Larne",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563360,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "Championship",
+   "home_team": "Bristol City",
+   "away_team": "Stoke City",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563361,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "Championship",
+   "home_team": "Burnley",
+   "away_team": "Lincoln",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563362,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "Championship",
+   "home_team": "Derby",
+   "away_team": "Sheffield Utd",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563363,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "Championship",
+   "home_team": "Middlesbrough",
+   "away_team": "Bolton",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563364,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "Championship",
+   "home_team": "Millwall",
+   "away_team": "Portsmouth",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563365,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "Championship",
+   "home_team": "Norwich",
+   "away_team": "Charlton",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563367,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "Championship",
+   "home_team": "Swansea",
+   "away_team": "QPR",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563368,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "Championship",
+   "home_team": "Watford",
+   "away_team": "Wolves",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563369,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "Championship",
+   "home_team": "West Brom",
+   "away_team": "Preston",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563935,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League Two",
+   "home_team": "Accrington ST",
+   "away_team": "Rotherham",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563936,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League Two",
+   "home_team": "Colchester",
+   "away_team": "Crawley Town",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563937,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League Two",
+   "home_team": "Crewe",
+   "away_team": "Tranmere",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563938,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League Two",
+   "home_team": "Gillingham",
+   "away_team": "Barnet",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563939,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League Two",
+   "home_team": "Grimsby",
+   "away_team": "Oldham",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563940,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League Two",
+   "home_team": "Newport County",
+   "away_team": "Shrewsbury",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563941,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League Two",
+   "home_team": "Northampton",
+   "away_team": "Cheltenham",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563942,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League Two",
+   "home_team": "Port Vale",
+   "away_team": "Bristol Rovers",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563943,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League Two",
+   "home_team": "Rochdale",
+   "away_team": "Salford City",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563944,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League Two",
+   "home_team": "Swindon Town",
+   "away_team": "Exeter City",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563945,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League Two",
+   "home_team": "Walsall",
+   "away_team": "Chesterfield",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563946,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League Two",
+   "home_team": "York",
+   "away_team": "Fleetwood Town",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1564487,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League One",
+   "home_team": "AFC Wimbledon",
+   "away_team": "Luton",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1564488,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League One",
+   "home_team": "Barnsley",
+   "away_team": "Burton Albion",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1564489,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League One",
+   "home_team": "Blackpool",
+   "away_team": "Bradford",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1564490,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League One",
+   "home_team": "Bromley",
+   "away_team": "Oxford United",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1564491,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League One",
+   "home_team": "Cambridge United",
+   "away_team": "Doncaster",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1564492,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League One",
+   "home_team": "Leyton Orient",
+   "away_team": "Leicester",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1564493,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League One",
+   "home_team": "Plymouth",
+   "away_team": "Milton Keynes Dons",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1564494,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League One",
+   "home_team": "Sheffield Wednesday",
+   "away_team": "Mansfield Town",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1564495,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League One",
+   "home_team": "Stockport County",
+   "away_team": "Huddersfield",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1564496,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League One",
+   "home_team": "Wigan",
+   "away_team": "Notts County",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1564497,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "League One",
+   "home_team": "Wycombe",
+   "away_team": "Stevenage",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1578846,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "Scotland",
+   "league": "Football League - Lowland League",
+   "home_team": "Civil Service Strollers",
+   "away_team": "Dunipace",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1585427,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "National League",
+   "home_team": "Boston United",
+   "away_team": "Harrogate Town",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1585434,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "National League",
+   "home_team": "Wealdstone",
+   "away_team": "Eastleigh",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1587990,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "National League - North",
+   "home_team": "South Shields",
+   "away_team": "Darlington 1883",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1596548,
+   "match_date": "2026-12-29T19:45:00Z",
+   "country": "England",
+   "league": "Non League Premier - Northern",
+   "home_team": "Leek Town",
+   "away_team": "Alfreton Town",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563359,
+   "match_date": "2026-12-29T20:00:00Z",
+   "country": "England",
+   "league": "Championship",
+   "home_team": "Birmingham",
+   "away_team": "Cardiff",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1564498,
+   "match_date": "2026-12-29T20:00:00Z",
+   "country": "England",
+   "league": "League One",
+   "home_team": "Reading",
+   "away_team": "Peterborough",
+   "calibrated": false,
+   "locked": true
+  },
+  {
+   "fixture_id": 1557540,
+   "match_date": "2026-12-29T20:15:00Z",
+   "country": "England",
+   "league": "Premier League",
+   "home_team": "Everton",
+   "away_team": "Manchester City",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1563366,
+   "match_date": "2026-12-29T20:15:00Z",
+   "country": "England",
+   "league": "Championship",
+   "home_team": "Southampton",
+   "away_team": "West Ham",
+   "calibrated": true,
+   "locked": true
+  },
+  {
+   "fixture_id": 1575581,
+   "match_date": "2026-12-29T20:45:00Z",
+   "country": "Portugal",
+   "league": "Primeira Liga",
+   "home_team": "Benfica",
+   "away_team": "Sporting CP",
+   "calibrated": true,
+   "locked": true
+  }
+ ],
+ "schedule_as_of": "2026-12-23T03:19:40.040913+00:00",
+ "schedule": [
+  {
+   "fixture_id": 1657653,
+   "match_date": "2026-12-23T02:00:00+00:00",
+   "status": "HT",
+   "country": "Mexico",
+   "league": "Liga MX Femenil",
+   "home_team": "América W",
+   "away_team": "Monterrey W"
+  },
+  {
+   "fixture_id": 1622896,
+   "match_date": "2026-12-23T08:30:00+00:00",
+   "status": "NS",
+   "country": "Indonesia",
+   "league": "Liga 1",
+   "home_team": "Persepam Madura Utd",
+   "away_team": "Persita"
+  },
+  {
+   "fixture_id": 1655916,
+   "match_date": "2026-12-23T09:30:00+00:00",
+   "status": "NS",
+   "country": "Japan",
+   "league": "Emperor Cup",
+   "home_team": "Machida Zelvia",
+   "away_team": "Kashiwa Reysol"
+  },
+  {
+   "fixture_id": 1655917,
+   "match_date": "2026-12-23T09:30:00+00:00",
+   "status": "NS",
+   "country": "Japan",
+   "league": "Emperor Cup",
+   "home_team": "Sanfrecce Hiroshima",
+   "away_team": "Gamba Osaka"
+  },
+  {
+   "fixture_id": 1630488,
+   "match_date": "2026-12-23T10:00:00+00:00",
+   "status": "NS",
+   "country": "Azerbaijan",
+   "league": "Birinci Dasta",
+   "home_team": "Mingəçevir",
+   "away_team": "MOIK"
+  },
+  {
+   "fixture_id": 1654397,
+   "match_date": "2026-12-23T10:00:00+00:00",
    "status": "NS",
    "country": "Turkey",
    "league": "Türkiye Kupası",
-   "home_team": "Kasımpaşa",
-   "away_team": "Yeşilyurt Belediyespor"
+   "home_team": "Bandırmaspor",
+   "away_team": "Genclerbirligi"
   },
   {
-   "fixture_id": 1642229,
-   "match_date": "2026-12-22T14:00:00+00:00",
+   "fixture_id": 1655918,
+   "match_date": "2026-12-23T10:00:00+00:00",
    "status": "NS",
-   "country": "India",
-   "league": "Indian Super League",
-   "home_team": "Goa",
-   "away_team": "ATK Mohun Bagan"
+   "country": "Japan",
+   "league": "Emperor Cup",
+   "home_team": "Shimizu S-pulse",
+   "away_team": "Kashima"
   },
   {
-   "fixture_id": 1653309,
-   "match_date": "2026-12-22T14:00:00+00:00",
+   "fixture_id": 1655919,
+   "match_date": "2026-12-23T10:00:00+00:00",
    "status": "NS",
-   "country": "Sudan",
-   "league": "Sudani Premier League",
-   "home_team": "Al Merreikh Port Sudan",
-   "away_team": "Al Shorta"
+   "country": "Japan",
+   "league": "Emperor Cup",
+   "home_team": "Yokohama FC",
+   "away_team": "Yokohama F. Marinos"
   },
   {
-   "fixture_id": 1660705,
-   "match_date": "2026-12-22T14:00:00+00:00",
+   "fixture_id": 1650667,
+   "match_date": "2026-12-23T10:30:00+00:00",
+   "status": "NS",
+   "country": "Hong-Kong",
+   "league": "Premier League U22",
+   "home_team": "Southern District U22",
+   "away_team": "Hong Kong Rangers U22"
+  },
+  {
+   "fixture_id": 1651177,
+   "match_date": "2026-12-23T10:30:00+00:00",
+   "status": "NS",
+   "country": "Iran",
+   "league": "Azadegan League",
+   "home_team": "Mes Soongoun",
+   "away_team": "Novin Ahvaz"
+  },
+  {
+   "fixture_id": 1651178,
+   "match_date": "2026-12-23T10:30:00+00:00",
+   "status": "NS",
+   "country": "Iran",
+   "league": "Azadegan League",
+   "home_team": "Niroye Zamini",
+   "away_team": "Naft Bandar Abbas"
+  },
+  {
+   "fixture_id": 1650668,
+   "match_date": "2026-12-23T10:45:00+00:00",
+   "status": "NS",
+   "country": "Hong-Kong",
+   "league": "Premier League U22",
+   "home_team": "Shatin U22",
+   "away_team": "Tai Po U22"
+  },
+  {
+   "fixture_id": 1598119,
+   "match_date": "2026-12-23T11:00:00+00:00",
+   "status": "NS",
+   "country": "Thailand",
+   "league": "Thai League 1",
+   "home_team": "Rasi Salai United",
+   "away_team": "Prachuap"
+  },
+  {
+   "fixture_id": 1629467,
+   "match_date": "2026-12-23T11:00:00+00:00",
+   "status": "NS",
+   "country": "Turkey",
+   "league": "U19 league",
+   "home_team": "Fenerbahce U19",
+   "away_team": "Goztepe U19"
+  },
+  {
+   "fixture_id": 1598120,
+   "match_date": "2026-12-23T11:30:00+00:00",
+   "status": "NS",
+   "country": "Thailand",
+   "league": "Thai League 1",
+   "home_team": "Sukhothai FC",
+   "away_team": "Bangkok Glass"
+  },
+  {
+   "fixture_id": 1649620,
+   "match_date": "2026-12-23T11:30:00+00:00",
+   "status": "NS",
+   "country": "Iran",
+   "league": "Persian Gulf Pro League",
+   "home_team": "Mes Shahr-e Babak",
+   "away_team": "Esteghlal Khuzestan"
+  },
+  {
+   "fixture_id": 1651179,
+   "match_date": "2026-12-23T11:30:00+00:00",
+   "status": "NS",
+   "country": "Iran",
+   "league": "Azadegan League",
+   "home_team": "Naft Gachsaran",
+   "away_team": "Mes Rafsanjan"
+  },
+  {
+   "fixture_id": 1651180,
+   "match_date": "2026-12-23T11:30:00+00:00",
+   "status": "NS",
+   "country": "Iran",
+   "league": "Azadegan League",
+   "home_team": "Naft Masjed Soleyman",
+   "away_team": "Havadar"
+  },
+  {
+   "fixture_id": 1649622,
+   "match_date": "2026-12-23T11:45:00+00:00",
+   "status": "NS",
+   "country": "Iran",
+   "league": "Persian Gulf Pro League",
+   "home_team": "Malavan",
+   "away_team": "Esteghlal FC"
+  },
+  {
+   "fixture_id": 1651181,
+   "match_date": "2026-12-23T11:45:00+00:00",
+   "status": "NS",
+   "country": "Iran",
+   "league": "Azadegan League",
+   "home_team": "Shenavarsazi Qeshm",
+   "away_team": "Ario Eslamshahr "
+  },
+  {
+   "fixture_id": 1598121,
+   "match_date": "2026-12-23T12:00:00+00:00",
+   "status": "NS",
+   "country": "Thailand",
+   "league": "Thai League 1",
+   "home_team": "Uthai Thani",
+   "away_team": "Buriram United"
+  },
+  {
+   "fixture_id": 1622897,
+   "match_date": "2026-12-23T12:00:00+00:00",
+   "status": "NS",
+   "country": "Indonesia",
+   "league": "Liga 1",
+   "home_team": "Persib Bandung",
+   "away_team": "Bhayangkara FC"
+  },
+  {
+   "fixture_id": 1641414,
+   "match_date": "2026-12-23T12:00:00+00:00",
+   "status": "NS",
+   "country": "Ethiopia",
+   "league": "Premier League",
+   "home_team": "Fasil Ketema",
+   "away_team": "Kedus Giorgis"
+  },
+  {
+   "fixture_id": 1651182,
+   "match_date": "2026-12-23T12:00:00+00:00",
+   "status": "NS",
+   "country": "Iran",
+   "league": "Azadegan League",
+   "home_team": "Shahin Bandar Ameri",
+   "away_team": "Be'sat Kermanshah"
+  },
+  {
+   "fixture_id": 1654409,
+   "match_date": "2026-12-23T12:00:00+00:00",
+   "status": "NS",
+   "country": "Turkey",
+   "league": "Türkiye Kupası",
+   "home_team": "Sivasspor",
+   "away_team": "Samsunspor"
+  },
+  {
+   "fixture_id": 1658928,
+   "match_date": "2026-12-23T12:00:00+00:00",
    "status": "NS",
    "country": "World",
    "league": "Friendlies Clubs",
-   "home_team": "Tigres UANL",
-   "away_team": "FC Juarez"
+   "home_team": "Retrô",
+   "away_team": "ABC"
   },
   {
-   "fixture_id": 1598784,
-   "match_date": "2026-12-22T15:00:00+00:00",
+   "fixture_id": 1601157,
+   "match_date": "2026-12-23T12:15:00+00:00",
    "status": "NS",
-   "country": "Portugal",
-   "league": "Liga Revelação U23",
-   "home_team": "Estoril U23",
-   "away_team": "Vizela U23"
+   "country": "Malaysia",
+   "league": "Super League",
+   "home_team": "Johor Darul Takzim FC",
+   "away_team": "Selangor"
   },
   {
-   "fixture_id": 1598785,
-   "match_date": "2026-12-22T15:00:00+00:00",
+   "fixture_id": 1642038,
+   "match_date": "2026-12-23T12:15:00+00:00",
    "status": "NS",
-   "country": "Portugal",
-   "league": "Liga Revelação U23",
-   "home_team": "Famalicão U23",
-   "away_team": "Academico Viseu U23"
+   "country": "Lebanon",
+   "league": "Premier League",
+   "home_team": "Reyady Abaseya",
+   "away_team": "Al Ansar"
   },
   {
-   "fixture_id": 1598786,
-   "match_date": "2026-12-22T15:00:00+00:00",
+   "fixture_id": 1604104,
+   "match_date": "2026-12-23T12:20:00+00:00",
    "status": "NS",
-   "country": "Portugal",
-   "league": "Liga Revelação U23",
-   "home_team": "Felgueiras U23",
-   "away_team": "Sporting CP U23"
+   "country": "Saudi-Arabia",
+   "league": "Division 1",
+   "home_team": "Al Najma",
+   "away_team": "Al Saqer"
   },
   {
-   "fixture_id": 1598787,
-   "match_date": "2026-12-22T15:00:00+00:00",
+   "fixture_id": 1604106,
+   "match_date": "2026-12-23T12:25:00+00:00",
    "status": "NS",
-   "country": "Portugal",
-   "league": "Liga Revelação U23",
-   "home_team": "Gil Vicente U23",
-   "away_team": "Benfica U23"
+   "country": "Saudi-Arabia",
+   "league": "Division 1",
+   "home_team": "Al Jabalain",
+   "away_team": "Al-Adalah"
   },
   {
-   "fixture_id": 1598788,
-   "match_date": "2026-12-22T15:00:00+00:00",
+   "fixture_id": 1590126,
+   "match_date": "2026-12-23T12:30:00+00:00",
    "status": "NS",
-   "country": "Portugal",
-   "league": "Liga Revelação U23",
-   "home_team": "Moreirense U23",
-   "away_team": "União Leiria U23"
+   "country": "Albania",
+   "league": "Superliga",
+   "home_team": "Laci",
+   "away_team": "Skenderbeu Korce"
   },
   {
-   "fixture_id": 1598790,
-   "match_date": "2026-12-22T15:00:00+00:00",
+   "fixture_id": 1590127,
+   "match_date": "2026-12-23T12:30:00+00:00",
    "status": "NS",
-   "country": "Portugal",
-   "league": "Liga Revelação U23",
-   "home_team": "Santa Clara U23",
-   "away_team": "Rio Ave U23"
+   "country": "Albania",
+   "league": "Superliga",
+   "home_team": "Partizani",
+   "away_team": "AF Elbasani"
   },
   {
-   "fixture_id": 1598792,
-   "match_date": "2026-12-22T15:00:00+00:00",
+   "fixture_id": 1628415,
+   "match_date": "2026-12-23T12:30:00+00:00",
    "status": "NS",
-   "country": "Portugal",
-   "league": "Liga Revelação U23",
-   "home_team": "Torreense U23",
-   "away_team": "Marítimo U23"
+   "country": "Albania",
+   "league": "1st Division",
+   "home_team": "Korabi Peshkopi",
+   "away_team": "FK Kukesi"
   },
   {
-   "fixture_id": 1601961,
-   "match_date": "2026-12-22T15:00:00+00:00",
+   "fixture_id": 1650669,
+   "match_date": "2026-12-23T12:30:00+00:00",
    "status": "NS",
-   "country": "Azerbaijan",
-   "league": "Premyer Liqa",
-   "home_team": "Sumqayıt",
-   "away_team": "Kapaz"
+   "country": "Hong-Kong",
+   "league": "Premier League U22",
+   "home_team": "North District U22",
+   "away_team": "Lee Man Warriors U22"
   },
   {
-   "fixture_id": 1612309,
-   "match_date": "2026-12-22T15:00:00+00:00",
+   "fixture_id": 1650670,
+   "match_date": "2026-12-23T12:45:00+00:00",
+   "status": "NS",
+   "country": "Hong-Kong",
+   "league": "Premier League U22",
+   "home_team": "Kitchee U22",
+   "away_team": "Kowloon City U22"
+  },
+  {
+   "fixture_id": 1643083,
+   "match_date": "2026-12-23T12:50:00+00:00",
+   "status": "NS",
+   "country": "United-Arab-Emirates",
+   "league": "Pro League",
+   "home_team": "Hatta SC",
+   "away_team": "Dubai United"
+  },
+  {
+   "fixture_id": 1643084,
+   "match_date": "2026-12-23T12:50:00+00:00",
+   "status": "NS",
+   "country": "United-Arab-Emirates",
+   "league": "Pro League",
+   "home_team": "Al-Ittihad Kalba",
+   "away_team": "Baniyas SC"
+  },
+  {
+   "fixture_id": 1601169,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "NS",
+   "country": "Malaysia",
+   "league": "Super League",
+   "home_team": "Terengganu",
+   "away_team": "Kuching FA"
+  },
+  {
+   "fixture_id": 1607491,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "NS",
+   "country": "Tunisia",
+   "league": "Ligue 1",
+   "home_team": "AS Marsa",
+   "away_team": "Club Africain"
+  },
+  {
+   "fixture_id": 1619560,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "NS",
+   "country": "Burundi",
+   "league": "Ligue A",
+   "home_team": "Inter Star",
+   "away_team": "Le Messager Ngozi"
+  },
+  {
+   "fixture_id": 1630599,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "NS",
+   "country": "Zambia",
+   "league": "Super League",
+   "home_team": "Red Arrows",
+   "away_team": "Kabwe Warriors"
+  },
+  {
+   "fixture_id": 1630695,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "NS",
+   "country": "Zambia",
+   "league": "Super League",
+   "home_team": "Green Eagles",
+   "away_team": "Nkwazi"
+  },
+  {
+   "fixture_id": 1630698,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "NS",
+   "country": "Zambia",
+   "league": "Super League",
+   "home_team": "Nkana",
+   "away_team": "Konkola Blades"
+  },
+  {
+   "fixture_id": 1630699,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "NS",
+   "country": "Zambia",
+   "league": "Super League",
+   "home_team": "Red Arrows",
+   "away_team": "Roan United"
+  },
+  {
+   "fixture_id": 1632561,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "NS",
+   "country": "Rwanda",
+   "league": "National Soccer League",
+   "home_team": "Al Hilal Omdurman",
+   "away_team": "Gicumbi"
+  },
+  {
+   "fixture_id": 1635381,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "NS",
+   "country": "Uganda",
+   "league": "Premier League",
+   "home_team": "Kigezi HomeBoyz",
+   "away_team": "Blacks Power"
+  },
+  {
+   "fixture_id": 1635382,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "NS",
+   "country": "Uganda",
+   "league": "Premier League",
+   "home_team": "Lugazi",
+   "away_team": "Kataka"
+  },
+  {
+   "fixture_id": 1635383,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "NS",
+   "country": "Uganda",
+   "league": "Premier League",
+   "home_team": "Ntugasaze",
+   "away_team": "UPDF"
+  },
+  {
+   "fixture_id": 1641327,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "NS",
+   "country": "Ethiopia",
+   "league": "Premier League",
+   "home_team": "Sidama Bunna",
+   "away_team": "Ethiopian Medhin"
+  },
+  {
+   "fixture_id": 1644988,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "NS",
+   "country": "Congo-DR",
+   "league": "Ligue 1",
+   "home_team": "AS New Soger",
+   "away_team": "TP Mazembe"
+  },
+  {
+   "fixture_id": 1645743,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "PST",
+   "country": "Syria",
+   "league": "Premier League",
+   "home_team": "Shorta",
+   "away_team": "Al Ittihad"
+  },
+  {
+   "fixture_id": 1645744,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "PST",
+   "country": "Syria",
+   "league": "Premier League",
+   "home_team": "Foutoua",
+   "away_team": "Al Taliya"
+  },
+  {
+   "fixture_id": 1645745,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "PST",
+   "country": "Syria",
+   "league": "Premier League",
+   "home_team": "Wathba",
+   "away_team": "Al Karama"
+  },
+  {
+   "fixture_id": 1645746,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "PST",
+   "country": "Syria",
+   "league": "Premier League",
+   "home_team": "Horriya",
+   "away_team": "Jaish"
+  },
+  {
+   "fixture_id": 1649643,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "NS",
+   "country": "Jordan",
+   "league": "League",
+   "home_team": "Al Salt",
+   "away_team": "Doqarah"
+  },
+  {
+   "fixture_id": 1652103,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "NS",
+   "country": "Gabon",
+   "league": "Championnat D1",
+   "home_team": "Pélican",
+   "away_team": "Mounana"
+  },
+  {
+   "fixture_id": 1654180,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "NS",
+   "country": "Greece",
+   "league": "Cup",
+   "home_team": "Aris Thessalonikis",
+   "away_team": "Niki Volos"
+  },
+  {
+   "fixture_id": 1654400,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "NS",
+   "country": "Turkey",
+   "league": "Türkiye Kupası",
+   "home_team": "Erzurum BB",
+   "away_team": "Antalyaspor"
+  },
+  {
+   "fixture_id": 1660706,
+   "match_date": "2026-12-23T13:00:00+00:00",
+   "status": "NS",
+   "country": "World",
+   "league": "Friendlies Clubs",
+   "home_team": "Maringá",
+   "away_team": "Grêmio Prudente"
+  },
+  {
+   "fixture_id": 1649621,
+   "match_date": "2026-12-23T13:30:00+00:00",
+   "status": "NS",
+   "country": "Iran",
+   "league": "Persian Gulf Pro League",
+   "home_team": "Aluminium Arak",
+   "away_team": "Tractor Sazi"
+  },
+  {
+   "fixture_id": 1653311,
+   "match_date": "2026-12-23T14:00:00+00:00",
+   "status": "NS",
+   "country": "Sudan",
+   "league": "Sudani Premier League",
+   "home_team": "Al Merrikh El Girba",
+   "away_team": "Al Gash Kassala"
+  },
+  {
+   "fixture_id": 1653312,
+   "match_date": "2026-12-23T14:00:00+00:00",
+   "status": "NS",
+   "country": "Sudan",
+   "league": "Sudani Premier League",
+   "home_team": "Al Taqadom",
+   "away_team": "Al Hilal Port Sudan"
+  },
+  {
+   "fixture_id": 1654405,
+   "match_date": "2026-12-23T14:00:00+00:00",
+   "status": "NS",
+   "country": "Turkey",
+   "league": "Türkiye Kupası",
+   "home_team": "Fatih Karagümrük",
+   "away_team": "Rizespor"
+  },
+  {
+   "fixture_id": 1645890,
+   "match_date": "2026-12-23T14:30:00+00:00",
+   "status": "NS",
+   "country": "Cameroon",
+   "league": "Elite One",
+   "home_team": "Colombe",
+   "away_team": "Canon"
+  },
+  {
+   "fixture_id": 1645921,
+   "match_date": "2026-12-23T14:30:00+00:00",
+   "status": "NS",
+   "country": "Cameroon",
+   "league": "Elite One",
+   "home_team": "Union Abong-Mbang",
+   "away_team": "Gazelle"
+  },
+  {
+   "fixture_id": 1652099,
+   "match_date": "2026-12-23T14:30:00+00:00",
+   "status": "NS",
+   "country": "Gabon",
+   "league": "Championnat D1",
+   "home_team": "Bitam",
+   "away_team": "Mangasport"
+  },
+  {
+   "fixture_id": 1652100,
+   "match_date": "2026-12-23T14:30:00+00:00",
+   "status": "NS",
+   "country": "Gabon",
+   "league": "Championnat D1",
+   "home_team": "FC 105",
+   "away_team": "US Oyem"
+  },
+  {
+   "fixture_id": 1652102,
+   "match_date": "2026-12-23T14:30:00+00:00",
+   "status": "NS",
+   "country": "Gabon",
+   "league": "Championnat D1",
+   "home_team": "Oyem AC",
+   "away_team": "Missile"
+  },
+  {
+   "fixture_id": 1652105,
+   "match_date": "2026-12-23T14:30:00+00:00",
+   "status": "NS",
+   "country": "Gabon",
+   "league": "Championnat D1",
+   "home_team": "Vautour Club",
+   "away_team": "Stade Mandji"
+  },
+  {
+   "fixture_id": 1604107,
+   "match_date": "2026-12-23T14:35:00+00:00",
+   "status": "NS",
+   "country": "Saudi-Arabia",
+   "league": "Division 1",
+   "home_team": "Hajer",
+   "away_team": "Dhamk"
+  },
+  {
+   "fixture_id": 1612313,
+   "match_date": "2026-12-23T15:00:00+00:00",
    "status": "NS",
    "country": "Egypt",
    "league": "Premier League",
-   "home_team": "Abu Qair Semad",
-   "away_team": "Wadi Degla"
+   "home_team": "AL Masry",
+   "away_team": "El Gouna FC"
   },
   {
-   "fixture_id": 1612310,
-   "match_date": "2026-12-22T15:00:00+00:00",
+   "fixture_id": 1627346,
+   "match_date": "2026-12-23T15:00:00+00:00",
    "status": "NS",
-   "country": "Egypt",
-   "league": "Premier League",
-   "home_team": "Asyut Petrol",
-   "away_team": "Enppi"
+   "country": "Angola",
+   "league": "Girabola",
+   "home_team": "Wiliete",
+   "away_team": "Petro de Luanda"
+  },
+  {
+   "fixture_id": 1645916,
+   "match_date": "2026-12-23T15:00:00+00:00",
+   "status": "NS",
+   "country": "Cameroon",
+   "league": "Elite One",
+   "home_team": "APEJES Academy",
+   "away_team": "Cotonsport"
   },
   {
    "fixture_id": 1646500,
-   "match_date": "2026-12-22T15:00:00+00:00",
+   "match_date": "2026-12-23T15:00:00+00:00",
    "status": "NS",
    "country": "Cameroon",
    "league": "Elite Two",
@@ -7118,243 +7663,414 @@
    "away_team": "Elecsport"
   },
   {
-   "fixture_id": 1654395,
-   "match_date": "2026-12-22T15:00:00+00:00",
+   "fixture_id": 1652104,
+   "match_date": "2026-12-23T15:00:00+00:00",
+   "status": "NS",
+   "country": "Gabon",
+   "league": "Championnat D1",
+   "home_team": "Stade Migoveen",
+   "away_team": "Ogooue FC"
+  },
+  {
+   "fixture_id": 1654181,
+   "match_date": "2026-12-23T15:00:00+00:00",
+   "status": "NS",
+   "country": "Greece",
+   "league": "Cup",
+   "home_team": "Kifisia",
+   "away_team": "Kalamata"
+  },
+  {
+   "fixture_id": 1654182,
+   "match_date": "2026-12-23T15:00:00+00:00",
+   "status": "NS",
+   "country": "Greece",
+   "league": "Cup",
+   "home_team": "OFI",
+   "away_team": "Asteras Tripolis"
+  },
+  {
+   "fixture_id": 1648562,
+   "match_date": "2026-12-23T15:30:00+00:00",
+   "status": "NS",
+   "country": "Burkina-Faso",
+   "league": "Ligue 1",
+   "home_team": "ASFB",
+   "away_team": "Maya"
+  },
+  {
+   "fixture_id": 1648563,
+   "match_date": "2026-12-23T15:30:00+00:00",
+   "status": "NS",
+   "country": "Burkina-Faso",
+   "league": "Ligue 1",
+   "home_team": "Majestic",
+   "away_team": "ASFA-Yennenga"
+  },
+  {
+   "fixture_id": 1648564,
+   "match_date": "2026-12-23T15:30:00+00:00",
+   "status": "NS",
+   "country": "Burkina-Faso",
+   "league": "Ligue 1",
+   "home_team": "Réal du Faso",
+   "away_team": "Sporting Cascades"
+  },
+  {
+   "fixture_id": 1648566,
+   "match_date": "2026-12-23T15:30:00+00:00",
+   "status": "NS",
+   "country": "Burkina-Faso",
+   "league": "Ligue 1",
+   "home_team": "USFA",
+   "away_team": "Rahimo"
+  },
+  {
+   "fixture_id": 1643088,
+   "match_date": "2026-12-23T15:35:00+00:00",
+   "status": "NS",
+   "country": "United-Arab-Emirates",
+   "league": "Pro League",
+   "home_team": "Ajman",
+   "away_team": "Al-Wasl FC"
+  },
+  {
+   "fixture_id": 1632499,
+   "match_date": "2026-12-23T16:00:00+00:00",
+   "status": "NS",
+   "country": "Rwanda",
+   "league": "National Soccer League",
+   "home_team": "AS Kigali",
+   "away_team": "APR"
+  },
+  {
+   "fixture_id": 1649644,
+   "match_date": "2026-12-23T16:00:00+00:00",
+   "status": "NS",
+   "country": "Jordan",
+   "league": "League",
+   "home_team": "Al Hussein",
+   "away_team": "Shabab Al Ordon"
+  },
+  {
+   "fixture_id": 1654396,
+   "match_date": "2026-12-23T16:00:00+00:00",
    "status": "NS",
    "country": "Turkey",
    "league": "Türkiye Kupası",
-   "home_team": "Adana 1954 FK",
-   "away_team": "Amed"
+   "home_team": "Alanyaspor",
+   "away_team": "Hekimoğlu Trabzon"
   },
   {
-   "fixture_id": 1604105,
-   "match_date": "2026-12-22T15:25:00+00:00",
+   "fixture_id": 1657498,
+   "match_date": "2026-12-23T16:00:00+00:00",
+   "status": "NS",
+   "country": "Morocco",
+   "league": "Botola Pro",
+   "home_team": "Renaissance Berkane",
+   "away_team": "Widad Témara"
+  },
+  {
+   "fixture_id": 1657651,
+   "match_date": "2026-12-23T16:00:00+00:00",
+   "status": "NS",
+   "country": "Mali",
+   "league": "Première Division",
+   "home_team": "USFAS Bamako",
+   "away_team": "Réal Bamako"
+  },
+  {
+   "fixture_id": 1660710,
+   "match_date": "2026-12-23T16:00:00+00:00",
    "status": "NS",
    "country": "Saudi-Arabia",
-   "league": "Division 1",
-   "home_team": "Jeddah Club",
-   "away_team": "Al Anwar"
+   "league": "Super Cup",
+   "home_team": "Al-Ahli Jeddah",
+   "away_team": "Al-Nassr"
   },
   {
-   "fixture_id": 1654398,
-   "match_date": "2026-12-22T15:30:00+00:00",
+   "fixture_id": 1654183,
+   "match_date": "2026-12-23T17:00:00+00:00",
    "status": "NS",
-   "country": "Turkey",
-   "league": "Türkiye Kupası",
-   "home_team": "Başakşehir",
-   "away_team": "Bursaspor"
+   "country": "Greece",
+   "league": "Cup",
+   "home_team": "PAOK",
+   "away_team": "Larisa"
   },
   {
-   "fixture_id": 1654477,
-   "match_date": "2026-12-22T15:30:00+00:00",
+   "fixture_id": 1590129,
+   "match_date": "2026-12-23T17:30:00+00:00",
    "status": "NS",
-   "country": "Oman",
-   "league": "Professional League",
-   "home_team": "Al Musannah",
-   "away_team": "Al Seeb"
+   "country": "Albania",
+   "league": "Superliga",
+   "home_team": "Vllaznia Shkodër",
+   "away_team": "Vora"
   },
   {
-   "fixture_id": 1653308,
-   "match_date": "2026-12-22T16:00:00+00:00",
-   "status": "NS",
-   "country": "Sudan",
-   "league": "Sudani Premier League",
-   "home_team": "Al-Hilal Omdurman II",
-   "away_team": "Al Rabita Alsaleem"
-  },
-  {
-   "fixture_id": 1660232,
-   "match_date": "2026-12-22T16:00:00+00:00",
-   "status": "NS",
-   "country": "Mauritania",
-   "league": "Premier League",
-   "home_team": "Armée",
-   "away_team": "AS Douanes"
-  },
-  {
-   "fixture_id": 1600405,
-   "match_date": "2026-12-22T17:30:00+00:00",
+   "fixture_id": 1600408,
+   "match_date": "2026-12-23T17:30:00+00:00",
    "status": "NS",
    "country": "South-Africa",
    "league": "Premier Soccer League",
-   "home_team": "Orlando Pirates",
-   "away_team": "Polokwane City"
+   "home_team": "Durban City",
+   "away_team": "Chippa United"
   },
   {
-   "fixture_id": 1654401,
-   "match_date": "2026-12-22T17:30:00+00:00",
+   "fixture_id": 1654402,
+   "match_date": "2026-12-23T17:30:00+00:00",
    "status": "NS",
    "country": "Turkey",
    "league": "Türkiye Kupası",
-   "home_team": "Fenerbahçe",
-   "away_team": "24 Erzincanspor"
+   "home_team": "Galatasaray",
+   "away_team": "Muş Menderesspor"
   },
   {
-   "fixture_id": 1576568,
-   "match_date": "2026-12-22T18:00:00+00:00",
+   "fixture_id": 1576571,
+   "match_date": "2026-12-23T18:00:00+00:00",
    "status": "NS",
    "country": "Portugal",
    "league": "Segunda Liga",
-   "home_team": "FC Porto B",
-   "away_team": "Sporting CP B"
+   "home_team": "Portimonense",
+   "away_team": "Lusitânia Lourosa"
   },
   {
-   "fixture_id": 1576569,
-   "match_date": "2026-12-22T18:00:00+00:00",
-   "status": "PST",
-   "country": "Portugal",
-   "league": "Segunda Liga",
-   "home_team": "União de Leiria",
-   "away_team": "Felgueiras 1932"
+   "fixture_id": 1593376,
+   "match_date": "2026-12-23T18:00:00+00:00",
+   "status": "NS",
+   "country": "Greece",
+   "league": "Super League 1",
+   "home_team": "Olympiakos Piraeus",
+   "away_team": "AEK Athens FC"
   },
   {
-   "fixture_id": 1612311,
-   "match_date": "2026-12-22T18:00:00+00:00",
+   "fixture_id": 1612314,
+   "match_date": "2026-12-23T18:00:00+00:00",
    "status": "NS",
    "country": "Egypt",
    "league": "Premier League",
-   "home_team": "Ghazl El Mehalla",
-   "away_team": "El Mokawloon"
+   "home_team": "Smouha SC",
+   "away_team": "Pyramids FC"
   },
   {
-   "fixture_id": 1612312,
-   "match_date": "2026-12-22T18:00:00+00:00",
+   "fixture_id": 1612315,
+   "match_date": "2026-12-23T18:00:00+00:00",
    "status": "NS",
    "country": "Egypt",
    "league": "Premier League",
-   "home_team": "National Bank of Egypt",
-   "away_team": "Olympic El Qanah"
+   "home_team": "Zamalek SC",
+   "away_team": "El Geish"
   },
   {
-   "fixture_id": 1575574,
-   "match_date": "2026-12-22T18:45:00+00:00",
+   "fixture_id": 1657499,
+   "match_date": "2026-12-23T18:00:00+00:00",
    "status": "NS",
-   "country": "Portugal",
-   "league": "Primeira Liga",
-   "home_team": "SC Braga",
-   "away_team": "Academico Viseu"
+   "country": "Morocco",
+   "league": "Botola Pro",
+   "home_team": "Maghreb Fès",
+   "away_team": "Moghreb Tetouan"
   },
   {
-   "fixture_id": 1611477,
-   "match_date": "2026-12-22T19:00:00+00:00",
+   "fixture_id": 1659601,
+   "match_date": "2026-12-23T18:30:00+00:00",
    "status": "NS",
-   "country": "Algeria",
-   "league": "Ligue 1",
-   "home_team": "CR Belouizdad",
-   "away_team": "JS Kabylie"
+   "country": "World",
+   "league": "Friendlies Clubs",
+   "home_team": "Botafogo PB",
+   "away_team": "QFC"
   },
   {
-   "fixture_id": 1627137,
-   "match_date": "2026-12-22T19:00:00+00:00",
+   "fixture_id": 1556921,
+   "match_date": "2026-12-23T19:30:00+00:00",
    "status": "NS",
-   "country": "England",
-   "league": "Premier League Cup",
-   "home_team": "Charlton Athletic U21",
-   "away_team": "Stoke City U21"
+   "country": "Scotland",
+   "league": "Championship",
+   "home_team": "Arbroath",
+   "away_team": "Inverness CT"
   },
   {
-   "fixture_id": 1627143,
-   "match_date": "2026-12-22T19:00:00+00:00",
+   "fixture_id": 1556922,
+   "match_date": "2026-12-23T19:45:00+00:00",
    "status": "NS",
-   "country": "England",
-   "league": "Premier League Cup",
-   "home_team": "West Ham United U21",
-   "away_team": "Millwall U21"
+   "country": "Scotland",
+   "league": "Championship",
+   "home_team": "Ayr Utd",
+   "away_team": "Morton"
   },
   {
-   "fixture_id": 1652069,
-   "match_date": "2026-12-22T19:00:00+00:00",
+   "fixture_id": 1557101,
+   "match_date": "2026-12-23T19:45:00+00:00",
    "status": "NS",
-   "country": "England",
-   "league": "EFL Trophy",
-   "home_team": "Barnet",
-   "away_team": "Leicester"
-  },
-  {
-   "fixture_id": 1652075,
-   "match_date": "2026-12-22T19:00:00+00:00",
-   "status": "NS",
-   "country": "England",
-   "league": "EFL Trophy",
-   "home_team": "Luton",
-   "away_team": "Crystal Palace U21"
-  },
-  {
-   "fixture_id": 1652077,
-   "match_date": "2026-12-22T19:00:00+00:00",
-   "status": "NS",
-   "country": "England",
-   "league": "EFL Trophy",
-   "home_team": "Notts County",
-   "away_team": "Blackpool"
-  },
-  {
-   "fixture_id": 1652083,
-   "match_date": "2026-12-22T19:00:00+00:00",
-   "status": "NS",
-   "country": "England",
-   "league": "EFL Trophy",
-   "home_team": "Wycombe",
-   "away_team": "Arsenal U21"
-  },
-  {
-   "fixture_id": 1564324,
-   "match_date": "2026-12-22T19:45:00+00:00",
-   "status": "NS",
-   "country": "England",
+   "country": "Scotland",
    "league": "League One",
-   "home_team": "Mansfield Town",
-   "away_team": "Leyton Orient"
+   "home_team": "Alloa Athletic",
+   "away_team": "East Fife"
   },
   {
-   "fixture_id": 1576031,
-   "match_date": "2026-12-22T19:45:00+00:00",
+   "fixture_id": 1557105,
+   "match_date": "2026-12-23T19:45:00+00:00",
    "status": "NS",
-   "country": "Wales",
-   "league": "Premier League",
-   "home_team": "Caernarfon Town",
-   "away_team": "Haverfordwest County AFC"
+   "country": "Scotland",
+   "league": "League One",
+   "home_team": "Ross County",
+   "away_team": "Montrose"
   },
   {
-   "fixture_id": 1578845,
-   "match_date": "2026-12-22T19:45:00+00:00",
+   "fixture_id": 1557840,
+   "match_date": "2026-12-23T19:45:00+00:00",
+   "status": "NS",
+   "country": "Scotland",
+   "league": "League Two",
+   "home_team": "Elgin City",
+   "away_team": "Forfar Athletic"
+  },
+  {
+   "fixture_id": 1557843,
+   "match_date": "2026-12-23T19:45:00+00:00",
+   "status": "NS",
+   "country": "Scotland",
+   "league": "League Two",
+   "home_team": "Stranraer",
+   "away_team": "Annan Athletic"
+  },
+  {
+   "fixture_id": 1578850,
+   "match_date": "2026-12-23T19:45:00+00:00",
    "status": "NS",
    "country": "Scotland",
    "league": "Football League - Lowland League",
-   "home_team": "Celtic II",
-   "away_team": "Gretna 2008"
+   "home_team": "Gala Fairydean Rovers",
+   "away_team": "Tranent Juniors"
   },
   {
-   "fixture_id": 1597429,
-   "match_date": "2026-12-22T19:45:00+00:00",
+   "fixture_id": 1578852,
+   "match_date": "2026-12-23T19:45:00+00:00",
    "status": "NS",
-   "country": "England",
-   "league": "Non League Premier - Southern South",
-   "home_team": "Taunton Town",
-   "away_team": "Frome Town"
+   "country": "Scotland",
+   "league": "Football League - Lowland League",
+   "home_team": " Johnstone Burgh",
+   "away_team": "Largs Thistle"
   },
   {
-   "fixture_id": 1643514,
-   "match_date": "2026-12-22T20:00:00+00:00",
+   "fixture_id": 1578855,
+   "match_date": "2026-12-23T19:45:00+00:00",
    "status": "NS",
-   "country": "Italy",
-   "league": "Super Cup",
-   "home_team": "Inter",
-   "away_team": "Lazio"
+   "country": "Scotland",
+   "league": "Football League - Lowland League",
+   "home_team": "Musselburgh Athletic",
+   "away_team": "Berwick Rangers"
   },
   {
-   "fixture_id": 1575580,
-   "match_date": "2026-12-22T20:45:00+00:00",
+   "fixture_id": 1547077,
+   "match_date": "2026-12-23T20:00:00+00:00",
+   "status": "NS",
+   "country": "Scotland",
+   "league": "Football League - Highland League",
+   "home_team": "Huntly",
+   "away_team": "Formartine United"
+  },
+  {
+   "fixture_id": 1547080,
+   "match_date": "2026-12-23T20:00:00+00:00",
+   "status": "NS",
+   "country": "Scotland",
+   "league": "Football League - Highland League",
+   "home_team": "Strathspey Thistle",
+   "away_team": "Banks O' Dee"
+  },
+  {
+   "fixture_id": 1657500,
+   "match_date": "2026-12-23T20:00:00+00:00",
+   "status": "NS",
+   "country": "Morocco",
+   "league": "Botola Pro",
+   "home_team": "FAR Rabat",
+   "away_team": "Amal Tiznit"
+  },
+  {
+   "fixture_id": 1659617,
+   "match_date": "2026-12-23T20:00:00+00:00",
+   "status": "NS",
+   "country": "Jamaica",
+   "league": "Premier League",
+   "home_team": "Portmore United",
+   "away_team": "Cavalier"
+  },
+  {
+   "fixture_id": 1659618,
+   "match_date": "2026-12-23T20:00:00+00:00",
+   "status": "NS",
+   "country": "Jamaica",
+   "league": "Premier League",
+   "home_team": "Tivoli Gardens",
+   "away_team": "Treasure Beach"
+  },
+  {
+   "fixture_id": 1660990,
+   "match_date": "2026-12-23T20:00:00+00:00",
+   "status": "NS",
+   "country": "World",
+   "league": "Friendlies Clubs",
+   "home_team": "Goiatuba EC",
+   "away_team": "Anapolina"
+  },
+  {
+   "fixture_id": 1576572,
+   "match_date": "2026-12-23T20:15:00+00:00",
    "status": "NS",
    "country": "Portugal",
-   "league": "Primeira Liga",
-   "home_team": "Sporting CP",
-   "away_team": "Estoril"
+   "league": "Segunda Liga",
+   "home_team": "Tondela",
+   "away_team": "Benfica B"
+  },
+  {
+   "fixture_id": 1658925,
+   "match_date": "2026-12-23T21:00:00+00:00",
+   "status": "NS",
+   "country": "World",
+   "league": "Friendlies Clubs",
+   "home_team": "Atletico San Luis",
+   "away_team": "CDS Tampico Madero"
+  },
+  {
+   "fixture_id": 1658926,
+   "match_date": "2026-12-23T21:00:00+00:00",
+   "status": "NS",
+   "country": "World",
+   "league": "Friendlies Clubs",
+   "home_team": "Puebla",
+   "away_team": "Necaxa"
+  },
+  {
+   "fixture_id": 1658927,
+   "match_date": "2026-12-23T21:00:00+00:00",
+   "status": "NS",
+   "country": "World",
+   "league": "Friendlies Clubs",
+   "home_team": "Club Queretaro",
+   "away_team": "Atlante FC"
+  },
+  {
+   "fixture_id": 1658929,
+   "match_date": "2026-12-23T21:00:00+00:00",
+   "status": "NS",
+   "country": "World",
+   "league": "Friendlies Clubs",
+   "home_team": "Caxias",
+   "away_team": "Monsoon"
+  },
+  {
+   "fixture_id": 1659602,
+   "match_date": "2026-12-23T21:00:00+00:00",
+   "status": "NS",
+   "country": "World",
+   "league": "Friendlies Clubs",
+   "home_team": "Santos Laguna",
+   "away_team": "Cruz Azul Hidalgo"
   }
  ],
  "freemium": {
   "free": 5,
-  "locked": 617,
+  "locked": 652,
   "policy": "1X2 gratuit în ediția zilei; până la 5 meciuri complete gratuite."
  }
 }
