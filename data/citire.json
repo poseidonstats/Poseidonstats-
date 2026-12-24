@@ -1,49 +1,9 @@
 {
- "generated_at": "2026-12-23T05:19:45+02:00",
+ "generated_at": "2026-12-24T05:19:39+02:00",
  "zile": [
-  "2026-12-23"
+  "2026-12-24"
  ],
- "meciuri": {
-  "1593376": {
-   "echipe": [
-    "Olympiakos Piraeus",
-    "AEK Athens FC"
-   ],
-   "familia": [
-    "1-0",
-    "1-1"
-   ],
-   "directia": "1",
-   "p1x2": [
-    51,
-    26,
-    23
-   ],
-   "goluri": {
-    "interval": [
-     1,
-     3
-    ],
-    "cel_mai_probabil": 2,
-    "p_interval": 68
-   },
-   "deschide": {
-    "echipa": null,
-    "p": 50
-   },
-   "p00_pauza": 39,
-   "n": [
-    20,
-    20
-   ],
-   "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-12-23T18:00:00Z",
-   "zi_ro": "2026-12-23",
-   "liga": "Super League 1",
-   "tara": "Greece",
-   "lam": 2.43
-  }
- },
+ "meciuri": {},
  "test": {
   "estimator": "proxy: λ doar din profilurile pe 20 de meciuri pe teren (backtest), nu formula completă din producție",
   "validare_formula_completa": "NU există încă: doar un diagnostic descriptiv pe un eșantion de 3189 meciuri din TEST 2026-04-01 → 2026-10-23 (backtest_formula_psg_2026-10-23.md, 24 oct 2026; soccerstats lipsă la 3265 din 3301): direcția 46,3 % (mereu 1: 43,1), AUC 0,627, BSS 1X2 +0,039; familia 22,3 (fix 21,2); intervalul 62,7 (1-3 fix 62,2); validarea cere date neatinse / forward; cifrele de mai jos rămân ale variantei simplificate (proxy), pe tot testul",
@@ -116,10 +76,7 @@
  },
  "nota": "Citire din echipe (forțe ajustate, profilurile pe 20 de meciuri pe teren, xG; sezonul soccerstats doar la cine deschide), nu din preț. Numerele de test sunt pe o variantă simplificată a formulei (λ doar din profiluri), split temporal, fiecare cu N-ul ei; formula completă are deocamdată doar un diagnostic descriptiv pe un eșantion de 3.189 meciuri din test (backtest_formula_psg_2026-10-23.md), nu o validare finală. Fiecare citire intră în bilanțul de a doua zi, cu rezultatele confirmate.",
  "free_fixture_ids": [
-  "1556922",
-  "1557101",
-  "1557105",
-  "1593376",
-  "1635381"
+  "1621725",
+  "1621727"
  ]
 }
