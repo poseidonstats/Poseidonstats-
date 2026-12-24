@@ -572,11 +572,11 @@ def pagina_liga(tara: str, liga: str, slug: str, nume: str, *,
             else:
                 rezumat += f' <span data-i18n="ligi.rez.xgN" data-i18n-vars=\'{{"k":"{len(libere)}","xg":"{xg_mediu:.2f}"}}\'>Dintre ele, {len(libere)} sunt publicate integral și gratuit mai jos, cu media golurilor așteptate de model la <strong>{xg_mediu:.2f}</strong> pe partidă.</span>'
         else:
-            rezumat += ' <span data-i18n="ligi.rez.blocate">Cele 5 predicții publicate gratuit azi sunt pe alte competiții; probabilitățile pentru meciurile de aici sunt disponibile abonaților. Programul, profilul de calibrare al ligii și jurnalul predicțiilor deja verificate rămân publice, mai jos.</span>'
+            rezumat += ' <span data-i18n="ligi.rez.blocate">Predicțiile gratuite de azi sunt pe alte competiții; probabilitățile pentru meciurile de aici sunt disponibile abonaților. Programul, profilul de calibrare al ligii și jurnalul predicțiilor deja verificate rămân publice, mai jos.</span>'
         continut = tabel_meciuri(meciuri)
         descriere = (f"{n_meci} {plural(n_meci, 'meci', 'meciuri')} din {nume}: program, profil de "
-                     f"calibrare și jurnalul predicțiilor verificate. 5 predicții complete "
-                     f"gratuit zilnic.")
+                     f"calibrare și jurnalul predicțiilor verificate. Până la 5 predicții complete "
+                     f"gratuite pe zi.")
     else:
         rezumat = ('<span data-i18n="league.noFixtures" '
                    f'data-i18n-vars=\'{{"z":"{FEREASTRA_ZILE}"}}\'>'
@@ -595,7 +595,7 @@ def pagina_liga(tara: str, liga: str, slug: str, nume: str, *,
       <h1 class="hero-title" data-i18n="ligi.h1" data-i18n-vars='{_v({"liga": nume_scurt_i18n})}'{vars_scurt_en}>Predicții {e(nume_scurt(nume))}</h1>
       <p class="hero-sub" data-i18n="ligi.sub" data-i18n-vars='{vars_liga}'{vars_en}>Probabilități pentru meciurile din {e(nume)}, calculate de un model Poisson + Dixon-Coles și calibrate pe rezultate reale, publicate înainte de meci și verificabile după.</p>
       <p><a lang="en" hreflang="en" href="../en/predictions/{e(EN.slug_en(slug))}.html">Read in English</a></p>
-      <p class="hero-free" data-i18n="ligi.hero.free">5 predicții complete gratuit în fiecare zi · fără cont · fără reclame · zero link-uri către case de pariuri</p>
+      <p class="hero-free" data-i18n="ligi.hero.free">Până la 5 predicții complete gratuite pe zi · fără cont · fără reclame · zero link-uri către case de pariuri</p>
     </div>
     <p>{rezumat}</p>
   </section>
@@ -616,7 +616,7 @@ def pagina_liga(tara: str, liga: str, slug: str, nume: str, *,
   </section>
 
   <section class="plans-free" style="margin-top:26px" data-i18n="ligi.plans">
-    În fiecare zi publicăm gratuit 5 predicții complete, plus track record-ul integral — inclusiv
+    În fiecare zi publicăm gratuit până la 5 predicții complete, plus track record-ul integral — inclusiv
     meciurile pe care le-am ratat. Restul predicțiilor zilei, livrarea pe Discord și analizele scrise
     pentru meciurile selectate sunt la <a href="../index.html#abonament">abonamente</a>.
     Restul ligilor: <a href="index.html">toate paginile pe ligi</a>.
@@ -651,7 +651,7 @@ def pagina_hub(randuri: list[dict]) -> str:
       <h1 class="hero-title" data-i18n="ligi.index.h1">Predicții fotbal pe ligi</h1>
       <p class="hero-sub" data-i18n="ligi.index.sub">Câte o pagină pentru fiecare campionat urmărit îndeaproape: meciurile următoare cu probabilități calibrate, profilul de calibrare al ligii și ce a ieșit din predicțiile deja rezolvate.</p>
       <p><a lang="en" hreflang="en" href="../en/predictions/index.html">Read in English</a></p>
-      <p class="hero-free" data-i18n="ligi.hero.free">5 predicții complete gratuit în fiecare zi · fără cont · fără reclame · zero link-uri către case de pariuri</p>
+      <p class="hero-free" data-i18n="ligi.hero.free">Până la 5 predicții complete gratuite pe zi · fără cont · fără reclame · zero link-uri către case de pariuri</p>
     </div>
     <p data-i18n="ligi.index.rez" data-i18n-vars='{{"t":"{total}","z":"{FEREASTRA_ZILE}","a":"{len(cu_meci)}","u":"{len(randuri)}"}}'>În acest moment sunt <strong>{total}</strong> meciuri programate în următoarele {FEREASTRA_ZILE} zile pe cele <strong>{len(cu_meci)}</strong> ligi cu program activ, din {len(randuri)} urmărite. Modelul analizează zilnic mult mai multe competiții — lista completă, cu filtre, e pe <a href="../index.html">pagina principală</a>.</p>
   </section>

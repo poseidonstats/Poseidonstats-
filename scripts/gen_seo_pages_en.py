@@ -428,7 +428,7 @@ def pagina_liga_en(country: str, league: str, slug: str, nume: str, *, meciuri: 
         first = min(kickoff(m) for m in meciuri).astimezone(UK_TIME if premier_league else TZ)
         summary = f"The model has analysed <strong>{n} {'match' if n == 1 else 'matches'}</strong> from {e(name)} in the next {FEREASTRA_ZILE} days, the first on {first.strftime('%d %B %Y')}."
         content = match_table_en(meciuri, premier_league=premier_league)
-        description = f"{n} {'match' if n == 1 else 'matches'} in {name}: fixtures, calibration profile and the verified prediction journal. 5 complete predictions free every day."
+        description = f"{n} {'match' if n == 1 else 'matches'} in {name}: fixtures, calibration profile and the verified prediction journal. Up to 5 full predictions free each day."
     else:
         summary = f"Our schedule lists no {e(name)} fixtures in the next {FEREASTRA_ZILE} days."
         content = ""
@@ -451,7 +451,7 @@ def pagina_liga_en(country: str, league: str, slug: str, nume: str, *, meciuri: 
       <h1 class="hero-title">{e(name)} Predictions</h1>
       <p class="hero-sub">{e(lead)}</p>
       <p><a lang="ro" hreflang="ro" href="../../predictii/{e(slug)}.html">Română</a></p>
-      <p class="hero-free">5 complete predictions free every day · no account · no ads · zero bookmaker links</p>
+      <p class="hero-free">Up to 5 full predictions free each day · no account · no ads · zero bookmaker links</p>
     </div>
     <p>{summary}</p>
   </section>
@@ -472,7 +472,7 @@ def pagina_liga_en(country: str, league: str, slug: str, nume: str, *, meciuri: 
   </section>
 
   <section class="plans-free" style="margin-top:26px">
-    Every day we publish 5 complete predictions for free, plus the entire track record — misses included. The rest of the day's
+    Every day we publish up to 5 complete predictions for free, plus the entire track record — misses included. The rest of the day's
     predictions, the Discord delivery and the written analyses are part of the <a href="{membership_href}">membership</a>.
     Other leagues: <a href="index.html">all league pages</a>.
   </section>
@@ -503,7 +503,7 @@ def pagina_hub_en(rows: list[dict]) -> str:
       {REPORT_NAV}
       <p class="hero-sub">One page per closely tracked competition: upcoming fixtures with calibrated probabilities, the league's calibration profile and what came true from the resolved predictions.</p>
       <p><a lang="ro" hreflang="ro" href="../../predictii/index.html">Română</a></p>
-      <p class="hero-free">5 complete predictions free every day · no account · no ads · zero bookmaker links</p>
+      <p class="hero-free">Up to 5 full predictions free each day · no account · no ads · zero bookmaker links</p>
     </div>
     <p>Right now there are <strong>{total}</strong> fixtures scheduled in the next {FEREASTRA_ZILE} days across the <strong>{len(with_m)}</strong> leagues with an active schedule, out of {len(rows)} tracked. The model analyses many more competitions every day — the full list, with filters, is on the <a href="../../index.html">home page</a>.</p>
   </section>

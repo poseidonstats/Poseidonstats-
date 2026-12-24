@@ -103,7 +103,13 @@ test('a pending or failed market archive leaves today usable without resetting t
   await withMounted(async({nodes,listeners})=>{
     const table=nodes['dashboard-predictions'];
     const forecastCount=(table.innerHTML.match(/class="dashboard-match-row"/g)||[]).length;
-    assert.equal(forecastCount,5);
+    const eligible = predictions.matches.filter(row =>
+      row.free === true && !row.locked && dashboard.dayOf(row.match_date) === day);
+    assert.ok(eligible.length > 0);
+    assert.equal(forecastCount, Math.min(eligible.length, 5));
+    const visibleIds = new Set([...table.innerHTML.matchAll(/data-dashboard-fixture="([^"]+)"/g)].map(m => m[1]));
+    assert.equal(visibleIds.size, forecastCount);
+    for (const id of visibleIds) assert.ok(eligible.some(row => String(row.fixture_id) === id));
     const button={dataset:{homeMarket:'btts'}};
     listeners.click({target:{closest:selector=>selector==='[data-home-market]'?button:null}});
     assert.match(table.innerHTML,/dashboard-market-cell/);

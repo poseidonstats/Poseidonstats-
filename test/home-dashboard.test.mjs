@@ -569,8 +569,15 @@ test('conversion labels are complete in six languages and legacy dictionary valu
       assert(i18n[lang][key].trim(),`${lang}.${key}`);
       assert.deepEqual(tokens(i18n[lang][key]),tokens(i18n.ro[key]),`${lang}.${key}`);
     }
-    const five = {ro:'cinci',en:'five',es:'cinco',it:'cinque',fr:'cinq',id:'lima'}[lang];
-    assert.match(i18n[lang]['conversion.free.body'],new RegExp(`\\b(5|${five})\\b`,'i'));
+    const limit = {ro:'până la 5',en:'up to 5',es:'hasta 5',it:'fino a 5',fr:'jusqu’à 5',id:'hingga 5'}[lang];
+    for (const key of ['conversion.free.body','approved.plan.free.1','matchlist.freeDaily','redesign.hero.subtitle',
+      'hero.free','ligi.hero.free','ligi.plans','ligi.rezumat','faq.a1','support.tagline','support.note',
+      'plans.free','plans.lead','freemium.cta','oferta.gratuit','simplify.hero.sub']) {
+      assert(i18n[lang][key].toLowerCase().includes(limit), lang + '.' + key);
+    }
+    for (const key of ['redesign.hero.free','redesign.free.title','unlock.h','ligi.rez.blocate']) {
+      assert.doesNotMatch(i18n[lang][key], /\b(?:5|cinci|five|cinco|cinque|cinq|lima)\b/i, lang + '.' + key);
+    }
     assert.match(i18n[lang]['conversion.free.body'],/1X2/);
     assert.match(i18n[lang]['conversion.note'],/\bUSD\b/);
   }

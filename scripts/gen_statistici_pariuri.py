@@ -231,7 +231,7 @@ def html_ro(S: dict) -> str:
 
   <section>
     <h2>Ce faci cu statisticile astea</h2>
-    <p>Trei lucruri, în ordinea importanței. Întâi, nicio cotă nu „se adeverește mai des decât spune casa” pe termen lung: tabelul 1 e dovada, pe {ns} de meciuri. Doi, calibrarea casei e foarte bună pe goluri și pe favoriți, deci cotele sunt o estimare onestă a șanselor, minus marja. Trei, dacă vrei probabilități fără marjă, pe toate meciurile zilei, calculate înainte de meci și verificate public după, pentru asta există <a href="index.html">POSEIDON</a>: 5 predicții complete gratuit pe zi, iar <a href="track-record.html">track record-ul</a> și <a href="track-record.html#dataset-section">datasetul</a> sunt publice.</p>
+    <p>Trei lucruri, în ordinea importanței. Întâi, nicio cotă nu „se adeverește mai des decât spune casa” pe termen lung: tabelul 1 e dovada, pe {ns} de meciuri. Doi, calibrarea casei e foarte bună pe goluri și pe favoriți, deci cotele sunt o estimare onestă a șanselor, minus marja. Trei, dacă vrei probabilități fără marjă, pe toate meciurile zilei, calculate înainte de meci și verificate public după, pentru asta există <a href="index.html">POSEIDON</a>: până la 5 predicții complete gratuite pe zi, iar <a href="track-record.html">track record-ul</a> și <a href="track-record.html#dataset-section">datasetul</a> sunt publice.</p>
     <p class="muted">Sursa: cotele de închidere ale unei case de pariuri licențiate în România, colectate zilnic din {S['de_la']}, cu rezultatele finale. Marja e scoasă cu metoda „putere” la 1X2 (favoritul e mai supraevaluat decât outsiderul) și cu metoda Shin la piețele cu două fețe (peste/sub, ambele marchează). Actualizat {S['generat_la']}. Pagina nu conține și nu va conține linkuri către case de pariuri.</p>
   </section>
 
@@ -288,7 +288,7 @@ def html_en(S: dict) -> str:
 
   <section>
     <h2>What to do with these statistics</h2>
-    <p>Three things, in order. First, no odds "come true more often than the bookmaker says" in the long run: table 1 is the evidence, on {ns} matches. Second, the bookmaker's calibration is very good on goals and on favourites, so the odds are an honest estimate of the chances, minus the margin. Third, if you want margin-free probabilities for every match of the day, computed before kick-off and publicly verified after, that is what <a href="../index.html">POSEIDON</a> is for: 5 complete predictions free every day, with a public <a href="../track-record.html">track record</a> and <a href="../track-record.html#dataset-section">dataset</a>.</p>
+    <p>Three things, in order. First, no odds "come true more often than the bookmaker says" in the long run: table 1 is the evidence, on {ns} matches. Second, the bookmaker's calibration is very good on goals and on favourites, so the odds are an honest estimate of the chances, minus the margin. Third, if you want margin-free probabilities for every match of the day, computed before kick-off and publicly verified after, that is what <a href="../index.html">POSEIDON</a> is for: up to 5 full predictions free each day, with a public <a href="../track-record.html">track record</a> and <a href="../track-record.html#dataset-section">dataset</a>.</p>
     <p class="muted">Source: closing odds of a bookmaker licensed in Romania, collected daily since {S['de_la']}, with final results. Margin removed with the "power" method (the favourite is more overpriced than the outsider). Updated {S['generat_la']}. This page contains no bookmaker links and never will.</p>
   </section>
 
