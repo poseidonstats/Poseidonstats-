@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-24T05:19:39+02:00",
+ "generated_at": "2026-12-25T05:19:30+02:00",
  "zile": [
-  "2026-12-24"
+  "2026-12-25"
  ],
  "meciuri": {},
  "test": {
@@ -76,7 +76,10 @@
  },
  "nota": "Citire din echipe (forțe ajustate, profilurile pe 20 de meciuri pe teren, xG; sezonul soccerstats doar la cine deschide), nu din preț. Numerele de test sunt pe o variantă simplificată a formulei (λ doar din profiluri), split temporal, fiecare cu N-ul ei; formula completă are deocamdată doar un diagnostic descriptiv pe un eșantion de 3.189 meciuri din test (backtest_formula_psg_2026-10-23.md), nu o validare finală. Fiecare citire intră în bilanțul de a doua zi, cu rezultatele confirmate.",
  "free_fixture_ids": [
-  "1621725",
-  "1621727"
+  "1602790",
+  "1621436",
+  "1621906",
+  "1644319",
+  "1644320"
  ]
 }
