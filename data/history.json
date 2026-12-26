@@ -1,23 +1,28 @@
 {
- "generated_at": "2026-12-25T04:10:07+00:00",
+ "generated_at": "2026-12-26T03:19:13+00:00",
  "days": [
   {
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "status": "in_progress",
    "matches": [
     {
-     "fixture_id": 1602790,
-     "time": "14:00",
-     "country": "Thailand",
-     "league": "Thai League 2",
-     "home": "Chainat",
-     "away": "Police Tero",
+     "fixture_id": 1563348,
+     "time": "14:30",
+     "country": "England",
+     "league": "Championship",
+     "home": "Bolton",
+     "away": "Burnley",
      "calibrated_lg": true,
      "snapshot": "dayof",
      "picks": [
       {
        "market": "Over 1.5",
-       "prob": 77,
+       "prob": 83,
+       "outcome": "PENDING"
+      },
+      {
+       "market": "1X",
+       "prob": 81,
        "outcome": "PENDING"
       }
      ],
@@ -27,54 +32,12 @@
      "ht_a": null
     },
     {
-     "fixture_id": 1644319,
-     "time": "14:45",
-     "country": "United-Arab-Emirates",
-     "league": "Division 1",
-     "home": "Emirates Club",
-     "away": "Dibba Al Hisn",
-     "calibrated_lg": true,
-     "snapshot": "dayof",
-     "picks": [
-      {
-       "market": "Over 1.5",
-       "prob": 80,
-       "outcome": "PENDING"
-      }
-     ],
-     "ft_h": null,
-     "ft_a": null,
-     "ht_h": null,
-     "ht_a": null
-    },
-    {
-     "fixture_id": 1644320,
-     "time": "14:50",
-     "country": "United-Arab-Emirates",
-     "league": "Division 1",
-     "home": "Al Arabi",
-     "away": "Forte Virtus",
-     "calibrated_lg": true,
-     "snapshot": "dayof",
-     "picks": [
-      {
-       "market": "Over 1.5",
-       "prob": 77,
-       "outcome": "PENDING"
-      }
-     ],
-     "ft_h": null,
-     "ft_a": null,
-     "ht_h": null,
-     "ht_a": null
-    },
-    {
-     "fixture_id": 1621436,
-     "time": "12:30",
-     "country": "Israel",
-     "league": "Liga Alef",
-     "home": "Hapoel Migdal HaEmek",
-     "away": "Tira",
+     "fixture_id": 1557533,
+     "time": "17:00",
+     "country": "England",
+     "league": "Premier League",
+     "home": "Ipswich",
+     "away": "Brentford",
      "calibrated_lg": true,
      "snapshot": "dayof",
      "picks": [
@@ -90,6 +53,200 @@
      "ht_a": null
     },
     {
+     "fixture_id": 1563349,
+     "time": "17:00",
+     "country": "England",
+     "league": "Championship",
+     "home": "Cardiff",
+     "away": "Millwall",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "Over 1.5",
+       "prob": 83,
+       "outcome": "PENDING"
+      }
+     ],
+     "ft_h": null,
+     "ft_a": null,
+     "ht_h": null,
+     "ht_a": null
+    },
+    {
+     "fixture_id": 1596616,
+     "time": "17:00",
+     "country": "England",
+     "league": "Non League Premier - Northern",
+     "home": "Whitby Town",
+     "away": "Redcar Athletic",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "X2",
+       "prob": 87,
+       "outcome": "PENDING"
+      },
+      {
+       "market": "Over 1.5",
+       "prob": 87,
+       "outcome": "PENDING"
+      },
+      {
+       "market": "Over 2.5",
+       "prob": 70,
+       "outcome": "PENDING"
+      }
+     ],
+     "ft_h": null,
+     "ft_a": null,
+     "ht_h": null,
+     "ht_a": null
+    },
+    {
+     "fixture_id": 1557535,
+     "time": "22:00",
+     "country": "England",
+     "league": "Premier League",
+     "home": "Newcastle",
+     "away": "Manchester City",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "Over 1.5",
+       "prob": 82,
+       "outcome": "PENDING"
+      }
+     ],
+     "ft_h": null,
+     "ft_a": null,
+     "ht_h": null,
+     "ht_a": null
+    }
+   ],
+   "totals": {
+    "picks": 8,
+    "wins": 0,
+    "losses": 0,
+    "pending": 8,
+    "locked_pending": 405
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "status": "resolved",
+   "matches": [
+    {
+     "fixture_id": 1602790,
+     "time": "14:00",
+     "country": "Thailand",
+     "league": "Thai League 2",
+     "home": "Chainat",
+     "away": "Police Tero",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "Over 1.5",
+       "prob": 77,
+       "outcome": "WIN"
+      }
+     ],
+     "ft_h": 2,
+     "ft_a": 0,
+     "ht_h": 0,
+     "ht_a": 0,
+     "publication": {
+      "commit": "275bc5a2d7a45d0638850dbdb5beaf921162de01",
+      "generated_at": "2026-12-25T03:19:11+00:00",
+      "edition_time": "2026-12-25T05:20:31+02:00",
+      "match_date": "2026-12-25T12:00:00Z"
+     }
+    },
+    {
+     "fixture_id": 1644319,
+     "time": "14:45",
+     "country": "United-Arab-Emirates",
+     "league": "Division 1",
+     "home": "Emirates Club",
+     "away": "Dibba Al Hisn",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "Over 1.5",
+       "prob": 80,
+       "outcome": "WIN"
+      }
+     ],
+     "ft_h": 2,
+     "ft_a": 2,
+     "ht_h": 1,
+     "ht_a": 1,
+     "publication": {
+      "commit": "275bc5a2d7a45d0638850dbdb5beaf921162de01",
+      "generated_at": "2026-12-25T03:19:11+00:00",
+      "edition_time": "2026-12-25T05:20:31+02:00",
+      "match_date": "2026-12-25T12:45:00Z"
+     }
+    },
+    {
+     "fixture_id": 1644320,
+     "time": "14:50",
+     "country": "United-Arab-Emirates",
+     "league": "Division 1",
+     "home": "Al Arabi",
+     "away": "Forte Virtus",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "Over 1.5",
+       "prob": 77,
+       "outcome": "WIN"
+      }
+     ],
+     "ft_h": 3,
+     "ft_a": 1,
+     "ht_h": 2,
+     "ht_a": 1,
+     "publication": {
+      "commit": "275bc5a2d7a45d0638850dbdb5beaf921162de01",
+      "generated_at": "2026-12-25T03:19:11+00:00",
+      "edition_time": "2026-12-25T05:20:31+02:00",
+      "match_date": "2026-12-25T12:50:00Z"
+     }
+    },
+    {
+     "fixture_id": 1621436,
+     "time": "12:30",
+     "country": "Israel",
+     "league": "Liga Alef",
+     "home": "Hapoel Migdal HaEmek",
+     "away": "Tira",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "Over 1.5",
+       "prob": 82,
+       "outcome": "WIN"
+      }
+     ],
+     "ft_h": 1,
+     "ft_a": 1,
+     "ht_h": 1,
+     "ht_a": 1,
+     "publication": {
+      "commit": "275bc5a2d7a45d0638850dbdb5beaf921162de01",
+      "generated_at": "2026-12-25T03:19:11+00:00",
+      "edition_time": "2026-12-25T05:20:31+02:00",
+      "match_date": "2026-12-25T10:30:00Z"
+     }
+    },
+    {
      "fixture_id": 1621906,
      "time": "13:00",
      "country": "Israel",
@@ -102,21 +259,27 @@
       {
        "market": "Over 1.5",
        "prob": 84,
-       "outcome": "PENDING"
+       "outcome": "WIN"
       }
      ],
-     "ft_h": null,
-     "ft_a": null,
-     "ht_h": null,
-     "ht_a": null
+     "ft_h": 2,
+     "ft_a": 1,
+     "ht_h": 1,
+     "ht_a": 1,
+     "publication": {
+      "commit": "275bc5a2d7a45d0638850dbdb5beaf921162de01",
+      "generated_at": "2026-12-25T03:19:11+00:00",
+      "edition_time": "2026-12-25T05:20:31+02:00",
+      "match_date": "2026-12-25T11:00:00Z"
+     }
     }
    ],
    "totals": {
     "picks": 5,
-    "wins": 0,
+    "wins": 5,
     "losses": 0,
-    "pending": 5,
-    "locked_pending": 111
+    "pending": 0,
+    "locked_pending": 0
    }
   },
   {
@@ -1403,157 +1566,6 @@
     "pending": 0,
     "locked_pending": 0
    }
-  },
-  {
-   "date": "2026-12-15",
-   "status": "resolved",
-   "matches": [
-    {
-     "fixture_id": 1597007,
-     "time": "21:45",
-     "country": "England",
-     "league": "Non League Premier - Southern Central",
-     "home": "Halesowen Town",
-     "away": "Peterborough Sports",
-     "calibrated_lg": true,
-     "snapshot": "dayof",
-     "picks": [
-      {
-       "market": "Over 1.5",
-       "prob": 85,
-       "outcome": "WIN"
-      },
-      {
-       "market": "1X",
-       "prob": 82,
-       "outcome": "LOSS"
-      },
-      {
-       "market": "Over 2.5",
-       "prob": 66,
-       "outcome": "WIN"
-      }
-     ],
-     "ft_h": 1,
-     "ft_a": 2,
-     "ht_h": 1,
-     "ht_a": 1,
-     "publication": {
-      "commit": "2cbbbbf01c49710b03b702c7b92e171516d1e3b2",
-      "generated_at": "2026-12-15T03:22:34+00:00",
-      "edition_time": "2026-12-15T05:24:03+02:00",
-      "match_date": "2026-12-15T19:45:00Z"
-     }
-    },
-    {
-     "fixture_id": 1597011,
-     "time": "21:45",
-     "country": "England",
-     "league": "Non League Premier - Southern Central",
-     "home": "Real Bedford",
-     "away": "Kettering Town",
-     "calibrated_lg": true,
-     "snapshot": "dayof",
-     "picks": [
-      {
-       "market": "Over 1.5",
-       "prob": 86,
-       "outcome": "WIN"
-      },
-      {
-       "market": "Over 2.5",
-       "prob": 68,
-       "outcome": "WIN"
-      }
-     ],
-     "ft_h": 3,
-     "ft_a": 0,
-     "ht_h": 0,
-     "ht_a": 0,
-     "publication": {
-      "commit": "2cbbbbf01c49710b03b702c7b92e171516d1e3b2",
-      "generated_at": "2026-12-15T03:22:34+00:00",
-      "edition_time": "2026-12-15T05:24:03+02:00",
-      "match_date": "2026-12-15T19:45:00Z"
-     }
-    },
-    {
-     "fixture_id": 1603110,
-     "time": "16:50",
-     "country": "Saudi-Arabia",
-     "league": "Pro League",
-     "home": "Al-Hazm",
-     "away": "Al-Qadisiyah FC",
-     "calibrated_lg": true,
-     "snapshot": "dayof",
-     "picks": [
-      {
-       "market": "Over 1.5",
-       "prob": 85,
-       "outcome": "WIN"
-      },
-      {
-       "market": "X2",
-       "prob": 83,
-       "outcome": "WIN"
-      },
-      {
-       "market": "Over 2.5",
-       "prob": 65,
-       "outcome": "WIN"
-      }
-     ],
-     "ft_h": 1,
-     "ft_a": 6,
-     "ht_h": 1,
-     "ht_a": 3,
-     "publication": {
-      "commit": "2cbbbbf01c49710b03b702c7b92e171516d1e3b2",
-      "generated_at": "2026-12-15T03:22:34+00:00",
-      "edition_time": "2026-12-15T05:24:03+02:00",
-      "match_date": "2026-12-15T14:50:00Z"
-     }
-    },
-    {
-     "fixture_id": 1596007,
-     "time": "21:45",
-     "country": "England",
-     "league": "Non League Premier - Isthmian",
-     "home": "St Albans City",
-     "away": "Brentwood Town",
-     "calibrated_lg": true,
-     "snapshot": "dayof",
-     "picks": [
-      {
-       "market": "Over 1.5",
-       "prob": 86,
-       "outcome": "WIN"
-      },
-      {
-       "market": "Over 2.5",
-       "prob": 67,
-       "outcome": "WIN"
-      }
-     ],
-     "ft_h": 5,
-     "ft_a": 1,
-     "ht_h": 4,
-     "ht_a": 0,
-     "publication": {
-      "commit": "2cbbbbf01c49710b03b702c7b92e171516d1e3b2",
-      "generated_at": "2026-12-15T03:22:34+00:00",
-      "edition_time": "2026-12-15T05:24:03+02:00",
-      "match_date": "2026-12-15T19:45:00Z"
-     }
-    }
-   ],
-   "totals": {
-    "picks": 10,
-    "wins": 9,
-    "losses": 1,
-    "pending": 0,
-    "locked_pending": 0
-   }
   }
  ],
  "cumulated_markets": [
@@ -1561,101 +1573,101 @@
    "key": "1x2_home",
    "name": "1 (Home)",
    "threshold": 0.65,
-   "n": 3434,
-   "wins": 2537,
+   "n": 3444,
+   "wins": 2547,
    "losses": 897,
-   "hit_pct": 73.9,
-   "wlo_pct": 72.4,
+   "hit_pct": 74.0,
+   "wlo_pct": 72.5,
    "tier": "ROBUST",
    "base_rate_pct": 44.1,
-   "base_n": 52513,
-   "lift_pp": 29.8
+   "base_n": 52607,
+   "lift_pp": 29.9
   },
   {
    "key": "dc_1x",
    "name": "1X",
    "threshold": 0.8,
-   "n": 7613,
-   "wins": 6486,
+   "n": 7629,
+   "wins": 6502,
    "losses": 1127,
    "hit_pct": 85.2,
    "wlo_pct": 84.4,
    "tier": "STRONG ROBUST",
    "base_rate_pct": 67.7,
-   "base_n": 52513,
+   "base_n": 52607,
    "lift_pp": 17.5
   },
   {
    "key": "dc_x2",
    "name": "X2",
    "threshold": 0.8,
-   "n": 1432,
-   "wins": 1239,
+   "n": 1435,
+   "wins": 1242,
    "losses": 193,
-   "hit_pct": 86.5,
+   "hit_pct": 86.6,
    "wlo_pct": 84.7,
    "tier": "STRONG ROBUST",
    "base_rate_pct": 55.9,
-   "base_n": 52513,
+   "base_n": 52607,
    "lift_pp": 30.6
   },
   {
    "key": "over_1_5",
    "name": "Over 1.5",
    "threshold": 0.75,
-   "n": 33526,
-   "wins": 27475,
-   "losses": 6051,
-   "hit_pct": 82.0,
+   "n": 33566,
+   "wins": 27507,
+   "losses": 6059,
+   "hit_pct": 81.9,
    "wlo_pct": 81.5,
    "tier": "STRONG ROBUST",
-   "base_rate_pct": 77.4,
-   "base_n": 52513,
+   "base_rate_pct": 77.3,
+   "base_n": 52607,
    "lift_pp": 4.6
   },
   {
    "key": "over_2_5",
    "name": "Over 2.5",
    "threshold": 0.65,
-   "n": 9041,
-   "wins": 6502,
-   "losses": 2539,
+   "n": 9046,
+   "wins": 6504,
+   "losses": 2542,
    "hit_pct": 71.9,
    "wlo_pct": 71.0,
    "tier": "ROBUST",
    "base_rate_pct": 55.7,
-   "base_n": 52513,
+   "base_n": 52607,
    "lift_pp": 16.2
   },
   {
    "key": "under_3_5",
    "name": "Under 3.5",
    "threshold": 0.7,
-   "n": 19336,
-   "wins": 14677,
-   "losses": 4659,
+   "n": 19390,
+   "wins": 14720,
+   "losses": 4670,
    "hit_pct": 75.9,
    "wlo_pct": 75.3,
    "tier": "STRONG ROBUST",
    "base_rate_pct": 65.5,
-   "base_n": 52513,
+   "base_n": 52607,
    "lift_pp": 10.4
   }
  ],
  "integritate": {
-  "total": 72956,
-  "pastrate": 59917,
-  "nerezolvate": 3966,
-  "inghetate_dupa_start": 401,
+  "total": 73061,
+  "pastrate": 60013,
+  "nerezolvate": 3975,
+  "inghetate_dupa_start": 402,
   "reprogramate_peste_prag": 0,
   "recalibrare_indisponibila": 8671,
-  "tinta90_neeligibila": 1,
-  "ht_eligibile": 58868
+  "tinta90_neeligibila": 0,
+  "ht_eligibile": 58969
  },
- "note": "Cohortă calibrată eligibilă N=52513. Probabilitatea este reconstruită din snapshot-ul brut înghețat și versiunea Platt arhivată disponibilă la acel moment; cazurile cu disponibilitate necunoscută sunt excluse. Aceasta nu certifică blobul efectiv servit sau toate intrările istorice. Regulile de selecție sunt cele din scorecard; FT folosește ținta90 verificată; HT are eligibilitate și N separate. Baza este frecvența evenimentului în cohorta evaluată, iar lift = hit − bază.",
+ "note": "Cohortă calibrată eligibilă N=52607. Probabilitatea este reconstruită din snapshot-ul brut înghețat și versiunea Platt arhivată disponibilă la acel moment; cazurile cu disponibilitate necunoscută sunt excluse. Aceasta nu certifică blobul efectiv servit sau toate intrările istorice. Regulile de selecție sunt cele din scorecard; FT folosește ținta90 verificată; HT are eligibilitate și N separate. Baza este frecvența evenimentului în cohorta evaluată, iar lift = hit − bază.",
  "recent_journal": {
   "schema": 1,
-  "from": "2026-12-15",
-  "to": "2026-12-24"
+  "from": "2026-12-16",
+  "to": "2026-12-25"
  }
 }

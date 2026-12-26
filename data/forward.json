@@ -1,20 +1,20 @@
 {
- "generated_at": "2026-12-25T04:10:07+00:00",
- "n_total": 72956,
- "n_resolved": 59917,
- "n_ht_eligible": 58868,
- "n_pending": 1188,
- "n_not_played": 956,
+ "generated_at": "2026-12-26T03:19:13+00:00",
+ "n_total": 73061,
+ "n_resolved": 60013,
+ "n_ht_eligible": 58969,
+ "n_pending": 1195,
+ "n_not_played": 957,
  "n_replayed_far": 1319,
  "integritate": {
-  "total": 72956,
-  "pastrate": 59917,
-  "nerezolvate": 3966,
-  "inghetate_dupa_start": 401,
+  "total": 73061,
+  "pastrate": 60013,
+  "nerezolvate": 3975,
+  "inghetate_dupa_start": 402,
   "reprogramate_peste_prag": 0,
   "recalibrare_indisponibila": 8671,
-  "tinta90_neeligibila": 1,
-  "ht_eligibile": 58868
+  "tinta90_neeligibila": 0,
+  "ht_eligibile": 58969
  },
  "calibration_note": "Evaluarea reconstruiește probabilitățile din snapshot-ul brut înghețat înaintea meciului și o versiune Platt disponibilă atunci. Rândurile fără o asemenea versiune sunt excluse; brutul original se păstrează. Reconstrucția nu certifică blobul efectiv publicat sau disponibilitatea tuturor datelor istorice. Intră doar rândurile nereprogramate la peste 10 zile.",
  "markets": [
@@ -23,33 +23,33 @@
    "buckets": [
     {
      "range": "50–60%",
-     "n": 850,
-     "hit_pct": 55.29,
-     "wlo_pct": 51.94,
-     "diff_pp": -1.87,
+     "n": 856,
+     "hit_pct": 55.37,
+     "wlo_pct": 52.03,
+     "diff_pp": -1.79,
      "low_sample": false
     },
     {
      "range": "60–70%",
-     "n": 8080,
-     "hit_pct": 65.94,
-     "wlo_pct": 64.9,
-     "diff_pp": -0.47,
+     "n": 8102,
+     "hit_pct": 65.91,
+     "wlo_pct": 64.87,
+     "diff_pp": -0.5,
      "low_sample": false
     },
     {
      "range": "70–80%",
-     "n": 27054,
-     "hit_pct": 75.8,
+     "n": 27101,
+     "hit_pct": 75.79,
      "wlo_pct": 75.28,
-     "diff_pp": 0.26,
+     "diff_pp": 0.25,
      "low_sample": false
     },
     {
      "range": "80–90%",
-     "n": 22019,
+     "n": 22040,
      "hit_pct": 84.48,
-     "wlo_pct": 84.0,
+     "wlo_pct": 83.99,
      "diff_pp": 0.53,
      "low_sample": false
     },
@@ -68,7 +68,7 @@
    "buckets": [
     {
      "range": "50–60%",
-     "n": 22322,
+     "n": 22356,
      "hit_pct": 55.36,
      "wlo_pct": 54.71,
      "diff_pp": 0.27,
@@ -76,18 +76,18 @@
     },
     {
      "range": "60–70%",
-     "n": 16001,
-     "hit_pct": 65.52,
-     "wlo_pct": 64.78,
-     "diff_pp": 1.2,
+     "n": 16016,
+     "hit_pct": 65.5,
+     "wlo_pct": 64.76,
+     "diff_pp": 1.19,
      "low_sample": false
     },
     {
      "range": "70–80%",
-     "n": 4622,
-     "hit_pct": 75.88,
-     "wlo_pct": 74.62,
-     "diff_pp": 2.2,
+     "n": 4623,
+     "hit_pct": 75.86,
+     "wlo_pct": 74.61,
+     "diff_pp": 2.18,
      "low_sample": false
     },
     {
@@ -113,10 +113,10 @@
    "buckets": [
     {
      "range": "50–60%",
-     "n": 3857,
-     "hit_pct": 55.56,
-     "wlo_pct": 53.99,
-     "diff_pp": 1.65,
+     "n": 3858,
+     "hit_pct": 55.55,
+     "wlo_pct": 53.97,
+     "diff_pp": 1.64,
      "low_sample": false
     },
     {
@@ -158,7 +158,7 @@
    "buckets": [
     {
      "range": "50–60%",
-     "n": 36110,
+     "n": 36154,
      "hit_pct": 55.18,
      "wlo_pct": 54.67,
      "diff_pp": 0.39,
@@ -166,10 +166,10 @@
     },
     {
      "range": "60–70%",
-     "n": 9351,
-     "hit_pct": 63.92,
-     "wlo_pct": 62.94,
-     "diff_pp": 1.05,
+     "n": 9356,
+     "hit_pct": 63.93,
+     "wlo_pct": 62.95,
+     "diff_pp": 1.06,
      "low_sample": false
     },
     {
@@ -203,15 +203,15 @@
    "buckets": [
     {
      "range": "50–60%",
-     "n": 1087,
-     "hit_pct": 55.75,
-     "wlo_pct": 52.78,
-     "diff_pp": -2.02,
+     "n": 1090,
+     "hit_pct": 55.78,
+     "wlo_pct": 52.82,
+     "diff_pp": -1.98,
      "low_sample": false
     },
     {
      "range": "60–70%",
-     "n": 17897,
+     "n": 17927,
      "hit_pct": 66.27,
      "wlo_pct": 65.58,
      "diff_pp": -0.27,
@@ -219,18 +219,18 @@
     },
     {
      "range": "70–80%",
-     "n": 32659,
-     "hit_pct": 74.91,
+     "n": 32698,
+     "hit_pct": 74.9,
      "wlo_pct": 74.43,
-     "diff_pp": 0.37,
+     "diff_pp": 0.36,
      "low_sample": false
     },
     {
      "range": "80–90%",
-     "n": 5138,
+     "n": 5140,
      "hit_pct": 83.07,
      "wlo_pct": 82.02,
-     "diff_pp": 0.54,
+     "diff_pp": 0.55,
      "low_sample": false
     },
     {
@@ -248,10 +248,10 @@
    "buckets": [
     {
      "range": "50–60%",
-     "n": 3444,
-     "hit_pct": 55.43,
-     "wlo_pct": 53.76,
-     "diff_pp": 1.99,
+     "n": 3445,
+     "hit_pct": 55.41,
+     "wlo_pct": 53.75,
+     "diff_pp": 1.98,
      "low_sample": false
     },
     {
