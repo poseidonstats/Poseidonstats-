@@ -1,23 +1,23 @@
 {
- "generated_at": "2026-12-26T05:19:32+02:00",
+ "generated_at": "2026-12-27T05:19:36+02:00",
  "zile": [
-  "2026-12-26"
+  "2026-12-27"
  ],
  "meciuri": {
-  "1563348": {
+  "1557528": {
    "echipe": [
-    "Bolton",
-    "Burnley"
+    "Coventry",
+    "Chelsea"
    ],
    "familia": [
-    "2-1",
-    "1-1"
+    "1-1",
+    "2-1"
    ],
    "directia": "1",
    "p1x2": [
-    50,
+    39,
     22,
-    29
+    38
    ],
    "goluri": {
     "interval": [
@@ -29,102 +29,63 @@
    },
    "deschide": {
     "echipa": null,
-    "p": 44
+    "p": 51
    },
-   "p00_pauza": 15,
+   "p00_pauza": 29,
    "n": [
     20,
     20
    ],
    "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-12-26T12:30:00Z",
-   "zi_ro": "2026-12-26",
-   "liga": "Championship",
+   "ko_utc": "2026-12-27T14:00:00Z",
+   "zi_ro": "2026-12-27",
+   "liga": "Premier League",
    "tara": "England",
-   "lam": 3.52
+   "lam": 3.45
   },
-  "1557533": {
+  "1575588": {
    "echipe": [
-    "Ipswich",
-    "Brentford"
+    "Santa Clara",
+    "Estrela"
    ],
    "familia": [
     "1-1",
-    "1-2"
-   ],
-   "directia": "2",
-   "p1x2": [
-    35,
-    24,
-    41
-   ],
-   "goluri": {
-    "interval": [
-     2,
-     4
-    ],
-    "cel_mai_probabil": 3,
-    "p_interval": 62
-   },
-   "deschide": {
-    "echipa": null,
-    "p": 39
-   },
-   "p00_pauza": 25,
-   "n": [
-    20,
-    20
-   ],
-   "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-12-26T15:00:00Z",
-   "zi_ro": "2026-12-26",
-   "liga": "Premier League",
-   "tara": "England",
-   "lam": 3.02
-  },
-  "1563349": {
-   "echipe": [
-    "Cardiff",
-    "Millwall"
-   ],
-   "familia": [
-    "2-1",
-    "1-1"
+    "1-0"
    ],
    "directia": "1",
    "p1x2": [
-    54,
-    21,
-    26
+    48,
+    25,
+    27
    ],
    "goluri": {
     "interval": [
-     2,
-     4
+     1,
+     3
     ],
-    "cel_mai_probabil": 3,
-    "p_interval": 58
+    "cel_mai_probabil": 2,
+    "p_interval": 63
    },
    "deschide": {
     "echipa": null,
-    "p": 50
+    "p": 62
    },
-   "p00_pauza": 16,
+   "p00_pauza": 37,
    "n": [
     20,
     20
    ],
    "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-12-26T15:00:00Z",
-   "zi_ro": "2026-12-26",
-   "liga": "Championship",
-   "tara": "England",
-   "lam": 3.61
+   "ko_utc": "2026-12-27T15:30:00Z",
+   "zi_ro": "2026-12-27",
+   "liga": "Primeira Liga",
+   "tara": "Portugal",
+   "lam": 2.78
   },
-  "1557535": {
+  "1557529": {
    "echipe": [
-    "Newcastle",
-    "Manchester City"
+    "Crystal Palace",
+    "Arsenal"
    ],
    "familia": [
     "1-1",
@@ -132,9 +93,9 @@
    ],
    "directia": "2",
    "p1x2": [
-    35,
-    24,
-    41
+    30,
+    23,
+    47
    ],
    "goluri": {
     "interval": [
@@ -145,20 +106,20 @@
     "p_interval": 61
    },
    "deschide": {
-    "echipa": null,
-    "p": 44
+    "echipa": "oaspetele",
+    "p": 68
    },
-   "p00_pauza": 34,
+   "p00_pauza": 24,
    "n": [
     20,
     20
    ],
    "versiune": "formule_psg 24 oct 2026",
-   "ko_utc": "2026-12-26T20:00:00Z",
-   "zi_ro": "2026-12-26",
+   "ko_utc": "2026-12-27T19:00:00Z",
+   "zi_ro": "2026-12-27",
    "liga": "Premier League",
    "tara": "England",
-   "lam": 3.09
+   "lam": 3.08
   }
  },
  "test": {
@@ -233,10 +194,10 @@
  },
  "nota": "Citire din echipe (forțe ajustate, profilurile pe 20 de meciuri pe teren, xG; sezonul soccerstats doar la cine deschide), nu din preț. Numerele de test sunt pe o variantă simplificată a formulei (λ doar din profiluri), split temporal, fiecare cu N-ul ei; formula completă are deocamdată doar un diagnostic descriptiv pe un eșantion de 3.189 meciuri din test (backtest_formula_psg_2026-10-23.md), nu o validare finală. Fiecare citire intră în bilanțul de a doua zi, cu rezultatele confirmate.",
  "free_fixture_ids": [
-  "1557533",
-  "1557535",
-  "1563348",
-  "1563349",
-  "1596616"
+  "1557528",
+  "1557529",
+  "1575588",
+  "1610691",
+  "1644325"
  ]
 }
