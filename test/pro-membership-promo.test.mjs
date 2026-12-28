@@ -3,9 +3,9 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
 
-function simulatePromo(now, deadlines = [deadline, deadline]) {
+function simulatePromo(now, deadlines = [deadline, deadline], mobileIndex = -1) {
   const script = readFileSync(new URL("../assets/pro-membership-promo.js", import.meta.url), "utf8");
-  const blocks = deadlines.map(offerUntil => ({ hidden: true, dataset: { offerUntil } }));
+  const blocks = deadlines.map((offerUntil, i) => ({ id: i === mobileIndex ? "oferta-aplicatii" : "", hidden: true, dataset: { offerUntil } }));
   const timers = new Map();
   const handlers = new Map();
   let nextTimer = 0;
@@ -46,18 +46,18 @@ function simulatePromo(now, deadlines = [deadline, deadline]) {
   };
 }
 
-const deadline = "2027-01-14T07:31:00+02:00";
+const deadline = "2026-12-29T00:00:00+02:00";
 const expires = Date.parse(deadline);
 const appDeadline = "2026-12-29T00:00:00+02:00";
 
-test("the mobile and Patreon campaigns each end at their own deadline", () => {
+test("the mobile and Patreon campaigns end together at midnight Bucharest time", () => {
   const appExpires = Date.parse(appDeadline);
-  const promo = simulatePromo(appExpires - 1000, [deadline, appDeadline, undefined]);
+  const promo = simulatePromo(appExpires - 1000, [deadline, appDeadline, undefined], 1);
   assert.deepEqual(promo.blocks.map(b=>b.hidden), [false,false,true]);
   assert.equal([...promo.timers.values()][0].delay,1000);
   promo.advance(appExpires);
   [...promo.timers.values()][0].handler();
-  assert.deepEqual(promo.blocks.map(b=>b.hidden), [false,true,true]);
+  assert.deepEqual(promo.blocks.map(b=>b.hidden), [true,true,true]);
   promo.advance(expires);
   promo.handlers.get("pageshow")();
   assert.ok(promo.blocks.every(b=>b.hidden));
@@ -71,7 +71,7 @@ test("a long mobile offer waits in safe timer intervals and fails closed on an i
   const day = 86_400_000;
   const appExpires = Date.parse(appDeadline);
   const start = appExpires - 30 * day;
-  const promo = simulatePromo(start, [appDeadline, "invalid"]);
+  const promo = simulatePromo(start, [appDeadline, "invalid"], 0);
   const [timer] = promo.timers.values();
   assert.equal(timer.delay, 2_147_483_647);
   assert.deepEqual(promo.blocks.map(block => block.hidden), [false, true]);
@@ -126,7 +126,7 @@ test("both promotions start hidden, link to the existing Pro checkout and provid
   assert.doesNotMatch(catalogue.match(/<article class="conversion-plan conversion-plan-basic"[\s\S]*?<\/article>/)[0], /data-pro-membership-promo/);
   for (const locale of ["ro", "en", "es", "it", "fr", "id"]) {
     assert.equal(home.split(`data-promo-locale="${locale}"`).length - 1, 2);
-    for (const key of ["price", "code", "dec85End", "autoRenew"]) assert.ok(dictionary[locale][`proPromo.${key}`]);
+    for (const key of ["price", "code", "dec85End", "dec28End", "autoRenew"]) assert.ok(dictionary[locale][`proPromo.${key}`]);
   }
 });
 
@@ -177,7 +177,7 @@ test("the two actual Pro price headings lead with the offer during the campaign 
   const css = readFileSync(new URL("../assets/pro-membership-promo.css", import.meta.url), "utf8");
   assert.match(css, /\[data-pro-membership-promo\]:not\(\[hidden\]\)\s*\+\s*\.patreon-standard-price\s*\{\s*display:\s*none;/);
   for (const [, heading] of headings) {
-    const offer = heading.match(/<div data-pro-membership-promo hidden data-offer-until="2027-01-14T07:31:00\+02:00">([^<]+) <span data-i18n="proPromo.firstMonth">([^<]+)<\/span><\/div>/);
+    const offer = heading.match(/<div data-pro-membership-promo hidden data-offer-until="2026-12-29T00:00:00\+02:00">([^<]+) <span data-i18n="proPromo.firstMonth">([^<]+)<\/span><\/div>/);
     const standard = heading.match(/<div class="patreon-standard-price">([^<]+) <span data-i18n="plans.per">([^<]+)<\/span><\/div>/);
     assert.ok(offer && standard);
     const page = simulatePromo(expires - 1, [deadline]);
@@ -187,4 +187,75 @@ test("the two actual Pro price headings lead with the offer during the campaign 
     page.timers.values().next().value.handler();
     assert.equal(headingText(), '20 USD / lună');
   }
+});
+
+test("equal deadlines do not give mobile and Patreon the same start", () => {
+  const starts = Date.parse("2026-12-15T07:31:00+02:00");
+  const page = simulatePromo(starts - 1000, [appDeadline, deadline], 0);
+  assert.deepEqual(page.blocks.map(b => b.hidden), [false, true]);
+  page.advance(starts);
+  page.timers.values().next().value.handler();
+  assert.ok(page.blocks.every(b => !b.hidden));
+});
+
+test("stale Patreon HTML cannot extend the sale while the mobile deadline stays independent", () => {
+  const stale = "2027-01-14T07:31:00+02:00";
+  const page = simulatePromo(expires, [stale, stale, deadline], 1);
+  assert.deepEqual(page.blocks.map(b => b.hidden), [true, false, true]);
+});
+
+test("both published templates and all six translations use the December deadline", () => {
+  const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const catalogue = readFileSync(new URL("../meciuri.html", import.meta.url), "utf8");
+  for (const [markup, expected] of [[home, 2], [catalogue, 4]]) {
+    const dates = [...markup.matchAll(/data-offer-until="([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(dates, Array(expected).fill(deadline));
+  }
+  const translations = JSON.parse(readFileSync(new URL("../assets/i18n.json", import.meta.url), "utf8"));
+  const page = simulatePromo(expires - 1, []);
+  const price = page.addPrice();
+  for (const lang of ["ro", "en", "es", "it", "fr", "id"]) {
+    page.setLanguage(lang);
+    const copy = translations[lang]["proPromo.dec28End"];
+    assert.match(copy, /28/);
+    assert.match(copy, /2026/);
+    assert.doesNotMatch(copy, /2027|07:31/);
+    assert.ok(price.textContent.endsWith(copy), lang);
+  }
+  assert.equal(catalogue.split('data-i18n="proPromo.dec28End"').length - 1, 2);
+  assert.doesNotMatch(catalogue, /proPromo\.dec85End/);
+  assert.equal(catalogue.split(translations.ro["proPromo.dec28End"]).length - 1, 2);
+});
+
+test("the new release needs all six deadline translations and still accepts the old dictionary for previous pages", async () => {
+  const script = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
+  const scope = {URL, self: {registration: {scope: "https://test.invalid/"}, addEventListener() {}}};
+  const {check, previous} = runInNewContext(script + "\n;({check: matchesRelease, previous: PREVIOUS_RELEASE})", scope);
+  const translations = JSON.parse(readFileSync(new URL("../assets/i18n.json", import.meta.url), "utf8"));
+  assert.equal(await check("assets/i18n.json", Response.json(translations)), true);
+  for (const lang of ["ro", "en", "es", "it", "fr", "id"]) {
+    const incomplete = structuredClone(translations);
+    delete incomplete[lang]["proPromo.dec28End"];
+    assert.equal(await check("assets/i18n.json", Response.json(incomplete)), false, lang);
+    assert.equal(await check("assets/i18n.json", Response.json(incomplete), previous), true, lang);
+  }
+});
+
+test("the installed worker serves the corrected promo timer even when a page requests the previous one", async () => {
+  const script = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
+  const handlers = {};
+  const root = "https://test.invalid/";
+  const cache = new Map();
+  const scope = {
+    URL,
+    self: {registration: {scope: root}, addEventListener(type, cb) { handlers[type] = cb; }},
+    caches: {async open() { return {match: key => cache.get(typeof key === "string" ? key : key.url)}; }}
+  };
+  const {current, previous} = runInNewContext(script + "\n;({current: RELEASE, previous: PREVIOUS_RELEASE})", scope);
+  const url = root + "assets/pro-membership-promo.js?release=";
+  cache.set(url + previous, new Response("outdated deadline"));
+  cache.set(url + current, new Response("corrected deadline"));
+  let result;
+  handlers.fetch({request: new Request(url + previous), respondWith(promise) { result = promise; }});
+  assert.equal(await (await result).text(), "corrected deadline");
 });

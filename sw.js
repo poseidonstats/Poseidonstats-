@@ -1,8 +1,8 @@
 /* Public responses only. Keep the homepage and its versioned assets together. */
-const CACHE = "poseidon-v160";
-const RELEASE = "20261224-free";
-const PREVIOUS_CACHE = "poseidon-v159";
-const PREVIOUS_RELEASE = "20261222-derby";
+const CACHE = "poseidon-v161";
+const RELEASE = "20261228-pro";
+const PREVIOUS_CACHE = "poseidon-v160";
+const PREVIOUS_RELEASE = "20261224-free";
 // Update with RELEASE when these static files change. The daily dictionary is validated separately.
 const RELEASE_ASSET_SHA256 = {
   "assets/site-navigation.js": "93f3b74feef30a1125e28286f0feee0df70b6341380dd08d84c8f5b9246299d9",
@@ -10,7 +10,7 @@ const RELEASE_ASSET_SHA256 = {
   "assets/track-recent.js": "14dbafefe81b6f209beb67e7d18333b05dfa5a4f19f212add7a76575ab4e373e",
   "assets/home-fixtures.js": "9b3e49b24794e85a890efd7633c271894b0c606c9cb3d879fcea2bbd3e49b4e7",
   "assets/home-fixtures.css": "e80fa1f658faeb437d5b14c21208f63a4be3e77ddfa799b1bf3e55d626734ac0",
-  "assets/app.js": "fab7a1060ccc8924ae4f52c1ef3677598349f27c0f5f1c7102dd3b627ba6c3cc",
+  "assets/app.js": "375d18da1ed28a86d497a6d30038ac8a3e71f2693899d856d967d140d7ad8161",
   "assets/home-dashboard.js": "80d1aaf806261c360f3108eb6942d137d04e1e4285f98c0141fe4e5e985ebd2f",
   "assets/i18n-lite.js": "a9fd47489fe3ffb2ac5f57b889b81c1e56b53f25facca4c8a66449a65bf89995",
   "assets/member-dossier.css": "52cf82902b2790ee605e4d08e197db0504df3615e09da163fdd9d05e4e49ad78",
@@ -32,7 +32,7 @@ const RELEASE_ASSET_SHA256 = {
   "assets/citire.js": "c04076fc22bc2e93904cba4d98c780302ba8d80b9d30798cb67c2e0e06a82f10",
   "assets/pages-modern.css": "d7235a941fc1ae9b47cd53e0df447dbddeb6164f36814f3f99ffedcf2c0e8983",
   "assets/archive-pages.js": "ec2af7d1c92ed9205423709c800bebca4bbb0b6c98a254e6835b3e37f611563b",
-  "assets/pro-membership-promo.js": "f2e9b6073f58cbb7bd872d82b8e156a05f3f5a23021d9a646ae0f3fd498d1454",
+  "assets/pro-membership-promo.js": "8243237fa0502e7f21486a22e1a3d05c00456289603a92bd687ef23b23246e2a",
   "assets/pro-membership-promo.css": "a8c49ea1f8c7d15beef0cba82ff5384f74675305fe543bb36c6929c899e18c3a",
   "assets/app-offer.css": "3298fd3db4873bc7f5d04fb95ac7b399aa3beaeb69dab3af90ff42ddb176fc15",
   "assets/public-editorial-b.js": "b86ddf8a881833284c2252b1aa1188d9aba173a266dd2849c386185298150399"
@@ -43,7 +43,7 @@ const PREVIOUS_ASSET_SHA256 = {
   "assets/track-recent.js": "14dbafefe81b6f209beb67e7d18333b05dfa5a4f19f212add7a76575ab4e373e",
   "assets/home-fixtures.js": "9b3e49b24794e85a890efd7633c271894b0c606c9cb3d879fcea2bbd3e49b4e7",
   "assets/home-fixtures.css": "e80fa1f658faeb437d5b14c21208f63a4be3e77ddfa799b1bf3e55d626734ac0",
-  "assets/app.js": "9c47b75d6e221925afd9bf17807505fa8c973db727195ce4b38606b00c4d58a3",
+  "assets/app.js": "fab7a1060ccc8924ae4f52c1ef3677598349f27c0f5f1c7102dd3b627ba6c3cc",
   "assets/home-dashboard.js": "80d1aaf806261c360f3108eb6942d137d04e1e4285f98c0141fe4e5e985ebd2f",
   "assets/i18n-lite.js": "a9fd47489fe3ffb2ac5f57b889b81c1e56b53f25facca4c8a66449a65bf89995",
   "assets/member-dossier.css": "52cf82902b2790ee605e4d08e197db0504df3615e09da163fdd9d05e4e49ad78",
@@ -57,7 +57,7 @@ const PREVIOUS_ASSET_SHA256 = {
   "assets/conversion.js": "5acd35633ae6673de5b4c24f9d356a135c6bef2786cc893a236c06efeb9b9028",
   "assets/country-label.js": "8d2bc3956ddfab93f81fb7341b677a12ecb8525bdb603e05ca93b4401c8d34bd",
   "assets/home-visitor.css": "13ceb76712d5a83bdef25f2aab3b7c33515109ffa541bc7989083f30e4c59ca0",
-  "assets/home-visitor.js": "a71057ec3cd765322817f19f9e8a4523c728e839969930d660b1a438ec3d1dd1",
+  "assets/home-visitor.js": "e5229a877ac576adc5c7466a35d0356161c2adc4719c903b189c677e8a49cf6f",
   "assets/home-prematch.css": "649d9314ae304b56328c8dc25eee217128e1475f4e5770ed2d6ef41f2613fb38",
   "assets/home-prematch.js": "463709ac817683543915fc3a36c1feef039982151a5405538b9b2c47b6d369ad",
   "assets/home-ticket-search.js": "886a9cb3bc4d99f266b26f794cf08f235c5aa80e0738011557b39f4fcb085e3c",
@@ -207,6 +207,7 @@ async function matchesRelease(path, response, version = RELEASE) {
         && dictionary?.[lang]?.["visitor.home.verifiedAnalyses"]
         && dictionary?.[lang]?.["prematch.title"]
         && dictionary?.[lang]?.["ist.dayTotal"]
+        && (version === PREVIOUS_RELEASE || dictionary?.[lang]?.["proPromo.dec28End"])
         && (version === PREVIOUS_RELEASE || ["today.title", "today.freeOdds", "today.unlock", "today.noPro"].every(key => Boolean(dictionary?.[lang]?.[key])))
         && (version === PREVIOUS_RELEASE || ["visitor.home.proofTitle", "visitor.home.proofLink",
           "comparison.resultTitle", "comparison.membership", "comparison.webCheckout"]
@@ -355,6 +356,11 @@ self.addEventListener("fetch", event => {
       const cache = await caches.open(CACHE);
       // The daily publisher also updates the public audit copy in the dictionary.
       if (path === I18N_PATH && currentRelease) return fetchRelease(request, path, cache);
+      // Older pages must use the corrected Patreon deadline, including offline.
+      if (previousRelease && path === "assets/pro-membership-promo.js") {
+        const promoUrl = releaseUrl(path, RELEASE);
+        return (await cache.match(promoUrl)) || fetchRelease(promoUrl, path, cache);
+      }
       const existing = await cache.match(request);
       if (existing) return existing;
       // Older archived pages can reuse an asset when both releases expect identical bytes.
