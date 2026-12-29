@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-const {editionRows,section,selections}=createRequire(import.meta.url)('../assets/home-fixtures.js');
+const {editionRows,editionSummary,section,selections}=createRequire(import.meta.url)('../assets/home-fixtures.js');
 const time=h=>'2026-12-04T'+h+':00:00Z';
 const make=(id,h,attrs={})=>({fixture_id:id,home_team:'Köln',away_team:'City',match_date:time(h),country:'A',league:'League',...attrs});
 test('schedule includes absent predictions, preserves the five flags, and never reuses a moved kickoff',()=>{
@@ -13,6 +13,36 @@ test('schedule includes absent predictions, preserves the five flags, and never 
   assert.equal(rows[0].forecast,base);
   assert.deepEqual(editionRows({...feed,schedule:undefined}).map(r=>r.fixture_id),[1,2]);
 });
+test('edition counts all scheduled games once, and only visible 1X2 triples, independently of dossiers and filters',()=>{
+  const odds={prob_home:0,prob_draw:.4,prob_away:.6};
+  const rows=editionRows({generated_at:time('05'),matches:[
+    make(1,'09',{...odds,free:true}),make(2,'11',{...odds,locked:true}),
+    make(3,'12',{...odds,prob_draw:null}),make(4,'13',{...odds,prob_home:1.2}),
+    make(5,'14',odds),make(7,'22',odds)
+  ],schedule:[make(1,'09'),make(1,'09'),make(5,'15'),make(6,'17')]});
+  // 22:00 UTC belongs to the next day in Bucharest. Fixture 5 moved, 6 has no forecast.
+  const before=editionSummary(rows,'ro');
+  assert.deepEqual(before,{scheduled:[6,'meciuri în program'],predictions:[2,'cu predicții 1X2 gratuite'],dossiers:'1 dosar gratuit'});
+  assert.equal(selections(rows,'city',true,Date.parse(time('08'))).next.size,1);
+  assert.deepEqual(editionSummary(rows,'ro'),before);
+});
+
+test('edition copy covers empty, singular and plural editions in all supported languages',()=>{
+  const row={free:true,forecast:{prob_home:.5,prob_draw:.25,prob_away:.25}};
+  assert.deepEqual(editionSummary([],'ro'),{scheduled:[0,'meciuri în program'],predictions:[0,'cu predicții 1X2 gratuite'],dossiers:'0 dosare gratuite'});
+  assert.equal(editionSummary([row],'ro').scheduled.join(' '),'1 meci în program');
+  assert.equal(editionSummary(Array(20).fill(row),'ro').scheduled.join(' '),'20 de meciuri în program');
+  for(const [language,term] of Object.entries({ro:'predicții',en:'predictions',es:'pronósticos',it:'pronostici',fr:'pronostics',id:'prediksi'})) {
+    for(const n of [1,3]) {
+      const result=editionSummary(Array(n).fill(row),language);
+      assert.equal(result.scheduled[0],n);
+      assert.equal(result.predictions[0],n);
+      assert.ok(result.predictions[1].includes(term) && result.predictions[1].includes('1X2'));
+      assert.ok(result.dossiers.startsWith(n+' '));
+    }
+  }
+});
+
 test('search both teams with accents, separate identical leagues in different countries and list upcoming first',()=>{
   const now=Date.parse(time('10'));
   const r=[make(1,'09',{free:true}),make(2,'12',{free:true}),make(3,'12',{country:'B'}),make(4,'13',{status:'CANC'}),make(5,'16',{status:'HT'})];

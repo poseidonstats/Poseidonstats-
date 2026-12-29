@@ -74,6 +74,28 @@
   const extraMarkets=['prob_over_2_5','prob_btts','prob_ht_over_0_5'];
   const marketKeys=[...oneXTwo,...extraMarkets];
   const predicted=row=>oneXTwo.every(k=>valid(row.forecast?.[k]));
+  // The edition totals describe the unfiltered list. A free dossier is separate from public 1X2.
+  const editionLabels={
+    ro:['meci în program','meciuri în program','cu predicții 1X2 gratuite','dosar gratuit','dosare gratuite'],
+    en:['match scheduled','matches scheduled','with free 1X2 predictions','free dossier','free dossiers'],
+    es:['partido programado','partidos programados','con pronósticos 1X2 gratis','informe gratis','informes gratis'],
+    it:['partita in programma','partite in programma','con pronostici 1X2 gratuiti','scheda gratuita','schede gratuite'],
+    fr:['match au programme','matchs au programme','avec pronostics 1X2 gratuits','dossier gratuit','dossiers gratuits'],
+    id:['pertandingan terjadwal','pertandingan terjadwal','dengan prediksi 1X2 gratis','laporan gratis','laporan gratis']
+  };
+  function editionSummary(rows,language) {
+    const [match,matches,withPredictions,dossier,dossiers]=editionLabels[language] || editionLabels.en;
+    const noun=(n,one,many)=>{
+      if (n===1 || (language==='fr' && n===0)) return one;
+      return language==='ro' && n>=20 && (n%100===0 || n%100>=20) ? 'de '+many : many;
+    };
+    const total=rows.length, free=rows.filter(row=>row.free).length;
+    return {
+      scheduled:[total,noun(total,match,matches)],
+      predictions:[rows.filter(predicted).length,withPredictions],
+      dossiers:free+' '+noun(free,dossier,dossiers)
+    };
+  }
   const leagueId=row=>JSON.stringify([row.country,row.league]);
   function smartMatch(row,settings,privateRow,stage) {
     if (settings.future && stage!=='next') return false;
@@ -119,7 +141,7 @@
     }
     return groups;
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = {smartMatch,primaryLine,editionRows,section,selections,verifiedProIds,verifiedFinals,fetchResults};
+  if (typeof module !== 'undefined' && module.exports) module.exports = {smartMatch,primaryLine,editionRows,editionSummary,section,selections,verifiedProIds,verifiedFinals,fetchResults};
   if (!root?.document) return;
   const doc = root.document, board = doc.querySelector('[data-today-board]');
   if (!board) return;
@@ -556,7 +578,7 @@
     const resultNote=el('small','result-note');
     resultNote.dataset.resultFor=String(row.fixture_id);showResult(resultNote,row);teams.append(resultNote);
     if (row.free) teams.append(el('small','free-note',tr('today.freeDossier')));
-    const showP=oneXTwo.every(key=>valid(row.forecast?.[key]));
+    const showP=predicted(row);
     if (!showP) teams.append(el('small','missing-note',tr('today.missing')));
     label.append(timeWrap,teams);button.append(label);
     for (const [i,key] of oneXTwo.entries()) {
@@ -618,9 +640,17 @@
     title.dataset.i18n=edition && edition!==today() ? 'today.latest':'today.title';
     title.textContent=tr(title.dataset.i18n);
     const count=n=>tr(n===1?'matchlist.oneMatch':'matchlist.matchCount',n);
-    q('[data-home-count]').textContent=feed?count(rows.length):'';
-    const freeCount=rows.filter(m=>m.free).length,freeButton=q('#free-fixtures');
-    freeButton.removeAttribute('data-i18n');freeButton.textContent=feed?tr('today.free',freeCount):tr('matchlist.free');
+    const overview=feed && edition ? editionSummary(rows,language) : null;
+    const totals=q('[data-home-count]'),freeButton=q('#free-fixtures');
+    totals.replaceChildren();
+    if (overview) {
+      for (const [number,label] of [overview.scheduled,overview.predictions]) {
+        const part=el('span');
+        part.append(el('strong','',number),' '+label);
+        totals.append(part);
+      }
+    }
+    freeButton.removeAttribute('data-i18n');freeButton.textContent=overview?.dossiers ?? tr('matchlist.free');
     const previous=!!edition && edition!==today();
     sampleId=publicEntries.find(row=>row.languages?.includes(language))?.fixture_id ?? null;
     configure();
