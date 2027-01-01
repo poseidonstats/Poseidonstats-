@@ -1,9 +1,137 @@
 {
- "generated_at": "2026-12-31T04:10:05+00:00",
+ "generated_at": "2027-01-01T03:20:08+00:00",
  "days": [
   {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "status": "in_progress",
+   "matches": [
+    {
+     "fixture_id": 1603124,
+     "time": "16:00",
+     "country": "Saudi-Arabia",
+     "league": "Pro League",
+     "home": "NEOM",
+     "away": "Al-Ahli Jeddah",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "Over 1.5",
+       "prob": 79,
+       "outcome": "PENDING"
+      }
+     ],
+     "ft_h": null,
+     "ft_a": null,
+     "ht_h": null,
+     "ht_a": null
+    },
+    {
+     "fixture_id": 1563375,
+     "time": "17:00",
+     "country": "England",
+     "league": "Championship",
+     "home": "Middlesbrough",
+     "away": "Preston",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "1X",
+       "prob": 82,
+       "outcome": "PENDING"
+      },
+      {
+       "market": "Over 1.5",
+       "prob": 79,
+       "outcome": "PENDING"
+      }
+     ],
+     "ft_h": null,
+     "ft_a": null,
+     "ht_h": null,
+     "ht_a": null
+    },
+    {
+     "fixture_id": 1563378,
+     "time": "17:00",
+     "country": "England",
+     "league": "Championship",
+     "home": "Southampton",
+     "away": "Cardiff",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "Over 1.5",
+       "prob": 86,
+       "outcome": "PENDING"
+      },
+      {
+       "market": "Over 2.5",
+       "prob": 67,
+       "outcome": "PENDING"
+      }
+     ],
+     "ft_h": null,
+     "ft_a": null,
+     "ht_h": null,
+     "ht_a": null
+    },
+    {
+     "fixture_id": 1603122,
+     "time": "18:30",
+     "country": "Saudi-Arabia",
+     "league": "Pro League",
+     "home": "Al-Nassr",
+     "away": "Al-Hilal Saudi FC",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "Over 1.5",
+       "prob": 81,
+       "outcome": "PENDING"
+      }
+     ],
+     "ft_h": null,
+     "ft_a": null,
+     "ht_h": null,
+     "ht_a": null
+    },
+    {
+     "fixture_id": 1557552,
+     "time": "22:00",
+     "country": "England",
+     "league": "Premier League",
+     "home": "Leeds",
+     "away": "Everton",
+     "calibrated_lg": true,
+     "snapshot": "dayof",
+     "picks": [
+      {
+       "market": "Under 3.5",
+       "prob": 71,
+       "outcome": "PENDING"
+      }
+     ],
+     "ft_h": null,
+     "ft_a": null,
+     "ht_h": null,
+     "ht_a": null
+    }
+   ],
+   "totals": {
+    "picks": 7,
+    "wins": 0,
+    "losses": 0,
+    "pending": 7,
+    "locked_pending": 126
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "status": "resolved",
    "matches": [
     {
      "fixture_id": 1603118,
@@ -18,13 +146,19 @@
       {
        "market": "Over 1.5",
        "prob": 80,
-       "outcome": "PENDING"
+       "outcome": "WIN"
       }
      ],
-     "ft_h": null,
-     "ft_a": null,
-     "ht_h": null,
-     "ht_a": null
+     "ft_h": 2,
+     "ft_a": 1,
+     "ht_h": 1,
+     "ht_a": 0,
+     "publication": {
+      "commit": "2fdcca21e39dacc1dbaa40d91a8a9b2a4ac45397",
+      "generated_at": "2026-12-31T03:19:56+00:00",
+      "edition_time": "2026-12-31T05:21:34+02:00",
+      "match_date": "2026-12-31T13:10:00Z"
+     }
     },
     {
      "fixture_id": 1603121,
@@ -39,13 +173,19 @@
       {
        "market": "Over 1.5",
        "prob": 84,
-       "outcome": "PENDING"
+       "outcome": "WIN"
       }
      ],
-     "ft_h": null,
-     "ft_a": null,
-     "ht_h": null,
-     "ht_a": null
+     "ft_h": 1,
+     "ft_a": 3,
+     "ht_h": 0,
+     "ht_a": 1,
+     "publication": {
+      "commit": "2fdcca21e39dacc1dbaa40d91a8a9b2a4ac45397",
+      "generated_at": "2026-12-31T03:19:56+00:00",
+      "edition_time": "2026-12-31T05:21:34+02:00",
+      "match_date": "2026-12-31T15:10:00Z"
+     }
     },
     {
      "fixture_id": 1621443,
@@ -60,13 +200,19 @@
       {
        "market": "Over 1.5",
        "prob": 80,
-       "outcome": "PENDING"
+       "outcome": "WIN"
       }
      ],
-     "ft_h": null,
-     "ft_a": null,
-     "ht_h": null,
-     "ht_a": null
+     "ft_h": 1,
+     "ft_a": 4,
+     "ht_h": 1,
+     "ht_a": 0,
+     "publication": {
+      "commit": "2fdcca21e39dacc1dbaa40d91a8a9b2a4ac45397",
+      "generated_at": "2026-12-31T03:19:56+00:00",
+      "edition_time": "2026-12-31T05:21:34+02:00",
+      "match_date": "2026-12-31T16:00:00Z"
+     }
     },
     {
      "fixture_id": 1628912,
@@ -81,13 +227,19 @@
       {
        "market": "Over 1.5",
        "prob": 80,
-       "outcome": "PENDING"
+       "outcome": "LOSS"
       }
      ],
-     "ft_h": null,
-     "ft_a": null,
-     "ht_h": null,
-     "ht_a": null
+     "ft_h": 1,
+     "ft_a": 0,
+     "ht_h": 1,
+     "ht_a": 0,
+     "publication": {
+      "commit": "2fdcca21e39dacc1dbaa40d91a8a9b2a4ac45397",
+      "generated_at": "2026-12-31T03:19:56+00:00",
+      "edition_time": "2026-12-31T05:21:34+02:00",
+      "match_date": "2026-12-31T16:15:00Z"
+     }
     },
     {
      "fixture_id": 1667370,
@@ -102,21 +254,27 @@
       {
        "market": "Over 1.5",
        "prob": 77,
-       "outcome": "PENDING"
+       "outcome": "LOSS"
       }
      ],
-     "ft_h": null,
-     "ft_a": null,
-     "ht_h": null,
-     "ht_a": null
+     "ft_h": 0,
+     "ft_a": 0,
+     "ht_h": 0,
+     "ht_a": 0,
+     "publication": {
+      "commit": "2fdcca21e39dacc1dbaa40d91a8a9b2a4ac45397",
+      "generated_at": "2026-12-31T03:19:56+00:00",
+      "edition_time": "2026-12-31T05:21:34+02:00",
+      "match_date": "2026-12-31T12:00:00Z"
+     }
     }
    ],
    "totals": {
     "picks": 5,
-    "wins": 0,
-    "losses": 0,
-    "pending": 5,
-    "locked_pending": 55
+    "wins": 3,
+    "losses": 2,
+    "pending": 0,
+    "locked_pending": 0
    }
   },
   {
@@ -1442,169 +1600,6 @@
     "pending": 0,
     "locked_pending": 0
    }
-  },
-  {
-   "date": "2026-12-21",
-   "status": "resolved",
-   "matches": [
-    {
-     "fixture_id": 1603051,
-     "time": "16:45",
-     "country": "Saudi-Arabia",
-     "league": "Pro League",
-     "home": "Al Riyadh",
-     "away": "Al-Hilal Saudi FC",
-     "calibrated_lg": true,
-     "snapshot": "dayof",
-     "picks": [
-      {
-       "market": "X2",
-       "prob": 91,
-       "outcome": "WIN"
-      },
-      {
-       "market": "Over 1.5",
-       "prob": 84,
-       "outcome": "WIN"
-      }
-     ],
-     "ft_h": 0,
-     "ft_a": 4,
-     "ht_h": 0,
-     "ht_a": 3,
-     "publication": {
-      "commit": "8044a6fec2a3a918d20f35eac021ffcc8b97e522",
-      "generated_at": "2026-12-21T03:20:31+00:00",
-      "edition_time": "2026-12-21T05:38:12+02:00",
-      "match_date": "2026-12-21T14:45:00Z"
-     }
-    },
-    {
-     "fixture_id": 1603048,
-     "time": "19:00",
-     "country": "Saudi-Arabia",
-     "league": "Pro League",
-     "home": "Al-Ittihad FC",
-     "away": "Al Shabab",
-     "calibrated_lg": true,
-     "snapshot": "dayof",
-     "picks": [
-      {
-       "market": "Over 1.5",
-       "prob": 82,
-       "outcome": "WIN"
-      }
-     ],
-     "ft_h": 4,
-     "ft_a": 4,
-     "ht_h": 2,
-     "ht_a": 3,
-     "publication": {
-      "commit": "8044a6fec2a3a918d20f35eac021ffcc8b97e522",
-      "generated_at": "2026-12-21T03:20:31+00:00",
-      "edition_time": "2026-12-21T05:38:12+02:00",
-      "match_date": "2026-12-21T17:00:00Z"
-     }
-    },
-    {
-     "fixture_id": 1575578,
-     "time": "20:45",
-     "country": "Portugal",
-     "league": "Primeira Liga",
-     "home": "Rio Ave",
-     "away": "Benfica",
-     "calibrated_lg": true,
-     "snapshot": "dayof",
-     "picks": [
-      {
-       "market": "X2",
-       "prob": 87,
-       "outcome": "WIN"
-      },
-      {
-       "market": "Over 1.5",
-       "prob": 84,
-       "outcome": "WIN"
-      }
-     ],
-     "ft_h": 2,
-     "ft_a": 5,
-     "ht_h": 1,
-     "ht_a": 2,
-     "publication": {
-      "commit": "8044a6fec2a3a918d20f35eac021ffcc8b97e522",
-      "generated_at": "2026-12-21T03:20:31+00:00",
-      "edition_time": "2026-12-21T05:38:12+02:00",
-      "match_date": "2026-12-21T18:45:00Z"
-     }
-    },
-    {
-     "fixture_id": 1584510,
-     "time": "19:00",
-     "country": "Turkey",
-     "league": "Süper Lig",
-     "home": "Trabzonspor",
-     "away": "Kocaelispor",
-     "calibrated_lg": true,
-     "snapshot": "dayof",
-     "picks": [
-      {
-       "market": "Under 3.5",
-       "prob": 74,
-       "outcome": "WIN"
-      }
-     ],
-     "ft_h": 0,
-     "ft_a": 1,
-     "ht_h": 0,
-     "ht_a": 0,
-     "publication": {
-      "commit": "8044a6fec2a3a918d20f35eac021ffcc8b97e522",
-      "generated_at": "2026-12-21T03:20:31+00:00",
-      "edition_time": "2026-12-21T05:38:12+02:00",
-      "match_date": "2026-12-21T17:00:00Z"
-     }
-    },
-    {
-     "fixture_id": 1557521,
-     "time": "22:00",
-     "country": "England",
-     "league": "Premier League",
-     "home": "Chelsea",
-     "away": "Aston Villa",
-     "calibrated_lg": true,
-     "snapshot": "dayof",
-     "picks": [
-      {
-       "market": "Over 1.5",
-       "prob": 85,
-       "outcome": "WIN"
-      },
-      {
-       "market": "Over 2.5",
-       "prob": 66,
-       "outcome": "LOSS"
-      }
-     ],
-     "ft_h": 0,
-     "ft_a": 2,
-     "ht_h": 0,
-     "ht_a": 2,
-     "publication": {
-      "commit": "8044a6fec2a3a918d20f35eac021ffcc8b97e522",
-      "generated_at": "2026-12-21T03:20:31+00:00",
-      "edition_time": "2026-12-21T05:38:12+02:00",
-      "match_date": "2026-12-21T20:00:00Z"
-     }
-    }
-   ],
-   "totals": {
-    "picks": 8,
-    "wins": 7,
-    "losses": 1,
-    "pending": 0,
-    "locked_pending": 0
-   }
   }
  ],
  "cumulated_markets": [
@@ -1612,101 +1607,101 @@
    "key": "1x2_home",
    "name": "1 (Home)",
    "threshold": 0.65,
-   "n": 3478,
-   "wins": 2574,
-   "losses": 904,
+   "n": 3482,
+   "wins": 2576,
+   "losses": 906,
    "hit_pct": 74.0,
    "wlo_pct": 72.5,
    "tier": "ROBUST",
    "base_rate_pct": 44.1,
-   "base_n": 53242,
+   "base_n": 53309,
    "lift_pp": 29.9
   },
   {
    "key": "dc_1x",
    "name": "1X",
    "threshold": 0.8,
-   "n": 7725,
-   "wins": 6584,
-   "losses": 1141,
+   "n": 7734,
+   "wins": 6592,
+   "losses": 1142,
    "hit_pct": 85.2,
    "wlo_pct": 84.4,
    "tier": "STRONG ROBUST",
    "base_rate_pct": 67.7,
-   "base_n": 53242,
+   "base_n": 53309,
    "lift_pp": 17.5
   },
   {
    "key": "dc_x2",
    "name": "X2",
    "threshold": 0.8,
-   "n": 1453,
-   "wins": 1260,
+   "n": 1454,
+   "wins": 1261,
    "losses": 193,
    "hit_pct": 86.7,
    "wlo_pct": 84.9,
    "tier": "STRONG ROBUST",
    "base_rate_pct": 55.9,
-   "base_n": 53242,
+   "base_n": 53309,
    "lift_pp": 30.8
   },
   {
    "key": "over_1_5",
    "name": "Over 1.5",
    "threshold": 0.75,
-   "n": 33918,
-   "wins": 27784,
-   "losses": 6134,
+   "n": 33961,
+   "wins": 27821,
+   "losses": 6140,
    "hit_pct": 81.9,
    "wlo_pct": 81.5,
    "tier": "STRONG ROBUST",
    "base_rate_pct": 77.3,
-   "base_n": 53242,
+   "base_n": 53309,
    "lift_pp": 4.6
   },
   {
    "key": "over_2_5",
    "name": "Over 2.5",
    "threshold": 0.65,
-   "n": 9112,
-   "wins": 6547,
-   "losses": 2565,
+   "n": 9119,
+   "wins": 6553,
+   "losses": 2566,
    "hit_pct": 71.9,
    "wlo_pct": 70.9,
    "tier": "ROBUST",
    "base_rate_pct": 55.7,
-   "base_n": 53242,
+   "base_n": 53309,
    "lift_pp": 16.2
   },
   {
    "key": "under_3_5",
    "name": "Under 3.5",
    "threshold": 0.7,
-   "n": 19678,
-   "wins": 14953,
-   "losses": 4725,
+   "n": 19704,
+   "wins": 14974,
+   "losses": 4730,
    "hit_pct": 76.0,
    "wlo_pct": 75.4,
    "tier": "STRONG ROBUST",
    "base_rate_pct": 65.6,
-   "base_n": 53242,
+   "base_n": 53309,
    "lift_pp": 10.4
   }
  ],
  "integritate": {
-  "total": 73888,
-  "pastrate": 60658,
-  "nerezolvate": 4139,
-  "inghetate_dupa_start": 419,
+  "total": 73946,
+  "pastrate": 60726,
+  "nerezolvate": 4124,
+  "inghetate_dupa_start": 425,
   "reprogramate_peste_prag": 0,
   "recalibrare_indisponibila": 8671,
-  "tinta90_neeligibila": 1,
-  "ht_eligibile": 59613
+  "tinta90_neeligibila": 0,
+  "ht_eligibile": 59679
  },
- "note": "Cohortă calibrată eligibilă N=53242. Probabilitatea este reconstruită din snapshot-ul brut înghețat și versiunea Platt arhivată disponibilă la acel moment; cazurile cu disponibilitate necunoscută sunt excluse. Aceasta nu certifică blobul efectiv servit sau toate intrările istorice. Regulile de selecție sunt cele din scorecard; FT folosește ținta90 verificată; HT are eligibilitate și N separate. Baza este frecvența evenimentului în cohorta evaluată, iar lift = hit − bază.",
+ "note": "Cohortă calibrată eligibilă N=53309. Probabilitatea este reconstruită din snapshot-ul brut înghețat și versiunea Platt arhivată disponibilă la acel moment; cazurile cu disponibilitate necunoscută sunt excluse. Aceasta nu certifică blobul efectiv servit sau toate intrările istorice. Regulile de selecție sunt cele din scorecard; FT folosește ținta90 verificată; HT are eligibilitate și N separate. Baza este frecvența evenimentului în cohorta evaluată, iar lift = hit − bază.",
  "recent_journal": {
   "schema": 1,
-  "from": "2026-12-21",
-  "to": "2026-12-30"
+  "from": "2026-12-22",
+  "to": "2026-12-31"
  }
 }
